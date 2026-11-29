@@ -244,14 +244,14 @@ Screens use progress only through `useLearnerData()`. Storage details stay in `s
 
 ## Studying words
 
-- Each chapter page has a **Word practice** box before the practice exam, and the Dashboard lists words due by chapter once you've used flashcards.
+- Each chapter ends with a practice area: **Word practice** and (where a chapter has drills) **Form drills** tiles, then the practice exam. The Dashboard's **Due for review** box lists words and forms due by chapter once you've used them.
 - Cards show the Korean (or the English, if you switch), then the meaning. Answer **Again** or **Got it**; each answer is saved the moment you give it.
 - A missed word goes to the back of the line and comes round again before you finish.
 - Keys: Space or Enter shows the meaning, 1 is Again, 2 is Got it. Taps in the first 300 ms after the meaning appears are ignored, so a double tap can't grade a card by accident.
 
 ## Form drills
 
-- Chapters with drills (Chapter 11 so far) show a **Form drills** box after Word practice, and each grammar box has **Drill the forms**.
+- Chapters with drills (Chapter 11 so far) show a **Form drills** tile next to Word practice, and each grammar box has **Drill the forms**.
 - A drill shows a dictionary form plus an ending (닦다 + -아야/어야 되다) and four forms. You see the result and the rule right away; a missed drill comes round again before you finish.
 - Drills use the same spaced review as flashcards, and the Dashboard's **Due for review** box lists both words and forms.
 - Drills live in `src/content/chapter-NN/drills.ts`, built with `drillMaker('chN')`. `npm test` checks them: four different forms, a grammar concept from the same chapter, and at least 8 drills per grammar point.

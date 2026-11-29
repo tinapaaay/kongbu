@@ -189,12 +189,12 @@ function DueForReview({ data, today }: { data: Parameters<typeof chapterProgress
               <span className={styles.dueLinks}>
                 {words > 0 && (
                   <Link to={`/learn/${chapter!.number}/words`} className={styles.chapterLink}>
-                    <span className={styles.num}>{words}</span>&nbsp;{words === 1 ? 'word' : 'words'}
+                    <span className={styles.num}>{words}</span> <span>{words === 1 ? 'word' : 'words'}</span>
                   </Link>
                 )}
                 {forms > 0 && (
                   <Link to={`/learn/${chapter!.number}/drills`} className={styles.chapterLink}>
-                    <span className={styles.num}>{forms}</span>&nbsp;{forms === 1 ? 'form' : 'forms'}
+                    <span className={styles.num}>{forms}</span> <span>{forms === 1 ? 'form' : 'forms'}</span>
                   </Link>
                 )}
               </span>

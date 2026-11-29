@@ -104,7 +104,7 @@ describe('Form drills on the chapter page and Dashboard', () => {
   it('Chapter 11 offers all its drills, and each grammar box its own', async () => {
     renderApp('/learn/11')
     const card = await screen.findByRole('region', { name: '형태 연습 Form drills' })
-    expect(card).toHaveTextContent(`0 due today · ${ch11.length} new · 0 learned`)
+    expect(card).toHaveTextContent(`${ch11.length} forms to start`)
     expect(within(card).getByRole('link', { name: `Drill ${NEW_WORDS_PER_SESSION} forms` })).toHaveAttribute('href', '/learn/11/drills')
 
     const box = screen.getByRole('region', { name: '문법 Grammar2' })

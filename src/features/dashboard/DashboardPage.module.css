@@ -62,6 +62,8 @@
 .chapterLink {
   display: inline-flex;
   align-items: center;
+  /* A flex container drops plain spaces between its parts, so the gap puts the space back ("11 집안일", not "11집안일"). */
+  gap: 0.3em;
   min-height: var(--spacing-touch-target);
   color: var(--color-primary-strong);
   font-weight: 700;

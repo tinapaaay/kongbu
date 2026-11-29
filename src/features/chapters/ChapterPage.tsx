@@ -13,6 +13,7 @@ import { PracticeExamCard } from './PracticeExamCard'
 import { StartPracticeButton } from './StartPracticeButton'
 import { FormDrillCard } from './FormDrillCard'
 import { WordPracticeCard } from './WordPracticeCard'
+import styles from './ChapterPage.module.css'
 
 export function ChapterPage() {
   const chapterNumber = parseChapterNumber(useParams().chapterNumber)
@@ -41,8 +42,11 @@ export function ChapterPage() {
       {lesson ? (
         <>
           <LessonContent lesson={lesson} />
-          <WordPracticeCard chapterNumber={chapter.number} lesson={lesson} />
-          <FormDrillCard chapterNumber={chapter.number} drills={drills} />
+          {/* DESIGN.md "Practice area": two quiet study tiles, then the practice exam as the main action. */}
+          <div className={styles.studyRow}>
+            <WordPracticeCard chapterNumber={chapter.number} lesson={lesson} />
+            <FormDrillCard chapterNumber={chapter.number} drills={drills} />
+          </div>
           <PracticeExamCard chapterId={chapter.id} progress={progress} />
         </>
       ) : (

@@ -392,12 +392,16 @@ components:
     backgroundColor: "{colors.surface}"
     textColor: "{colors.gloss}"
     typography: "{typography.heading-sm}"
-  word-practice-card:
+  study-tile:
     backgroundColor: "{colors.surface}"
     textColor: "{colors.on-surface}"
     typography: "{typography.body-md}"
     rounded: "{rounded.md}"
-    padding: "{spacing.lg}"
+    padding: "{spacing.md}"
+  study-tile-title:
+    backgroundColor: "{colors.surface}"
+    textColor: "{colors.on-surface}"
+    typography: "{typography.heading-sm}"
 ---
 
 # Kongbu
@@ -518,11 +522,11 @@ Boxes have a 1px Border rule. Answer choices and inputs use a 1px Outline rule. 
 
 **App icon.** 공 in Surface on a Primary square, in Apple SD Gothic Neo Bold. The favicon and the 192/512px icons have the favicon's rounded corners (6 of 32). The maskable and Apple touch icons are full squares, because the phone cuts its own shape, and the maskable glyph stays inside the middle 80% so a circle crop never clips it. `scripts/make-icons.swift` draws them. The installed app's title bar and splash screen use Surface, to match the white navigation bar.
 
-**Word practice.** A white box at the end of each chapter, before the practice exam, with the 어휘 VOCABULARY tab and a 2px Vocabulary border (the practice exam uses a Reading border the same way). It shows how many words are due, new, and learned, and a secondary "Study words" button, because the practice exam stays the chapter's one primary action. When words are due, the Dashboard lists them by chapter in a box like its other boxes.
+**Practice area.** A chapter ends with one practice area, in this order: two study tiles side by side (one column on phones), then the practice exam box. The exam keeps its 2px Reading border, exam-beige fill, and primary button, because it is the chapter's main action; the tiles are smaller and quieter, so nothing competes with it. Each study tile is a white box with a 6px left edge in its section color (Vocabulary for **단어 연습 Word practice**, Grammar for **형태 연습 Form drills**), a heading-sm Korean title with the English tab label, one line saying what it is, one line saying what is waiting ("8 words due today", "45 words to start", or "All caught up. Next review tomorrow."), and a secondary button that names the amount ("Study 10 words"). Only chapters with drills show the Form drills tile; Word practice then takes the full row. When words or forms are due, the Dashboard lists them by chapter in Due for review.
 
 **Grammar practice.** Each grammar box ends with a 1px Border rule, a secondary "Practice this grammar" button, and one quiet line: how many questions the quiz has. It starts the same short concept review that Mistakes offers. While another quiz is unfinished, the line says so and links to it instead, so there is never a button that only redirects.
 
-**Form drills.** Quick conjugation practice in the same quiz frame. The prompt is the dictionary form, a quiet "+", and the ending in Example color, because the ending is the grammar being practiced (like a highlighted example). Four forms follow as answer-choice rows with ①–④. Unlike a practice exam, a drill shows its result the moment you choose: the right form turns Success with "Correct" or "Correct answer", a wrong choice turns Error with "Your answer", and the rule appears in an exam-beige box with Next (primary). Every wrong form is a mistake learners really make; forms that are also correct are never offered as wrong. On the chapter page, a Form drills box with a 2px Grammar border sits after Word practice, and each grammar box adds a secondary "Drill the forms" link. Only chapters with drills show them.
+**Form drills.** Quick conjugation practice in the same quiz frame. The prompt is the dictionary form, a quiet "+", and the ending in Example color, because the ending is the grammar being practiced (like a highlighted example). Four forms follow as answer-choice rows with ①–④. Unlike a practice exam, a drill shows its result the moment you choose: the right form turns Success with "Correct" or "Correct answer", a wrong choice turns Error with "Your answer", and the rule appears in an exam-beige box with Next (primary). Every wrong form is a mistake learners really make; forms that are also correct are never offered as wrong. On the chapter page, drills appear as the Form drills study tile in the practice area, and each grammar box adds a secondary "Drill the forms" link. Only chapters with drills show them.
 
 **Flashcards.** Studying words uses the quiz's distraction-free frame: exam-beige page, no navigation, a white bar with Exit and the chapter. One card at a time: a large white rounded box with the Korean word in the section-title size and its vocabulary group as a quiet line above it. "Show meaning" (primary) turns it over: the English appears below a 1px Border rule in Gloss maroon at heading-sm size, because it is a translation, as everywhere in the app. Then two buttons: Again (secondary) and Got it (primary). They say what they do in words, not colors, so Again is never red: missing a word is part of learning, not an error. A switch above the card chooses which side shows first (한국어 or English). Keys: Space or Enter shows the meaning, 1 is Again, 2 is Got it.
 

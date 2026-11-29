@@ -65,3 +65,8 @@
     display: none;
   }
 }
+
+/* A link to a section scrolls its heading (where the id is) clear of the chapter's sticky jump bar (about 61px tall). */
+.tab[id] {
+  scroll-margin-top: 72px;
+}

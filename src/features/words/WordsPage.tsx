@@ -2,6 +2,7 @@ import { useEffect, useRef, useState } from 'react'
 import { Link, useParams } from 'react-router'
 import buttons from '../../components/buttons.module.css'
 import { NotFoundPage } from '../../components/NotFoundPage'
+import { formatReviewDay } from '../../components/formatDate'
 import { useDocumentTitle } from '../../components/useDocumentTitle'
 import { getChapterByNumber } from '../../content'
 import { useChapterContent } from '../../content/useChapterContent'
@@ -233,7 +234,7 @@ function Finished({
       <p className={styles.meta}>
         <span className={styles.num}>{stats.learned}</span> of <span className={styles.num}>{stats.total}</span> words
         learned · <span className={styles.num}>{stats.fresh}</span> not seen yet
-        {stats.nextDueOn && <> · next review {formatDay(stats.nextDueOn)}</>}
+        {stats.nextDueOn && <> · next review {formatReviewDay(stats.nextDueOn)}</>}
       </p>
       <div className={styles.controls}>
         <Link to={exitTo} className={buttons.primary}>
@@ -242,14 +243,4 @@ function Finished({
       </div>
     </section>
   )
-}
-
-/** "tomorrow", or a short date like "Wed 3 Dec". */
-function formatDay(day: string): string {
-  const [y, m, d] = day.split('-').map(Number)
-  const date = new Date(y, m - 1, d)
-  const tomorrow = new Date()
-  tomorrow.setDate(tomorrow.getDate() + 1)
-  if (date.toDateString() === tomorrow.toDateString()) return 'tomorrow'
-  return date.toLocaleDateString('en-GB', { weekday: 'short', day: 'numeric', month: 'short' })
 }

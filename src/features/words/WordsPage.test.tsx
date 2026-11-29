@@ -122,7 +122,7 @@ describe('Word practice on the chapter page and Dashboard', () => {
   it('the chapter page offers the next study session', async () => {
     renderApp('/learn/11')
     const box = await screen.findByRole('region', { name: '단어 연습 Word practice' })
-    expect(box).toHaveTextContent(`0 due today · ${cards.length} new · 0 learned`)
+    expect(box).toHaveTextContent(`${cards.length} words to start`)
     expect(within(box).getByRole('link', { name: `Study ${NEW_WORDS_PER_SESSION} words` })).toHaveAttribute(
       'href',
       '/learn/11/words',

@@ -1,0 +1,54 @@
+/* DESIGN.md "Practice area" / study-tile: small, quiet, and identified by a section-color edge. */
+.tile {
+  display: grid;
+  grid-template-rows: auto auto 1fr auto;
+  gap: var(--spacing-sm);
+  padding: var(--spacing-md) var(--spacing-md) var(--spacing-md) var(--spacing-lg);
+  background: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-left-width: 6px;
+  border-radius: var(--rounded-md);
+}
+
+.vocabulary {
+  border-left-color: var(--color-vocabulary);
+}
+
+.grammar {
+  border-left-color: var(--color-grammar);
+}
+
+.title {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 0 var(--spacing-sm);
+  font-size: 20px;
+  font-weight: 700;
+  line-height: 1.4;
+  /* Clear of the chapter's sticky jump bar when a link scrolls here. */
+  scroll-margin-top: 72px;
+}
+
+/* The English half follows the book's tab labels (DESIGN.md tab-label). */
+.english {
+  font: 700 14px/1.2 var(--font-label);
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--color-secondary);
+}
+
+.description {
+  color: var(--color-secondary);
+  font-size: 14px;
+  line-height: 1.5;
+}
+
+.status {
+  font-weight: 700;
+  line-height: 1.5;
+}
+
+.action {
+  margin-top: var(--spacing-xs);
+}
