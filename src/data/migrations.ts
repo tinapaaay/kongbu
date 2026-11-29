@@ -2,7 +2,7 @@
  * Saved data carries a schemaVersion. When the format changes in a later phase,
  * add a step here that upgrades version N to N + 1, so old saved progress keeps working.
  */
-export const CURRENT_SCHEMA_VERSION = 4
+export const CURRENT_SCHEMA_VERSION = 5
 
 type Migration = (data: Record<string, unknown>) => Record<string, unknown>
 
@@ -49,11 +49,24 @@ function addDrillReviews(data: Record<string, unknown>): Record<string, unknown>
   return Array.isArray(data.drillReviews) ? data : { ...data, drillReviews: [] }
 }
 
+/**
+ * Version 4 → 5: old reviews can be folded into summaries, so saved progress stops growing without limit.
+ * Upgrading only adds the empty summaries; the folding itself happens on the next save.
+ */
+function addReviewSummaries(data: Record<string, unknown>): Record<string, unknown> {
+  return {
+    ...data,
+    wordSummaries: data.wordSummaries ?? {},
+    drillSummaries: data.drillSummaries ?? {},
+  }
+}
+
 /** Upgrades keyed by the version they upgrade FROM. */
 const migrations: Record<number, Migration> = {
   1: splitHouseholdChores,
   2: addWordReviews,
   3: addDrillReviews,
+  4: addReviewSummaries,
 }
 
 export type MigrationResult =

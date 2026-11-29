@@ -1,4 +1,5 @@
 import { emptyLearnerData, learnerDataSchema, type LearnerData } from '../domain/learnerData'
+import { compactReviews } from '../domain/words/compaction'
 import { SaveError, type LearnerRepository, type LoadResult } from './LearnerRepository'
 import { migrate } from './migrations'
 import { MemoryStorage, type StorageLike } from './storage'
@@ -157,13 +158,14 @@ export function createLocalStorageRepository(
       const current = latest()
       // Idempotent, like submitSession: a double tap or a retry is recorded once.
       if (current.wordReviews.some((r) => r.id === review.id)) return current
-      return write({ ...current, wordReviews: [...current.wordReviews, review] })
+      // Each new answer also folds any answers older than two months into summaries (domain/words/compaction.ts).
+      return write(compactReviews({ ...current, wordReviews: [...current.wordReviews, review] }, new Date(review.reviewedAt)))
     },
 
     async recordDrillReview(review) {
       const current = latest()
       if (current.drillReviews.some((r) => r.id === review.id)) return current
-      return write({ ...current, drillReviews: [...current.drillReviews, review] })
+      return write(compactReviews({ ...current, drillReviews: [...current.drillReviews, review] }, new Date(review.reviewedAt)))
     },
 
     async markBackedUp(now) {

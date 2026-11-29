@@ -530,6 +530,8 @@ Boxes have a 1px Border rule. Answer choices and inputs use a 1px Outline rule. 
 
 **Flashcards.** Studying words uses the quiz's distraction-free frame: exam-beige page, no navigation, a white bar with Exit and the chapter. One card at a time: a large white rounded box with the Korean word in the section-title size and its vocabulary group as a quiet line above it. "Show meaning" (primary) turns it over: the English appears below a 1px Border rule in Gloss maroon at heading-sm size, because it is a translation, as everywhere in the app. Then two buttons: Again (secondary) and Got it (primary). They say what they do in words, not colors, so Again is never red: missing a word is part of learning, not an error. A switch above the card chooses which side shows first (한국어 or English). Keys: Space or Enter shows the meaning, 1 is Again, 2 is Got it.
 
+**Storage use.** The Settings explainer ends with one quiet line in Secondary: "Saved progress uses 0.6 MB of the about 5.0 MB this browser allows." From 70% full it becomes a word-bank yellow strip that starts with a bold "Storage is filling up." (or "Storage is nearly full." from 90%, announced as an alert) and asks for a backup. Yellow, not Error red, because nothing has gone wrong yet.
+
 **Hover.** Hover colors apply only on devices with a mouse (`@media (hover: hover)`). On a phone, a tap would otherwise leave a button looking highlighted after the finger lifts.
 
 ## Do's and Don'ts

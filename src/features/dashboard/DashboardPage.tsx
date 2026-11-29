@@ -9,7 +9,7 @@ import { weekActivity } from '../../domain/progress/activity'
 import { chapterProgress, percent, type ChapterStatus } from '../../domain/progress/chapterProgress'
 import { conceptStats, weakConcepts } from '../../domain/progress/mistakes'
 import { currentChapter, nextStep, type NextStep } from '../../domain/progress/nextStep'
-import { dueCountsByChapter, factsFromDrills } from '../../domain/words/spacedReview'
+import { drillHistory, dueCountsByChapter, wordHistory } from '../../domain/words/spacedReview'
 import { PracticeConceptButton } from '../../practice/PracticeConceptButton'
 import styles from './DashboardPage.module.css'
 
@@ -88,7 +88,7 @@ export function DashboardPage() {
         </section>
 
         <div className={styles.column}>
-          {(data.wordReviews.length > 0 || data.drillReviews.length > 0) && <DueForReview data={data} today={today} />}
+          {hasStudiedReviews(data) && <DueForReview data={data} today={today} />}
 
           <section className={styles.box} aria-labelledby="progress-heading">
             <h2 id="progress-heading" className={styles.boxTitle}>
@@ -166,10 +166,20 @@ export function DashboardPage() {
   )
 }
 
+/** True once you've reviewed any word or drill, recently (facts) or long ago (summaries). */
+function hasStudiedReviews(data: Parameters<typeof chapterProgress>[1]): boolean {
+  return (
+    data.wordReviews.length > 0 ||
+    data.drillReviews.length > 0 ||
+    Object.keys(data.wordSummaries).length > 0 ||
+    Object.keys(data.drillSummaries).length > 0
+  )
+}
+
 /** DESIGN.md "Word practice": flashcard words and form drills due today, by chapter. Shown once you've used either. */
 function DueForReview({ data, today }: { data: Parameters<typeof chapterProgress>[1]; today: Date }) {
-  const words = dueCountsByChapter(data.wordReviews, today)
-  const forms = dueCountsByChapter(factsFromDrills(data.drillReviews), today)
+  const words = dueCountsByChapter(wordHistory(data), today)
+  const forms = dueCountsByChapter(drillHistory(data), today)
   const rows = [...new Set([...words.keys(), ...forms.keys()])]
     .map((chapterId) => ({ chapter: getChapter(chapterId), words: words.get(chapterId) ?? 0, forms: forms.get(chapterId) ?? 0 }))
     .filter((row) => row.chapter !== undefined)

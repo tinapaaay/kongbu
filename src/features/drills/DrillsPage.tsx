@@ -8,7 +8,7 @@ import { useChapterContent } from '../../content/useChapterContent'
 import { useLearnerData } from '../../data/learnerDataContext'
 import { parseChapterNumber } from '../../domain/chapterNumber'
 import { defaultMakeId, shuffle } from '../../domain/random'
-import { buildReviewSession, factsFromDrills, reviewStats } from '../../domain/words/spacedReview'
+import { buildReviewSession, drillHistory, reviewStats } from '../../domain/words/spacedReview'
 import styles from './DrillsPage.module.css'
 
 const MARKERS = ['①', '②', '③', '④']
@@ -48,7 +48,7 @@ interface DrillSessionProps {
 function DrillSession({ chapterNumber, titleKo, conceptId, drills, now }: DrillSessionProps) {
   const { data, recordDrillReview } = useLearnerData()
   // Chosen once when the page opens, like a quiz: answering doesn't reshuffle the session.
-  const [queue, setQueue] = useState(() => buildReviewSession(drills, factsFromDrills(data.drillReviews), now()))
+  const [queue, setQueue] = useState(() => buildReviewSession(drills, drillHistory(data), now()))
   const [startSize] = useState(queue.length)
   // Each drill's four forms in a shuffled order, fixed for this visit, so the answer's position teaches nothing.
   const [orders] = useState(() => new Map(drills.map((d) => [d.id, shuffle([d.answer, ...d.wrong])])))
@@ -218,7 +218,7 @@ function DrillSession({ chapterNumber, titleKo, conceptId, drills, now }: DrillS
 
 function Summary({ drills, now }: { drills: Drill[]; now: () => Date }) {
   const { data } = useLearnerData()
-  const stats = reviewStats(drills, factsFromDrills(data.drillReviews), now())
+  const stats = reviewStats(drills, drillHistory(data), now())
   return (
     <p className={styles.meta}>
       <span className={styles.num}>{stats.learned}</span> of <span className={styles.num}>{stats.total}</span> forms

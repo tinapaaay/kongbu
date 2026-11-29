@@ -6,6 +6,7 @@ import { MAX_BACKUP_BYTES, parseBackup, type BackupSummary } from '../../data/ba
 import { downloadTextFile } from '../../data/download'
 import { useLearnerData } from '../../data/learnerDataContext'
 import { isAppleMobileBrowserTab, isStoragePersisted } from '../../data/storageSafety'
+import { formatBytes, savedSizeBytes, STORAGE_BUDGET_BYTES, storageLevel } from '../../data/storageSize'
 import type { LearnerData } from '../../domain/learnerData'
 import styles from './SettingsPage.module.css'
 
@@ -106,6 +107,7 @@ export function SettingsPage({ download = downloadTextFile, now = systemNow }: S
         ) : (
           persisted && <p>This browser has agreed to keep your progress and won't clear it to free up space.</p>
         )}
+        <StorageUse bytes={savedSizeBytes(data)} />
       </div>
 
       <div className={styles.grid}>
@@ -114,7 +116,7 @@ export function SettingsPage({ download = downloadTextFile, now = systemNow }: S
             Download backup
           </h2>
           <p className={styles.meta}>
-            Saves every quiz, answer, and chapter visit as one file. This browser has{' '}
+            Saves every quiz, answer, flashcard and drill review, and chapter visit as one file. This browser has{' '}
             <strong>{count(data.sessions.length, 'quiz', 'quizzes')}</strong> and{' '}
             <strong>{count(data.attempts.length, 'answer', 'answers')}</strong> saved.
           </p>
@@ -209,4 +211,22 @@ export function SettingsPage({ download = downloadTextFile, now = systemNow }: S
 
 function count(n: number, one: string, many: string): string {
   return `${n} ${n === 1 ? one : many}`
+}
+
+/** DESIGN.md "Storage use": how much of the browser's room progress takes, with a warning in time to act. */
+function StorageUse({ bytes }: { bytes: number }) {
+  const level = storageLevel(bytes)
+  const used = (
+    <>
+      Saved progress uses <span className={styles.num}>{formatBytes(bytes)}</span> of the about{' '}
+      <span className={styles.num}>{formatBytes(STORAGE_BUDGET_BYTES)}</span> this browser allows.
+    </>
+  )
+  if (level === 'ok') return <p className={styles.storageUse}>{used}</p>
+  return (
+    <p className={styles.storageWarning} role={level === 'nearly-full' ? 'alert' : undefined}>
+      <strong>{level === 'nearly-full' ? 'Storage is nearly full.' : 'Storage is filling up.'}</strong> {used} Download a
+      backup now, so nothing is lost if new answers can&apos;t be saved.
+    </p>
+  )
 }

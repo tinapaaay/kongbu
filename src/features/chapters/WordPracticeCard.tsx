@@ -1,14 +1,14 @@
 import { useState } from 'react'
 import type { Lesson } from '../../content/schemas'
 import { useLearnerData } from '../../data/learnerDataContext'
-import { cardsForLesson, NEW_WORDS_PER_SESSION, reviewStats } from '../../domain/words/spacedReview'
+import { cardsForLesson, NEW_WORDS_PER_SESSION, reviewStats, wordHistory } from '../../domain/words/spacedReview'
 import { StudyTile } from './StudyTile'
 
 /** The Word practice tile: flashcards for this chapter's word lists. */
 export function WordPracticeCard({ chapterNumber, lesson }: { chapterNumber: number; lesson: Lesson }) {
   const { data } = useLearnerData()
   const [today] = useState(() => new Date())
-  const stats = reviewStats(cardsForLesson(lesson), data.wordReviews, today)
+  const stats = reviewStats(cardsForLesson(lesson), wordHistory(data), today)
   return (
     <StudyTile
       id="words"

@@ -138,3 +138,22 @@
     grid-template-columns: minmax(0, 1fr);
   }
 }
+
+/* DESIGN.md "Storage use": a quiet line, or a word-bank yellow warning from 70% full. */
+.storageUse {
+  color: var(--color-secondary);
+  font-size: 14px;
+  line-height: 1.5;
+}
+
+.storageWarning {
+  background: var(--color-word-bank);
+  border-radius: var(--rounded-sm);
+  padding: var(--spacing-sm) var(--spacing-md);
+}
+
+.num {
+  font-family: var(--font-label);
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+}

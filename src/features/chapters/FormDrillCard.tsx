@@ -1,7 +1,7 @@
 import { useState } from 'react'
 import type { Drill } from '../../content/schemas'
 import { useLearnerData } from '../../data/learnerDataContext'
-import { factsFromDrills, NEW_WORDS_PER_SESSION, reviewStats } from '../../domain/words/spacedReview'
+import { drillHistory, NEW_WORDS_PER_SESSION, reviewStats } from '../../domain/words/spacedReview'
 import { StudyTile } from './StudyTile'
 
 /** The Form drills tile: quick conjugation practice for this chapter's grammar. Only chapters with drills show it. */
@@ -9,7 +9,7 @@ export function FormDrillCard({ chapterNumber, drills }: { chapterNumber: number
   const { data } = useLearnerData()
   const [today] = useState(() => new Date())
   if (drills.length === 0) return null
-  const stats = reviewStats(drills, factsFromDrills(data.drillReviews), today)
+  const stats = reviewStats(drills, drillHistory(data), today)
   return (
     <StudyTile
       id="drills"

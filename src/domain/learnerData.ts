@@ -99,8 +99,20 @@ export const drillReviewSchema = z.object({
 })
 export type DrillReview = z.infer<typeof drillReviewSchema>
 
+/**
+ * Reviews older than about two months, folded into one record per word or drill (compaction).
+ * Keyed by card id or drill id. Scheduling starts here and replays only the newer facts.
+ */
+export const reviewSummarySchema = z.object({
+  chapterId: chapterIdSchema,
+  box: z.number().int().min(0).max(5),
+  reviewCount: z.number().int().positive(),
+  lastReviewedAt: isoDateTime,
+})
+export type ReviewSummaryRecord = z.infer<typeof reviewSummarySchema>
+
 export const learnerDataSchema = z.object({
-  schemaVersion: z.literal(4),
+  schemaVersion: z.literal(5),
   chapterVisits: z.record(z.string(), chapterVisitSchema),
   activeSession: activeSessionSchema.nullable(),
   sessions: z.array(completedSessionSchema),
@@ -109,6 +121,10 @@ export const learnerDataSchema = z.object({
   wordReviews: z.array(wordReviewSchema),
   /** Form-drill answers, oldest first. */
   drillReviews: z.array(drillReviewSchema),
+  /** Older flashcard answers, folded into one record per word. */
+  wordSummaries: z.record(z.string(), reviewSummarySchema),
+  /** Older form-drill answers, folded into one record per drill. */
+  drillSummaries: z.record(z.string(), reviewSummarySchema),
   /** When a backup file was last downloaded. null means never. */
   lastBackupAt: isoDateTime.nullable(),
 })
@@ -117,13 +133,15 @@ export type LearnerData = z.infer<typeof learnerDataSchema>
 /** A brand-new learner: no visits, no quizzes, no attempts, no flashcard or drill reviews. */
 export function emptyLearnerData(): LearnerData {
   return {
-    schemaVersion: 4,
+    schemaVersion: 5,
     chapterVisits: {},
     activeSession: null,
     sessions: [],
     attempts: [],
     wordReviews: [],
     drillReviews: [],
+    wordSummaries: {},
+    drillSummaries: {},
     lastBackupAt: null,
   }
 }

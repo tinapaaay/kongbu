@@ -42,6 +42,7 @@ export interface WordCard {
 }
 
 export interface CardState {
+  chapterId: string
   box: number
   reviewCount: number
   lastReviewedAt: string
@@ -82,18 +83,65 @@ function addDays(day: string, days: number): string {
   return localDay(new Date(y, m - 1, d + days))
 }
 
-/** Where each reviewed word stands now. Words never reviewed are not in the map. */
-export function cardStates(reviews: readonly ReviewFact[]): Map<string, CardState> {
+/**
+ * Old reviews folded into one record per word or drill (see compaction.ts), so saved progress stays small.
+ * Scheduling only needs where an item stands, not every answer that got it there.
+ */
+export interface ReviewSummary {
+  chapterId: string
+  box: number
+  reviewCount: number
+  /** The newest review folded in. Facts at or before this time are already counted. */
+  lastReviewedAt: string
+}
+
+/** Everything known about past reviews: recent facts plus summaries of older ones. */
+export interface ReviewHistory {
+  facts: readonly ReviewFact[]
+  summaries: Readonly<Record<string, ReviewSummary>>
+}
+
+/** A plain list of facts is a history with no summaries (handy in tests and small cases). */
+export type HistoryInput = ReviewHistory | readonly ReviewFact[]
+
+function asHistory(input: HistoryInput): ReviewHistory {
+  return Array.isArray(input) ? { facts: input, summaries: {} } : (input as ReviewHistory)
+}
+
+/** Flashcard history from saved progress. */
+export function wordHistory(data: { wordReviews: readonly WordReview[]; wordSummaries: Readonly<Record<string, ReviewSummary>> }): ReviewHistory {
+  return { facts: data.wordReviews, summaries: data.wordSummaries }
+}
+
+/** Form-drill history from saved progress. */
+export function drillHistory(data: { drillReviews: readonly DrillReview[]; drillSummaries: Readonly<Record<string, ReviewSummary>> }): ReviewHistory {
+  return { facts: factsFromDrills(data.drillReviews), summaries: data.drillSummaries }
+}
+
+function dueOnFor(box: number, reviewedAt: string): string {
+  return addDays(localDay(new Date(reviewedAt)), BOX_INTERVAL_DAYS[box])
+}
+
+/** Where each reviewed item stands now: its summary first, then every newer fact in time order. */
+export function cardStates(input: HistoryInput): Map<string, CardState> {
+  const { facts, summaries } = asHistory(input)
   const states = new Map<string, CardState>()
-  const ordered = [...reviews].sort((a, b) => a.reviewedAt.localeCompare(b.reviewedAt))
+  for (const [id, summary] of Object.entries(summaries)) {
+    states.set(id, { ...summary, dueOn: dueOnFor(summary.box, summary.lastReviewedAt) })
+  }
+  const ordered = [...facts].sort((a, b) => a.reviewedAt.localeCompare(b.reviewedAt))
   for (const review of ordered) {
+    // Already folded into the summary (for example, an old fact restored from a backup): never count it twice.
+    const summary = summaries[review.cardId]
+    if (summary && review.reviewedAt <= summary.lastReviewedAt) continue
     const before = states.get(review.cardId)
     const box = review.result === 'got-it' ? Math.min((before?.box ?? 0) + 1, TOP_BOX) : 0
     states.set(review.cardId, {
+      chapterId: review.chapterId,
       box,
       reviewCount: (before?.reviewCount ?? 0) + 1,
       lastReviewedAt: review.reviewedAt,
-      dueOn: addDays(localDay(new Date(review.reviewedAt)), BOX_INTERVAL_DAYS[box]),
+      dueOn: dueOnFor(box, review.reviewedAt),
     })
   }
   return states
@@ -116,8 +164,8 @@ export interface WordStats {
   nextDueOn: string | null
 }
 
-export function reviewStats(cards: readonly { id: string }[], reviews: readonly ReviewFact[], now: Date): WordStats {
-  const states = cardStates(reviews)
+export function reviewStats(cards: readonly { id: string }[], history: HistoryInput, now: Date): WordStats {
+  const states = cardStates(history)
   let due = 0
   let fresh = 0
   let learned = 0
@@ -141,11 +189,11 @@ export function reviewStats(cards: readonly { id: string }[], reviews: readonly 
  */
 export function buildReviewSession<T extends { id: string }>(
   cards: readonly T[],
-  reviews: readonly ReviewFact[],
+  history: HistoryInput,
   now: Date,
   newLimit: number = NEW_WORDS_PER_SESSION,
 ): T[] {
-  const states = cardStates(reviews)
+  const states = cardStates(history)
   const due = cards
     .filter((card) => {
       const state = states.get(card.id)
@@ -160,13 +208,11 @@ export function buildReviewSession<T extends { id: string }>(
  * How many reviewed words are due today in each chapter, for the Dashboard.
  * It needs only the saved reviews, so no chapter content has to download.
  */
-export function dueCountsByChapter(reviews: readonly ReviewFact[], now: Date): Map<string, number> {
-  const chapterOf = new Map(reviews.map((r) => [r.cardId, r.chapterId]))
+export function dueCountsByChapter(history: HistoryInput, now: Date): Map<string, number> {
   const counts = new Map<string, number>()
-  for (const [id, state] of cardStates(reviews)) {
+  for (const state of cardStates(history).values()) {
     if (!isDue(state, now)) continue
-    const chapterId = chapterOf.get(id)!
-    counts.set(chapterId, (counts.get(chapterId) ?? 0) + 1)
+    counts.set(state.chapterId, (counts.get(state.chapterId) ?? 0) + 1)
   }
   return counts
 }
