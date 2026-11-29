@@ -235,7 +235,7 @@ Screens use progress only through `useLearnerData()`. Storage details stay in `s
 
 ## Taking a quiz
 
-- Start a practice exam from a chapter page, or a concept review with "Practice this concept" on Mistakes. A quiz in progress is resumed rather than replaced.
+- Start a practice exam from a chapter page, or a concept review: "Practice this grammar" at the end of each grammar box, or "Practice this concept" on Mistakes. A concept review has up to 5 questions, missed ones first, and counts as practice but not toward mastery. A quiz in progress is resumed rather than replaced.
 - Choose with the mouse, by tapping, or with keys 1–4. Move with Previous and Next, the question numbers, or ← and →.
 - Every answer and move is saved immediately, so a refresh returns to the same question.
 - Submit at any time. The confirmation lists unanswered questions, which count as incorrect.

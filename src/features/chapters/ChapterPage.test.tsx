@@ -1,7 +1,7 @@
 import { screen, within } from '@testing-library/react'
 import userEvent from '@testing-library/user-event'
 import { describe, expect, it, vi } from 'vitest'
-import { chapters, getQuestionsForChapter, studyAnchorId } from '../../content/allContent'
+import { chapters, getLesson, getQuestionsForChapter, studyAnchorId } from '../../content/allContent'
 import { MemoryStorage } from '../../data/storage'
 import { makeSession } from '../../domain/testFixtures'
 import { renderApp } from '../../test/renderApp'
@@ -114,6 +114,41 @@ describe('Starting the practice exam', () => {
     const card = screen.getByRole('region', { name: /Practice exam/ })
     expect(within(card).getByText('7/10')).toBeInTheDocument()
     expect(within(card).getByRole('button', { name: 'Take another practice exam' })).toBeInTheDocument()
+  })
+})
+
+describe('Practicing one grammar point', () => {
+  const grammarBox = () => screen.getByRole('region', { name: '문법 Grammar2' })
+
+  it('every grammar box offers a short quiz on just that grammar', async () => {
+    await renderChapter()
+    const boxes = [1, 2, 3].map((n) => screen.getByRole('region', { name: `문법 Grammar${n}` }))
+    for (const box of boxes) {
+      expect(within(box).getByRole('button', { name: /^Practice this grammar/ })).toBeInTheDocument()
+      expect(within(box).getByText(/questions on just this grammar/)).toBeInTheDocument()
+    }
+  })
+
+  it('starts a concept review for that grammar', async () => {
+    const storage = await renderChapter()
+    const conceptId = getLesson('ch11')!.grammar[1].conceptId
+    await userEvent.click(within(grammarBox()).getByRole('button', { name: /^Practice this grammar/ }))
+    await screen.findByRole('heading', { level: 1 })
+    const quiz = readSaved(storage).activeSession
+    expect(quiz).toMatchObject({ type: 'concept-review', chapterId: 'ch11', conceptId })
+    expect(quiz?.questionIds.length).toBeGreaterThan(0)
+    expect(quiz?.questionIds.length).toBeLessThanOrEqual(5)
+  })
+
+  it('points to the unfinished quiz instead of starting another', async () => {
+    const storage = await renderChapter()
+    await userEvent.click(screen.getAllByRole('button', { name: 'Start practice exam' })[0])
+    await screen.findByRole('heading', { level: 1, name: 'Practice exam' })
+    renderApp('/learn/11', { storage })
+    await screen.findAllByRole('region', { name: '문법 Grammar2' })
+    const box = screen.getAllByRole('region', { name: '문법 Grammar2' }).at(-1)!
+    expect(within(box).queryByRole('button', { name: /^Practice this grammar/ })).not.toBeInTheDocument()
+    expect(within(box).getByRole('link', { name: 'Resume it' })).toHaveAttribute('href', `/quiz/${readSaved(storage).activeSession?.id}`)
   })
 })
 

@@ -2,6 +2,7 @@ import { useEffect } from 'react'
 import { useLocation } from 'react-router'
 import { studyAnchorId, type GrammarPoint, type Lesson } from '../../content'
 import { SectionHeader } from '../../components/SectionHeader'
+import { GrammarPractice } from './GrammarPractice'
 import styles from './LessonContent.module.css'
 
 /** The lesson body, in textbook order: vocabulary, grammar, and culture. */
@@ -21,6 +22,7 @@ export function LessonContent({ lesson }: { lesson: Lesson }) {
     { id: 'vocabulary', label: 'Vocabulary' },
     ...lesson.grammar.map((g, i) => ({ id: `grammar-${i + 1}`, label: g.pattern })),
     { id: 'culture', label: 'Culture' },
+    { id: 'words', label: 'Word practice' },
     { id: 'practice', label: 'Practice exam' },
   ]
 
@@ -64,7 +66,7 @@ export function LessonContent({ lesson }: { lesson: Lesson }) {
       </section>
 
       {lesson.grammar.map((point, i) => (
-        <GrammarSection key={point.conceptId} point={point} number={i + 1} />
+        <GrammarSection key={point.conceptId} point={point} number={i + 1} chapterId={lesson.chapterId} />
       ))}
 
       <section className={styles.section} aria-labelledby="culture" id={studyAnchorId(lesson.culture.conceptId)} tabIndex={-1}>
@@ -86,7 +88,7 @@ export function LessonContent({ lesson }: { lesson: Lesson }) {
   )
 }
 
-function GrammarSection({ point, number }: { point: GrammarPoint; number: number }) {
+function GrammarSection({ point, number, chapterId }: { point: GrammarPoint; number: number; chapterId: string }) {
   const id = `grammar-${number}`
   return (
     <section className={styles.section} aria-labelledby={id} id={studyAnchorId(point.conceptId)} tabIndex={-1}>
@@ -147,6 +149,7 @@ function GrammarSection({ point, number }: { point: GrammarPoint; number: number
           </aside>
         )}
       </div>
+      <GrammarPractice chapterId={chapterId} conceptId={point.conceptId} />
       <p className={styles.source}>
         Book {point.textbookRef.volume}, p.{point.textbookRef.page}
       </p>

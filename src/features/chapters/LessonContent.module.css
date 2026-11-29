@@ -239,3 +239,31 @@
     display: none;
   }
 }
+
+/* DESIGN.md "Grammar practice": a secondary button and one quiet line at the end of each grammar box. */
+.grammarPractice {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--spacing-sm) var(--spacing-md);
+  margin-top: var(--spacing-lg);
+  padding-top: var(--spacing-md);
+  border-top: 1px solid var(--color-border);
+}
+
+.grammarPracticeNote {
+  color: var(--color-secondary);
+  font-size: 14px;
+  line-height: 1.5;
+}
+
+.grammarPracticeNote a {
+  color: var(--color-primary-strong);
+  font-weight: 700;
+}
+
+.num {
+  font-family: var(--font-label);
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+}
