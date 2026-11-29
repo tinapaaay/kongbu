@@ -16,7 +16,7 @@ export function FormDrillCard({ chapterNumber, drills }: { chapterNumber: number
       kind="grammar"
       labelKo="형태 연습"
       labelEn="Form drills"
-      description="Change words into this chapter’s grammar forms, like 닦다 → 닦아야 돼요."
+      description={`Change words into this chapter’s grammar forms, like ${drills[0].base} → ${drills[0].answer}.`}
       stats={stats}
       unit="form"
       toStudy={stats.due + Math.min(stats.fresh, NEW_WORDS_PER_SESSION)}

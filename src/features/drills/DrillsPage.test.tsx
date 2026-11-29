@@ -115,10 +115,19 @@ describe('Form drills on the chapter page and Dashboard', () => {
   })
 
   it('chapters without drills show no drill card', async () => {
-    renderApp('/learn/12')
+    renderApp('/learn/1')
     await screen.findByRole('region', { name: '단어 연습 Word practice' })
     expect(screen.queryByRole('region', { name: '형태 연습 Form drills' })).not.toBeInTheDocument()
     expect(screen.queryByRole('link', { name: 'Drill the forms' })).not.toBeInTheDocument()
+  })
+
+  it('only grammar that changes a word’s form gets drills, not particles like (으)로', async () => {
+    renderApp('/learn/12')
+    await screen.findByRole('region', { name: '형태 연습 Form drills' })
+    const particle = screen.getByRole('region', { name: '문법 Grammar1' }) // (으)로 (by bus, by train…)
+    const reason = screen.getByRole('region', { name: '문법 Grammar3' }) // -아서/어서
+    expect(within(particle).queryByRole('link', { name: 'Drill the forms' })).not.toBeInTheDocument()
+    expect(within(reason).getByRole('link', { name: 'Drill the forms' })).toBeInTheDocument()
   })
 
   it('the Dashboard lists forms due next to words', async () => {

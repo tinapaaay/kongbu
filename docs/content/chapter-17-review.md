@@ -38,3 +38,9 @@ This review does not certify originality against every published textbook or exa
 ## Validation
 
 `npm test` checks four different choices, valid concept IDs and keys, at least two questions per concept, and explanations that never mention option numbers. These checks protect the data. They cannot prove the Korean is correct.
+
+## Form drills (added 30 November 2026)
+
+Chapter 17 also has original form drills in `src/content/chapter-17/drills.ts`, all marked `ai-reviewed`: 10 for -(으)ㄹ 때 and 10 for -(으)려고 하다. Each gives a dictionary form and an ending and asks for the right form. The wrong forms are mistakes learners really make: -는 때 for -(으)ㄹ 때, ㅂ and ㄷ irregulars (덥을 때, 듣을 때), 올 때 where the past 왔을 때 is needed, and the spoken spellings 갈려고 and 먹을려고. Forms that are also correct are never used as wrong answers. Time nouns with 때 (추석 때) have no form to change, so they stay in the questions.
+
+**Point worth a teacher's check.** 갈려고 and 먹을려고 are marked wrong as spellings; the lesson notes say they are common in speech.

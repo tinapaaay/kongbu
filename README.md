@@ -253,7 +253,7 @@ Screens use progress only through `useLearnerData()`. Storage details stay in `s
 
 ## Form drills
 
-- Chapters with drills (Chapter 11 so far) show a **Form drills** tile next to Word practice, and each grammar box has **Drill the forms**.
+- Chapters 11–17 have drills (131 in all). They show a **Form drills** tile next to Word practice, and each grammar box that changes a word's form has **Drill the forms**. Particles like (으)로 and 에서/까지 have no drills: they only attach to a noun, so there is no form to practice.
 - A drill shows a dictionary form plus an ending (닦다 + -아야/어야 되다) and four forms. You see the result and the rule right away; a missed drill comes round again before you finish.
 - Drills use the same spaced review as flashcards, and the Dashboard's **Due for review** box lists both words and forms.
 - Drills live in `src/content/chapter-NN/drills.ts`, built with `drillMaker('chN')`. `npm test` checks them: four different forms, a grammar concept from the same chapter, and at least 8 drills per grammar point.

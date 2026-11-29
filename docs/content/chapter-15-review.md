@@ -38,3 +38,9 @@ This review does not certify originality against every published textbook or exa
 ## Validation
 
 `npm test` checks four different choices, valid concept IDs and keys, at least two questions per concept, and explanations that never mention option numbers. These checks protect the data. They cannot prove the Korean is correct.
+
+## Form drills (added 30 November 2026)
+
+Chapter 15 also has original form drills in `src/content/chapter-15/drills.ts`, all marked `ai-reviewed`: 8 for -고 있다 (state) and 10 for -(으)ㄴ before a noun. Each gives a dictionary form and an ending and asks for the right form. The wrong forms are mistakes learners really make: -어 있어요 for clothing (입어 있어요), 있으세요 for 계세요, a dropped or kept ㄹ (길은 바지, 드고), ㅂ words (춥은), and -은 for 있다/없다 words (맛있은). Forms that are also correct are never used as wrong answers.
+
+**Point worth a teacher's check.** 들어 있어요 is correct Korean (something is inside); as "is holding" it is wrong, and the explanation says so.

@@ -35,3 +35,9 @@ Chapter 15's q024 used -고 싶어요 before Chapter 16 teaches it. It now uses 
 ## Validation
 
 `npm test` checks four different choices, valid concept IDs and keys, at least two questions per concept, and explanations that never mention option numbers. These checks protect the data. They cannot prove the Korean is correct.
+
+## Form drills (added 30 November 2026)
+
+Chapter 16 also has original form drills in `src/content/chapter-16/drills.ts`, all marked `ai-reviewed`: 8 for -고 싶다 and 10 for -지만. Each gives a dictionary form and an ending and asks for the right form. The wrong forms are mistakes learners really make: a missing -고 (쉬 싶어요), -고 싶어요 for someone else's wish, 사고 for 살고, 좋치만 for 좋지만, and the past in the wrong place. Forms that are also correct are never used as wrong answers.
+
+**Point worth a teacher's check.** 휴가이지만 is as correct as 휴가지만, so it never appears as a wrong form.
