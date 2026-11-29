@@ -1,4 +1,4 @@
-import type { ChapterId, ChoiceId, Question } from './schemas'
+import type { ChapterId, ChoiceId, Drill, Question } from './schemas'
 
 /*
   Shared by every chapter's questions.ts, so all chapters build questions the same way.
@@ -32,4 +32,15 @@ export function questionMaker(chapterId: ChapterId): (input: QuestionInput) => Q
     source: 'original',
     reviewStatus: input.reviewStatus ?? 'draft',
   })
+}
+
+/** A drill as a chapter writes it: the shared fields are filled in by drillMaker. */
+export type DrillInput = Omit<Drill, 'chapterId' | 'source' | 'reviewStatus' | 'wrong'> & {
+  reviewStatus?: Drill['reviewStatus']
+  wrong: [string, string, string]
+}
+
+/** Like questionMaker, for form drills: fills in the chapter, marks them original, and starts them as drafts. */
+export function drillMaker(chapterId: ChapterId): (input: DrillInput) => Drill {
+  return (input) => ({ ...input, chapterId, source: 'original', reviewStatus: input.reviewStatus ?? 'draft' })
 }

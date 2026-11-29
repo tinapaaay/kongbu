@@ -9,7 +9,7 @@ import { weekActivity } from '../../domain/progress/activity'
 import { chapterProgress, percent, type ChapterStatus } from '../../domain/progress/chapterProgress'
 import { conceptStats, weakConcepts } from '../../domain/progress/mistakes'
 import { currentChapter, nextStep, type NextStep } from '../../domain/progress/nextStep'
-import { dueCountsByChapter } from '../../domain/words/spacedReview'
+import { dueCountsByChapter, factsFromDrills } from '../../domain/words/spacedReview'
 import { PracticeConceptButton } from '../../practice/PracticeConceptButton'
 import styles from './DashboardPage.module.css'
 
@@ -88,7 +88,7 @@ export function DashboardPage() {
         </section>
 
         <div className={styles.column}>
-          {data.wordReviews.length > 0 && <WordsDue reviews={data.wordReviews} today={today} />}
+          {(data.wordReviews.length > 0 || data.drillReviews.length > 0) && <DueForReview data={data} today={today} />}
 
           <section className={styles.box} aria-labelledby="progress-heading">
             <h2 id="progress-heading" className={styles.boxTitle}>
@@ -166,32 +166,43 @@ export function DashboardPage() {
   )
 }
 
-/** DESIGN.md "Word practice": flashcard words due today, by chapter. Shown once you've studied any words. */
-function WordsDue({ reviews, today }: { reviews: Parameters<typeof dueCountsByChapter>[0]; today: Date }) {
-  const due = [...dueCountsByChapter(reviews, today)]
-    .map(([chapterId, count]) => ({ chapter: getChapter(chapterId), count }))
+/** DESIGN.md "Word practice": flashcard words and form drills due today, by chapter. Shown once you've used either. */
+function DueForReview({ data, today }: { data: Parameters<typeof chapterProgress>[1]; today: Date }) {
+  const words = dueCountsByChapter(data.wordReviews, today)
+  const forms = dueCountsByChapter(factsFromDrills(data.drillReviews), today)
+  const rows = [...new Set([...words.keys(), ...forms.keys()])]
+    .map((chapterId) => ({ chapter: getChapter(chapterId), words: words.get(chapterId) ?? 0, forms: forms.get(chapterId) ?? 0 }))
     .filter((row) => row.chapter !== undefined)
     .sort((a, b) => a.chapter!.number - b.chapter!.number)
   return (
-    <section className={styles.box} aria-labelledby="words-heading">
-      <h2 id="words-heading" className={styles.boxTitle}>
-        Words to review
+    <section className={styles.box} aria-labelledby="review-heading">
+      <h2 id="review-heading" className={styles.boxTitle}>
+        Due for review
       </h2>
-      {due.length > 0 ? (
+      {rows.length > 0 ? (
         <ul className={styles.list}>
-          {due.map(({ chapter, count }) => (
+          {rows.map(({ chapter, words, forms }) => (
             <li key={chapter!.id} className={styles.listRow}>
-              <Link to={`/learn/${chapter!.number}/words`} className={styles.chapterLink}>
+              <span className={styles.strong}>
                 <span className={styles.num}>{chapter!.number}</span> <span lang="ko">{chapter!.titleKo}</span>
-              </Link>
-              <span className={styles.meta}>
-                <span className={styles.num}>{count}</span> {count === 1 ? 'word' : 'words'} due
+              </span>
+              <span className={styles.dueLinks}>
+                {words > 0 && (
+                  <Link to={`/learn/${chapter!.number}/words`} className={styles.chapterLink}>
+                    <span className={styles.num}>{words}</span>&nbsp;{words === 1 ? 'word' : 'words'}
+                  </Link>
+                )}
+                {forms > 0 && (
+                  <Link to={`/learn/${chapter!.number}/drills`} className={styles.chapterLink}>
+                    <span className={styles.num}>{forms}</span>&nbsp;{forms === 1 ? 'form' : 'forms'}
+                  </Link>
+                )}
               </span>
             </li>
           ))}
         </ul>
       ) : (
-        <p className={styles.meta}>No words due today. Words you studied come back when it's time.</p>
+        <p className={styles.meta}>Nothing due today. Words and forms you studied come back when it's time.</p>
       )}
     </section>
   )

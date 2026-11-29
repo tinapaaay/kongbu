@@ -192,3 +192,10 @@
     width: 100%;
   }
 }
+
+/* Due for review: one link per kind (words, forms), side by side. */
+.dueLinks {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--spacing-md);
+}

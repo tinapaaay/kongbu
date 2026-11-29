@@ -138,8 +138,32 @@ export type VocabularyGroup = z.infer<typeof vocabularyGroupSchema>
 export type GrammarPoint = z.infer<typeof grammarPointSchema>
 export type Lesson = z.infer<typeof lessonSchema>
 
+/* ---------- Form drills (quick conjugation practice for one grammar point) ---------- */
+
+export const drillSchema = z.object({
+  id: z.string().regex(/^ch\d+-d\d{3}$/, 'Drill ids look like "ch11-d001"'),
+  chapterId: chapterIdSchema,
+  /** The grammar concept this drill practices. */
+  conceptId: z.string(),
+  /** The word to change, in dictionary form, e.g. "닦다". */
+  base: z.string().min(1),
+  /** The ending to add, as the lesson writes it, e.g. "-아야/어야 되다". */
+  ending: z.string().min(1),
+  /** The correct form, e.g. "닦아야 돼요". */
+  answer: z.string().min(1),
+  /** Three wrong forms, each a mistake learners really make. Shown in a shuffled order with the answer. */
+  wrong: z.array(z.string().min(1)).length(3, 'Every drill needs exactly three wrong forms'),
+  /** Shown right after answering: the rule in one or two sentences. */
+  explanation: z.string().min(10),
+  source: z.literal('original'),
+  reviewStatus: z.enum(['draft', 'ai-reviewed', 'approved']),
+})
+export type Drill = z.infer<typeof drillSchema>
+
 /** One chapter's study material, loaded on demand. Chapters without content have no lesson and no questions. */
 export interface ChapterContent {
   lesson?: Lesson
   questions: Question[]
+  /** Form drills, for chapters that have them. */
+  drills?: Drill[]
 }

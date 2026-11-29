@@ -9,9 +9,9 @@ import { useLearnerData } from '../../data/learnerDataContext'
 import { parseChapterNumber } from '../../domain/chapterNumber'
 import { defaultMakeId } from '../../domain/random'
 import {
-  buildWordSession,
+  buildReviewSession,
   cardsForLesson,
-  wordStats,
+  reviewStats,
   type WordCard,
 } from '../../domain/words/spacedReview'
 import styles from './WordsPage.module.css'
@@ -44,7 +44,7 @@ interface WordStudyProps {
 function WordStudy({ chapterNumber, titleKo, cards, now }: WordStudyProps) {
   const { data, recordWordReview } = useLearnerData()
   // The deck is chosen once when the page opens; answers given here don't reshuffle it.
-  const [queue, setQueue] = useState(() => buildWordSession(cards, data.wordReviews, now()))
+  const [queue, setQueue] = useState(() => buildReviewSession(cards, data.wordReviews, now()))
   const [startSize] = useState(queue.length)
   const [shown, setShown] = useState(false)
   const [firstSide, setFirstSide] = useState<FirstSide>('ko')
@@ -193,7 +193,7 @@ function WordStudy({ chapterNumber, titleKo, cards, now }: WordStudyProps) {
             startSize={startSize}
             counts={counts}
             exitTo={exitTo}
-            stats={wordStats(cards, data.wordReviews, now())}
+            stats={reviewStats(cards, data.wordReviews, now())}
           />
         )}
       </main>
@@ -210,7 +210,7 @@ function Finished({
   startSize: number
   counts: { gotIt: number; again: number }
   exitTo: string
-  stats: ReturnType<typeof wordStats>
+  stats: ReturnType<typeof reviewStats>
 }) {
   return (
     <section className={styles.done} aria-labelledby="done-heading">

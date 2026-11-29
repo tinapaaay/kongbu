@@ -209,7 +209,7 @@ The rules in `src/domain/` are plain TypeScript functions with no screens or sto
 | Mastered means the latest practice exam had at least 10 questions and at least 80% correct, every concept in the chapter has a right answer, and there are no open mistakes | `progress/chapterProgress.ts` |
 | Weekly activity counts questions per local day, Monday to Sunday | `progress/activity.ts` |
 | The Dashboard's next step: unfinished quiz, then open mistakes, then the current chapter | `progress/nextStep.ts` |
-| Flashcards use the Leitner system: each word sits in box 0–5. Got it moves it up one box, Again sends it to box 0. It comes back after 1, 1, 3, 7, 14, or 30 days (calendar days). Box 3 and up counts as learned. A session is every due word, then up to 10 new ones | `words/spacedReview.ts` |
+| Flashcards use the Leitner system: each word sits in box 0–5. Got it moves it up one box, Again sends it to box 0. It comes back after 1, 1, 3, 7, 14, or 30 days (calendar days). Box 3 and up counts as learned. A session is every due word, then up to 10 new ones | `words/spacedReview.ts` (also schedules form drills: right = Got it, wrong = Again) |
 
 ## Saved progress
 
@@ -217,7 +217,7 @@ Progress is saved in the browser's localStorage under one key, `hangul-lab:learn
 
 - **Reload safe:** chapter visits, unfinished quizzes, submitted quizzes, and answers survive refreshes.
 - **Several tabs:** every change starts from the latest saved copy, not the tab's own older copy, so a forgotten tab can't erase work from another tab. Tabs also update when another tab saves.
-- **Format versions:** saved data has a `schemaVersion` (now 3). Older saved data and backups are upgraded when loaded. Version 1 → 2 moved old household-word answers to the new laundry, cleaning, and cooking concepts. Version 2 → 3 added flashcard reviews (`wordReviews`), one saved fact per Again or Got it; when each word is due is calculated from them.
+- **Format versions:** saved data has a `schemaVersion` (now 4). Older saved data and backups are upgraded when loaded. Version 1 → 2 moved old household-word answers to the new laundry, cleaning, and cooking concepts. Version 2 → 3 added flashcard reviews (`wordReviews`), one saved fact per Again or Got it; when each word is due is calculated from them. Version 3 → 4 added form-drill answers (`drillReviews`).
 - **Damaged data:** if saved data can't be read, a copy is kept under `hangul-lab:damaged-copy:<time>` and every page shows a warning. Nothing is silently deleted.
 - **Newer data:** data saved by a newer app version is never overwritten.
 - **Blocked or full storage:** the app keeps working for the current visit and shows a warning.
@@ -249,6 +249,13 @@ Screens use progress only through `useLearnerData()`. Storage details stay in `s
 - A missed word goes to the back of the line and comes round again before you finish.
 - Keys: Space or Enter shows the meaning, 1 is Again, 2 is Got it. Taps in the first 300 ms after the meaning appears are ignored, so a double tap can't grade a card by accident.
 
+## Form drills
+
+- Chapters with drills (Chapter 11 so far) show a **Form drills** box after Word practice, and each grammar box has **Drill the forms**.
+- A drill shows a dictionary form plus an ending (닦다 + -아야/어야 되다) and four forms. You see the result and the rule right away; a missed drill comes round again before you finish.
+- Drills use the same spaced review as flashcards, and the Dashboard's **Due for review** box lists both words and forms.
+- Drills live in `src/content/chapter-NN/drills.ts`, built with `drillMaker('chN')`. `npm test` checks them: four different forms, a grammar concept from the same chapter, and at least 8 drills per grammar point.
+
 ## Screens and URLs
 
 | URL | Screen |
@@ -259,6 +266,7 @@ Screens use progress only through `useLearnerData()`. Storage details stay in `s
 | `/practice` | Redirects to `/practice/mistakes` |
 | `/practice/mistakes` | Mistake Review. Filters are in the address: `?chapter=ch11&concept=grammar.eul-geyo&range=7` |
 | `/learn/11/words` | Flashcards for a chapter's words (no main navigation) |
+| `/learn/11/drills` | Form drills for a chapter's grammar. `?concept=grammar.eul-geyo` drills one grammar point |
 | `/quiz/:sessionId` | Quiz (no main navigation) |
 | `/quiz/:sessionId/results` | Results |
 | `/settings` | Settings |

@@ -24,3 +24,8 @@
   font-weight: 700;
   font-variant-numeric: tabular-nums;
 }
+
+/* Form drills use the grammar color for their border, as Word practice uses vocabulary. */
+.grammarBorder {
+  border-color: var(--color-grammar);
+}

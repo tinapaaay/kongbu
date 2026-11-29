@@ -7,6 +7,7 @@ import {
   getLesson,
   hasContent,
   getQuestionsForChapter,
+  drills,
   lessons,
   questions,
   type Question,
@@ -16,7 +17,7 @@ import { validateContent, type ContentBundle } from './validate'
 /** A chapter with no content yet, for "nothing here" checks. Found, not hard-coded, so adding chapters never breaks these tests. */
 const EMPTY = chapters.find((c) => c.contentStatus === 'planned')!
 
-const real: ContentBundle = { chapters, concepts, questions, lessons }
+const real: ContentBundle = { chapters, concepts, questions, lessons, drills }
 
 /** A deep copy, so a test can break one thing without touching the real content. */
 function copy(): ContentBundle {
@@ -146,6 +147,21 @@ describe('validation catches broken content', () => {
     const bundle = copy()
     bundle.chapters.splice(10, 1)
     expect(validateContent(bundle).join('\n')).toMatch(/expected 60 chapters/)
+  })
+
+  it('rejects a drill whose answer is also listed as a wrong form', () => {
+    const bundle = copy()
+    const drill = bundle.drills![0]
+    drill.wrong[0] = drill.answer
+    expect(validateContent(bundle)).toContain(`drill "${drill.id}" has two identical forms`)
+  })
+
+  it('rejects a drill on a vocabulary concept, and a grammar point with too few drills', () => {
+    const bundle = copy()
+    bundle.drills = bundle.drills!.slice(0, 1).map((d) => ({ ...d, conceptId: 'vocabulary.laundry' }))
+    const errors = validateContent(bundle)
+    expect(errors).toContain(`drill "${bundle.drills[0].id}" must practice a grammar concept, not "vocabulary.laundry"`)
+    expect(errors).toContain('concept "vocabulary.laundry" has only 1 drills (needs 8)')
   })
 
   it('rejects a highlight that is not in its example sentence', () => {

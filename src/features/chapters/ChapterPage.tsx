@@ -11,6 +11,7 @@ import { ChapterBanner } from './ChapterBanner'
 import { LessonContent } from './LessonContent'
 import { PracticeExamCard } from './PracticeExamCard'
 import { StartPracticeButton } from './StartPracticeButton'
+import { FormDrillCard } from './FormDrillCard'
 import { WordPracticeCard } from './WordPracticeCard'
 
 export function ChapterPage() {
@@ -24,7 +25,7 @@ export function ChapterPage() {
 
   const chapter = chapterNumber === null ? undefined : getChapterByNumber(chapterNumber)
   // Downloads this chapter's lesson the first time; shows "Loading…" meanwhile.
-  const { lesson } = useChapterContent(chapter?.id ?? '')
+  const { lesson, drills = [] } = useChapterContent(chapter?.id ?? '')
   if (!chapter) return <NotFoundPage />
 
   const progress = chapterProgress(chapter.id, data, conceptIdsForChapter(chapter.id))
@@ -41,6 +42,7 @@ export function ChapterPage() {
         <>
           <LessonContent lesson={lesson} />
           <WordPracticeCard chapterNumber={chapter.number} lesson={lesson} />
+          <FormDrillCard chapterNumber={chapter.number} drills={drills} />
           <PracticeExamCard chapterId={chapter.id} progress={progress} />
         </>
       ) : (

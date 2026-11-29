@@ -87,20 +87,43 @@ export const wordReviewSchema = z.object({
 })
 export type WordReview = z.infer<typeof wordReviewSchema>
 
+/** One form-drill answer: the form chosen and whether it was right. Never edited after it is saved. */
+export const drillReviewSchema = z.object({
+  id: z.string().min(1),
+  drillId: z.string().min(1),
+  chapterId: chapterIdSchema,
+  conceptId: z.string().min(1),
+  chosen: z.string().min(1),
+  correct: z.boolean(),
+  reviewedAt: isoDateTime,
+})
+export type DrillReview = z.infer<typeof drillReviewSchema>
+
 export const learnerDataSchema = z.object({
-  schemaVersion: z.literal(3),
+  schemaVersion: z.literal(4),
   chapterVisits: z.record(z.string(), chapterVisitSchema),
   activeSession: activeSessionSchema.nullable(),
   sessions: z.array(completedSessionSchema),
   attempts: z.array(attemptSchema),
   /** Flashcard answers, oldest first. */
   wordReviews: z.array(wordReviewSchema),
+  /** Form-drill answers, oldest first. */
+  drillReviews: z.array(drillReviewSchema),
   /** When a backup file was last downloaded. null means never. */
   lastBackupAt: isoDateTime.nullable(),
 })
 export type LearnerData = z.infer<typeof learnerDataSchema>
 
-/** A brand-new learner: no visits, no quizzes, no attempts, no flashcard reviews. */
+/** A brand-new learner: no visits, no quizzes, no attempts, no flashcard or drill reviews. */
 export function emptyLearnerData(): LearnerData {
-  return { schemaVersion: 3, chapterVisits: {}, activeSession: null, sessions: [], attempts: [], wordReviews: [], lastBackupAt: null }
+  return {
+    schemaVersion: 4,
+    chapterVisits: {},
+    activeSession: null,
+    sessions: [],
+    attempts: [],
+    wordReviews: [],
+    drillReviews: [],
+    lastBackupAt: null,
+  }
 }

@@ -4,14 +4,14 @@ import buttons from '../../components/buttons.module.css'
 import { SectionHeader } from '../../components/SectionHeader'
 import type { Lesson } from '../../content/schemas'
 import { useLearnerData } from '../../data/learnerDataContext'
-import { cardsForLesson, NEW_WORDS_PER_SESSION, wordStats } from '../../domain/words/spacedReview'
+import { cardsForLesson, NEW_WORDS_PER_SESSION, reviewStats } from '../../domain/words/spacedReview'
 import styles from './WordPracticeCard.module.css'
 
 /** DESIGN.md "Word practice": flashcards for this chapter's word lists, before the practice exam. */
 export function WordPracticeCard({ chapterNumber, lesson }: { chapterNumber: number; lesson: Lesson }) {
   const { data } = useLearnerData()
   const [today] = useState(() => new Date())
-  const stats = wordStats(cardsForLesson(lesson), data.wordReviews, today)
+  const stats = reviewStats(cardsForLesson(lesson), data.wordReviews, today)
   const toStudy = stats.due + Math.min(stats.fresh, NEW_WORDS_PER_SESSION)
 
   return (

@@ -1,4 +1,6 @@
 import { Link } from 'react-router'
+import buttons from '../../components/buttons.module.css'
+import { getChapter } from '../../content'
 import { useChapterContent } from '../../content/useChapterContent'
 import { useLearnerData } from '../../data/learnerDataContext'
 import { REVIEW_SIZE } from '../../domain/quiz/buildSession'
@@ -11,9 +13,11 @@ import styles from './LessonContent.module.css'
  */
 export function GrammarPractice({ chapterId, conceptId }: { chapterId: string; conceptId: string }) {
   const { data } = useLearnerData()
-  const { questions } = useChapterContent(chapterId)
+  const { questions, drills = [] } = useChapterContent(chapterId)
   const count = questions.filter((q) => q.conceptId === conceptId).length
-  if (count === 0) return null
+  const drillCount = drills.filter((d) => d.conceptId === conceptId).length
+  if (count === 0 && drillCount === 0) return null
+  const number = getChapter(chapterId)?.number
 
   const active = data.activeSession
   return (
@@ -24,10 +28,24 @@ export function GrammarPractice({ chapterId, conceptId }: { chapterId: string; c
         </p>
       ) : (
         <>
-          <PracticeConceptButton conceptId={conceptId} label="Practice this grammar" />
+          {count > 0 && <PracticeConceptButton conceptId={conceptId} label="Practice this grammar" />}
+          {drillCount > 0 && (
+            <Link to={`/learn/${number}/drills?concept=${encodeURIComponent(conceptId)}`} className={buttons.secondary}>
+              Drill the forms
+            </Link>
+          )}
           <p className={styles.grammarPracticeNote}>
-            <span className={styles.num}>{Math.min(count, REVIEW_SIZE)}</span> questions on just this grammar, from the{' '}
-            <span className={styles.num}>{count}</span> for it in this chapter
+            {count > 0 && (
+              <>
+                <span className={styles.num}>{Math.min(count, REVIEW_SIZE)}</span> questions on just this grammar
+              </>
+            )}
+            {count > 0 && drillCount > 0 && ' · '}
+            {drillCount > 0 && (
+              <>
+                <span className={styles.num}>{drillCount}</span> form drills
+              </>
+            )}
           </p>
         </>
       )}

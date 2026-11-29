@@ -1,5 +1,5 @@
 import type { ChapterId, Lesson } from '../../content/schemas'
-import type { WordReview } from '../learnerData'
+import type { DrillReview, WordReview } from '../learnerData'
 
 /*
   Flashcards with spaced repetition, using the Leitner system.
@@ -10,7 +10,17 @@ import type { WordReview } from '../learnerData'
 
   Nothing here is saved. The box and due date are worked out from the saved review facts,
   the same way quiz scores are worked out from saved answers.
+
+  The same rules schedule flashcards (words) and form drills (grammar): anything with an id can be reviewed.
 */
+
+/** What the scheduler needs from a saved answer: which item, which chapter, right or wrong, and when. */
+export type ReviewFact = Pick<WordReview, 'cardId' | 'chapterId' | 'result' | 'reviewedAt'>
+
+/** Form-drill answers as review facts: a right answer counts as "got it", a wrong one as "again". */
+export function factsFromDrills(reviews: readonly DrillReview[]): ReviewFact[] {
+  return reviews.map((r) => ({ cardId: r.drillId, chapterId: r.chapterId, result: r.correct ? 'got-it' : 'again', reviewedAt: r.reviewedAt }))
+}
 
 /** Days until a word comes back, by the box it is in after a review. Box 0 is a word you just missed. */
 export const BOX_INTERVAL_DAYS = [1, 1, 3, 7, 14, 30] as const
@@ -73,7 +83,7 @@ function addDays(day: string, days: number): string {
 }
 
 /** Where each reviewed word stands now. Words never reviewed are not in the map. */
-export function cardStates(reviews: readonly WordReview[]): Map<string, CardState> {
+export function cardStates(reviews: readonly ReviewFact[]): Map<string, CardState> {
   const states = new Map<string, CardState>()
   const ordered = [...reviews].sort((a, b) => a.reviewedAt.localeCompare(b.reviewedAt))
   for (const review of ordered) {
@@ -93,6 +103,7 @@ export function isDue(state: CardState, now: Date): boolean {
   return state.dueOn <= localDay(now)
 }
 
+/** Counts for a set of words or drills. */
 export interface WordStats {
   total: number
   /** Reviewed before and due today or earlier. */
@@ -105,7 +116,7 @@ export interface WordStats {
   nextDueOn: string | null
 }
 
-export function wordStats(cards: readonly WordCard[], reviews: readonly WordReview[], now: Date): WordStats {
+export function reviewStats(cards: readonly { id: string }[], reviews: readonly ReviewFact[], now: Date): WordStats {
   const states = cardStates(reviews)
   let due = 0
   let fresh = 0
@@ -128,12 +139,12 @@ export function wordStats(cards: readonly WordCard[], reviews: readonly WordRevi
  * The cards for one study session: every due word first (the longest-waiting first),
  * then up to `newLimit` words never seen before, in lesson order.
  */
-export function buildWordSession(
-  cards: readonly WordCard[],
-  reviews: readonly WordReview[],
+export function buildReviewSession<T extends { id: string }>(
+  cards: readonly T[],
+  reviews: readonly ReviewFact[],
   now: Date,
   newLimit: number = NEW_WORDS_PER_SESSION,
-): WordCard[] {
+): T[] {
   const states = cardStates(reviews)
   const due = cards
     .filter((card) => {
@@ -149,7 +160,7 @@ export function buildWordSession(
  * How many reviewed words are due today in each chapter, for the Dashboard.
  * It needs only the saved reviews, so no chapter content has to download.
  */
-export function dueCountsByChapter(reviews: readonly WordReview[], now: Date): Map<string, number> {
+export function dueCountsByChapter(reviews: readonly ReviewFact[], now: Date): Map<string, number> {
   const chapterOf = new Map(reviews.map((r) => [r.cardId, r.chapterId]))
   const counts = new Map<string, number>()
   for (const [id, state] of cardStates(reviews)) {

@@ -2,7 +2,7 @@
  * Saved data carries a schemaVersion. When the format changes in a later phase,
  * add a step here that upgrades version N to N + 1, so old saved progress keeps working.
  */
-export const CURRENT_SCHEMA_VERSION = 3
+export const CURRENT_SCHEMA_VERSION = 4
 
 type Migration = (data: Record<string, unknown>) => Record<string, unknown>
 
@@ -44,10 +44,16 @@ function addWordReviews(data: Record<string, unknown>): Record<string, unknown> 
   return Array.isArray(data.wordReviews) ? data : { ...data, wordReviews: [] }
 }
 
+/** Version 3 → 4: form drills arrived. Older progress has no drill answers yet. Same reason for a new version as above. */
+function addDrillReviews(data: Record<string, unknown>): Record<string, unknown> {
+  return Array.isArray(data.drillReviews) ? data : { ...data, drillReviews: [] }
+}
+
 /** Upgrades keyed by the version they upgrade FROM. */
 const migrations: Record<number, Migration> = {
   1: splitHouseholdChores,
   2: addWordReviews,
+  3: addDrillReviews,
 }
 
 export type MigrationResult =

@@ -160,6 +160,12 @@ export function createLocalStorageRepository(
       return write({ ...current, wordReviews: [...current.wordReviews, review] })
     },
 
+    async recordDrillReview(review) {
+      const current = latest()
+      if (current.drillReviews.some((r) => r.id === review.id)) return current
+      return write({ ...current, drillReviews: [...current.drillReviews, review] })
+    },
+
     async markBackedUp(now) {
       const current = latest()
       return write({ ...current, lastBackupAt: now.toISOString() })

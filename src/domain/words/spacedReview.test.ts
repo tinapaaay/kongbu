@@ -2,14 +2,14 @@ import { describe, expect, it } from 'vitest'
 import type { Lesson } from '../../content/schemas'
 import type { WordReview } from '../learnerData'
 import {
-  buildWordSession,
+  buildReviewSession,
   cardId,
   cardsForLesson,
   cardStates,
   dueCountsByChapter,
   localDay,
   NEW_WORDS_PER_SESSION,
-  wordStats,
+  reviewStats,
   type WordCard,
 } from './spacedReview'
 
@@ -67,20 +67,20 @@ describe('study sessions', () => {
 
   it('starts with due words, the longest-waiting first, then new words in lesson order', () => {
     const reviews = [review('c', 'got-it', day(1)), review('b', 'again', day(3)), review('d', 'got-it', day(10))]
-    const session = buildWordSession(cards, reviews, day(10))
+    const session = buildReviewSession(cards, reviews, day(10))
     // c was due on the 2nd and b on the 4th; d was just reviewed and comes back on the 11th. a is new.
     expect(session.map((c) => c.ko)).toEqual(['c', 'b', 'a'])
   })
 
   it('adds at most the new-word limit', () => {
     const many = Array.from({ length: 25 }, (_, i) => card(`w${i}`))
-    expect(buildWordSession(many, [], day(1))).toHaveLength(NEW_WORDS_PER_SESSION)
-    expect(buildWordSession(many, [], day(1), 3).map((c) => c.ko)).toEqual(['w0', 'w1', 'w2'])
+    expect(buildReviewSession(many, [], day(1))).toHaveLength(NEW_WORDS_PER_SESSION)
+    expect(buildReviewSession(many, [], day(1), 3).map((c) => c.ko)).toEqual(['w0', 'w1', 'w2'])
   })
 
   it('is empty when everything has been reviewed and nothing is due', () => {
     const reviews = cards.map((c) => review(c.ko, 'got-it', day(1)))
-    expect(buildWordSession(cards, reviews, day(1))).toEqual([])
+    expect(buildReviewSession(cards, reviews, day(1))).toEqual([])
   })
 })
 
@@ -91,7 +91,7 @@ describe('word stats', () => {
       review('a', 'got-it', day(1)), // box 1, due on the 2nd
       ...['b', 'b', 'b'].map((w, i) => review(w, 'got-it', day(1 + i))), // box 3, due on the 10th
     ]
-    expect(wordStats(cards, reviews, day(5))).toEqual({
+    expect(reviewStats(cards, reviews, day(5))).toEqual({
       total: 4,
       due: 1,
       fresh: 2,

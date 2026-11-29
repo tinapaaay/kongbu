@@ -24,7 +24,7 @@ test('flashcard answers are saved and shape the next session', async ({ page }) 
   await expectHeading(page, 'Word practice')
   await expect(page.getByText('10 cards left')).toBeVisible()
   const saved = await page.evaluate(() => JSON.parse(localStorage.getItem('hangul-lab:learner-data')!))
-  expect(saved.schemaVersion).toBe(3)
+  expect(saved.schemaVersion).toBe(4)
   expect(saved.wordReviews).toHaveLength(1)
   expect(saved.wordReviews[0]).toMatchObject({ chapterId: 'ch11', result: 'got-it' })
 
@@ -45,5 +45,19 @@ test('the flashcard screen passes WCAG 2.1 AA checks', async ({ page, browserNam
   }
   await check()
   await page.getByRole('button', { name: 'Show meaning' }).click()
+  await check()
+})
+
+test('the form drill screen passes WCAG 2.1 AA checks, before and after answering', async ({ page, browserName }) => {
+  test.skip(browserName !== 'chromium', 'axe runs once, in Chromium')
+  await page.goto('/learn/11/drills')
+  await expectHeading(page, 'Form drills')
+  const check = async () => {
+    const results = await new AxeBuilder({ page }).withTags(['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa']).analyze()
+    expect(results.violations.map((v) => `${v.id}: ${v.help}`)).toEqual([])
+  }
+  await check()
+  await page.getByRole('group').getByRole('button').first().click()
+  await expect(page.getByRole('button', { name: 'Next' })).toBeFocused()
   await check()
 })

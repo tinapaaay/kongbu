@@ -3,7 +3,7 @@
  * For tests and content validation only: the app itself must use loadChapterContent(),
  * or every chapter would end up back in the main download. The architecture test enforces this.
  */
-import type { ChapterContent, Lesson, Question } from './schemas'
+import type { ChapterContent, Drill, Lesson, Question } from './schemas'
 
 /** Every chapter folder's content, found the same way index.ts finds them, in chapter order. */
 const modules = import.meta.glob<ChapterContent>('./chapter-*/index.ts', { eager: true, import: 'chapterContent' })
@@ -14,6 +14,7 @@ const all = Object.entries(modules)
 export * from './index'
 export const questions: Question[] = all.flatMap((c) => c.questions)
 export const lessons: Lesson[] = all.flatMap((c) => (c.lesson ? [c.lesson] : []))
+export const drills: Drill[] = all.flatMap((c) => c.drills ?? [])
 
 export function getLesson(chapterId: string): Lesson | undefined {
   return lessons.find((l) => l.chapterId === chapterId)

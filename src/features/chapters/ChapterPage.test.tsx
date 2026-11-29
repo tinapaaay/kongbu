@@ -34,6 +34,7 @@ describe('Chapter 11 page', () => {
       '문법 Grammar3',
       '문화와 정보 Culture & Information',
       '단어 연습 Word practice',
+      '형태 연습 Form drills',
       '연습 시험 Practice exam',
     ])
   })

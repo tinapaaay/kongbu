@@ -2,10 +2,12 @@ import type { z } from 'zod'
 import {
   chapterSchema,
   conceptSchema,
+  drillSchema,
   lessonSchema,
   questionSchema,
   type Chapter,
   type Concept,
+  type Drill,
   type Lesson,
   type Question,
 } from './schemas'
@@ -15,7 +17,12 @@ export interface ContentBundle {
   concepts: Concept[]
   questions: Question[]
   lessons: Lesson[]
+  /** Form drills. Optional: most chapters don't have them yet. */
+  drills?: Drill[]
 }
+
+/** A grammar point with drills needs at least this many, so a session isn't the same three forms. */
+export const MIN_DRILLS_PER_CONCEPT = 8
 
 /** Every available chapter needs at least this many questions to build a 10-question quiz. */
 export const MIN_QUESTIONS_PER_AVAILABLE_CHAPTER = 10
@@ -27,7 +34,7 @@ const CIRCLED_NUMBERS = /[①②③④]/
  * Schemas check each item's shape. This function also checks how items relate:
  * references point to real things, ids are unique, and answer keys make sense.
  */
-export function validateContent({ chapters, concepts, questions, lessons }: ContentBundle): string[] {
+export function validateContent({ chapters, concepts, questions, lessons, drills = [] }: ContentBundle): string[] {
   const errors: string[] = []
 
   // 1. Shape of each item.
@@ -35,6 +42,7 @@ export function validateContent({ chapters, concepts, questions, lessons }: Cont
   checkShapes(errors, 'concept', concepts, conceptSchema, (c) => c.id)
   checkShapes(errors, 'question', questions, questionSchema, (q) => q.id)
   checkShapes(errors, 'lesson', lessons, lessonSchema, (l) => l.chapterId)
+  checkShapes(errors, 'drill', drills, drillSchema, (d) => d.id)
 
   // 2. Chapters: exactly 1–60 in order, ids match numbers, books match numbers.
   chapters.forEach((chapter, index) => {
@@ -114,6 +122,27 @@ export function validateContent({ chapters, concepts, questions, lessons }: Cont
         }
       }
     }
+  }
+
+  // 5b. Form drills.
+  findDuplicates(drills.map((d) => d.id)).forEach((id) => errors.push(`duplicate drill id "${id}"`))
+  for (const drill of drills) {
+    const where = `drill "${drill.id}"`
+    if (!drill.id.startsWith(`${drill.chapterId}-`)) errors.push(`${where} id does not start with "${drill.chapterId}-"`)
+    const concept = conceptById.get(drill.conceptId)
+    if (!concept) errors.push(`${where} uses unknown concept "${drill.conceptId}"`)
+    else {
+      if (concept.kind !== 'grammar') errors.push(`${where} must practice a grammar concept, not "${concept.id}"`)
+      if (concept.chapterId !== drill.chapterId) errors.push(`${where} uses concept "${concept.id}" from another chapter`)
+    }
+    const forms = [drill.answer, ...drill.wrong].map((f) => f.trim())
+    if (new Set(forms).size !== forms.length) errors.push(`${where} has two identical forms`)
+    if (CIRCLED_NUMBERS.test(drill.explanation)) errors.push(`${where} explanation mentions ①–④`)
+  }
+  const drillsPerConcept = new Map<string, number>()
+  for (const drill of drills) drillsPerConcept.set(drill.conceptId, (drillsPerConcept.get(drill.conceptId) ?? 0) + 1)
+  for (const [conceptId, count] of drillsPerConcept) {
+    if (count < MIN_DRILLS_PER_CONCEPT) errors.push(`concept "${conceptId}" has only ${count} drills (needs ${MIN_DRILLS_PER_CONCEPT})`)
   }
 
   // 6. Available chapters must be complete; planned chapters must be empty.

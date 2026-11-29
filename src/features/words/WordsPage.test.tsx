@@ -140,14 +140,14 @@ describe('Word practice on the chapter page and Dashboard', () => {
       reviewedAt: lastWeek.toISOString(),
     }))
     renderApp('/', { storage: storageWith({ wordReviews }) })
-    const box = await screen.findByRole('region', { name: 'Words to review' })
-    expect(box).toHaveTextContent('2 words due')
-    expect(within(box).getByRole('link', { name: '11 집안일' })).toHaveAttribute('href', '/learn/11/words')
+    const box = await screen.findByRole('region', { name: 'Due for review' })
+    expect(box).toHaveTextContent('11 집안일')
+    expect(within(box).getByRole('link', { name: /^2\s+words$/ })).toHaveAttribute('href', '/learn/11/words')
   })
 
-  it('the Dashboard leaves the box out for someone who never used flashcards', async () => {
+  it('the Dashboard leaves the box out for someone who never used flashcards or drills', async () => {
     renderApp('/')
     await screen.findByRole('heading', { level: 1, name: '오늘의 공부' })
-    expect(screen.queryByRole('region', { name: 'Words to review' })).not.toBeInTheDocument()
+    expect(screen.queryByRole('region', { name: 'Due for review' })).not.toBeInTheDocument()
   })
 })
