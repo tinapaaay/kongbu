@@ -1,4 +1,4 @@
-import type { ActiveSession, Attempt, CompletedSession, LearnerData } from '../domain/learnerData'
+import type { ActiveSession, Attempt, CompletedSession, LearnerData, WordReview } from '../domain/learnerData'
 
 /**
  * Every way the app is allowed to read or change saved learner data.
@@ -20,6 +20,8 @@ export interface LearnerRepository {
   saveActiveSession(session: ActiveSession | null): Promise<LearnerData>
   /** Saves a submitted quiz and its attempts together. Submitting the same quiz twice changes nothing. */
   submitSession(session: CompletedSession, attempts: Attempt[]): Promise<LearnerData>
+  /** Saves one flashcard answer. Saving the same review twice changes nothing. */
+  recordWordReview(review: WordReview): Promise<LearnerData>
   markBackedUp(now: Date): Promise<LearnerData>
   /** Replaces all progress, e.g. from a checked backup. */
   replaceAll(data: LearnerData): Promise<LearnerData>

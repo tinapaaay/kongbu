@@ -382,6 +382,22 @@ components:
   app-icon:
     backgroundColor: "{colors.primary}"
     textColor: "{colors.surface}"
+  flashcard:
+    backgroundColor: "{colors.surface}"
+    textColor: "{colors.on-surface}"
+    typography: "{typography.section-title}"
+    rounded: "{rounded.md}"
+    padding: "{spacing.xl}"
+  flashcard-answer:
+    backgroundColor: "{colors.surface}"
+    textColor: "{colors.gloss}"
+    typography: "{typography.heading-sm}"
+  word-practice-card:
+    backgroundColor: "{colors.surface}"
+    textColor: "{colors.on-surface}"
+    typography: "{typography.body-md}"
+    rounded: "{rounded.md}"
+    padding: "{spacing.lg}"
 ---
 
 # Kongbu
@@ -501,6 +517,10 @@ Boxes have a 1px Border rule. Answer choices and inputs use a 1px Outline rule. 
 **Update notice.** A pale-blue strip above the navigation, in the page flow (not floating, no shadow), with a 1px Border rule below. "A new version of Kongbu is ready. Your progress is saved." with a primary Reload and a secondary Later. A new version never loads by itself, so a deploy can't interrupt a quiz. The first time the app is saved for offline use, the same strip says "Kongbu now works offline on this device." with OK.
 
 **App icon.** 공 in Surface on a Primary square, in Apple SD Gothic Neo Bold. The favicon and the 192/512px icons have the favicon's rounded corners (6 of 32). The maskable and Apple touch icons are full squares, because the phone cuts its own shape, and the maskable glyph stays inside the middle 80% so a circle crop never clips it. `scripts/make-icons.swift` draws them. The installed app's title bar and splash screen use Surface, to match the white navigation bar.
+
+**Word practice.** A white box at the end of each chapter, before the practice exam, with the 어휘 VOCABULARY tab and a 2px Vocabulary border (the practice exam uses a Reading border the same way). It shows how many words are due, new, and learned, and a secondary "Study words" button, because the practice exam stays the chapter's one primary action. When words are due, the Dashboard lists them by chapter in a box like its other boxes.
+
+**Flashcards.** Studying words uses the quiz's distraction-free frame: exam-beige page, no navigation, a white bar with Exit and the chapter. One card at a time: a large white rounded box with the Korean word in the section-title size and its vocabulary group as a quiet line above it. "Show meaning" (primary) turns it over: the English appears below a 1px Border rule in Gloss maroon at heading-sm size, because it is a translation, as everywhere in the app. Then two buttons: Again (secondary) and Got it (primary). They say what they do in words, not colors, so Again is never red: missing a word is part of learning, not an error. A switch above the card chooses which side shows first (한국어 or English). Keys: Space or Enter shows the meaning, 1 is Again, 2 is Got it.
 
 **Hover.** Hover colors apply only on devices with a mouse (`@media (hover: hover)`). On a phone, a tap would otherwise leave a button looking highlighted after the finger lifts.
 

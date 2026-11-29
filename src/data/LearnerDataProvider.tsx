@@ -69,6 +69,10 @@ export function LearnerDataProvider({ repository, now = systemNow, children }: L
         // Now there is progress worth keeping, ask the browser not to clear it. Fine if it says no.
         void requestPersistentStorage()
       },
+      recordWordReview: async (review: Parameters<LearnerRepository['recordWordReview']>[0]) => {
+        await run(() => repository.recordWordReview(review))
+        void requestPersistentStorage()
+      },
       exportBackup: async () => {
         const at = now()
         const updated = await run(() => repository.markBackedUp(at))

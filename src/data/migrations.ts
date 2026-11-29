@@ -2,7 +2,7 @@
  * Saved data carries a schemaVersion. When the format changes in a later phase,
  * add a step here that upgrades version N to N + 1, so old saved progress keeps working.
  */
-export const CURRENT_SCHEMA_VERSION = 2
+export const CURRENT_SCHEMA_VERSION = 3
 
 type Migration = (data: Record<string, unknown>) => Record<string, unknown>
 
@@ -35,9 +35,19 @@ function splitHouseholdChores(data: Record<string, unknown>): Record<string, unk
   }
 }
 
+/**
+ * Version 2 → 3: flashcard reviews arrived. Older progress simply has none yet.
+ * The version goes up (instead of quietly adding an optional field) so an older copy of the app,
+ * still open in another tab, refuses to save over data it doesn't understand and can't erase reviews.
+ */
+function addWordReviews(data: Record<string, unknown>): Record<string, unknown> {
+  return Array.isArray(data.wordReviews) ? data : { ...data, wordReviews: [] }
+}
+
 /** Upgrades keyed by the version they upgrade FROM. */
 const migrations: Record<number, Migration> = {
   1: splitHouseholdChores,
+  2: addWordReviews,
 }
 
 export type MigrationResult =

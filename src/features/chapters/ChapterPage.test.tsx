@@ -33,6 +33,7 @@ describe('Chapter 11 page', () => {
       '문법 Grammar2',
       '문법 Grammar3',
       '문화와 정보 Culture & Information',
+      '단어 연습 Word practice',
       '연습 시험 Practice exam',
     ])
   })

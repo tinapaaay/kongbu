@@ -11,6 +11,7 @@ import { ChapterBanner } from './ChapterBanner'
 import { LessonContent } from './LessonContent'
 import { PracticeExamCard } from './PracticeExamCard'
 import { StartPracticeButton } from './StartPracticeButton'
+import { WordPracticeCard } from './WordPracticeCard'
 
 export function ChapterPage() {
   const chapterNumber = parseChapterNumber(useParams().chapterNumber)
@@ -39,6 +40,7 @@ export function ChapterPage() {
       {lesson ? (
         <>
           <LessonContent lesson={lesson} />
+          <WordPracticeCard chapterNumber={chapter.number} lesson={lesson} />
           <PracticeExamCard chapterId={chapter.id} progress={progress} />
         </>
       ) : (

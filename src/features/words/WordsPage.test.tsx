@@ -1,0 +1,153 @@
+import { screen, within } from '@testing-library/react'
+import userEvent from '@testing-library/user-event'
+import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
+import { getLesson } from '../../content/allContent'
+import { MemoryStorage } from '../../data/storage'
+import type { WordReview } from '../../domain/learnerData'
+import { cardsForLesson, NEW_WORDS_PER_SESSION } from '../../domain/words/spacedReview'
+import { renderApp } from '../../test/renderApp'
+import { readSaved, storageWith } from '../../test/seed'
+
+const cards = cardsForLesson(getLesson('ch11')!)
+
+async function openWords(storage = new MemoryStorage()) {
+  renderApp('/learn/11/words', { storage })
+  await screen.findByRole('heading', { level: 1, name: 'Word practice' })
+  return storage
+}
+
+function cardsLeft() {
+  return screen.getByText(/cards? left/).textContent
+}
+
+describe('Word practice (flashcards)', () => {
+  // Grading ignores taps in the first moment after the meaning appears. Tests click faster than people,
+  // so this clock moves a second forward every time the page reads it.
+  let clock = 0
+  beforeEach(() => {
+    vi.spyOn(performance, 'now').mockImplementation(() => (clock += 1000))
+  })
+  afterEach(() => {
+    vi.restoreAllMocks()
+  })
+
+  it('ignores a double tap on "Show meaning", so it can\'t grade the card by accident', async () => {
+    vi.spyOn(performance, 'now').mockImplementation(() => 5000)
+    const user = userEvent.setup()
+    const storage = await openWords()
+    await user.click(screen.getByRole('button', { name: 'Show meaning' }))
+    // The second tap of a double tap lands on whichever button is now in that spot.
+    await user.click(screen.getByRole('button', { name: 'Again' }))
+    // Nothing was saved at all (the page has written nothing yet).
+    expect(readSaved(storage)?.wordReviews ?? []).toEqual([])
+    expect(screen.getByText(cards[0].en)).toBeInTheDocument()
+  })
+
+  it('shows the Korean first, then the meaning, then saves "Got it"', async () => {
+    const user = userEvent.setup()
+    const storage = await openWords()
+    expect(cardsLeft()).toBe(`${NEW_WORDS_PER_SESSION} cards left`)
+    expect(screen.getByText(cards[0].ko)).toBeInTheDocument()
+    expect(screen.queryByText(cards[0].en)).not.toBeInTheDocument()
+
+    await user.click(screen.getByRole('button', { name: 'Show meaning' }))
+    expect(screen.getByText(cards[0].en)).toBeInTheDocument()
+
+    await user.click(screen.getByRole('button', { name: 'Got it' }))
+    expect(cardsLeft()).toBe(`${NEW_WORDS_PER_SESSION - 1} cards left`)
+    expect(screen.getByText(cards[1].ko)).toBeInTheDocument()
+    expect(readSaved(storage).wordReviews).toMatchObject([{ cardId: cards[0].id, chapterId: 'ch11', result: 'got-it' }])
+  })
+
+  it('puts a missed word at the back of the line, so it comes round again', async () => {
+    const user = userEvent.setup()
+    const storage = await openWords()
+    await user.click(screen.getByRole('button', { name: 'Show meaning' }))
+    await user.click(screen.getByRole('button', { name: 'Again' }))
+
+    expect(cardsLeft()).toBe(`${NEW_WORDS_PER_SESSION} cards left`)
+    expect(screen.getByText(cards[1].ko)).toBeInTheDocument()
+    expect(readSaved(storage).wordReviews).toMatchObject([{ cardId: cards[0].id, result: 'again' }])
+  })
+
+  it('can show the English first', async () => {
+    const user = userEvent.setup()
+    await openWords()
+    await user.click(screen.getByRole('button', { name: 'English' }))
+    expect(screen.getByRole('button', { name: 'English' })).toHaveAttribute('aria-pressed', 'true')
+    expect(screen.getByText(cards[0].en)).toBeInTheDocument()
+    expect(screen.queryByText(cards[0].ko)).not.toBeInTheDocument()
+
+    await user.click(screen.getByRole('button', { name: 'Show meaning' }))
+    expect(screen.getByText(cards[0].ko)).toBeInTheDocument()
+  })
+
+  it('works from the keyboard: Space shows the meaning, 2 is Got it', async () => {
+    const user = userEvent.setup()
+    const storage = await openWords()
+    await user.keyboard(' ')
+    expect(screen.getByText(cards[0].en)).toBeInTheDocument()
+    await user.keyboard('2')
+    expect(readSaved(storage).wordReviews).toMatchObject([{ cardId: cards[0].id, result: 'got-it' }])
+  })
+
+  it('finishes with a summary and a way back to the chapter', async () => {
+    const user = userEvent.setup()
+    await openWords()
+    for (let i = 0; i < NEW_WORDS_PER_SESSION; i++) {
+      await user.click(screen.getByRole('button', { name: 'Show meaning' }))
+      await user.click(screen.getByRole('button', { name: 'Got it' }))
+    }
+    const done = screen.getByRole('region', { name: 'Done for today' })
+    expect(done).toHaveTextContent(`You went through ${NEW_WORDS_PER_SESSION} words.`)
+    expect(done).toHaveTextContent(`${cards.length - NEW_WORDS_PER_SESSION} not seen yet · next review tomorrow`)
+    expect(within(done).getByRole('link', { name: 'Back to the chapter' })).toHaveAttribute('href', '/learn/11#words')
+  })
+
+  it('says "all caught up" when every word was studied today', async () => {
+    const now = new Date().toISOString()
+    const wordReviews: WordReview[] = cards.map((card, i) => ({
+      id: `r${i}`,
+      cardId: card.id,
+      chapterId: 'ch11',
+      result: 'got-it',
+      reviewedAt: now,
+    }))
+    await openWords(storageWith({ wordReviews }))
+    expect(screen.getByRole('region', { name: 'All caught up' })).toHaveTextContent(`0 not seen yet`)
+  })
+})
+
+describe('Word practice on the chapter page and Dashboard', () => {
+  it('the chapter page offers the next study session', async () => {
+    renderApp('/learn/11')
+    const box = await screen.findByRole('region', { name: '단어 연습 Word practice' })
+    expect(box).toHaveTextContent(`0 due today · ${cards.length} new · 0 learned`)
+    expect(within(box).getByRole('link', { name: `Study ${NEW_WORDS_PER_SESSION} words` })).toHaveAttribute(
+      'href',
+      '/learn/11/words',
+    )
+  })
+
+  it('the Dashboard lists words due, by chapter, once you have studied some', async () => {
+    const lastWeek = new Date()
+    lastWeek.setDate(lastWeek.getDate() - 7)
+    const wordReviews: WordReview[] = cards.slice(0, 2).map((card, i) => ({
+      id: `r${i}`,
+      cardId: card.id,
+      chapterId: 'ch11',
+      result: 'again',
+      reviewedAt: lastWeek.toISOString(),
+    }))
+    renderApp('/', { storage: storageWith({ wordReviews }) })
+    const box = await screen.findByRole('region', { name: 'Words to review' })
+    expect(box).toHaveTextContent('2 words due')
+    expect(within(box).getByRole('link', { name: '11 집안일' })).toHaveAttribute('href', '/learn/11/words')
+  })
+
+  it('the Dashboard leaves the box out for someone who never used flashcards', async () => {
+    renderApp('/')
+    await screen.findByRole('heading', { level: 1, name: '오늘의 공부' })
+    expect(screen.queryByRole('region', { name: 'Words to review' })).not.toBeInTheDocument()
+  })
+})

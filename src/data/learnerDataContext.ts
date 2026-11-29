@@ -1,5 +1,5 @@
 import { createContext, useContext } from 'react'
-import type { ActiveSession, Attempt, CompletedSession, LearnerData } from '../domain/learnerData'
+import type { ActiveSession, Attempt, CompletedSession, LearnerData, WordReview } from '../domain/learnerData'
 import type { LoadProblem, SaveError } from './LearnerRepository'
 
 export interface LearnerDataContextValue {
@@ -11,6 +11,7 @@ export interface LearnerDataContextValue {
   recordChapterVisit(chapterId: string): Promise<void>
   saveActiveSession(session: ActiveSession | null): Promise<void>
   submitSession(session: CompletedSession, attempts: Attempt[]): Promise<void>
+  recordWordReview(review: WordReview): Promise<void>
   /** Marks the backup time and returns the backup file's name and contents. */
   exportBackup(): Promise<{ fileName: string; text: string }>
   replaceAll(data: LearnerData): Promise<void>

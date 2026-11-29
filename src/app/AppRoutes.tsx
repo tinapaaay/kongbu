@@ -8,6 +8,7 @@ import { QuizPage } from '../features/quiz/QuizPage'
 import { ResultsPage } from '../features/results/ResultsPage'
 import { MistakesPage } from '../features/mistakes/MistakesPage'
 import { SettingsPage } from '../features/settings/SettingsPage'
+import { WordsPage } from '../features/words/WordsPage'
 import { PrefetchChapters } from './PrefetchChapters'
 import { NotFoundPage } from '../components/NotFoundPage'
 
@@ -33,6 +34,10 @@ export function AppRoutes() {
       </Route>
       <Route path="quiz/:sessionId" element={<QuizLayout />}>
         <Route index element={<QuizPage />} />
+      </Route>
+      {/* Flashcards use the same distraction-free frame as a quiz. */}
+      <Route path="learn/:chapterNumber/words" element={<QuizLayout />}>
+        <Route index element={<WordsPage />} />
       </Route>
     </Routes>
     </>

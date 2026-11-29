@@ -153,6 +153,13 @@ export function createLocalStorageRepository(
       })
     },
 
+    async recordWordReview(review) {
+      const current = latest()
+      // Idempotent, like submitSession: a double tap or a retry is recorded once.
+      if (current.wordReviews.some((r) => r.id === review.id)) return current
+      return write({ ...current, wordReviews: [...current.wordReviews, review] })
+    },
+
     async markBackedUp(now) {
       const current = latest()
       return write({ ...current, lastBackupAt: now.toISOString() })

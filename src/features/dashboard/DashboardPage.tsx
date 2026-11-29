@@ -3,12 +3,13 @@ import { Link } from 'react-router'
 import buttons from '../../components/buttons.module.css'
 import { PageHeader } from '../../components/PageHeader'
 import { StatusBadge } from '../../components/StatusBadge'
-import { chapters, conceptIdsForChapter, getConcept } from '../../content'
+import { chapters, conceptIdsForChapter, getChapter, getConcept } from '../../content'
 import { useLearnerData } from '../../data/learnerDataContext'
 import { weekActivity } from '../../domain/progress/activity'
 import { chapterProgress, percent, type ChapterStatus } from '../../domain/progress/chapterProgress'
 import { conceptStats, weakConcepts } from '../../domain/progress/mistakes'
 import { currentChapter, nextStep, type NextStep } from '../../domain/progress/nextStep'
+import { dueCountsByChapter } from '../../domain/words/spacedReview'
 import { PracticeConceptButton } from '../../practice/PracticeConceptButton'
 import styles from './DashboardPage.module.css'
 
@@ -87,6 +88,8 @@ export function DashboardPage() {
         </section>
 
         <div className={styles.column}>
+          {data.wordReviews.length > 0 && <WordsDue reviews={data.wordReviews} today={today} />}
+
           <section className={styles.box} aria-labelledby="progress-heading">
             <h2 id="progress-heading" className={styles.boxTitle}>
               Chapter progress
@@ -160,6 +163,37 @@ export function DashboardPage() {
         </section>
       )}
     </>
+  )
+}
+
+/** DESIGN.md "Word practice": flashcard words due today, by chapter. Shown once you've studied any words. */
+function WordsDue({ reviews, today }: { reviews: Parameters<typeof dueCountsByChapter>[0]; today: Date }) {
+  const due = [...dueCountsByChapter(reviews, today)]
+    .map(([chapterId, count]) => ({ chapter: getChapter(chapterId), count }))
+    .filter((row) => row.chapter !== undefined)
+    .sort((a, b) => a.chapter!.number - b.chapter!.number)
+  return (
+    <section className={styles.box} aria-labelledby="words-heading">
+      <h2 id="words-heading" className={styles.boxTitle}>
+        Words to review
+      </h2>
+      {due.length > 0 ? (
+        <ul className={styles.list}>
+          {due.map(({ chapter, count }) => (
+            <li key={chapter!.id} className={styles.listRow}>
+              <Link to={`/learn/${chapter!.number}/words`} className={styles.chapterLink}>
+                <span className={styles.num}>{chapter!.number}</span> <span lang="ko">{chapter!.titleKo}</span>
+              </Link>
+              <span className={styles.meta}>
+                <span className={styles.num}>{count}</span> {count === 1 ? 'word' : 'words'} due
+              </span>
+            </li>
+          ))}
+        </ul>
+      ) : (
+        <p className={styles.meta}>No words due today. Words you studied come back when it's time.</p>
+      )}
+    </section>
   )
 }
 

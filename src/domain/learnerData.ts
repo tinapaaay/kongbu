@@ -73,18 +73,34 @@ export const chapterVisitSchema = z.object({
 })
 export type ChapterVisit = z.infer<typeof chapterVisitSchema>
 
+/**
+ * One flashcard answer: "got it" or "again". Never edited after it is saved.
+ * When a word is due next is calculated from these facts (see domain/words/spacedReview.ts).
+ */
+export const wordReviewSchema = z.object({
+  id: z.string().min(1),
+  /** `${chapterId}:${Korean word}`, e.g. "ch11:빨래하다". */
+  cardId: z.string().min(1),
+  chapterId: chapterIdSchema,
+  result: z.enum(['again', 'got-it']),
+  reviewedAt: isoDateTime,
+})
+export type WordReview = z.infer<typeof wordReviewSchema>
+
 export const learnerDataSchema = z.object({
-  schemaVersion: z.literal(2),
+  schemaVersion: z.literal(3),
   chapterVisits: z.record(z.string(), chapterVisitSchema),
   activeSession: activeSessionSchema.nullable(),
   sessions: z.array(completedSessionSchema),
   attempts: z.array(attemptSchema),
+  /** Flashcard answers, oldest first. */
+  wordReviews: z.array(wordReviewSchema),
   /** When a backup file was last downloaded. null means never. */
   lastBackupAt: isoDateTime.nullable(),
 })
 export type LearnerData = z.infer<typeof learnerDataSchema>
 
-/** A brand-new learner: no visits, no quizzes, no attempts. */
+/** A brand-new learner: no visits, no quizzes, no attempts, no flashcard reviews. */
 export function emptyLearnerData(): LearnerData {
-  return { schemaVersion: 2, chapterVisits: {}, activeSession: null, sessions: [], attempts: [], lastBackupAt: null }
+  return { schemaVersion: 3, chapterVisits: {}, activeSession: null, sessions: [], attempts: [], wordReviews: [], lastBackupAt: null }
 }

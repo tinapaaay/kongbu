@@ -209,6 +209,7 @@ The rules in `src/domain/` are plain TypeScript functions with no screens or sto
 | Mastered means the latest practice exam had at least 10 questions and at least 80% correct, every concept in the chapter has a right answer, and there are no open mistakes | `progress/chapterProgress.ts` |
 | Weekly activity counts questions per local day, Monday to Sunday | `progress/activity.ts` |
 | The Dashboard's next step: unfinished quiz, then open mistakes, then the current chapter | `progress/nextStep.ts` |
+| Flashcards use the Leitner system: each word sits in box 0–5. Got it moves it up one box, Again sends it to box 0. It comes back after 1, 1, 3, 7, 14, or 30 days (calendar days). Box 3 and up counts as learned. A session is every due word, then up to 10 new ones | `words/spacedReview.ts` |
 
 ## Saved progress
 
@@ -216,7 +217,7 @@ Progress is saved in the browser's localStorage under one key, `hangul-lab:learn
 
 - **Reload safe:** chapter visits, unfinished quizzes, submitted quizzes, and answers survive refreshes.
 - **Several tabs:** every change starts from the latest saved copy, not the tab's own older copy, so a forgotten tab can't erase work from another tab. Tabs also update when another tab saves.
-- **Format versions:** saved data has a `schemaVersion` (now 2). Older saved data and backups are upgraded when loaded. Version 1 → 2 moved old household-word answers to the new laundry, cleaning, and cooking concepts.
+- **Format versions:** saved data has a `schemaVersion` (now 3). Older saved data and backups are upgraded when loaded. Version 1 → 2 moved old household-word answers to the new laundry, cleaning, and cooking concepts. Version 2 → 3 added flashcard reviews (`wordReviews`), one saved fact per Again or Got it; when each word is due is calculated from them.
 - **Damaged data:** if saved data can't be read, a copy is kept under `hangul-lab:damaged-copy:<time>` and every page shows a warning. Nothing is silently deleted.
 - **Newer data:** data saved by a newer app version is never overwritten.
 - **Blocked or full storage:** the app keeps working for the current visit and shows a warning.
@@ -241,6 +242,13 @@ Screens use progress only through `useLearnerData()`. Storage details stay in `s
 - Exit asks first and keeps the quiz to resume later.
 - Answers and explanations are never sent to the quiz screen before submission.
 
+## Studying words
+
+- Each chapter page has a **Word practice** box before the practice exam, and the Dashboard lists words due by chapter once you've used flashcards.
+- Cards show the Korean (or the English, if you switch), then the meaning. Answer **Again** or **Got it**; each answer is saved the moment you give it.
+- A missed word goes to the back of the line and comes round again before you finish.
+- Keys: Space or Enter shows the meaning, 1 is Again, 2 is Got it. Taps in the first 300 ms after the meaning appears are ignored, so a double tap can't grade a card by accident.
+
 ## Screens and URLs
 
 | URL | Screen |
@@ -250,6 +258,7 @@ Screens use progress only through `useLearnerData()`. Storage details stay in `s
 | `/learn/11` | One chapter (1–60). `#study-grammar-eul-geyo` and similar open the section that teaches a concept |
 | `/practice` | Redirects to `/practice/mistakes` |
 | `/practice/mistakes` | Mistake Review. Filters are in the address: `?chapter=ch11&concept=grammar.eul-geyo&range=7` |
+| `/learn/11/words` | Flashcards for a chapter's words (no main navigation) |
 | `/quiz/:sessionId` | Quiz (no main navigation) |
 | `/quiz/:sessionId/results` | Results |
 | `/settings` | Settings |
