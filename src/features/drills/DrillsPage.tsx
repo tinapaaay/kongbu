@@ -166,6 +166,7 @@ function DrillSession({ chapterNumber, titleKo, conceptId, drills, now }: DrillS
                 </span>
               </legend>
               <p className={styles.ask}>Choose the right form.</p>
+              {drill.reviewStatus === 'draft' && <p className={styles.draft}>Draft form · not yet reviewed</p>}
 
               <div className={styles.choices}>
                 {forms.map((form, i) => {

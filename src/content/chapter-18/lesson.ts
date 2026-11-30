@@ -2,15 +2,15 @@ import type { Lesson } from '../schemas'
 
 /**
  * Draft · Chapter 18, 취미 · Book 1, printed/PDF pages 220–229.
- * Korean vocabulary is checked against the cited pages; glosses are ordinary dictionary meanings.
+ * Korean vocabulary is checked against the cited pages; English meanings follow the book exactly.
  * Objectives, explanations, examples, and culture notes are original. No textbook dialogue is reproduced.
  */
 export const chapter18Lesson: Lesson = {
   chapterId: 'ch18',
   objectives: [
-    { ko: '여러 가지 취미의 이름을 알고 이야기해요.', en: 'Name different hobbies and talk about them.' },
-    { ko: '취미를 명사로 표현해요.', en: 'Turn an action into a noun phrase to describe an interest.' },
-    { ko: '친구에게 운동을 제안해요.', en: 'Suggest an activity to do with a friend.' },
+    { ko: '내 취미를 이야기해요.', en: 'Say what you do in your free time.' },
+    { ko: '내가 좋아하는 것을 말해요.', en: 'Say what you like doing.' },
+    { ko: '친구에게 같이 하자고 말해요.', en: 'Ask a friend to do something with you.' },
   ],
   vocabulary: [
     {
@@ -18,7 +18,7 @@ export const chapter18Lesson: Lesson = {
       conceptId: 'vocabulary.hobby-activities', textbookRef: { volume: 1, page: 221 },
       items: [
         { ko: '실내', en: 'indoors' },
-        { ko: '독서하다', en: 'to read books' },
+        { ko: '독서하다', en: 'to read(books)' },
         { ko: '외국어를 배우다', en: 'to learn a foreign language' },
         { ko: '음악을 듣다', en: 'to listen to music' },
         { ko: '노래하다', en: 'to sing' },
@@ -39,14 +39,14 @@ export const chapter18Lesson: Lesson = {
         { ko: '등산하다', en: 'to hike' },
         { ko: '사진을 찍다', en: 'to take photos' },
         { ko: '운동 경기를 보다', en: 'to watch sports' },
-        { ko: '콘서트를 보다', en: 'to watch a concert' },
+        { ko: '콘서트를 보다', en: 'to go to concerts' },
       ],
     },
     {
       titleKo: '함께 익힐 말', titleEn: 'More words from the hobby page',
       conceptId: 'vocabulary.hobby-activities', textbookRef: { volume: 1, page: 221 },
       items: [
-        { ko: '힘들다', en: 'to be difficult; to be tiring' },
+        { ko: '힘들다', en: 'to be difficult' },
         { ko: '살다', en: 'to live' },
         { ko: '자주', en: 'often' },
         { ko: '인터넷', en: 'internet' },
@@ -81,27 +81,29 @@ export const chapter18Lesson: Lesson = {
       conceptId: 'vocabulary.sports-actions', textbookRef: { volume: 1, page: 224 },
       items: [
         { ko: '타다', en: 'to ride' },
-        { ko: '스케이트', en: 'skates; skating' },
-        { ko: '스키', en: 'skis; skiing' },
+        { ko: '스케이트', en: 'skate' },
+        { ko: '스키', en: 'ski' },
         { ko: '자전거', en: 'bicycle' },
       ],
     },
     {
       titleKo: '동호회', titleEn: 'Hobby clubs',
       conceptId: 'vocabulary.sports-actions', textbookRef: { volume: 1, page: 224 },
-      items: [{ ko: '동호회', en: 'club for people with a shared interest' }],
+      items: [{ ko: '동호회', en: 'club' }],
     },
   ],
   grammar: [
     {
       conceptId: 'grammar.neun-geot', pattern: '-는 것',
       meaningEn: 'doing something; an activity treated as a noun',
-      explanationEn: 'A verb describes an action. Add -는 것 to refer to that action as a thing or activity. The resulting phrase can take noun particles, such as 이, 을, or 은.',
+      explanationEn: 'Add -는 것 to a verb to talk about the activity itself, like “-ing” in “I like swimming.” It then works like a noun, so it can take 이, 을, or 은.',
       rules: [
         { when: 'Verb stem ends in a vowel', form: '-는 것', example: '가다 → 가는 것' },
         { when: 'Verb stem ends in a consonant other than ㄹ', form: '-는 것 (no 으)', example: '읽다 → 읽는 것' },
         { when: 'Verb stem ends in ㄹ', form: 'Drop ㄹ, then add -는 것', example: '놀다 → 노는 것' },
-        { when: 'Subject, object, and polite noun ending in conversation', form: '것이 → 게; 것을 → 걸; 것이에요 → 거예요', example: '쉬는 것이 → 쉬는 게' },
+        { when: 'Short form', form: '것이 → 게', example: '쉬는 게' },
+        { when: 'Short form', form: '것을 → 걸', example: '쉬는 걸' },
+        { when: 'Short form', form: '것이에요 → 거예요', example: '쉬는 거예요' },
       ],
       examples: [
         { ko: '일요일 아침에 자전거 타는 것은 어때요?', en: 'How about riding bicycles on Sunday morning?', highlight: '타는 것은' },
@@ -119,7 +121,7 @@ export const chapter18Lesson: Lesson = {
     {
       conceptId: 'grammar.eul-kkayo-suggestion', pattern: '-(으)ㄹ까요?',
       meaningEn: 'Shall we…? / Shall I…?',
-      explanationEn: 'Use this verb ending to put an action forward as a suggestion and ask what the other person thinks. A shared activity usually means “Shall we…?”; an offer with 제가 can mean “Shall I…?”.',
+      explanationEn: 'Use it to suggest something and ask what the other person thinks. Doing it together means “Shall we…?”; with 제가 it means “Shall I…?”.',
       rules: [
         { when: 'Stem ends in a vowel', form: '-ㄹ까요?', example: '쉬다 → 쉴까요?' },
         { when: 'Stem ends in a consonant other than ㄹ', form: '-을까요?', example: '닦다 → 닦을까요?' },
@@ -133,6 +135,7 @@ export const chapter18Lesson: Lesson = {
       notes: [
         'For a consonant-final verb, 으 belongs before ㄹ. Do not add another 으 to a vowel-final or ㄹ-final stem.',
         'Use the standard spelling 까요 with ㄲ. A form spelled with 가요 is not the same ending.',
+        'You can also suggest something with 같이 and -아요/어요: 우리 같이 산책해요. The same ending says yes: 네, 같이 산책해요.',
         '좋아요 can accept an invitation. 미안해요. 시간이 없어요. can decline it politely.',
         'This chapter practices suggestions and offers. It does not test the separate “I wonder…” use of the same ending.',
       ],
@@ -142,10 +145,11 @@ export const chapter18Lesson: Lesson = {
   culture: {
     conceptId: 'culture.leisure-in-korea', titleKo: '한국의 여가 활동', titleEn: 'Leisure activities in Korea',
     paragraphs: [
-      'A hobby does not have to be a competitive sport. The chapter’s culture page refers to a 2023 leisure survey and includes quiet activities, screen entertainment, walking (산책), and time with other people. This is a dated reference, not a claim about today’s rankings.',
-      'For group-sport examples, the page mentions park golf (파크골프) and futsal (풋살). They illustrate different ways to spend free time; they do not describe what every person in Korea enjoys.',
-      'A 동호회 is a group connected by a shared interest. To make a simple plan, name an activity, offer a time or place, and use -(으)ㄹ까요? to invite a response. A person can accept or explain that they are busy.',
-      'The vocabulary page groups hobbies under indoor and outdoor headings. Treat those as example settings, not permanent restrictions: people can take photos inside a building, and a concert can be indoors or outdoors.',
+      'Much of Korea is mountainous, so hiking (등산) is an easy hobby to start, even from a big city. On weekends you will see hikers of all ages on the trails.',
+      'In Seoul, the Hangang parks (한강공원) run along the river. People ride bicycles on the riverside paths, walk, and picnic on the grass.',
+      'Some hobbies have their own “room.” In a 노래방, friends rent a private room and sing together. In a PC방, people play computer games. Both are good for a rainy day.',
+      'Two easy group sports are 풋살 and 파크골프. Futsal is like soccer on a small court, with five players on each team. Park golf is played on a short course in a park, usually with just one club.',
+      'Many people join a 동호회 to do a hobby together. Some companies have them too, so joining one is a good way to make friends at work.',
     ],
     textbookRef: { volume: 1, page: 227 },
   },

@@ -37,6 +37,17 @@ function formsLeft() {
 }
 
 describe('Form drills', () => {
+  it('says a drill is a draft until it has been reviewed', async () => {
+    await openDrills('/learn/18/drills')
+    const isDraft = allDrills.filter((d) => d.chapterId === 'ch18').every((d) => d.reviewStatus === 'draft')
+    expect(screen.queryAllByText('Draft form · not yet reviewed')).toHaveLength(isDraft ? 1 : 0)
+  })
+
+  it('shows no draft label on reviewed drills', async () => {
+    await openDrills()
+    expect(screen.queryByText('Draft form · not yet reviewed')).not.toBeInTheDocument()
+  })
+
   it('asks for one form and shows the rule right after answering', async () => {
     const user = userEvent.setup()
     const storage = await openDrills()

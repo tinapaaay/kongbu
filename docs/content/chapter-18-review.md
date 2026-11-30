@@ -1,5 +1,21 @@
 # Chapter 18 · 취미 · draft authoring review
 
+## Revision by Claude (1 December 2026)
+
+This section is current. Where the original authoring notes below disagree with it, this section wins. All items stay `draft`; no human Korean teacher has checked them.
+
+- **Word meanings:** all follow the book exactly now. Six differed: 콘서트를 보다, 독서하다, 힘들다, 스케이트, 스키, 동호회.
+- **Questions replaced:** q002 (Korean context instead of an English cue), q004 (no longer gives away its answer), q006 (no longer a near-copy of q002), q011 (tests the 거예요 form), q012 (more natural context), q025 and q026 (facts about Korea, not recall of the note or the book's survey topics).
+- **Wrong choices replaced** in q007–q010, q013, q015, q017, q019–q024 and all 20 drills. Each is a believable mistake: wrong ending, ㄹ or ㄷ rule, 으 added or left out, or spelling by sound. Loose letters (찍ㄹ까요) and invented endings (치느 것) are gone.
+- **Drills d001–d005, d009, d010** offer past or future forms (간 것, 갈 것) as wrong choices. They are real words, but not the ending the drill names. Questions never use them, because a sentence could allow them.
+- **Lesson:** plainer objectives and explanations, the p.225 side note on -아요/어요 added, and a new culture note about leisure in Korea. Its facts come from general knowledge, not the book, and should be checked by the teacher.
+- **English remains** only where a question asks for a word's meaning: q016, q017, q018.
+- Keys: a 7, b 7, c 6, d 6.
+
+---
+
+Original authoring notes by Codex:
+
 - Date: 1 December 2026.
 - Author: Codex. No human Korean-teacher review or approval is claimed.
 - Status: **draft** for this chapter's newly authored material. All 26 questions and all 20 drills explicitly set `reviewStatus: 'draft'`. Concepts and lessons have no review-status field in the existing content schema, so their draft status is recorded here and in their source comments; no schema was changed.

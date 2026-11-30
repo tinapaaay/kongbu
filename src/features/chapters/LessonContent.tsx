@@ -112,7 +112,7 @@ function GrammarSection({ point, number, chapterId }: { point: GrammarPoint; num
             </thead>
             <tbody>
               {point.rules.map((rule) => (
-                <tr key={rule.when}>
+                <tr key={`${rule.when} ${rule.form} ${rule.example}`}>
                   <td>{rule.when}</td>
                   <td className={styles.form} lang="ko">
                     {rule.form}

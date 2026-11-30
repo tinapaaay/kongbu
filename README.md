@@ -126,7 +126,8 @@ All eight steps pass in the browser tests: open the dashboard, select Chapter 11
 - The 27 Chapter 15 questions (Clothing) are marked `ai-reviewed` after an AI-assisted review against Book 1, pages 190–199. See the [Chapter 15 review](docs/content/chapter-15-review.md).
 - The 26 Chapter 16 questions (Finding a House) are marked `ai-reviewed` after an AI-assisted review against Book 1, pages 200–209. See the [Chapter 16 review](docs/content/chapter-16-review.md).
 - The 26 Chapter 17 questions (Vacation) are marked `ai-reviewed` after an AI-assisted review against Book 1, pages 210–219. See the [Chapter 17 review](docs/content/chapter-17-review.md).
-- Chapters 1 and 11–17 have content. Other chapters show their real titles with "Content coming later." Chapters are being added in order from Chapter 18; Chapters 2–10 come later.
+- The 26 Chapter 18 questions and 20 form drills (Hobbies) are still marked `draft`. They were written by Codex and revised by Claude against Book 1, pages 220–229. See the [Chapter 18 review](docs/content/chapter-18-review.md).
+- Chapters 1 and 11–18 have content. Other chapters show their real titles with "Content coming later." Chapters are being added in order from Chapter 19; Chapters 2–10 come later.
 
 **Pending by phase:**
 
@@ -265,7 +266,7 @@ Implementation: `guided-study` is a session type in `src/domain/learnerData.ts`.
 
 ## Form drills
 
-- Chapters 11–17 have drills (131 in all). They show a **Form drills** tile next to Word practice, and each grammar box that changes a word's form has **Drill the forms**. Particles like (으)로 and 에서/까지 have no drills: they only attach to a noun, so there is no form to practice.
+- Chapters 11–18 have drills (151 in all). They show a **Form drills** tile next to Word practice, and each grammar box that changes a word's form has **Drill the forms**. Particles like (으)로 and 에서/까지 have no drills: they only attach to a noun, so there is no form to practice.
 - A drill shows a dictionary form plus an ending (닦다 + -아야/어야 되다) and four forms. Right after you answer, you see the result, the right form with its English meaning (닦아야 돼요 have to wipe), and the rule; a missed drill comes round again before you finish. Every drill must have a `meaning`, and `npm test` checks it.
 - Drills use the same spaced review as flashcards, and the Dashboard's **Due for review** box lists both words and forms.
 - Drills live in `src/content/chapter-NN/drills.ts`, built with `drillMaker('chN')`. `npm test` checks them: four different forms, a grammar concept from the same chapter, and at least 8 drills per grammar point.
@@ -299,5 +300,3 @@ See [local AI setup and architecture](docs/AI-TUTOR.md). The public GitHub Pages
 The tutor now uses Gemini (`gemini-3.5-flash-lite`) through a verified Free Tier project. There is no OpenAI fallback or automatic model switch. Google controls project billing: verify **Free Tier / no linked billing account** before enabling `GEMINI_FREE_TIER_CONFIRMED`. A free-eligible model does not make requests free on a paid project. Quota errors retain your draft and stop the request. See the setup guide for free-tier data-use terms.
 
 For the public personal tutor, see [Cloudflare hosting setup](docs/AI-TUTOR.md#personal-hosting-on-cloudflare-workers-free). Only the API runs on Cloudflare; the website and browser progress stay on GitHub Pages. The hosted tutor asks for a private access code and shares a persistent 20/hour, 60/day request allowance.
-
-**Chapter 18 · 취미 (Hobbies):** draft lesson for Book 1 pp.220–229, with 26 original questions and 20 form drills (10 each for -는 것 and -(으)ㄹ까요?). See [Chapter 18 review notes](docs/content/chapter-18-review.md). No human approval is claimed.
