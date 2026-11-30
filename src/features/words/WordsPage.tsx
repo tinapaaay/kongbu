@@ -171,9 +171,6 @@ function WordStudy({ chapterNumber, titleKo, cards, now }: WordStudyProps) {
             </div>
 
             <div ref={cardRef} tabIndex={-1} className={styles.card} aria-live="polite">
-              <p className={styles.group}>
-                <span lang="ko">{card.groupKo}</span> · {card.groupEn}
-              </p>
               {firstSide === 'ko' ? (
                 <p className={styles.front} lang="ko">
                   {card.ko}

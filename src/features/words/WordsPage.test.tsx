@@ -49,6 +49,8 @@ describe('Word practice (flashcards)', () => {
     expect(cardsLeft()).toBe(`${NEW_WORDS_PER_SESSION} cards left`)
     expect(screen.getByText(cards[0].ko)).toBeInTheDocument()
     expect(screen.queryByText(cards[0].en)).not.toBeInTheDocument()
+    // Only the word: no group label like "쓰레기 분리배출 · Sorting trash".
+    expect(screen.queryByText(cards[0].groupEn, { exact: false })).not.toBeInTheDocument()
 
     await user.click(screen.getByRole('button', { name: 'Show meaning' }))
     expect(screen.getByText(cards[0].en)).toBeInTheDocument()

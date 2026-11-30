@@ -119,11 +119,6 @@
   outline-offset: 2px;
 }
 
-.group {
-  color: var(--color-secondary);
-  font-size: 14px;
-  line-height: 1.5;
-}
 
 .front {
   font-size: 26px;
