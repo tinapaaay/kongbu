@@ -82,8 +82,8 @@
 /* Sent, waiting for the reply. */
 .sending { opacity: 0.7; }
 
-.korean { font-size: 20px; font-weight: 700; line-height: 1.5; white-space: pre-wrap; }
-.bubbleText { font-size: 18px; line-height: 1.6; white-space: pre-wrap; }
+/* DESIGN.md korean-md: chat replies are passages, so regular weight. Bold Hangul fills in the small gaps inside each syllable. */
+.korean, .bubbleText { font-size: 18px; font-weight: 400; line-height: 1.7; white-space: pre-wrap; }
 .gloss { color: var(--color-gloss); }
 
 .correction {
