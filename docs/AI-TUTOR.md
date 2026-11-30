@@ -45,6 +45,8 @@ Official references: [Gemini pricing](https://ai.google.dev/gemini-api/docs/pric
 
 ## Personal hosting on Cloudflare Workers Free
 
+Deployed API: `https://kongbu-tutor.kongbu.workers.dev/api/tutor`. Its public `/health` endpoint reports readiness without credentials. Practice requests require the private code.
+
 The frontend stays on GitHub Pages, preserving its origin and browser progress. Only `worker/index.mjs` is deployed to Cloudflare. It reuses the same Gemini adapter and validates the same request/reply shapes. No learner-data migration is needed for hosting.
 
 - Use a **Workers Free** account and a **Gemini Free Tier** project without linked billing. Do not upgrade either account. Free limits fail closed rather than adding paid capacity. A model name alone cannot enforce Google's project billing state.
