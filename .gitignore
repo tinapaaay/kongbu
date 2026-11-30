@@ -44,3 +44,8 @@ playwright-report/
 
 # Teacher review sheets made by `npm run export:review` (copies of src/content; share, never commit)
 exports/
+
+# Server credentials stay private; only the empty setup example is committed.
+.env
+.env.*
+!.env.tutor.example

@@ -80,7 +80,7 @@ There are two kinds of tests.
 | Browser test file | What it proves |
 |---|---|
 | `definition-of-done.spec.ts` | The PRD's Definition of Done end to end, including a refresh mid-quiz and returning later. Also proves chapter filtering and double-submit safety |
-| `offline-and-privacy.spec.ts` | Quizzes work with the network switched off, and the app never contacts another website |
+| `offline-and-privacy.spec.ts` | Quizzes work with the network switched off, and ordinary study never contacts another website |
 | `installable-offline.spec.ts` | The manifest and icons make the app installable; after one visit, every page and chapter opens with no internet, even after a reload (Chrome only: Playwright's service worker support is reliable only there) |
 | `backup.spec.ts` | A backup made in one browser profile restores in a completely separate one, and wrong files are rejected |
 | `accessibility.spec.ts` | Every screen passes automated WCAG 2.1 AA checks (axe), a quiz can be taken by keyboard alone, and focus is visible |
@@ -102,9 +102,9 @@ Keyboard note for Safari: Safari on a Mac moves Tab only between text fields by 
 | Progress remains available after refresh | ✅ Verified | Storage tests; browser test refreshes mid-quiz and after submitting |
 | Chapter filters prevent unrelated questions from appearing | ✅ Verified | Session-building unit test; browser test checks every question id is Chapter 11 |
 | The interface works on mobile and desktop | ✅ Verified | Browser tests on desktop Chrome, desktop Safari, and iPhone Safari |
-| Core quizzes function without AI connectivity | ✅ Verified | Offline browser test; the app has no AI code and makes no outside requests |
+| Core quizzes function without AI connectivity | ✅ Verified | Offline browser test; ordinary quizzes make no AI requests |
 | Flashcard imports reject malformed records without silently losing data | ⏳ Pending, Phase 3 | Flashcards are not built yet. Backup restore already follows this rule |
-| AI secrets never appear in client-side code | ✅ Verified for Phase 1 | No AI code exists; `npm run check:secrets` scans every build. Recheck in Phase 4 |
+| AI secrets never appear in client-side code | ✅ Verified locally | Provider credentials stay in the server environment; backend tests and `npm run check:secrets` check the boundary |
 
 ### Definition of Done
 
@@ -132,7 +132,7 @@ All eight steps pass in the browser tests: open the dashboard, select Chapter 11
 
 - **Phase 2:** Supabase database, multi-device progress, question management, import and export.
 - **Phase 3:** flashcards with spaced repetition, Smart Review recommendations, Targeted Review mode, timed exam mode.
-- **Phase 4:** secure backend and AI tutor.
+- **Phase 4:** local AI grammar and role-play are implemented; authenticated production hosting, voice, and broader tutor integration remain future work.
 - **Phase 5:** listening questions with the textbook audio, richer analytics.
 
 ## Design system
@@ -219,7 +219,7 @@ Progress is saved in the browser's localStorage under one key, `hangul-lab:learn
 
 - **Reload safe:** chapter visits, unfinished quizzes, submitted quizzes, and answers survive refreshes.
 - **Several tabs:** every change starts from the latest saved copy, not the tab's own older copy, so a forgotten tab can't erase work from another tab. Tabs also update when another tab saves.
-- **Format versions:** saved data has a `schemaVersion` (now 6). Older saved data and backups are upgraded when loaded. Version 1 → 2 moved old household-word answers to the new laundry, cleaning, and cooking concepts. Version 2 → 3 added flashcard reviews (`wordReviews`), one saved fact per Again or Got it; when each word is due is calculated from them. Version 3 → 4 added form-drill answers (`drillReviews`). Version 4 → 5 added `wordSummaries` and `drillSummaries` for compaction. Version 5 → 6 allows guided-study sessions.
+- **Format versions:** saved data has a `schemaVersion` (now 7). Older saved data and backups are upgraded when loaded. Version 1 → 2 moved old household-word answers to the new laundry, cleaning, and cooking concepts. Version 2 → 3 added flashcard reviews (`wordReviews`), one saved fact per Again or Got it; when each word is due is calculated from them. Version 3 → 4 added form-drill answers (`drillReviews`). Version 4 → 5 added `wordSummaries` and `drillSummaries` for compaction. Version 5 → 6 allows guided-study sessions. Version 6 → 7 adds AI tutor conversations without changing earlier progress.
 - **Staying small (compaction):** each new flashcard or drill answer also folds answers older than 60 days into one summary per word or drill (its box, review count, and last review time), then drops them. The schedule comes out exactly the same (`domain/words/compaction.ts`, tested against the full history). Without this, steady daily use would fill the browser's ~5 MB within a year.
 - **Storage use:** Settings shows how much room saved progress takes, and asks for a backup from 70% full.
 - **Damaged data:** if saved data can't be read, a copy is kept under `hangul-lab:damaged-copy:<time>` and every page shows a warning. Nothing is silently deleted.
@@ -231,7 +231,7 @@ Progress is saved in the browser's localStorage under one key, `hangul-lab:learn
 
 Kongbu is a **Progressive Web App**: on Android and desktop Chrome, use **Install app**; on iPhone, Safari's **Share → Add to Home Screen**. It then opens full screen with its own icon.
 
-A **service worker** (`vite-plugin-pwa`) saves every built file the first time the app opens, including each chapter, so after one visit every page opens offline. The update notice appears when a new version has been downloaded. The new version loads only when you tap Reload, so a deploy never interrupts a quiz. Browser tests turn the service worker off (`serviceWorkers: 'block'` in `playwright.config.ts`) except in `installable-offline.spec.ts`, because it would answer requests that tests block on purpose.
+A **service worker** (`vite-plugin-pwa`) saves every built file the first time the app opens, including each chapter, so after one visit lesson and practice pages open offline. AI practice still needs the local backend and an internet connection. The update notice appears when a new version has been downloaded. The new version loads only when you tap Reload, so a deploy never interrupts a quiz. Browser tests turn the service worker off (`serviceWorkers: 'block'` in `playwright.config.ts`) except in `installable-offline.spec.ts`, because it would answer requests that tests block on purpose.
 
 The icons in `public/` are drawn by `swift scripts/make-icons.swift` (macOS, with the system Korean font). Run it again only if the icon design changes.
 
@@ -277,8 +277,17 @@ Implementation: `guided-study` is a session type in `src/domain/learnerData.ts`.
 | `/learn/11` | One chapter (1–60). `#study-grammar-eul-geyo` and similar open the section that teaches a concept |
 | `/practice` | Redirects to `/practice/mistakes` |
 | `/practice/mistakes` | Mistake Review. Filters are in the address: `?chapter=ch11&concept=grammar.eul-geyo&range=7` |
+| `/learn/16/tutor` | AI grammar practice or eight-reply role-play, with locally saved conversations |
 | `/learn/11/words` | Flashcards for a chapter's words (no main navigation) |
 | `/learn/11/drills` | Form drills for a chapter's grammar. `?concept=grammar.eul-geyo` drills one grammar point |
 | `/quiz/:sessionId` | Quiz (no main navigation) |
 | `/quiz/:sessionId/results` | Results |
 | `/settings` | Settings |
+
+## Local AI grammar and role-play
+
+Each available chapter has **AI grammar & role-play**. Grammar practice asks one original short exercise at a time and explains your answer. Role-play uses one or two short Korean sentences, continues naturally before an English correction, and stops after eight learner replies. Chapter 16 starts with an estate-agent role and a worker looking for an inexpensive one-room flat. Roles and grammar focus are editable before starting.
+
+The final summary counts up to three actual recorded correction patterns; it does not invent mistakes to fill three slots. AI corrections are suggestions, not teacher approval, and never modify exam scores or mastery. Conversations save under the existing browser key and are included in backups. Unsent replies survive request failures on the current page; refreshing discards an unsent draft but restores the last successfully saved conversation.
+
+See [local AI setup and architecture](docs/AI-TUTOR.md). The public GitHub Pages site cannot host this backend. Nothing is sent to OpenAI until you start AI practice; the existing quizzes, words, and drills keep working without it.

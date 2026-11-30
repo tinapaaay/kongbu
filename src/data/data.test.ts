@@ -62,7 +62,7 @@ describe('localStorage repository: loading', () => {
 
   it('refuses to overwrite data saved by a newer version', async () => {
     const storage = new MemoryStorage()
-    const newer = JSON.stringify({ schemaVersion: 7, everything: 'new' })
+    const newer = JSON.stringify({ schemaVersion: 8, everything: 'new' })
     storage.setItem(STORAGE_KEY, newer)
     const repository = createLocalStorageRepository(storage)
 
@@ -249,7 +249,7 @@ describe('backups', () => {
 
 describe('migrations', () => {
   it('accepts the current version unchanged', () => {
-    expect(migrate({ schemaVersion: 6, a: 1 })).toEqual({ ok: true, data: { schemaVersion: 6, a: 1 } })
+    expect(migrate({ schemaVersion: 7, a: 1 })).toEqual({ ok: true, data: { schemaVersion: 7, a: 1 } })
   })
 
   it('version 2 → 6 keeps all progress and starts with no flashcard or drill reviews', () => {
@@ -259,7 +259,7 @@ describe('migrations', () => {
     const result = migrate(v2)
     expect(result.ok).toBe(true)
     const data = learnerDataSchema.parse(result.ok && result.data)
-    expect(data.schemaVersion).toBe(6)
+    expect(data.schemaVersion).toBe(7)
     expect(data.attempts).toHaveLength(1)
     expect(data.wordReviews).toEqual([])
     expect(data.drillReviews).toEqual([])
@@ -285,7 +285,7 @@ describe('migrations', () => {
     })
     const old = { ...sampleData(), schemaVersion: 5, activeSession }
     const result = migrate(old)
-    expect(result).toEqual({ ok: true, data: { ...old, schemaVersion: 6 } })
+    expect(result).toEqual({ ok: true, data: { ...old, schemaVersion: 7, tutorSessions: [] } })
     expect(learnerDataSchema.parse(result.ok && result.data).activeSession).toEqual(activeSession)
   })
 
@@ -303,7 +303,7 @@ describe('migrations', () => {
     const result = migrate(v1)
     expect(result.ok).toBe(true)
     const data = learnerDataSchema.parse(result.ok && result.data)
-    expect(data.schemaVersion).toBe(6)
+    expect(data.schemaVersion).toBe(7)
     expect(data.attempts.map((a) => a.conceptId)).toEqual([
       'vocabulary.cleaning',
       'vocabulary.laundry',
@@ -327,6 +327,6 @@ describe('migrations', () => {
   it('rejects non-objects and unknown versions', () => {
     expect(migrate([])).toMatchObject({ ok: false, reason: 'not-an-object' })
     expect(migrate({ schemaVersion: 0 })).toMatchObject({ ok: false, reason: 'missing-version' })
-    expect(migrate({ schemaVersion: 7 })).toMatchObject({ ok: false, reason: 'newer-version' })
+    expect(migrate({ schemaVersion: 8 })).toMatchObject({ ok: false, reason: 'newer-version' })
   })
 })

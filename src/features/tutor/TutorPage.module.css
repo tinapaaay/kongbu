@@ -1,0 +1,24 @@
+.intro { max-width: 68ch; margin-bottom: var(--spacing-sm); }
+.back { display: inline-flex; align-items: center; min-height: var(--spacing-touch-target); color: var(--color-primary-strong); margin-bottom: var(--spacing-lg); }
+.setup, .composer, .history { display: grid; gap: var(--spacing-sm); max-width: 68ch; }
+.setup, .composer { padding: var(--spacing-lg); border: 1px solid var(--color-border); border-radius: var(--rounded-md); background: var(--color-neutral); }
+.history { margin-bottom: var(--spacing-lg); }
+.setup label, .composer label, .history label { font-weight: 700; }
+.setup input, .setup textarea, .setup select, .history select, .composer textarea { font: inherit; min-height: var(--spacing-touch-target); width: 100%; min-width: 0; padding: var(--spacing-sm); border: 1px solid var(--color-outline); border-radius: var(--rounded-sm); background: var(--color-surface); color: var(--color-on-surface); }
+.setup textarea, .composer textarea { min-height: 100px; resize: vertical; }
+.meta, .privacy { font-size: 14px; color: var(--color-secondary); line-height: 1.5; }
+.privacy { margin: var(--spacing-md) 0; }
+.progress { margin: var(--spacing-md) 0; color: var(--color-secondary); }
+.conversation { list-style: none; margin: 0; padding: 0; max-width: 68ch; }
+.conversation li { margin-bottom: var(--spacing-lg); }
+.learner, .tutor { padding: var(--spacing-lg); border: 1px solid var(--color-border); border-radius: var(--rounded-md); margin-bottom: var(--spacing-sm); display: grid; gap: var(--spacing-sm); }
+.learner { background: var(--color-primary-subtle); margin-left: var(--spacing-lg); }
+.tutor { background: var(--color-surface); scroll-margin-top: var(--spacing-lg); }
+.learner h2, .tutor h2 { font-size: 14px; color: var(--color-secondary); }
+.korean { font-size: 20px; line-height: 1.7; white-space: pre-wrap; }
+.correction { padding-top: var(--spacing-md); border-top: 1px solid var(--color-border); display: grid; gap: var(--spacing-sm); }
+.summary { max-width: 68ch; padding: var(--spacing-lg); background: var(--color-word-bank); border-radius: var(--rounded-md); display: grid; gap: var(--spacing-md); }
+.summary h2 { font-size: 26px; }
+.summary li { margin-bottom: var(--spacing-md); }
+.error { margin-top: var(--spacing-lg); padding: var(--spacing-md); border: 1px solid var(--color-error); border-radius: var(--rounded-md); color: var(--color-error); background: var(--color-error-subtle); }
+@media (max-width: 767px) { .setup, .composer, .learner, .tutor, .summary { padding: var(--spacing-md); } .learner { margin-left: var(--spacing-sm); } }

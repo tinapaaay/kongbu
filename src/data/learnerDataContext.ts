@@ -1,3 +1,4 @@
+import type { TutorSession } from '../domain/tutor'
 import { createContext, useContext } from 'react'
 import type { ActiveSession, Attempt, CompletedSession, DrillReview, LearnerData, WordReview } from '../domain/learnerData'
 import type { LoadProblem, SaveError } from './LearnerRepository'
@@ -14,6 +15,7 @@ export interface LearnerDataContextValue {
   recordWordReview(review: WordReview): Promise<void>
   recordDrillReview(review: DrillReview): Promise<void>
   /** Marks the backup time and returns the backup file's name and contents. */
+  saveTutorSession(session: TutorSession): Promise<void>
   exportBackup(): Promise<{ fileName: string; text: string }>
   replaceAll(data: LearnerData): Promise<void>
 }

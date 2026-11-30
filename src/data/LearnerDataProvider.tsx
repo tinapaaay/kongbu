@@ -77,6 +77,9 @@ export function LearnerDataProvider({ repository, now = systemNow, children }: L
         await run(() => repository.recordDrillReview(review))
         void requestPersistentStorage()
       },
+      saveTutorSession: async (session: Parameters<LearnerRepository['saveTutorSession']>[0]) => {
+        await run(() => repository.saveTutorSession(session))
+      },
       exportBackup: async () => {
         const at = now()
         const updated = await run(() => repository.markBackedUp(at))

@@ -1,3 +1,4 @@
+import { tutorSessionSchema } from '../domain/tutor'
 import { emptyLearnerData, learnerDataSchema, type LearnerData } from '../domain/learnerData'
 import { compactReviews } from '../domain/words/compaction'
 import { SaveError, type LearnerRepository, type LoadResult } from './LearnerRepository'
@@ -166,6 +167,15 @@ export function createLocalStorageRepository(
       const current = latest()
       if (current.drillReviews.some((r) => r.id === review.id)) return current
       return write(compactReviews({ ...current, drillReviews: [...current.drillReviews, review] }, new Date(review.reviewedAt)))
+    },
+
+    async saveTutorSession(session) {
+      const checked = tutorSessionSchema.parse(session)
+      const current = latest()
+      const previous = current.tutorSessions.find((s) => s.id === checked.id)
+      // A delayed save from an older tab must not replace a longer conversation.
+      if (previous && previous.turns.length >= checked.turns.length) return current
+      return write({ ...current, tutorSessions: [...current.tutorSessions.filter((s) => s.id !== checked.id), checked] })
     },
 
     async markBackedUp(now) {
