@@ -39,3 +39,26 @@ test('AI role-play has bounded turns, local history, and an accessible correctio
   await page.reload()
   await expect(summary).toContainText('Location particle · 2 times')
 })
+
+test('Gemini quota errors preserve the unsent reply and stop without automatic retries', async ({ page }) => {
+  let requests = 0
+  await page.route('**/api/tutor', async (route) => {
+    requests++
+    if (requests === 1) {
+      await route.fulfill({ json: { replyKo: '어서 오세요. 어떤 집을 찾으세요?', explanationEn: null, correction: null } })
+    } else {
+      await route.fulfill({ status: 429, json: { error: 'Gemini free quota is unavailable or exhausted. Wait for it to reset; this tutor will not switch to a paid provider.' } })
+    }
+  })
+  await page.goto('/learn/16/tutor')
+  await expect(page.getByText('Google may use free-tier conversations', { exact: false })).toBeVisible()
+  await page.getByLabel('Practice mode').selectOption('roleplay')
+  await page.getByRole('button', { name: 'Start AI practice' }).click()
+  await page.getByLabel('Your reply in Korean').fill('저렴한 원룸을 찾고 있어요.')
+  await page.getByRole('button', { name: 'Send reply' }).click()
+  await expect(page.getByRole('alert')).toContainText('will not switch to a paid provider')
+  await expect(page.getByLabel('Your reply in Korean')).toHaveValue('저렴한 원룸을 찾고 있어요.')
+  await expect(page.getByText('0 of 8 learner replies', { exact: false })).toBeVisible()
+  await expect(page.getByRole('button', { name: 'Send reply' })).toBeEnabled()
+  expect(requests).toBe(2)
+})

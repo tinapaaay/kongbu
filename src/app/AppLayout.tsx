@@ -71,7 +71,7 @@ export function AppLayout() {
       {/* Always visible, so nobody mistakes Kongbu for an official HRD Korea or textbook product. */}
       <footer className={styles.footer}>
         <p>
-          Unofficial study app, not affiliated with HRD Korea. Progress is saved in this browser. AI practice sends the chosen chapter and conversation to OpenAI. <Link to="/settings#about-heading">About Kongbu</Link>
+          Unofficial study app, not affiliated with HRD Korea. Progress is saved in this browser. AI practice sends the chosen chapter and conversation to Google Gemini. <Link to="/settings#about-heading">About Kongbu</Link>
         </p>
       </footer>
 

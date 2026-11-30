@@ -2,27 +2,32 @@
 
 ## Start it
 
-Requires Node 22.18+ (the backend imports the shared TypeScript contract using Node's built-in type stripping), dependencies already installed, and an OpenAI API account with credits and model access. API billing is separate from a ChatGPT subscription.
+Requires Node 22.18+ (the backend imports the shared TypeScript contract using Node's built-in type stripping), dependencies already installed, and a Google AI Studio account with an eligible Gemini Free Tier project. A Gemini/Google AI Pro app subscription is not needed for this setup.
 
 1. Copy `.env.tutor.example` to `.env.tutor.local`.
-2. Edit that private file on your computer and set `OPENAI_API_KEY`. Do not paste the key into chat, the website, a `VITE_` variable, or Git. The file is ignored; the committed example is empty.
-3. Run `npm run tutor:server` in one terminal.
-4. Run `npm run dev` in another. Open a chapter and choose **AI grammar & role-play**.
+2. In [Google AI Studio](https://aistudio.google.com/apikey), choose a project that shows **Free Tier** with **no Cloud Billing account linked**. Create a Gemini API key there. Do not enable billing, redeem Cloud credits into this project, or choose a paid tier for this trial.
+3. Edit the private file on your computer and set `GEMINI_API_KEY`, then `GEMINI_FREE_TIER_CONFIRMED=true` after verifying that project. Do not paste the key into chat, the website, a `VITE_` variable, or Git. The file is ignored; the committed example is empty.
+4. Run `npm run tutor:server` in one terminal.
+5. Run `npm run dev` in another. Open a chapter and choose **AI grammar & role-play**.
 
-The default model is `gpt-6.1-terra`; change `OPENAI_MODEL` in the private server file if your API project uses another model supporting Responses and strict structured outputs. Restart the backend after changing configuration. The server logs only whether a key is configured, never its value. `/api/tutor/health` exposes only that boolean.
+The only allowed model is `gemini-3.5-flash-lite`, currently listed with free text input/output on Google's Free Tier. Other model values fail before sending a request. Restart after configuration changes. The backend reads only `GEMINI_API_KEY`; old `OPENAI_API_KEY` settings are unused. It never calls OpenAI, retries a quota error automatically, or falls back to another model/provider. No new npm dependency is required.
 
-The server binds to `127.0.0.1:8787`. Vite proxies `/api/tutor` to it, so the browser uses the same site origin and never sees the OpenAI credential. Local frontend origins on ports 5173 and 4174 are accepted. If Vite uses another port, set `TUTOR_ALLOWED_ORIGINS` to a comma-separated list of its exact browser origins and restart the backend. These are origin checks, not public-user authentication.
+**Free Tier is a Google project setting, not a request parameter.** The API has no “free-only” request flag, and this backend cannot inspect a project's billing status using a Gemini key. `GEMINI_FREE_TIER_CONFIRMED` records an operator check and blocks requests until true; it cannot detect billing enabled later. Keep that project unbilled. If you later change project or billing, reset the confirmation to false and verify again. Quota exhaustion stops practice until quota resets; do not upgrade to continue this free setup.
+
+The server logs only whether a key is configured. `/api/tutor/health` reports readiness, the model/provider and confirmation boolean, never credentials.
+
+The server binds to `127.0.0.1:8787`. Vite proxies `/api/tutor` to it, so the browser uses the same site origin and never sees the Gemini credential. Local frontend origins on ports 5173 and 4174 are accepted. If Vite uses another port, set `TUTOR_ALLOWED_ORIGINS` to a comma-separated list of its exact browser origins and restart the backend. These are origin checks, not public-user authentication.
 
 ## What goes where
 
 - `src/domain/tutor.ts`: shared runtime schemas and types, the eight-reply limit, and correction-count summaries. It imports no textbook content. Both frontend and backend validate the same shape.
 - `src/features/tutor/`: chapter setup, conversation, corrections, retry, saved-session selection, and summary UI. Korean is rendered as text, never HTML from the model.
 - `src/tutor/client.ts`: calls the application's backend; no provider key or provider request is present in frontend code.
-- `server/tutor.mjs`: fixed teaching instructions, bounded conversation context, strict Responses output schema, timeout and output validation.
+- `server/tutor.mjs`: fixed teaching instructions, bounded conversation context, Gemini Interactions JSON output schema, timeout and output validation.
 - `server/index.mjs`: loopback HTTP server, origin and JSON checks, a 64 KiB body limit, two concurrent calls, and 40 requests per process per hour. The request window resets on restart. Each request allows at most 2,200 output tokens. These are local request limits, not a guarantee of a particular API bill.
 - Learner-data schema **7** adds `tutorSessions`. Migration 6 → 7 preserves all existing quiz, word, drill, and guided-study records. The localStorage key remains **`hangul-lab:learner-data`**. The repository preserves longer conversations against delayed shorter saves from another tab; simultaneous different replies at the same turn remain a single-tab workflow.
 
-The request contains the chosen chapter's vocabulary and original grammar explanation, session settings, and this conversation only. The tutor does not inherit ChatGPT memories or this development chat. It has no web or other tool access. Requests use `store: false`; this does not promise zero provider retention. See OpenAI's API data policy before entering sensitive information.
+The request contains the chosen chapter's vocabulary and original grammar explanation, session settings, and this conversation only. The tutor does not inherit ChatGPT memories or this development chat. It has no web or other tool access. Requests use `store: false`; this does not promise zero provider retention. Google may use Free Tier inputs and outputs to improve products; do not enter personal or confidential information. `store: false` disables stored interaction state, not those free-service data-use terms.
 
 No AI reply can create a scored quiz attempt or mark a chapter mastered. Corrections must quote a substring of the current learner message and name a known grammar id or a small general category. Summaries aggregate those recorded corrections deterministically. The UI and backend both stop after eight learner replies. An opening greeting is not counted as a learner reply.
 
@@ -34,6 +39,6 @@ This is a local prototype. Before connecting the public Pages app, choose and de
 
 ## Verification
 
-`npm run verify` includes server tests with a stubbed OpenAI transport and browser tests with deterministic API fixtures. They exercise boundaries without using paid API credits. A passing fixture test does not establish that a real model response was observed. Configure a private key and perform a short real-session smoke test before relying on teaching quality.
+`npm run verify` includes server tests with a stubbed Gemini transport and browser tests with deterministic API fixtures. They exercise boundaries without contacting a real provider. A passing fixture test does not establish that a real model response was observed. Configure a private key and perform a short real-session smoke test before relying on teaching quality.
 
-Official references: [Responses quickstart](https://developers.openai.com/api/docs/quickstart), [structured outputs](https://developers.openai.com/api/docs/guides/structured-outputs), [model](https://developers.openai.com/api/docs/models/gpt-6.1-terra), [API key safety](https://help.openai.com/en/articles/5112595-best-practices-for-api-key-safety).
+Official references: [Gemini pricing](https://ai.google.dev/gemini-api/docs/pricing), [billing and free projects](https://ai.google.dev/gemini-api/docs/billing), [Interactions API](https://ai.google.dev/gemini-api/docs/interactions), [structured outputs](https://ai.google.dev/gemini-api/docs/structured-output), [API keys](https://ai.google.dev/gemini-api/docs/api-key).

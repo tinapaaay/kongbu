@@ -108,9 +108,9 @@ function TutorWorkspace({ chapter, lesson }: { chapter: Chapter; lesson: Lesson 
           <textarea id="tutor-goal" value={settings.learnerGoal} maxLength={300} disabled={busy} onChange={(e) => setSettings({ ...settings, learnerGoal: e.target.value })} />
         </>}
         <p className={styles.meta}>Role-play uses one or two Korean sentences. If needed, a short English correction follows. After eight of your replies, you’ll see up to three recurring mistakes and a tip for each.</p>
-        <p className={styles.privacy}>Starting sends this chapter’s vocabulary and grammar, your settings, and this session’s messages to your tutor backend and OpenAI. Conversations are saved in this browser and included in backups. Avoid personal or confidential details.</p>
+        <p className={styles.privacy}>Starting sends this chapter’s vocabulary and grammar, your settings, and this session’s messages to your tutor backend and Google Gemini. Conversations are saved in this browser and included in backups. Google may use free-tier conversations to improve its products. Avoid personal or confidential details.</p>
         <div><button type="button" className={buttons.primary} disabled={busy || !settings.agentRole.trim() || !settings.learnerGoal.trim()} onClick={send}>{busy ? 'Starting…' : 'Start AI practice'}</button></div>
-        <p className={styles.meta}>Local setup: run the tutor backend and configure its private API key. No key belongs in this page.</p>
+        <p className={styles.meta}>Uses a Gemini Free Tier project with usage limits. If its quota runs out, practice waits instead of switching to a paid provider.</p>
       </section>}
       {session && <>
         <p className={styles.progress}>{currentSettings.mode === 'roleplay' ? 'Role-play' : 'Grammar practice'} · {count} of {TUTOR_REPLY_LIMIT} learner replies{currentSettings.focus && ` · ${currentSettings.focus}`}</p>
