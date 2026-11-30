@@ -31,7 +31,7 @@ test('flashcard answers are saved and shape the next session', async ({ page }) 
   await page.getByRole('link', { name: 'Exit' }).click()
   await expectHeading(page, '집안일')
   // One word studied: not due today, not yet learned (that takes three right answers on different days).
-  await expect(page.getByRole('region', { name: '단어 연습 Word practice' })).toContainText(/0 of \d+ words learned\. \d+ not started yet\./)
+  await expect(page.getByRole('region', { name: '단어 연습 Word practice' })).toContainText(/1 practicing/)
 })
 
 test('the flashcard screen passes WCAG 2.1 AA checks', async ({ page, browserName }) => {

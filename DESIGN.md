@@ -402,6 +402,43 @@ components:
     backgroundColor: "{colors.surface}"
     textColor: "{colors.on-surface}"
     typography: "{typography.heading-sm}"
+  progress-meter-learned:
+    backgroundColor: "{colors.success}"
+    rounded: "{rounded.full}"
+  progress-meter-practicing:
+    backgroundColor: "{colors.primary}"
+    rounded: "{rounded.full}"
+  progress-meter-track:
+    backgroundColor: "{colors.neutral}"
+    rounded: "{rounded.full}"
+  session-summary:
+    backgroundColor: "{colors.surface}"
+    textColor: "{colors.on-surface}"
+    typography: "{typography.body-md}"
+    rounded: "{rounded.md}"
+    padding: "{spacing.xl}"
+  session-summary-number:
+    backgroundColor: "{colors.surface}"
+    textColor: "{colors.primary-strong}"
+    typography: "{typography.score-number}"
+  how-it-works:
+    backgroundColor: "{colors.surface}"
+    textColor: "{colors.on-surface}"
+    typography: "{typography.body-md}"
+    rounded: "{rounded.lg}"
+    padding: "{spacing.lg}"
+  key-cap:
+    backgroundColor: "{colors.surface}"
+    textColor: "{colors.on-surface}"
+    typography: "{typography.number}"
+    rounded: "{rounded.sm}"
+    padding: "{spacing.xs}"
+  learned-today:
+    backgroundColor: "{colors.success-subtle}"
+    textColor: "{colors.success}"
+    typography: "{typography.body-strong}"
+    rounded: "{rounded.sm}"
+    padding: "{spacing.sm}"
 ---
 
 # Kongbu
@@ -498,7 +535,7 @@ Boxes have a 1px Border rule. Answer choices and inputs use a 1px Outline rule. 
 
 **Grammar entries.** Pattern title, short explanation, a conjugation table with gray rules, and examples where the target form is highlighted in Example color.
 
-**Guided study.** “Study with tutor” is a secondary button after the practice-exam action, in the chapter banner and in the practice exam box (the exam stays first and primary). While one kind of quiz is unfinished, the box says which to finish instead of showing a button that only redirects. The feedback heading matches form drills: “Right.” or “Not quite.” It follows the existing quiz layout and uses one main action at a time: Check answer, Next question, then Finish study. Feedback appears only after checking, with Success or Error colors plus written labels, the correct answer, a stored explanation, and a lesson link. Checked answers are locked. The mode clearly states that no live AI is connected. Exam mode continues to reveal answers only after submission.
+**Guided study.** “Study with tutor” is a secondary button after the practice-exam action, in the chapter banner and in the practice exam box (the exam stays first and primary). While one kind of quiz is unfinished, the box says which to finish instead of showing a button that only redirects. The feedback heading matches form drills: “Right.” or “Not quite.” It follows the existing quiz layout and uses one main action at a time: Check answer, Next question, then Finish study. Feedback appears only after checking: the choices turn Success or Error with written labels (so the correct answer is marked once, on its choice, not repeated in the box), then a stored explanation and a lesson link. Checked answers are locked. The mode clearly states that no live AI is connected. Exam mode continues to reveal answers only after submission.
 
 **Quiz buttons.** One main button at a time. Next is primary while you work through the quiz; Submit becomes primary on the last question or once everything is answered. Question number buttons are 44px squares: white when unanswered, filled Primary with white numbers when answered, and outlined when current.
 
@@ -524,13 +561,19 @@ Boxes have a 1px Border rule. Answer choices and inputs use a 1px Outline rule. 
 
 **App icon.** 공 in Surface on a Primary square, in Apple SD Gothic Neo Bold. The favicon and the 192/512px icons have the favicon's rounded corners (6 of 32). The maskable and Apple touch icons are full squares, because the phone cuts its own shape, and the maskable glyph stays inside the middle 80% so a circle crop never clips it. `scripts/make-icons.swift` draws them. The installed app's title bar and splash screen use Surface, to match the white navigation bar.
 
-**Practice area.** A chapter ends with one practice area, in this order: two study tiles side by side (one column on phones), then the practice exam box. The exam keeps its 2px Reading border, exam-beige fill, and primary button, because it is the chapter's main action; the tiles are smaller and quieter, so nothing competes with it. Each study tile is a white box with a 6px left edge in its section color (Vocabulary for **단어 연습 Word practice**, Grammar for **형태 연습 Form drills**), a heading-sm Korean title with the English tab label, one line saying what it is, one line saying what is waiting ("8 words due today", "45 words to start", or "All caught up. Next review tomorrow."), and a secondary button that names the amount ("Study 10 words"). Only chapters with drills show the Form drills tile; Word practice then takes the full row. When words or forms are due, the Dashboard lists them by chapter in Due for review.
+**Practice area.** A chapter ends with one practice area, in this order: two study tiles side by side (one column on phones), then the practice exam box. The exam keeps its 2px Reading border, exam-beige fill, and primary button, because it is the chapter's main action; the tiles are smaller and quieter, so nothing competes with it. Each study tile is a white box with a 6px left edge in its section color (Vocabulary for **단어 연습 Word practice**, Grammar for **형태 연습 Form drills**), a heading-sm Korean title with the English tab label, a description only where the title alone doesn't say it (Form drills gives an example), a progress meter, a line only for what the meter can't show ("8 words due today" or "All caught up. Next review tomorrow."), a quiet note that something counts as learned after it is right on 3 different days (shown only while nothing is learned yet, when that question comes up), and a secondary button that names the amount ("Study 10 words"). Say each thing once: the meter's legend carries the counts, so no sentence repeats them. Counts show what you have done, never only what is missing: "0 learned" on day one made a good session look like nothing happened. Only chapters with drills show the Form drills tile; Word practice then takes the full row. When words or forms are due, the Dashboard lists them by chapter in Due for review.
 
 **Grammar practice.** Each grammar box ends with a 1px Border rule, a secondary "Practice this grammar" button, and one quiet line: how many questions the quiz has. It starts the same short concept review that Mistakes offers. While another quiz is unfinished, the line says so and links to it instead, so there is never a button that only redirects.
 
-**Form drills.** Quick conjugation practice in the same quiz frame. The prompt is the dictionary form, a quiet "+", and the ending in Example color, because the ending is the grammar being practiced (like a highlighted example). Four forms follow as answer-choice rows with ①–④. Unlike a practice exam, a drill shows its result the moment you choose: the right form turns Success with "Correct" or "Correct answer", a wrong choice turns Error with "Your answer", and an exam-beige box shows the right form with its English meaning in Gloss maroon (닦아야 돼요 have to wipe), then the rule, with Next (primary). Every wrong form is a mistake learners really make; forms that are also correct are never offered as wrong. On the chapter page, drills appear as the Form drills study tile in the practice area, and each grammar box adds a secondary "Drill the forms" link. Only chapters with drills show them.
+**Form drills.** Quick conjugation practice in the same quiz frame. The prompt is the dictionary form, a quiet "+", and the ending in Example color, because the ending is the grammar being practiced (like a highlighted example). Four forms follow as answer-choice rows with ①–④. Unlike a practice exam, a drill shows its result the moment you choose: the right form turns Success with "Correct" or "Correct answer", a wrong choice turns Error with "Your answer", and an exam-beige box shows "Right." or "Not quite.", the right form with its English meaning in Gloss maroon (닦아야 돼요 have to wipe), then the rule, which doesn't repeat the form, with Next (primary). Every wrong form is a mistake learners really make; forms that are also correct are never offered as wrong. On the chapter page, drills appear as the Form drills study tile in the practice area, and each grammar box adds a secondary "Drill the forms" link. Only chapters with drills show them.
 
-**Flashcards.** Studying words uses the quiz's distraction-free frame: exam-beige page, no navigation, a white bar with Exit and the chapter. One card at a time: a large white rounded box with the Korean word in the section-title size and its vocabulary group as a quiet line above it. "Show meaning" (primary) turns it over: the English appears below a 1px Border rule in Gloss maroon at heading-sm size, because it is a translation, as everywhere in the app. Then two buttons: Again (secondary) and Got it (primary). They say what they do in words, not colors, so Again is never red: missing a word is part of learning, not an error. A switch above the card chooses which side shows first (한국어 or English). Keys: Space or Enter shows the meaning, 1 is Again, 2 is Got it.
+**Progress meter.** A 12px beige track with a full radius, filled from the left by Learned (Success) and then Practicing (Primary), with a legend of three small dots and counts underneath (learned, practicing, not started). Color never stands alone: the legend states every count, and the track carries an image label for screen readers. Practicing shows progress from the first session, long before anything is learned.
+
+**Session summary.** The end of a flashcard or drill session puts achievement first and what's next second. A heading ("Done for today"), then the number practiced in the score-number size, then the progress meter growing from where the session began to where it ended: the app's one orchestrated animation (700ms, off when reduced motion is requested). Then a list of ✓ wins in Success: right the first time and, when it happens, "Learned today:" with the Korean in a Success Subtle strip, the best news a session can bring. Then the next review day and count in Secondary, with no extra tips, and two buttons: Back to the chapter (primary) and "Study N more" (secondary) when more are waiting. It reports only what happened; it never invents praise or streaks.
+
+**How it works.** Quiz, Study with tutor, flashcards, and form drills explain themselves once, the first time each is opened, instead of a "Keys:" line under every question. A white box with a 16px radius and a 1px Border rule sits at the top of the screen: a heading-sm title ("How flashcards work"), then numbered steps (they are a real sequence) in body text, each followed by its keys drawn as key caps (white, 1px Outline, 4px radius, Titillium numbers), and one secondary **Start** button (secondary, so the screen's own action stays the one primary button). Key caps are hidden on touch screens (`(pointer: coarse)`), where there is no keyboard. After Start it stays closed on this device; a quiet **How it works** text button at the top reopens it (then the button says Close). The "seen" note is a per-device convenience kept outside learner data and backups.
+
+**Flashcards.** Studying words uses the quiz's distraction-free frame: exam-beige page, no navigation, a white bar with Exit and the chapter. One card at a time: a large white rounded box with only the Korean word, in the section-title size (no group label, so nothing hints at the answer or distracts from it). "Show meaning" (primary) turns it over: the English appears below a 1px Border rule in Gloss maroon at heading-sm size, because it is a translation, as everywhere in the app. Then two buttons: Again (secondary) and Got it (primary). They say what they do in words, not colors, so Again is never red: missing a word is part of learning, not an error. A switch above the card chooses which side shows first (한국어 or English). Keys (explained once in How it works): Space or Enter shows the meaning, 1 is Again, 2 is Got it, at any speed (only taps get the 300 ms double-tap guard).
 
 **Storage use.** The Settings explainer ends with one quiet line in Secondary: "Saved progress uses 0.6 MB of the about 5.0 MB this browser allows." From 70% full it becomes a word-bank yellow strip that starts with a bold "Storage is filling up." (or "Storage is nearly full." from 90%, announced as an alert) and asks for a backup. Yellow, not Error red, because nothing has gone wrong yet.
 

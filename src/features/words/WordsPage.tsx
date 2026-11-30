@@ -1,8 +1,7 @@
 import { useEffect, useRef, useState } from 'react'
-import { Link, useParams } from 'react-router'
+import { Link, useLocation, useParams } from 'react-router'
 import buttons from '../../components/buttons.module.css'
 import { NotFoundPage } from '../../components/NotFoundPage'
-import { formatReviewDay } from '../../components/formatDate'
 import { useDocumentTitle } from '../../components/useDocumentTitle'
 import { getChapterByNumber } from '../../content'
 import { useChapterContent } from '../../content/useChapterContent'
@@ -12,15 +11,22 @@ import { defaultMakeId } from '../../domain/random'
 import {
   buildReviewSession,
   cardsForLesson,
+  cardStates,
+  levelChanges,
   reviewStats,
   wordHistory,
   type WordCard,
 } from '../../domain/words/spacedReview'
+import { HowItWorks } from '../../practice/HowItWorks'
+import { SessionSummary } from '../../practice/SessionSummary'
 import styles from './WordsPage.module.css'
 
 type FirstSide = 'ko' | 'en'
 
-/** Taps this soon after the meaning appears are ignored, so a double tap can't grade a card by accident. */
+/**
+ * Taps and clicks this soon after the meaning appears are ignored, so a double tap on "Show meaning" can't
+ * grade a card by accident. Keys skip it: pressing Space then 2 is two deliberate keys, however fast.
+ */
 const GRADE_DELAY_MS = 300
 
 /**
@@ -31,9 +37,11 @@ export function WordsPage({ now = () => new Date() }: { now?: () => Date }) {
   const chapterNumber = parseChapterNumber(useParams().chapterNumber)
   const chapter = chapterNumber === null ? undefined : getChapterByNumber(chapterNumber)
   const { lesson } = useChapterContent(chapter?.id ?? '')
+  // A new visit to the same address ("Study 10 more") starts a fresh session.
+  const visit = useLocation().key
   useDocumentTitle(chapter ? `${chapter.number} ${chapter.titleKo} · Words` : 'Words')
   if (!chapter || !lesson) return <NotFoundPage />
-  return <WordStudy key={chapter.id} chapterNumber={chapter.number} titleKo={chapter.titleKo} cards={cardsForLesson(lesson)} now={now} />
+  return <WordStudy key={`${chapter.id}:${visit}`} chapterNumber={chapter.number} titleKo={chapter.titleKo} cards={cardsForLesson(lesson)} now={now} />
 }
 
 interface WordStudyProps {
@@ -47,10 +55,15 @@ function WordStudy({ chapterNumber, titleKo, cards, now }: WordStudyProps) {
   const { data, recordWordReview } = useLearnerData()
   // The deck is chosen once when the page opens; answers given here don't reshuffle it.
   const [queue, setQueue] = useState(() => buildReviewSession(cards, wordHistory(data), now()))
-  const [startSize] = useState(queue.length)
+  // Where things stood when the session opened, so the summary can show what changed.
+  const [opening] = useState(() => ({
+    ids: queue.map((c) => c.id),
+    states: cardStates(wordHistory(data)),
+    stats: reviewStats(cards, wordHistory(data), now()),
+  }))
+  const [missed, setMissed] = useState<ReadonlySet<string>>(new Set())
   const [shown, setShown] = useState(false)
   const [firstSide, setFirstSide] = useState<FirstSide>('ko')
-  const [counts, setCounts] = useState({ gotIt: 0, again: 0 })
   const [saving, setSaving] = useState(false)
   const cardRef = useRef<HTMLDivElement>(null)
   /** When the meaning appeared. A double tap on "Show meaning" must not also press the button that replaces it. */
@@ -64,8 +77,9 @@ function WordStudy({ chapterNumber, titleKo, cards, now }: WordStudyProps) {
     setShown(true)
   }
 
-  async function grade(result: 'again' | 'got-it') {
-    if (!card || saving || performance.now() - shownAt.current < GRADE_DELAY_MS) return
+  async function grade(result: 'again' | 'got-it', from: 'pointer' | 'key' = 'pointer') {
+    if (!card || saving) return
+    if (from === 'pointer' && performance.now() - shownAt.current < GRADE_DELAY_MS) return
     setSaving(true)
     try {
       await recordWordReview({
@@ -78,7 +92,7 @@ function WordStudy({ chapterNumber, titleKo, cards, now }: WordStudyProps) {
     } finally {
       setSaving(false)
     }
-    setCounts((c) => (result === 'got-it' ? { ...c, gotIt: c.gotIt + 1 } : { ...c, again: c.again + 1 }))
+    if (result === 'again') setMissed((m) => new Set(m).add(card.id))
     // A missed word goes to the back of the line and comes round again before you finish.
     setQueue((q) => (result === 'again' ? [...q.slice(1), q[0]] : q.slice(1)))
     setShown(false)
@@ -95,9 +109,9 @@ function WordStudy({ chapterNumber, titleKo, cards, now }: WordStudyProps) {
         event.preventDefault()
         show()
       } else if (shown && event.key === '1') {
-        void grade('again')
+        void grade('again', 'key')
       } else if (shown && event.key === '2') {
-        void grade('got-it')
+        void grade('got-it', 'key')
       }
     }
     window.addEventListener('keydown', onKeyDown)
@@ -121,6 +135,15 @@ function WordStudy({ chapterNumber, titleKo, cards, now }: WordStudyProps) {
 
         {card ? (
           <>
+            <HowItWorks
+              id="flashcards"
+              title="How flashcards work"
+              steps={[
+                { text: 'Look at the word and say its meaning to yourself.' },
+                { text: 'Show the meaning to check.', keys: ['Space'] },
+                { text: 'Choose Again if you missed it, or Got it if you knew it. Missed words come back before you finish.', keys: ['1', '2'] },
+              ]}
+            />
             <div className={styles.topRow}>
               <p className={styles.meta} aria-live="polite">
                 <span className={styles.num}>{queue.length}</span> {queue.length === 1 ? 'card' : 'cards'} left
@@ -148,9 +171,6 @@ function WordStudy({ chapterNumber, titleKo, cards, now }: WordStudyProps) {
             </div>
 
             <div ref={cardRef} tabIndex={-1} className={styles.card} aria-live="polite">
-              <p className={styles.group}>
-                <span lang="ko">{card.groupKo}</span> · {card.groupEn}
-              </p>
               {firstSide === 'ko' ? (
                 <p className={styles.front} lang="ko">
                   {card.ko}
@@ -188,60 +208,43 @@ function WordStudy({ chapterNumber, titleKo, cards, now }: WordStudyProps) {
                 </button>
               )}
             </div>
-            <p className={styles.hint}>Keys: Space shows the meaning · 1 Again · 2 Got it</p>
           </>
         ) : (
-          <Finished
-            startSize={startSize}
-            counts={counts}
-            exitTo={exitTo}
-            stats={reviewStats(cards, wordHistory(data), now())}
-          />
+          <WordsDone cards={cards} opening={opening} missed={missed} exitTo={exitTo} now={now} />
         )}
       </main>
     </>
   )
 }
 
-function Finished({
-  startSize,
-  counts,
+/** The session summary for flashcards: what you achieved, then what comes next. */
+function WordsDone({
+  cards,
+  opening,
+  missed,
   exitTo,
-  stats,
+  now,
 }: {
-  startSize: number
-  counts: { gotIt: number; again: number }
+  cards: WordCard[]
+  opening: { ids: string[]; states: ReturnType<typeof cardStates>; stats: ReturnType<typeof reviewStats> }
+  missed: ReadonlySet<string>
   exitTo: string
-  stats: ReturnType<typeof reviewStats>
+  now: () => Date
 }) {
+  const { data } = useLearnerData()
+  const after = cardStates(wordHistory(data))
+  const changes = levelChanges(opening.states, after, opening.ids)
+  const koById = new Map(cards.map((c) => [c.id, c.ko]))
   return (
-    <section className={styles.done} aria-labelledby="done-heading">
-      <h2 id="done-heading" className={styles.doneTitle}>
-        {startSize === 0 ? 'All caught up' : 'Done for today'}
-      </h2>
-      {startSize > 0 && (
-        <p>
-          You went through <span className={styles.num}>{startSize}</span> {startSize === 1 ? 'word' : 'words'}
-          {counts.again > 0 && (
-            <>
-              {' '}
-              and repeated the ones you missed (<span className={styles.num}>{counts.again}</span>{' '}
-              {counts.again === 1 ? 'time' : 'times'})
-            </>
-          )}
-          .
-        </p>
-      )}
-      <p className={styles.meta}>
-        <span className={styles.num}>{stats.learned}</span> of <span className={styles.num}>{stats.total}</span> words
-        learned · <span className={styles.num}>{stats.fresh}</span> not seen yet
-        {stats.nextDueOn && <> · next review {formatReviewDay(stats.nextDueOn)}</>}
-      </p>
-      <div className={styles.controls}>
-        <Link to={exitTo} className={buttons.primary}>
-          Back to the chapter
-        </Link>
-      </div>
-    </section>
+    <SessionSummary
+      unit="word"
+      practiced={opening.ids.length}
+      rightFirstTime={opening.ids.filter((id) => !missed.has(id)).length}
+      before={opening.stats}
+      after={reviewStats(cards, wordHistory(data), now())}
+      newlyLearned={changes.newlyLearned.map((id) => koById.get(id) ?? id)}
+      exitTo={exitTo}
+      verb="Study"
+    />
   )
 }

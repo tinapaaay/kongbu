@@ -160,8 +160,12 @@ export interface WordStats {
   fresh: number
   /** In box 3 or higher. */
   learned: number
+  /** Reviewed at least once but not learned yet (box 0–2). */
+  practicing: number
   /** The earliest day a word that isn't due yet comes back, if any. */
   nextDueOn: string | null
+  /** How many come back on that day. */
+  nextDueCount: number
 }
 
 export function reviewStats(cards: readonly { id: string }[], history: HistoryInput, now: Date): WordStats {
@@ -170,6 +174,7 @@ export function reviewStats(cards: readonly { id: string }[], history: HistoryIn
   let fresh = 0
   let learned = 0
   let nextDueOn: string | null = null
+  let nextDueCount = 0
   for (const card of cards) {
     const state = states.get(card.id)
     if (!state) {
@@ -178,9 +183,12 @@ export function reviewStats(cards: readonly { id: string }[], history: HistoryIn
     }
     if (state.box >= LEARNED_BOX) learned++
     if (isDue(state, now)) due++
-    else if (nextDueOn === null || state.dueOn < nextDueOn) nextDueOn = state.dueOn
+    else if (nextDueOn === null || state.dueOn < nextDueOn) {
+      nextDueOn = state.dueOn
+      nextDueCount = 1
+    } else if (state.dueOn === nextDueOn) nextDueCount++
   }
-  return { total: cards.length, due, fresh, learned, nextDueOn }
+  return { total: cards.length, due, fresh, learned, practicing: cards.length - fresh - learned, nextDueOn, nextDueCount }
 }
 
 /**
@@ -215,4 +223,21 @@ export function dueCountsByChapter(history: HistoryInput, now: Date): Map<string
     counts.set(state.chapterId, (counts.get(state.chapterId) ?? 0) + 1)
   }
   return counts
+}
+
+/** What one study session changed, for its summary: which items moved up a box, and which became learned. */
+export function levelChanges(
+  before: ReadonlyMap<string, CardState>,
+  after: ReadonlyMap<string, CardState>,
+  ids: readonly string[],
+): { movedUp: string[]; newlyLearned: string[] } {
+  const movedUp: string[] = []
+  const newlyLearned: string[] = []
+  for (const id of new Set(ids)) {
+    const was = before.get(id)?.box ?? -1
+    const now = after.get(id)?.box ?? -1
+    if (now > was) movedUp.push(id)
+    if (now >= LEARNED_BOX && was < LEARNED_BOX) newlyLearned.push(id)
+  }
+  return { movedUp, newlyLearned }
 }

@@ -49,6 +49,8 @@ describe('Word practice (flashcards)', () => {
     expect(cardsLeft()).toBe(`${NEW_WORDS_PER_SESSION} cards left`)
     expect(screen.getByText(cards[0].ko)).toBeInTheDocument()
     expect(screen.queryByText(cards[0].en)).not.toBeInTheDocument()
+    // Only the word: no group label like "쓰레기 분리배출 · Sorting trash".
+    expect(screen.queryByText(cards[0].groupEn, { exact: false })).not.toBeInTheDocument()
 
     await user.click(screen.getByRole('button', { name: 'Show meaning' }))
     expect(screen.getByText(cards[0].en)).toBeInTheDocument()
@@ -82,6 +84,15 @@ describe('Word practice (flashcards)', () => {
     expect(screen.getByText(cards[0].ko)).toBeInTheDocument()
   })
 
+  it('lets fast typists press Space then 2 straight away (the double-tap delay is for taps only)', async () => {
+    // A frozen clock: no time passes between the two keys.
+    vi.spyOn(performance, 'now').mockImplementation(() => 5000)
+    const user = userEvent.setup()
+    const storage = await openWords()
+    await user.keyboard(' 2')
+    expect(readSaved(storage).wordReviews).toMatchObject([{ cardId: cards[0].id, result: 'got-it' }])
+  })
+
   it('works from the keyboard: Space shows the meaning, 2 is Got it', async () => {
     const user = userEvent.setup()
     const storage = await openWords()
@@ -99,9 +110,15 @@ describe('Word practice (flashcards)', () => {
       await user.click(screen.getByRole('button', { name: 'Got it' }))
     }
     const done = screen.getByRole('region', { name: 'Done for today' })
-    expect(done).toHaveTextContent(`You went through ${NEW_WORDS_PER_SESSION} words.`)
-    expect(done).toHaveTextContent(`${cards.length - NEW_WORDS_PER_SESSION} not seen yet · next review tomorrow`)
+    expect(done).toHaveTextContent(`${NEW_WORDS_PER_SESSION} words practiced`)
+    expect(done).toHaveTextContent(`${NEW_WORDS_PER_SESSION} of ${NEW_WORDS_PER_SESSION} right the first time`)
+    // Said once: no separate "moved up a level" line, no extra tip.
+    expect(done).not.toHaveTextContent('moved up a level')
+    expect(done).toHaveTextContent(`Next review tomorrow: ${NEW_WORDS_PER_SESSION} words.`)
+    // The bar now shows the ten as practicing.
+    expect(within(done).getByRole('img', { name: `0 learned, ${NEW_WORDS_PER_SESSION} practicing, ${cards.length - NEW_WORDS_PER_SESSION} not started, of ${cards.length} words` })).toBeInTheDocument()
     expect(within(done).getByRole('link', { name: 'Back to the chapter' })).toHaveAttribute('href', '/learn/11#words')
+    expect(within(done).getByRole('link', { name: `Study ${NEW_WORDS_PER_SESSION} more` })).toHaveAttribute('href', '/learn/11/words')
   })
 
   it('says "all caught up" when every word was studied today', async () => {
@@ -114,7 +131,7 @@ describe('Word practice (flashcards)', () => {
       reviewedAt: now,
     }))
     await openWords(storageWith({ wordReviews }))
-    expect(screen.getByRole('region', { name: 'All caught up' })).toHaveTextContent(`0 not seen yet`)
+    expect(screen.getByRole('region', { name: 'All caught up' })).toHaveTextContent('Next review tomorrow')
   })
 })
 
@@ -122,7 +139,7 @@ describe('Word practice on the chapter page and Dashboard', () => {
   it('the chapter page offers the next study session', async () => {
     renderApp('/learn/11')
     const box = await screen.findByRole('region', { name: '단어 연습 Word practice' })
-    expect(box).toHaveTextContent(`${cards.length} words to start`)
+    expect(box).toHaveTextContent(`${cards.length} not started`)
     expect(within(box).getByRole('link', { name: `Study ${NEW_WORDS_PER_SESSION} words` })).toHaveAttribute(
       'href',
       '/learn/11/words',
