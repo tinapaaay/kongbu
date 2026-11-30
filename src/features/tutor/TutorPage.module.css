@@ -4,7 +4,7 @@
 .setup, .composer { padding: var(--spacing-lg); border: 1px solid var(--color-border); border-radius: var(--rounded-md); background: var(--color-neutral); }
 .history { margin-bottom: var(--spacing-lg); }
 .setup label, .composer label, .history label { font-weight: 700; }
-.setup input, .setup textarea, .setup select, .history select, .composer textarea { font: inherit; min-height: var(--spacing-touch-target); width: 100%; min-width: 0; padding: var(--spacing-sm); border: 1px solid var(--color-outline); border-radius: var(--rounded-sm); background: var(--color-surface); color: var(--color-on-surface); }
+.setup input, .setup textarea, .setup select, .history select, .history input, .composer textarea { font: inherit; min-height: var(--spacing-touch-target); width: 100%; min-width: 0; padding: var(--spacing-sm); border: 1px solid var(--color-outline); border-radius: var(--rounded-sm); background: var(--color-surface); color: var(--color-on-surface); }
 .setup textarea, .composer textarea { min-height: 100px; resize: vertical; }
 .meta, .privacy { font-size: 14px; color: var(--color-secondary); line-height: 1.5; }
 .privacy { margin: var(--spacing-md) 0; }

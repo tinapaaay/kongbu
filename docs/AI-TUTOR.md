@@ -35,10 +35,27 @@ No AI reply can create a scored quiz attempt or mark a chapter mastered. Correct
 
 Missing key: the backend returns a clear setup error. Missing server, timeout, rate limit, refusal, incomplete JSON, or a misattributed correction: show an error and retain the unsent reply for retry. No failed turn is recorded. Moving away cancels the browser request; an already-started provider request may still finish and incur usage. Refresh restores saved conversation, not unsent drafts. AI output still needs learning-quality evaluation: the prompt requests beginner language and chapter scope, but a schema cannot prove linguistic correctness.
 
-This is a local prototype. Before connecting the public Pages app, choose and deploy a backend with user authentication, durable usage limits, HTTPS, origin configuration, and a privacy policy. Do not expose this loopback server through a public tunnel or hide a shared access secret in the frontend. `VITE_TUTOR_API_URL` can select an eventual public API endpoint; it must never contain credentials.
+The hosted deployment is a personal tutor, protected by a private access code and a durable shared usage counter. It has no public sign-up or individual accounts. Multi-user hosting would need separate authentication and per-user usage controls. Do not expose this loopback server through a public tunnel or hide a shared access secret in the frontend. `VITE_TUTOR_API_URL` can select an eventual public API endpoint; it must never contain credentials.
 
 ## Verification
 
 `npm run verify` includes server tests with a stubbed Gemini transport and browser tests with deterministic API fixtures. They exercise boundaries without contacting a real provider. A passing fixture test does not establish that a real model response was observed. Configure a private key and perform a short real-session smoke test before relying on teaching quality.
 
 Official references: [Gemini pricing](https://ai.google.dev/gemini-api/docs/pricing), [billing and free projects](https://ai.google.dev/gemini-api/docs/billing), [Interactions API](https://ai.google.dev/gemini-api/docs/interactions), [structured outputs](https://ai.google.dev/gemini-api/docs/structured-output), [API keys](https://ai.google.dev/gemini-api/docs/api-key).
+
+## Personal hosting on Cloudflare Workers Free
+
+The frontend stays on GitHub Pages, preserving its origin and browser progress. Only `worker/index.mjs` is deployed to Cloudflare. It reuses the same Gemini adapter and validates the same request/reply shapes. No learner-data migration is needed for hosting.
+
+- Use a **Workers Free** account and a **Gemini Free Tier** project without linked billing. Do not upgrade either account. Free limits fail closed rather than adding paid capacity. A model name alone cannot enforce Google's project billing state.
+- `wrangler.jsonc` declares the API, its exact permitted origin `https://tinapaaay.github.io`, and one SQLite-backed Durable Object. SQLite Durable Objects are available on Workers Free. CORS permits that origin; the access code protects requests even if a script spoofs Origin.
+- Generate a random `TUTOR_ACCESS_CODE` of at least 32 characters and keep it in `.env.tutor.local`, alongside `GEMINI_API_KEY`. Upload **only these two values** with Wrangler's encrypted secret storage, never as Wrangler vars or frontend build variables. The production code fails closed until both secrets and the verified Free Tier setting are present.
+- The Durable Object atomically reserves **20 requests per UTC hour and 60 per UTC day**, across regions and restarts. Failed provider calls still count. It stores only time-window counters, not messages or keys. When unavailable, no Gemini call is made. Cloudflare's own free quotas are separate.
+- `npm run tutor:build` validates/bundles the Worker without publishing. `npm run tutor:deploy` publishes it after authentication. Keep `.wrangler/` and `.dev.vars*` ignored.
+- Set GitHub Actions repository variable **`VITE_TUTOR_API_URL`** to `https://<your-worker>.workers.dev/api/tutor`. This URL is public configuration, not a credential. The Pages workflow uses it only for the production build; verification uses the local fixture endpoint.
+- The hosted tutor asks for your private code before its first request. It is sent as an Authorization header over HTTPS, kept only in this tab's sessionStorage, and excluded from progress/backup data. It is not the Gemini key. If sessionStorage is blocked, the current page can still use the typed code.
+- After deploying, check `/api/tutor/health`, verify an unauthenticated POST is rejected, then make one authorized request through the Pages app. Test a wrong code and a real Chapter 16 reply. Do not log request bodies, Authorization headers, or secrets. Worker observability is disabled in this config.
+
+GitHub Pages needs the tutor frontend changes released as well as the endpoint variable. Publishing only the API does not update an older Pages build. `main` remains unchanged until the feature PR is merged or an explicitly approved branch release is dispatched.
+
+Hosting references: [Workers Free pricing](https://developers.cloudflare.com/workers/platform/pricing/), [SQLite Durable Object free limits](https://developers.cloudflare.com/durable-objects/platform/pricing/), [Worker secrets](https://developers.cloudflare.com/workers/configuration/secrets/).

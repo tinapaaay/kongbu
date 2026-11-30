@@ -9,7 +9,7 @@ import { MemoryStorage } from '../../data/storage'
 vi.mock('../../tutor/client', () => ({ requestTutor: vi.fn() }))
 beforeEach(() => vi.mocked(requestTutor).mockReset())
 // Release settled mock promises after each rendered conversation.
-afterEach(() => vi.mocked(requestTutor).mockReset())
+afterEach(() => { vi.mocked(requestTutor).mockReset(); vi.unstubAllEnvs(); sessionStorage.clear() })
 const opening = { replyKo: '어서 오세요. 어떤 집을 찾으세요?', explanationEn: null, correction: null }
 
 describe('AI grammar and role-play', () => {
@@ -56,4 +56,21 @@ describe('AI grammar and role-play', () => {
     expect(readSaved(storage).tutorSessions[0].turns).toHaveLength(1)
     expect(screen.getByRole('button', { name: 'Send reply' })).toBeEnabled()
   })
+
+  it('asks for a private code on the hosted site and keeps it out of saved progress', async () => {
+    vi.stubEnv('VITE_TUTOR_API_URL', 'https://tutor.example/api/tutor')
+    const storage = new MemoryStorage()
+    const user = userEvent.setup()
+    renderApp('/learn/16/tutor', { storage })
+    vi.mocked(requestTutor).mockResolvedValue(opening)
+    const start = await screen.findByRole('button', { name: 'Start AI practice' })
+    expect(start).toBeDisabled()
+    await user.type(screen.getByLabelText('Private tutor code'), 'personal-test-code')
+    await user.click(start)
+    await screen.findByText(opening.replyKo)
+    expect(vi.mocked(requestTutor).mock.calls[0][2]).toBe('personal-test-code')
+    expect(JSON.stringify(readSaved(storage))).not.toContain('personal-test-code')
+    expect(sessionStorage.getItem('kongbu:tutor-access-code')).toBe('personal-test-code')
+  })
+
 })

@@ -132,7 +132,7 @@ All eight steps pass in the browser tests: open the dashboard, select Chapter 11
 
 - **Phase 2:** Supabase database, multi-device progress, question management, import and export.
 - **Phase 3:** flashcards with spaced repetition, Smart Review recommendations, Targeted Review mode, timed exam mode.
-- **Phase 4:** local AI grammar and role-play are implemented; authenticated production hosting, voice, and broader tutor integration remain future work.
+- **Phase 4:** local AI grammar and role-play are implemented; personal hosting uses a private-code gate; voice and broader tutor integration remain future work.
 - **Phase 5:** listening questions with the textbook audio, richer analytics.
 
 ## Design system
@@ -290,6 +290,8 @@ Each available chapter has **AI grammar & role-play**. Grammar practice asks one
 
 The final summary counts up to three actual recorded correction patterns; it does not invent mistakes to fill three slots. AI corrections are suggestions, not teacher approval, and never modify exam scores or mastery. Conversations save under the existing browser key and are included in backups. Unsent replies survive request failures on the current page; refreshing discards an unsent draft but restores the last successfully saved conversation.
 
-See [local AI setup and architecture](docs/AI-TUTOR.md). The public GitHub Pages site cannot host this backend. Nothing is sent to Google Gemini until you start AI practice; the existing quizzes, words, and drills keep working without it.
+See [local AI setup and architecture](docs/AI-TUTOR.md). The public GitHub Pages site cannot run a Node server; the personal hosted API uses Cloudflare Workers Free. Nothing is sent to Google Gemini until you start AI practice; the existing quizzes, words, and drills keep working without it.
 
 The tutor now uses Gemini (`gemini-3.5-flash-lite`) through a verified Free Tier project. There is no OpenAI fallback or automatic model switch. Google controls project billing: verify **Free Tier / no linked billing account** before enabling `GEMINI_FREE_TIER_CONFIRMED`. A free-eligible model does not make requests free on a paid project. Quota errors retain your draft and stop the request. See the setup guide for free-tier data-use terms.
+
+For the public personal tutor, see [Cloudflare hosting setup](docs/AI-TUTOR.md#personal-hosting-on-cloudflare-workers-free). Only the API runs on Cloudflare; the website and browser progress stay on GitHub Pages. The hosted tutor asks for a private access code and shares a persistent 20/hour, 60/day request allowance.

@@ -9,6 +9,7 @@ import buttons from '../../components/buttons.module.css'
 import { useLearnerData } from '../../data/learnerDataContext'
 import { learnerReplies, summarizeTutor, TUTOR_REPLY_LIMIT, type TutorSession, type TutorSettings } from '../../domain/tutor'
 import { parseChapterNumber } from '../../domain/chapterNumber'
+import { loadTutorCode, rememberTutorCode } from '../../tutor/accessCode'
 import { requestTutor } from '../../tutor/client'
 import styles from './TutorPage.module.css'
 
@@ -31,6 +32,8 @@ function TutorWorkspace({ chapter, lesson }: { chapter: Chapter; lesson: Lesson 
     agentRole: chapter.number === 16 ? '부동산 직원' : '친절한 동료',
     learnerGoal: chapter.number === 16 ? '회사 근처의 저렴한 원룸을 찾는 외국인 근로자' : `${chapter.titleKo}에 대해 이야기하는 초급 학습자`,
   })
+  const needsCode = Boolean(import.meta.env.VITE_TUTOR_API_URL)
+  const [accessCode, setAccessCode] = useState(loadTutorCode)
   const [draft, setDraft] = useState('')
   const [busy, setBusy] = useState(false)
   const [problem, setProblem] = useState<string | null>(null)
@@ -46,7 +49,7 @@ function TutorWorkspace({ chapter, lesson }: { chapter: Chapter; lesson: Lesson 
   useEffect(() => { if (session?.turns.length) replyRef.current?.focus() }, [session?.turns.length, selectedId])
 
   async function send() {
-    if (pending.current || complete || (session && !draft.trim())) return
+    if ((needsCode && !accessCode.trim()) || pending.current || complete || (session && !draft.trim())) return
     pending.current = true
     setBusy(true)
     setProblem(null)
@@ -54,6 +57,7 @@ function TutorWorkspace({ chapter, lesson }: { chapter: Chapter; lesson: Lesson 
     controller.current = abort
     try {
       const user = session ? draft.trim() : null
+      if (needsCode) rememberTutorCode(accessCode.trim())
       const reply = await requestTutor({
         settings: currentSettings,
         context: {
@@ -62,7 +66,7 @@ function TutorWorkspace({ chapter, lesson }: { chapter: Chapter; lesson: Lesson 
           grammar: lesson.grammar.map((g) => ({ id: g.conceptId, pattern: g.pattern, explanation: g.explanationEn })),
         },
         turns: session?.turns ?? [], message: user,
-      }, abort.signal)
+      }, abort.signal, needsCode ? accessCode.trim() : '')
       if (abort.signal.aborted) return
       const next: TutorSession = {
         id: session?.id ?? crypto.randomUUID(), chapterId: chapter.id,
@@ -84,6 +88,11 @@ function TutorWorkspace({ chapter, lesson }: { chapter: Chapter; lesson: Lesson 
       <PageHeader title="AI grammar & role-play" gloss={`Chapter ${chapter.number} · ${chapter.titleKo}`} />
       <p className={styles.intro}>Practice one short turn at a time. Replies and corrections are AI suggestions, separate from your exam scores.</p>
       <Link className={styles.back} to={`/learn/${chapter.number}`}>Back to the lesson</Link>
+      {needsCode && <div className={styles.history}>
+        <label htmlFor="tutor-code">Private tutor code</label>
+        <input id="tutor-code" type="password" autoComplete="off" spellCheck={false} maxLength={256} value={accessCode} disabled={busy} onChange={(e) => setAccessCode(e.target.value)} aria-describedby="tutor-code-note" />
+        <p id="tutor-code-note" className={styles.meta}>Your personal access code, separate from the Gemini API key. Kept only in this tab; excluded from progress and backups.</p>
+      </div>}
       {history.length > 0 && <div className={styles.history}>
         <label htmlFor="tutor-history">Saved sessions</label>
         <select id="tutor-history" value={selectedId ?? ''} disabled={busy || !!draft} onChange={(e) => { setSelectedId(e.target.value || null); setProblem(null) }}>
@@ -108,8 +117,8 @@ function TutorWorkspace({ chapter, lesson }: { chapter: Chapter; lesson: Lesson 
           <textarea id="tutor-goal" value={settings.learnerGoal} maxLength={300} disabled={busy} onChange={(e) => setSettings({ ...settings, learnerGoal: e.target.value })} />
         </>}
         <p className={styles.meta}>Role-play uses one or two Korean sentences. If needed, a short English correction follows. After eight of your replies, you’ll see up to three recurring mistakes and a tip for each.</p>
-        <p className={styles.privacy}>Starting sends this chapter’s vocabulary and grammar, your settings, and this session’s messages to your tutor backend and Google Gemini. Conversations are saved in this browser and included in backups. Google may use free-tier conversations to improve its products. Avoid personal or confidential details.</p>
-        <div><button type="button" className={buttons.primary} disabled={busy || !settings.agentRole.trim() || !settings.learnerGoal.trim()} onClick={send}>{busy ? 'Starting…' : 'Start AI practice'}</button></div>
+        <p className={styles.privacy}>Starting sends this chapter’s vocabulary and grammar, your settings, and this session’s messages to your tutor backend and Google Gemini. The hosted tutor runs on Cloudflare. Conversations are saved in this browser and included in backups. Google may use free-tier conversations to improve its products. Avoid personal or confidential details.</p>
+        <div><button type="button" className={buttons.primary} disabled={busy || (needsCode && !accessCode.trim()) || !settings.agentRole.trim() || !settings.learnerGoal.trim()} onClick={send}>{busy ? 'Starting…' : 'Start AI practice'}</button></div>
         <p className={styles.meta}>Uses a Gemini Free Tier project with usage limits. If its quota runs out, practice waits instead of switching to a paid provider.</p>
       </section>}
       {session && <>
@@ -128,7 +137,7 @@ function TutorWorkspace({ chapter, lesson }: { chapter: Chapter; lesson: Lesson 
           <label htmlFor="tutor-reply">Your reply in Korean</label>
           <textarea id="tutor-reply" lang="ko" value={draft} maxLength={1000} disabled={busy} onChange={(e) => setDraft(e.target.value)} aria-describedby="reply-note" />
           <p id="reply-note" className={styles.meta}>Take your time. Sending uses the AI service; errors keep your unsent reply here.</p>
-          <div><button type="submit" className={buttons.primary} disabled={busy || !draft.trim()}>{busy ? 'Tutor is thinking…' : 'Send reply'}</button></div>
+          <div><button type="submit" className={buttons.primary} disabled={busy || (needsCode && !accessCode.trim()) || !draft.trim()}>{busy ? 'Tutor is thinking…' : 'Send reply'}</button></div>
         </form> : <section className={styles.summary} aria-label="Session summary">
           <h2>Session complete</h2>
           <p>Your most frequent recorded mistakes and one tip for each:</p>

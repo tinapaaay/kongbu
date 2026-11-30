@@ -49,3 +49,7 @@ exports/
 .env
 .env.*
 !.env.tutor.example
+
+# Cloudflare local state and local secret files
+.wrangler/
+.dev.vars*
