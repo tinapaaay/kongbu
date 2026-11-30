@@ -217,7 +217,7 @@ Progress is saved in the browser's localStorage under one key, `hangul-lab:learn
 
 - **Reload safe:** chapter visits, unfinished quizzes, submitted quizzes, and answers survive refreshes.
 - **Several tabs:** every change starts from the latest saved copy, not the tab's own older copy, so a forgotten tab can't erase work from another tab. Tabs also update when another tab saves.
-- **Format versions:** saved data has a `schemaVersion` (now 5). Older saved data and backups are upgraded when loaded. Version 1 → 2 moved old household-word answers to the new laundry, cleaning, and cooking concepts. Version 2 → 3 added flashcard reviews (`wordReviews`), one saved fact per Again or Got it; when each word is due is calculated from them. Version 3 → 4 added form-drill answers (`drillReviews`). Version 4 → 5 added `wordSummaries` and `drillSummaries` for compaction.
+- **Format versions:** saved data has a `schemaVersion` (now 6). Older saved data and backups are upgraded when loaded. Version 1 → 2 moved old household-word answers to the new laundry, cleaning, and cooking concepts. Version 2 → 3 added flashcard reviews (`wordReviews`), one saved fact per Again or Got it; when each word is due is calculated from them. Version 3 → 4 added form-drill answers (`drillReviews`). Version 4 → 5 added `wordSummaries` and `drillSummaries` for compaction. Version 5 → 6 allows guided-study sessions.
 - **Staying small (compaction):** each new flashcard or drill answer also folds answers older than 60 days into one summary per word or drill (its box, review count, and last review time), then drops them. The schedule comes out exactly the same (`domain/words/compaction.ts`, tested against the full history). Without this, steady daily use would fill the browser's ~5 MB within a year.
 - **Storage use:** Settings shows how much room saved progress takes, and asks for a backup from 70% full.
 - **Damaged data:** if saved data can't be read, a copy is kept under `hangul-lab:damaged-copy:<time>` and every page shows a warning. Nothing is silently deleted.
@@ -241,7 +241,7 @@ Open a chapter and choose **Study with tutor**. It uses ten questions from the e
 
 Answers and checked state save after every change, including across refreshes and backups. Finish all ten questions to save a first-answer study score and add mistakes to the existing tracker. Leaving early keeps the session resumable. A study session does not create or replace a practice-exam score; chapter mastery still requires a practice exam. The ordinary exam mode continues to hide explanations until submission.
 
-Implementation: `guided-study` is a session type in `src/domain/learnerData.ts`. `checkedQuestionIds` records which answers have been committed. The quiz reducer locks them and prevents skipping ahead; the scoring function refuses an unfinished guided session. `QuizPlayer` displays the stored answer key and explanation only after checking. No API calls, generated questions, or chatbot are included. The saved-data format is version 3: version 2 history upgrades without losing answers, and older app tabs treat the newer format as read-only.
+Implementation: `guided-study` is a session type in `src/domain/learnerData.ts`. `checkedQuestionIds` records which answers have been committed. The quiz reducer locks them and prevents skipping ahead; the scoring function refuses an unfinished guided session. `QuizPlayer` displays the stored answer key and explanation only after checking. No API calls, generated questions, or chatbot are included. Guided study raised the saved-data format to version 6; older data upgrades without losing answers, and older app tabs treat the newer format as read-only.
 
 ## Taking a quiz
 
@@ -250,7 +250,7 @@ Implementation: `guided-study` is a session type in `src/domain/learnerData.ts`.
 - Every answer and move is saved immediately, so a refresh returns to the same question.
 - Submit at any time. The confirmation lists unanswered questions, which count as incorrect.
 - Exit asks first and keeps the quiz to resume later.
-- Answers and explanations are never sent to the quiz screen before submission.
+- In a practice exam or concept review, answers and explanations are never shown before submission. Study with tutor is the deliberate exception: it shows each one right after you check that answer, and checked answers are locked.
 
 ## Studying words
 

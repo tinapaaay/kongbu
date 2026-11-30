@@ -32,3 +32,10 @@
   color: var(--color-primary-strong);
   font-weight: 700;
 }
+
+/* The exam (primary) and Study with tutor (secondary) side by side; they stack when there isn't room. */
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--spacing-sm);
+}

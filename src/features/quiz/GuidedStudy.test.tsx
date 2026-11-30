@@ -77,7 +77,7 @@ describe('Study with tutor', () => {
       const choice = question.choices.find((c) => i === 0 ? c.id !== question.correctChoiceId : c.id === question.correctChoiceId)!
       await user.click(within(screen.getByRole('group')).getByRole('radio', { name: choice.text }))
       await user.click(screen.getByRole('button', { name: 'Check answer' }))
-      expect(screen.getByRole('region', { name: 'Answer feedback' })).toHaveTextContent(i === 0 ? 'Not quite' : 'Correct!')
+      expect(screen.getByRole('region', { name: 'Answer feedback' })).toHaveTextContent(i === 0 ? 'Not quite.' : 'Right.')
       if (i < study.questionIds.length - 1) await user.click(screen.getByRole('button', { name: 'Next question →' }))
     }
     await user.click(screen.getByRole('button', { name: 'Finish study' }))
@@ -106,6 +106,15 @@ describe('Study with tutor', () => {
     renderApp('/learn/11', { storage })
     expect(await screen.findAllByRole('button', { name: 'Start practice exam' })).toHaveLength(2)
     expect(screen.queryByRole('button', { name: 'Take another practice exam' })).not.toBeInTheDocument()
+  })
+
+  it('explains why Study with tutor is missing while a practice exam is unfinished', async () => {
+    const exam = buildChapterSession({ chapterId: 'ch11', questions, attempts: [], now, random: seededRandom(1) })
+    if (!exam.ok) throw new Error('Expected an exam')
+    renderApp('/learn/11', { storage: storageWith({ activeSession: exam.session }) })
+    const card = await screen.findByRole('region', { name: /Practice exam/ })
+    expect(within(card).queryByRole('button', { name: 'Study with tutor' })).not.toBeInTheDocument()
+    expect(card).toHaveTextContent('Finish your practice exam to study with the tutor.')
   })
 
   it('enforces checking and locking in the rules, not just disabled buttons', () => {

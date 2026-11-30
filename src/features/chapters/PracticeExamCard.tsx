@@ -9,7 +9,7 @@ import styles from './PracticeExamCard.module.css'
 
 /** The end of the chapter: start, resume, or retake the practice exam. */
 export function PracticeExamCard({ chapterId, progress }: { chapterId: string; progress: ChapterProgress }) {
-  const { problem, questionCount, otherActive } = useStartPractice(chapterId)
+  const { problem, questionCount, otherActive, resumable } = useStartPractice(chapterId)
   const otherChapter = otherActive ? getChapter(otherActive.chapterId) : undefined
 
   return (
@@ -39,11 +39,25 @@ export function PracticeExamCard({ chapterId, progress }: { chapterId: string; p
           <Link to={`/quiz/${otherActive.id}`}>Resume it</Link> before starting a new one.
         </p>
       ) : (
-        <div>
-          <StartPracticeButton chapterId={chapterId} progress={progress} />
-          <p className={styles.meta}>Want feedback after each answer? Study with tutor uses saved explanations, with no AI connection.</p>
-          <StartPracticeButton chapterId={chapterId} progress={progress} variant="secondary" mode="guided-study" />
-        </div>
+        <>
+          <div className={styles.actions}>
+            <StartPracticeButton chapterId={chapterId} progress={progress} />
+            <StartPracticeButton chapterId={chapterId} progress={progress} variant="secondary" mode="guided-study" />
+          </div>
+          {resumable ? (
+            // Only one quiz can be open at a time, so the other button is hidden; say why instead of leaving a gap.
+            <p className={styles.meta}>
+              {resumable.type === 'guided-study'
+                ? 'Finish your tutor session to start a practice exam.'
+                : 'Finish your practice exam to study with the tutor.'}
+            </p>
+          ) : (
+            <p className={styles.meta}>
+              Want feedback after each answer? Study with tutor shows the right answer and the explanation as you go. It
+              uses Kongbu’s own explanations, not AI.
+            </p>
+          )}
+        </>
       )}
 
       {problem && (

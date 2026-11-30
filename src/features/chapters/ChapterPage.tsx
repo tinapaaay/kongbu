@@ -38,8 +38,9 @@ export function ChapterPage() {
         lesson={lesson}
         status={progress.status}
         action={lesson && <>
-          <StartPracticeButton chapterId={chapter.id} progress={progress} variant="secondary" mode="guided-study" />
+          {/* The practice exam is the chapter's main action, so it comes first. */}
           <StartPracticeButton chapterId={chapter.id} progress={progress} variant="secondary" />
+          <StartPracticeButton chapterId={chapter.id} progress={progress} variant="secondary" mode="guided-study" />
         </>}
       />
       {lesson ? (
