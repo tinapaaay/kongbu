@@ -2,7 +2,7 @@
  * Saved data carries a schemaVersion. When the format changes in a later phase,
  * add a step here that upgrades version N to N + 1, so old saved progress keeps working.
  */
-export const CURRENT_SCHEMA_VERSION = 5
+export const CURRENT_SCHEMA_VERSION = 6
 
 type Migration = (data: Record<string, unknown>) => Record<string, unknown>
 
@@ -67,6 +67,9 @@ const migrations: Record<number, Migration> = {
   2: addWordReviews,
   3: addDrillReviews,
   4: addReviewSummaries,
+  // Version 5 → 6 adds guided-study sessions ("Study with tutor"). Saved data needs no changes:
+  // the version goes up only so an older app tab, which doesn't know guided study, refuses to save over it.
+  5: (data) => data,
 }
 
 export type MigrationResult =

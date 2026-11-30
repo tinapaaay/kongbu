@@ -5,6 +5,7 @@ import { useStartPractice } from '../../practice/useStartPractice'
 interface StartPracticeButtonProps {
   chapterId: string
   progress: ChapterProgress
+  mode?: 'chapter-practice' | 'guided-study'
   /** primary on light backgrounds; secondary (white) on the blue chapter banner. */
   variant?: 'primary' | 'secondary'
 }
@@ -14,15 +15,18 @@ interface StartPracticeButtonProps {
  * (so the main action is visible without scrolling) and again in the card at the end.
  * Shows nothing while a quiz in another chapter is unfinished; the card at the end explains why.
  */
-export function StartPracticeButton({ chapterId, progress, variant = 'primary' }: StartPracticeButtonProps) {
-  const { start, starting, resumable, otherActive } = useStartPractice(chapterId)
-  if (otherActive) return null
+export function StartPracticeButton({ chapterId, progress, variant = 'primary', mode = 'chapter-practice' }: StartPracticeButtonProps) {
+  const { start, starting, resumable, otherActive } = useStartPractice(chapterId, mode)
+  if (otherActive || (resumable && (resumable.type === 'guided-study') !== (mode === 'guided-study'))) return null
 
-  const label = resumable
-    ? `Resume practice exam (${Object.keys(resumable.answers).length}/${resumable.questionIds.length} answered)`
-    : progress.sessionsCompleted > 0
-      ? 'Take another practice exam'
-      : 'Start practice exam'
+  let label = mode === 'guided-study'
+    ? 'Study with tutor'
+    : progress.latestScore ? 'Take another practice exam' : 'Start practice exam'
+  if (resumable) {
+    label = resumable.type === 'guided-study'
+      ? `Resume study (${resumable.checkedQuestionIds?.length ?? 0}/${resumable.questionIds.length} checked)`
+      : `Resume practice exam (${Object.keys(resumable.answers).length}/${resumable.questionIds.length} answered)`
+  }
 
   return (
     <button type="button" className={buttons[variant]} onClick={start} disabled={starting}>

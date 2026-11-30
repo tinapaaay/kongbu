@@ -68,7 +68,9 @@ export function ResultsPage() {
           <p className={styles.statusLine}>
             <span lang="ko">{chapter?.titleKo}</span> <StatusBadge status={progress.status} />
           </p>
-          <MasteryChecklist progress={progress} />
+          {session.type === 'guided-study' ? (
+            <p className={styles.meta}>Study complete. This is your first-answer practice score, not an exam score. Take a practice exam to assess chapter mastery.</p>
+          ) : <MasteryChecklist progress={progress} />}
           <div className={styles.actions}>
             {canPractice && focus && focusConcept && (
               <PracticeConceptButton

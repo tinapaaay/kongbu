@@ -29,7 +29,7 @@ export function PracticeExamCard({ chapterId, progress }: { chapterId: string; p
         <p className={styles.meta}>
           Last score: <strong>{progress.latestScore.correct}/{progress.latestScore.total}</strong> (
           {percent(progress.latestScore)}%) · {progress.sessionsCompleted}{' '}
-          {progress.sessionsCompleted === 1 ? 'exam' : 'exams'} taken
+          {progress.sessionsCompleted === 1 ? 'practice session' : 'practice sessions'} completed
         </p>
       )}
 
@@ -41,6 +41,8 @@ export function PracticeExamCard({ chapterId, progress }: { chapterId: string; p
       ) : (
         <div>
           <StartPracticeButton chapterId={chapterId} progress={progress} />
+          <p className={styles.meta}>Want feedback after each answer? Study with tutor uses saved explanations, with no AI connection.</p>
+          <StartPracticeButton chapterId={chapterId} progress={progress} variant="secondary" mode="guided-study" />
         </div>
       )}
 

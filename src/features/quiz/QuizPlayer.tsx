@@ -1,11 +1,11 @@
 import { useEffect, useReducer, useRef, useState } from 'react'
-import { useNavigate } from 'react-router'
+import { Link, useNavigate } from 'react-router'
 import buttons from '../../components/buttons.module.css'
 import { ConfirmDialog } from '../../components/ConfirmDialog'
 import { SectionHeader } from '../../components/SectionHeader'
 import { useDocumentTitle } from '../../components/useDocumentTitle'
 import { quizKindLabel } from '../../practice/quizKindLabel'
-import { getChapter } from '../../content'
+import { getChapter, getConcept, studyAnchorId } from '../../content'
 import { useQuestionsById } from '../../content/useChapterContent'
 import { StorageNotice } from '../../app/StorageNotice'
 import { useLearnerData } from '../../data/learnerDataContext'
@@ -41,6 +41,24 @@ export function QuizPlayer({ initial }: { initial: ActiveSession }) {
   const question = questionsById.get(questionId)
   const playable = question ? toPlayableQuestion(question, session.choiceOrder[questionId]) : null
   const selected = session.answers[questionId]
+  const guided = session.type === 'guided-study'
+  const checkedIds = session.checkedQuestionIds ?? []
+  const revealed = guided && checkedIds.includes(questionId)
+  const allChecked = session.questionIds.every((id) => checkedIds.includes(id))
+  const firstUnchecked = session.questionIds.findIndex((id) => !checkedIds.includes(id))
+  const feedbackRef = useRef<HTMLDivElement>(null)
+
+  useEffect(() => {
+    if (revealed) feedbackRef.current?.focus()
+  }, [revealed, questionId])
+
+  function checkAnswer() {
+    if (!selected || revealed) return
+    const time = elapsedAction()
+    if (time) dispatch(time)
+    dispatch({ type: 'check' })
+    viewStartedAt.current = null
+  }
   const answeredCount = total - unansweredQuestionIds(session).length
 
   // Save every change immediately, so a refresh resumes exactly here.
@@ -62,7 +80,7 @@ export function QuizPlayer({ initial }: { initial: ActiveSession }) {
 
   /** Time spent on the current question since it was shown. */
   function elapsedAction(): QuizAction | null {
-    if (viewStartedAt.current === null) return null
+    if (viewStartedAt.current === null || revealed) return null
     const ms = Math.min(Date.now() - viewStartedAt.current, MAX_VIEW_MS)
     viewStartedAt.current = Date.now()
     return ms > 0 ? { type: 'addTime', questionId, ms } : null
@@ -75,7 +93,7 @@ export function QuizPlayer({ initial }: { initial: ActiveSession }) {
   }
 
   async function submit() {
-    if (submitting) return
+    if (submitting || (guided && !allChecked)) return
     setSubmitting(true)
     const time = elapsedAction()
     const final = time ? quizReducer(session, time) : session
@@ -124,20 +142,22 @@ export function QuizPlayer({ initial }: { initial: ActiveSession }) {
 
       <main id="main" className={styles.main}>
         <StorageNotice />
-        <h1 className={styles.visuallyHidden}>{kind}</h1>
+        <h1 className={guided ? styles.studyTitle : styles.visuallyHidden}>{kind}</h1>
+        {guided && <p className={styles.studyIntro}>Choose an answer, then check it for feedback. Your first answer is locked when checked. Explanations come from the lesson; no live AI is connected.</p>}
 
         <div className={styles.progressRow}>
           <nav aria-label="Questions">
             <ol className={styles.navigator}>
               {session.questionIds.map((id, i) => {
-                const answered = Boolean(session.answers[id])
+                const answered = guided ? checkedIds.includes(id) : Boolean(session.answers[id])
                 return (
                   <li key={id}>
                     <button
                       type="button"
                       className={`${styles.dot} ${answered ? styles.dotAnswered : ''}`}
                       aria-current={i === index ? 'step' : undefined}
-                      aria-label={`Question ${i + 1}, ${answered ? 'answered' : 'not answered'}`}
+                      aria-label={`Question ${i + 1}, ${guided ? (answered ? 'checked' : 'not checked') : (answered ? 'answered' : 'not answered')}`}
+                      disabled={guided && firstUnchecked !== -1 && i > firstUnchecked}
                       onClick={() => move({ type: 'goTo', index: i })}
                     >
                       {i + 1}
@@ -148,7 +168,7 @@ export function QuizPlayer({ initial }: { initial: ActiveSession }) {
             </ol>
           </nav>
           <p className={styles.meta} aria-live="polite">
-            <span className={styles.num}>{answeredCount}</span> of <span className={styles.num}>{total}</span> answered
+            <span className={styles.num}>{guided ? checkedIds.length : answeredCount}</span> of <span className={styles.num}>{total}</span> {guided ? 'checked' : 'answered'}
           </p>
         </div>
 
@@ -173,13 +193,16 @@ export function QuizPlayer({ initial }: { initial: ActiveSession }) {
             <div className={styles.choices}>
               {playable.choices.map((choice, i) => {
                 const checked = selected === choice.id
+                const correct = revealed && question?.correctChoiceId === choice.id
+                const wrong = revealed && checked && !correct
                 return (
-                  <label key={choice.id} className={`${styles.choice} ${checked ? styles.choiceSelected : ''}`}>
+                  <label key={choice.id} className={`${styles.choice} ${checked ? styles.choiceSelected : ''} ${correct ? styles.choiceCorrect : wrong ? styles.choiceWrong : ''}`}>
                     <input
                       type="radio"
                       name={`answer-${questionId}`}
                       value={choice.id}
                       checked={checked}
+                      disabled={revealed}
                       onChange={() => dispatch({ type: 'select', questionId, choiceId: choice.id })}
                       className={styles.radio}
                     />
@@ -189,7 +212,7 @@ export function QuizPlayer({ initial }: { initial: ActiveSession }) {
                     <span lang="ko" className={styles.choiceText}>
                       {choice.text}
                     </span>
-                    {checked && <span className={styles.tag}>Selected</span>}
+                    {(checked || correct) && <span className={styles.tag}>{correct ? (checked ? 'Your answer · Correct' : 'Correct answer') : wrong ? 'Your answer' : 'Selected'}</span>}
                   </label>
                 )
               })}
@@ -201,8 +224,29 @@ export function QuizPlayer({ initial }: { initial: ActiveSession }) {
           </p>
         )}
 
+        {revealed && question && (
+          <div ref={feedbackRef} tabIndex={-1} className={`${styles.feedback} ${selected === question.correctChoiceId ? styles.feedbackCorrect : styles.feedbackWrong}`} role="region" aria-label="Answer feedback">
+            <h2 className={styles.feedbackTitle}>{selected === question.correctChoiceId ? 'Correct!' : 'Not quite — let’s review.'}</h2>
+            <p>Correct answer: <strong lang="ko">{question.choices.find((c) => c.id === question.correctChoiceId)?.text}</strong></p>
+            <p>{question.explanation}</p>
+            <Link to={`/learn/${chapter?.number}#${studyAnchorId(question.conceptId)}`}>Review {getConcept(question.conceptId)?.labelEn ?? 'this concept'} in the lesson</Link>
+          </div>
+        )}
+
         <p className={styles.hint}>Keys: 1–4 choose an answer · ← → change question</p>
 
+        {guided ? (
+          <div className={styles.controls}>
+            <button type="button" className={buttons.secondary} onClick={() => move({ type: 'previous' })} disabled={index === 0}>← Previous</button>
+            {!revealed ? (
+              <button type="button" className={buttons.primary} onClick={checkAnswer} disabled={!selected}>Check answer</button>
+            ) : index < total - 1 ? (
+              <button type="button" className={buttons.primary} onClick={() => move({ type: 'next' })}>Next question →</button>
+            ) : (
+              <button type="button" className={buttons.primary} onClick={submit} disabled={!allChecked || submitting}>Finish study</button>
+            )}
+          </div>
+        ) : <>
         {/* One main button at a time: Next while you work through the quiz,
             Submit once you reach the last question or have answered everything. */}
         <div className={styles.controls}>
@@ -230,6 +274,8 @@ export function QuizPlayer({ initial }: { initial: ActiveSession }) {
             Submit quiz
           </button>
         </div>
+        </>}
+
       </main>
 
       <ConfirmDialog

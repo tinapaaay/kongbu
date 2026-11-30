@@ -24,7 +24,7 @@ test('flashcard answers are saved and shape the next session', async ({ page }) 
   await expectHeading(page, 'Word practice')
   await expect(page.getByText('10 cards left')).toBeVisible()
   const saved = await page.evaluate(() => JSON.parse(localStorage.getItem('hangul-lab:learner-data')!))
-  expect(saved.schemaVersion).toBe(5)
+  expect(saved.schemaVersion).toBe(6)
   expect(saved.wordReviews).toHaveLength(1)
   expect(saved.wordReviews[0]).toMatchObject({ chapterId: 'ch11', result: 'got-it' })
 

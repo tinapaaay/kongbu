@@ -155,7 +155,7 @@ export function DashboardPage() {
                   <span className={styles.num}>
                     {r.correct}/{r.total}
                   </span>{' '}
-                  in your last exam
+                  in your last session
                 </span>
               </li>
             ))}
@@ -243,7 +243,7 @@ function describeStep(step: NextStep) {
         label: 'Next step',
         title: `Resume Chapter ${step.chapter.number} practice`,
         detail: `${step.answered} of ${step.total} questions answered. Your answers are saved.`,
-        action: 'Resume quiz',
+        action: step.session.type === 'guided-study' ? 'Resume study' : 'Resume quiz',
         to: `/quiz/${step.session.id}`,
       }
     case 'review-mistakes': {
@@ -268,7 +268,9 @@ function describeStep(step: NextStep) {
       return {
         label: 'Next step',
         title: `Practice Chapter ${step.chapter.number} again`,
-        detail: `Last exam ${step.progress.latestScore?.correct}/${step.progress.latestScore?.total}. Mastery needs at least 80%, a right answer in every concept, and no open mistakes.`,
+        detail: step.progress.latestScore
+          ? `Last exam ${step.progress.latestScore.correct}/${step.progress.latestScore.total}. Mastery needs at least 80%, a right answer in every concept, and no open mistakes.`
+          : 'You have practiced this chapter. Take a practice exam to assess chapter mastery.',
         action: `Open Chapter ${step.chapter.number}`,
         to: `/learn/${step.chapter.number}#practice`,
       }

@@ -18,6 +18,9 @@ export function scoreSession(
   now: Date,
   makeId: MakeId = defaultMakeId,
 ): ScoredSession {
+  if (active.type === 'guided-study' && active.questionIds.some((id) => !active.answers[id] || !active.checkedQuestionIds?.includes(id))) {
+    throw new Error('Check every answer before finishing guided study')
+  }
   const submittedAt = now.toISOString()
 
   const attempts: Attempt[] = active.questionIds.map((questionId) => {

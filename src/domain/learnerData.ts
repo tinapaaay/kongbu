@@ -13,8 +13,9 @@ const isoDateTime = z.iso.datetime()
 /**
  * chapter-practice: the 10-question practice exam; the only kind that counts toward mastery.
  * concept-review: a short quiz on one concept, started from Mistakes to fix what you missed.
+ * guided-study: chapter questions with feedback after each locked first answer; not an exam.
  */
-export const sessionTypeSchema = z.enum(['chapter-practice', 'concept-review'])
+export const sessionTypeSchema = z.enum(['chapter-practice', 'concept-review', 'guided-study'])
 export type SessionType = z.infer<typeof sessionTypeSchema>
 
 /** A quiz in progress. Saved after every answer so a refresh resumes exactly here. */
@@ -29,6 +30,8 @@ export const activeSessionSchema = z.object({
   /** The shuffled display order of choices for each question, fixed for this quiz. */
   choiceOrder: z.record(z.string(), z.array(choiceIdSchema).length(4)),
   answers: z.record(z.string(), choiceIdSchema),
+  /** Guided study only: answers already checked and locked, retained across refresh. */
+  checkedQuestionIds: z.array(z.string()).optional(),
   durationsMs: z.record(z.string(), z.number().nonnegative()),
   currentIndex: z.number().int().nonnegative(),
 })
@@ -112,7 +115,7 @@ export const reviewSummarySchema = z.object({
 export type ReviewSummaryRecord = z.infer<typeof reviewSummarySchema>
 
 export const learnerDataSchema = z.object({
-  schemaVersion: z.literal(5),
+  schemaVersion: z.literal(6),
   chapterVisits: z.record(z.string(), chapterVisitSchema),
   activeSession: activeSessionSchema.nullable(),
   sessions: z.array(completedSessionSchema),
@@ -133,7 +136,7 @@ export type LearnerData = z.infer<typeof learnerDataSchema>
 /** A brand-new learner: no visits, no quizzes, no attempts, no flashcard or drill reviews. */
 export function emptyLearnerData(): LearnerData {
   return {
-    schemaVersion: 5,
+    schemaVersion: 6,
     chapterVisits: {},
     activeSession: null,
     sessions: [],

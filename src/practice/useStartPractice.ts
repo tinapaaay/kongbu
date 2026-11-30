@@ -9,7 +9,7 @@ import { buildChapterSession, buildConceptReview } from '../domain/quiz/buildSes
  * Starting a chapter practice exam. If a quiz is already unfinished, the learner
  * resumes it instead, so a half-done quiz is never thrown away by accident.
  */
-export function useStartPractice(chapterId: string) {
+export function useStartPractice(chapterId: string, mode: 'chapter-practice' | 'guided-study' = 'chapter-practice') {
   const { data, saveActiveSession } = useLearnerData()
   const navigate = useNavigate()
   const [starting, setStarting] = useState(false)
@@ -27,6 +27,7 @@ export function useStartPractice(chapterId: string) {
     setStarting(true)
     const result = buildChapterSession({
       chapterId,
+      mode,
       questions,
       attempts: data.attempts,
       now: new Date(),

@@ -498,6 +498,8 @@ Boxes have a 1px Border rule. Answer choices and inputs use a 1px Outline rule. 
 
 **Grammar entries.** Pattern title, short explanation, a conjugation table with gray rules, and examples where the target form is highlighted in Example color.
 
+**Guided study.** “Study with tutor” appears beside the practice-exam action. It follows the existing quiz layout and uses one main action at a time: Check answer, Next question, then Finish study. Feedback appears only after checking, with Success or Error colors plus written labels, the correct answer, a stored explanation, and a lesson link. Checked answers are locked. The mode clearly states that no live AI is connected. Exam mode continues to reveal answers only after submission.
+
 **Quiz buttons.** One main button at a time. Next is primary while you work through the quiz; Submit becomes primary on the last question or once everything is answered. Question number buttons are 44px squares: white when unanswered, filled Primary with white numbers when answered, and outlined when current.
 
 **Mastery checklist.** Results lists the three mastery conditions with ✓ (Success) or ○ (Secondary) and a hidden "Done"/"Not yet" for screen readers, instead of a paragraph of rules.

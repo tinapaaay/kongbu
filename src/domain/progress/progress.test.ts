@@ -258,7 +258,7 @@ describe('learner data', () => {
   it('starts empty for a new learner, and the empty state is valid', () => {
     const empty = emptyLearnerData()
     expect(empty).toEqual({
-      schemaVersion: 5,
+      schemaVersion: 6,
       chapterVisits: {},
       activeSession: null,
       sessions: [],

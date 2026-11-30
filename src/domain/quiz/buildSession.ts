@@ -16,6 +16,7 @@ export interface BuildSessionInput {
   attempts: Attempt[]
   now: Date
   size?: number
+  mode?: 'chapter-practice' | 'guided-study'
   random?: Random
   makeId?: MakeId
 }
@@ -77,7 +78,8 @@ export function buildChapterSession(input: BuildSessionInput): BuildSessionResul
     ok: true,
     session: {
       id: makeId(),
-      type: 'chapter-practice',
+      type: input.mode ?? 'chapter-practice',
+      ...(input.mode === 'guided-study' ? { checkedQuestionIds: [] } : {}),
       chapterId: chapterId as ChapterId,
       startedAt: now.toISOString(),
       questionIds: chosen.map((q) => q.id),

@@ -37,7 +37,10 @@ export function ChapterPage() {
         chapter={chapter}
         lesson={lesson}
         status={progress.status}
-        action={lesson && <StartPracticeButton chapterId={chapter.id} progress={progress} variant="secondary" />}
+        action={lesson && <>
+          <StartPracticeButton chapterId={chapter.id} progress={progress} variant="secondary" mode="guided-study" />
+          <StartPracticeButton chapterId={chapter.id} progress={progress} variant="secondary" />
+        </>}
       />
       {lesson ? (
         <>

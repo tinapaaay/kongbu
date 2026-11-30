@@ -235,6 +235,14 @@ The icons in `public/` are drawn by `swift scripts/make-icons.swift` (macOS, wit
 
 Screens use progress only through `useLearnerData()`. Storage details stay in `src/data/`, so Phase 2 can switch to a database by adding a new `LearnerRepository`.
 
+## Study with tutor (no AI required)
+
+Open a chapter and choose **Study with tutor**. It uses ten questions from the existing chapter bank, prioritizing missed material. Choose an answer, press **Check answer**, read the result and stored explanation, then move to the next question. A checked answer is locked; previous questions remain available for review. You can return directly to the relevant lesson section.
+
+Answers and checked state save after every change, including across refreshes and backups. Finish all ten questions to save a first-answer study score and add mistakes to the existing tracker. Leaving early keeps the session resumable. A study session does not create or replace a practice-exam score; chapter mastery still requires a practice exam. The ordinary exam mode continues to hide explanations until submission.
+
+Implementation: `guided-study` is a session type in `src/domain/learnerData.ts`. `checkedQuestionIds` records which answers have been committed. The quiz reducer locks them and prevents skipping ahead; the scoring function refuses an unfinished guided session. `QuizPlayer` displays the stored answer key and explanation only after checking. No API calls, generated questions, or chatbot are included. The saved-data format is version 3: version 2 history upgrades without losing answers, and older app tabs treat the newer format as read-only.
+
 ## Taking a quiz
 
 - Start a practice exam from a chapter page, or a concept review: "Practice this grammar" at the end of each grammar box, or "Practice this concept" on Mistakes. A concept review has up to 5 questions, missed ones first, and counts as practice but not toward mastery. A quiz in progress is resumed rather than replaced.

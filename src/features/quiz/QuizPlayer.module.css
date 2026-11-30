@@ -183,7 +183,7 @@
 /* Only on devices with a real pointer: on touch screens, hover sticks after a tap
    and would look like a selected answer. */
 @media (hover: hover) {
-  .choice:hover {
+  .choice:not(:has(input:disabled)):hover {
     background: var(--color-primary-subtle);
   }
 }
@@ -288,5 +288,78 @@
   .submit {
     flex-basis: 100%;
     margin-left: 0;
+  }
+}
+
+
+.studyTitle {
+  font-size: 26px;
+  line-height: 1.3;
+  margin-bottom: var(--spacing-sm);
+}
+
+.studyIntro {
+  color: var(--color-secondary);
+  margin-bottom: var(--spacing-lg);
+  max-width: 68ch;
+}
+
+.feedback {
+  display: grid;
+  gap: var(--spacing-sm);
+  margin-top: var(--spacing-lg);
+  margin-bottom: var(--spacing-lg);
+  padding: var(--spacing-lg);
+  border: 2px solid var(--color-success);
+  border-radius: var(--rounded-md);
+  background: var(--color-success-subtle);
+  scroll-margin-top: 80px;
+}
+
+.feedbackWrong {
+  border-color: var(--color-error);
+  background: var(--color-error-subtle);
+}
+
+.feedbackCorrect {
+  border-color: var(--color-success);
+}
+
+.feedbackTitle {
+  font-size: 20px;
+  line-height: 1.4;
+}
+
+.feedback a {
+  color: var(--color-primary-strong);
+  min-height: var(--spacing-touch-target);
+  display: inline-flex;
+  align-items: center;
+}
+
+.choiceCorrect {
+  border: 2px solid var(--color-success);
+  background: var(--color-success-subtle);
+  color: var(--color-success);
+}
+
+.choiceWrong {
+  border: 2px solid var(--color-error);
+  background: var(--color-error-subtle);
+  color: var(--color-error);
+}
+
+.choice:has(input:disabled) {
+  cursor: default;
+}
+
+.dot:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+@media (max-width: 767px) {
+  .tag {
+    max-width: 110px;
   }
 }
