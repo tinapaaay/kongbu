@@ -174,13 +174,6 @@
   cursor: progress;
 }
 
-.hint {
-  margin-top: var(--spacing-md);
-  color: var(--color-secondary);
-  font-size: 14px;
-  line-height: 1.5;
-  text-align: center;
-}
 
 .done {
   display: grid;
@@ -225,9 +218,6 @@
     padding: var(--spacing-lg);
   }
 
-  .hint {
-    display: none;
-  }
 
   /* Phones: the two grading buttons share the row, easy to reach with a thumb. */
   .controls > button,

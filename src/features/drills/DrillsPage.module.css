@@ -206,12 +206,6 @@
   min-width: 160px;
 }
 
-.hint {
-  margin-top: var(--spacing-md);
-  color: var(--color-secondary);
-  font-size: 14px;
-  line-height: 1.5;
-}
 
 .done {
   display: grid;
@@ -260,9 +254,6 @@
     padding: var(--spacing-md);
   }
 
-  .hint {
-    display: none;
-  }
 
   .controls > button,
   .controls > a {

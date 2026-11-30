@@ -4,6 +4,7 @@ import buttons from '../../components/buttons.module.css'
 import { ConfirmDialog } from '../../components/ConfirmDialog'
 import { SectionHeader } from '../../components/SectionHeader'
 import { useDocumentTitle } from '../../components/useDocumentTitle'
+import { HowItWorks } from '../../practice/HowItWorks'
 import { quizKindLabel } from '../../practice/quizKindLabel'
 import { getChapter, getConcept, studyAnchorId } from '../../content'
 import { useQuestionsById } from '../../content/useChapterContent'
@@ -143,7 +144,27 @@ export function QuizPlayer({ initial }: { initial: ActiveSession }) {
       <main id="main" className={styles.main}>
         <StorageNotice />
         <h1 className={guided ? styles.studyTitle : styles.visuallyHidden}>{kind}</h1>
-        {guided && <p className={styles.studyIntro}>Choose an answer, then check it for feedback. Your first answer is locked when checked. Explanations come from the lesson; no live AI is connected.</p>}
+        {guided ? (
+          <HowItWorks
+            id="tutor"
+            title="How Study with tutor works"
+            steps={[
+              { text: 'Choose an answer.', keys: ['1–4'] },
+              { text: 'Check it to see the right answer and why. Your first answer is locked once checked. The explanations are Kongbu’s own, not AI.' },
+              { text: 'Go on to the next question. Finish after the last one.' },
+            ]}
+          />
+        ) : (
+          <HowItWorks
+            id="quiz"
+            title="How a quiz works"
+            steps={[
+              { text: 'Choose an answer.', keys: ['1–4'] },
+              { text: 'Move between questions with Next and Previous, or tap a question number.', keys: ['←', '→'] },
+              { text: 'Submit when you’re done. Answers and explanations appear after you submit.' },
+            ]}
+          />
+        )}
 
         <div className={styles.progressRow}>
           <nav aria-label="Questions">
@@ -232,7 +253,6 @@ export function QuizPlayer({ initial }: { initial: ActiveSession }) {
           </div>
         )}
 
-        <p className={styles.hint}>Keys: 1–4 choose an answer · ← → change question</p>
 
         {guided ? (
           <div className={styles.controls}>

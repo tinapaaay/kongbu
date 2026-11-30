@@ -9,6 +9,7 @@ import { useLearnerData } from '../../data/learnerDataContext'
 import { parseChapterNumber } from '../../domain/chapterNumber'
 import { defaultMakeId, shuffle } from '../../domain/random'
 import { buildReviewSession, cardStates, drillHistory, levelChanges, reviewStats } from '../../domain/words/spacedReview'
+import { HowItWorks } from '../../practice/HowItWorks'
 import { SessionSummary } from '../../practice/SessionSummary'
 import styles from './DrillsPage.module.css'
 
@@ -138,6 +139,15 @@ function DrillSession({ chapterNumber, titleKo, conceptId, drills, now }: DrillS
 
         {drill ? (
           <>
+            <HowItWorks
+              id="drills"
+              title="How form drills work"
+              steps={[
+                { text: 'Choose the right form of the word.', keys: ['1–4'] },
+                { text: 'See what it means and the rule behind it. Forms you miss come back before you finish.' },
+                { text: 'Go on to the next form.', keys: ['Enter'] },
+              ]}
+            />
             <p className={styles.meta} aria-live="polite">
               <span className={styles.num}>{queue.length}</span> {queue.length === 1 ? 'form' : 'forms'} left
             </p>
@@ -206,7 +216,6 @@ function DrillSession({ chapterNumber, titleKo, conceptId, drills, now }: DrillS
                 </button>
               )}
             </div>
-            <p className={styles.hint}>Keys: 1–4 choose · Enter goes on</p>
           </>
         ) : (
           <DrillsDone

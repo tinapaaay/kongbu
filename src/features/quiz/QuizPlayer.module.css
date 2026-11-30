@@ -228,12 +228,6 @@
   color: var(--color-error);
 }
 
-.hint {
-  margin: var(--spacing-md) 0;
-  color: var(--color-secondary);
-  font-size: 14px;
-  line-height: 1.5;
-}
 
 .controls {
   display: flex;
@@ -272,11 +266,8 @@
     padding: var(--spacing-md) var(--spacing-margin-mobile) var(--spacing-xl);
   }
 
-  .hint {
-    display: none;
-  }
 
-  /* The hint above is hidden on phones, so the buttons need their own space from answer ④. */
+  /* On phones the buttons need their own space from answer ④. */
   .controls {
     margin-top: var(--spacing-lg);
   }
@@ -298,11 +289,6 @@
   margin-bottom: var(--spacing-sm);
 }
 
-.studyIntro {
-  color: var(--color-secondary);
-  margin-bottom: var(--spacing-lg);
-  max-width: 68ch;
-}
 
 .feedback {
   display: grid;

@@ -421,6 +421,18 @@ components:
     backgroundColor: "{colors.surface}"
     textColor: "{colors.primary-strong}"
     typography: "{typography.score-number}"
+  how-it-works:
+    backgroundColor: "{colors.surface}"
+    textColor: "{colors.on-surface}"
+    typography: "{typography.body-md}"
+    rounded: "{rounded.lg}"
+    padding: "{spacing.lg}"
+  key-cap:
+    backgroundColor: "{colors.surface}"
+    textColor: "{colors.on-surface}"
+    typography: "{typography.number}"
+    rounded: "{rounded.sm}"
+    padding: "{spacing.xs}"
   learned-today:
     backgroundColor: "{colors.success-subtle}"
     textColor: "{colors.success}"
@@ -559,7 +571,9 @@ Boxes have a 1px Border rule. Answer choices and inputs use a 1px Outline rule. 
 
 **Session summary.** The end of a flashcard or drill session puts achievement first and what's next second. A heading ("Done for today"), then the number practiced in the score-number size, then the progress meter growing from where the session began to where it ended: the app's one orchestrated animation (700ms, off when reduced motion is requested). Then a list of ✓ wins in Success: right the first time and, when it happens, "Learned today:" with the Korean in a Success Subtle strip, the best news a session can bring. Then the next review day and count in Secondary, with no extra tips, and two buttons: Back to the chapter (primary) and "Study N more" (secondary) when more are waiting. It reports only what happened; it never invents praise or streaks.
 
-**Flashcards.** Studying words uses the quiz's distraction-free frame: exam-beige page, no navigation, a white bar with Exit and the chapter. One card at a time: a large white rounded box with the Korean word in the section-title size and its vocabulary group as a quiet line above it. "Show meaning" (primary) turns it over: the English appears below a 1px Border rule in Gloss maroon at heading-sm size, because it is a translation, as everywhere in the app. Then two buttons: Again (secondary) and Got it (primary). They say what they do in words, not colors, so Again is never red: missing a word is part of learning, not an error. A switch above the card chooses which side shows first (한국어 or English). Keys: Space or Enter shows the meaning, 1 is Again, 2 is Got it, at any speed (only taps get the 300 ms double-tap guard).
+**How it works.** Quiz, Study with tutor, flashcards, and form drills explain themselves once, the first time each is opened, instead of a "Keys:" line under every question. A white box with a 16px radius and a 1px Border rule sits at the top of the screen: a heading-sm title ("How flashcards work"), then numbered steps (they are a real sequence) in body text, each followed by its keys drawn as key caps (white, 1px Outline, 4px radius, Titillium numbers), and one secondary **Start** button (secondary, so the screen's own action stays the one primary button). Key caps are hidden on touch screens (`(pointer: coarse)`), where there is no keyboard. After Start it stays closed on this device; a quiet **How it works** text button at the top reopens it (then the button says Close). The "seen" note is a per-device convenience kept outside learner data and backups.
+
+**Flashcards.** Studying words uses the quiz's distraction-free frame: exam-beige page, no navigation, a white bar with Exit and the chapter. One card at a time: a large white rounded box with the Korean word in the section-title size and its vocabulary group as a quiet line above it. "Show meaning" (primary) turns it over: the English appears below a 1px Border rule in Gloss maroon at heading-sm size, because it is a translation, as everywhere in the app. Then two buttons: Again (secondary) and Got it (primary). They say what they do in words, not colors, so Again is never red: missing a word is part of learning, not an error. A switch above the card chooses which side shows first (한국어 or English). Keys (explained once in How it works): Space or Enter shows the meaning, 1 is Again, 2 is Got it, at any speed (only taps get the 300 ms double-tap guard).
 
 **Storage use.** The Settings explainer ends with one quiet line in Secondary: "Saved progress uses 0.6 MB of the about 5.0 MB this browser allows." From 70% full it becomes a word-bank yellow strip that starts with a bold "Storage is filling up." (or "Storage is nearly full." from 90%, announced as an alert) and asks for a backup. Yellow, not Error red, because nothing has gone wrong yet.
 

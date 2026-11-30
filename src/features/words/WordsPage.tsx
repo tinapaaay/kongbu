@@ -17,6 +17,7 @@ import {
   wordHistory,
   type WordCard,
 } from '../../domain/words/spacedReview'
+import { HowItWorks } from '../../practice/HowItWorks'
 import { SessionSummary } from '../../practice/SessionSummary'
 import styles from './WordsPage.module.css'
 
@@ -134,6 +135,15 @@ function WordStudy({ chapterNumber, titleKo, cards, now }: WordStudyProps) {
 
         {card ? (
           <>
+            <HowItWorks
+              id="flashcards"
+              title="How flashcards work"
+              steps={[
+                { text: 'Look at the word and say its meaning to yourself.' },
+                { text: 'Show the meaning to check.', keys: ['Space'] },
+                { text: 'Choose Again if you missed it, or Got it if you knew it. Missed words come back before you finish.', keys: ['1', '2'] },
+              ]}
+            />
             <div className={styles.topRow}>
               <p className={styles.meta} aria-live="polite">
                 <span className={styles.num}>{queue.length}</span> {queue.length === 1 ? 'card' : 'cards'} left
@@ -201,7 +211,6 @@ function WordStudy({ chapterNumber, titleKo, cards, now }: WordStudyProps) {
                 </button>
               )}
             </div>
-            <p className={styles.hint}>Keys: Space shows the meaning · 1 Again · 2 Got it</p>
           </>
         ) : (
           <WordsDone cards={cards} opening={opening} missed={missed} exitTo={exitTo} now={now} />
