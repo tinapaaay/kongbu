@@ -190,6 +190,8 @@ All study material lives in `src/content/`, and screens read it only through `sr
 - `allContent.ts`: every chapter at once, for tests and validation only.
 - `validate.ts`: cross-checks, such as every question pointing to a real concept and every answer key matching a choice.
 
+**Word meanings follow the book.** Each word list uses the textbook's words and its English meanings exactly (for example 왜: why, 빨래를 걷다: to take down the laundry), so flashcards and the book agree. Objectives, explanations, example sentences, culture notes, questions, and drills are written in our own words.
+
 `npm test` fails if any content breaks a rule. Questions are original EPS-TOPIK-style practice, default to `draft`; AI review sets `ai-reviewed`, while human approval sets `approved`, and must never mention ①–④ in explanations, because choices can be shuffled.
 
 **Teacher review:** `npm run export:review -- 11` (or `-- --all`) writes a printable HTML sheet and a CSV of a chapter's questions to `exports/` (gitignored) for a Korean teacher to check. See [Teacher review](docs/content/teacher-review.md) for what they check and how to record approvals.

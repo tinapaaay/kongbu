@@ -2,8 +2,8 @@ import type { Lesson } from '../schemas'
 
 /**
  * Chapter 15 · 옷차림 (Clothing) · Book 1, pages 190–199.
- * The Korean word lists follow the textbook so the app matches what you study (cited by page).
- * Objectives, English glosses, explanations, and example sentences are original, not copied from the book.
+ * The word lists follow the textbook, Korean and English, so flashcards match what you study (cited by page).
+ * Objectives, explanations, and example sentences are original, not copied from the book.
  */
 export const chapter15Lesson: Lesson = {
   chapterId: 'ch15',
@@ -19,21 +19,21 @@ export const chapter15Lesson: Lesson = {
       conceptId: 'vocabulary.clothing',
       textbookRef: { volume: 1, page: 191 },
       items: [
-        { ko: '티셔츠', en: 'a T-shirt' },
-        { ko: '잠바 (점퍼)', en: 'a casual jacket' },
+        { ko: '티셔츠', en: 't-shirt' },
+        { ko: '잠바 (점퍼)', en: 'jacket' },
         { ko: '청바지', en: 'jeans' },
-        { ko: '원피스', en: 'a one-piece dress' },
-        { ko: '치마', en: 'a skirt' },
-        { ko: '반바지', en: 'shorts (half-length trousers)' },
-        { ko: '운동화', en: 'sneakers, trainers' },
-        { ko: '슬리퍼', en: 'slip-on slippers or sandals' },
-        { ko: '구두', en: 'dress shoes, leather shoes' },
-        { ko: '장화', en: 'rubber boots for rain or mud' },
+        { ko: '원피스', en: 'dress' },
+        { ko: '치마', en: 'skirt' },
+        { ko: '반바지', en: 'shorts' },
+        { ko: '운동화', en: 'sneakers' },
+        { ko: '슬리퍼', en: 'slippers' },
+        { ko: '구두', en: '(formal) shoes' },
+        { ko: '장화', en: 'rain boots' },
         { ko: '양말', en: 'socks' },
-        { ko: '모자', en: 'a cap or hat' },
+        { ko: '모자', en: 'cap' },
         { ko: '안경 / 선글라스', en: 'glasses / sunglasses' },
-        { ko: '쇼핑몰', en: 'a shopping mall (인터넷 쇼핑몰: an online store)' },
-        { ko: '결혼식', en: 'a wedding' },
+        { ko: '쇼핑몰', en: 'shopping mall' },
+        { ko: '결혼식', en: 'wedding' },
       ],
     },
     {
@@ -42,11 +42,11 @@ export const chapter15Lesson: Lesson = {
       conceptId: 'vocabulary.wearing-verbs',
       textbookRef: { volume: 1, page: 191 },
       items: [
-        { ko: '입다', en: 'to wear clothes on your body (티셔츠, 바지, 치마, 잠바)' },
-        { ko: '신다', en: 'to wear on your feet (양말, 운동화, 구두, 장화)' },
-        { ko: '쓰다', en: 'to wear on your head or face (모자, 안경, 선글라스)' },
-        { ko: '들다', en: 'to carry in your hand (가방)' },
-        { ko: '벗다', en: 'to take off (clothes, shoes, a hat)' },
+        { ko: '입다', en: 'to wear (clothes)' },
+        { ko: '신다', en: 'to wear (shoes)' },
+        { ko: '쓰다', en: 'to wear (on the head)' },
+        { ko: '들다', en: 'to hold' },
+        { ko: '벗다', en: 'to take off' },
       ],
     },
     {
@@ -59,15 +59,15 @@ export const chapter15Lesson: Lesson = {
         { ko: '주황색', en: 'orange' },
         { ko: '노란색', en: 'yellow' },
         { ko: '초록색', en: 'green' },
-        { ko: '하늘색', en: 'light blue (the color of the sky, 하늘)' },
+        { ko: '하늘색', en: 'sky blue' },
         { ko: '파란색', en: 'blue' },
-        { ko: '보라색', en: 'purple' },
+        { ko: '보라색', en: 'violet' },
         { ko: '분홍색', en: 'pink' },
         { ko: '갈색', en: 'brown' },
         { ko: '회색', en: 'gray' },
         { ko: '까만색 (검은색)', en: 'black' },
         { ko: '하얀색 (흰색)', en: 'white' },
-        { ko: '밝다 / 어둡다', en: 'to be light, bright / to be dark (어두워요)' },
+        { ko: '밝다 / 어둡다', en: 'to be bright / to be dark' },
       ],
     },
   ],

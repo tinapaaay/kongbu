@@ -2,8 +2,8 @@ import type { Lesson } from '../schemas'
 
 /**
  * Chapter 17 · 휴가 (Vacation) · Book 1, pages 210–219.
- * The Korean word lists follow the textbook so the app matches what you study (cited by page).
- * Objectives, English glosses, explanations, and example sentences are original, not copied from the book.
+ * The word lists follow the textbook, Korean and English, so flashcards match what you study (cited by page).
+ * Objectives, explanations, and example sentences are original, not copied from the book.
  */
 export const chapter17Lesson: Lesson = {
   chapterId: 'ch17',
@@ -19,15 +19,15 @@ export const chapter17Lesson: Lesson = {
       conceptId: 'vocabulary.travel-planning',
       textbookRef: { volume: 1, page: 211 },
       items: [
-        { ko: '휴가', en: 'time off work (여름휴가: summer holiday)' },
-        { ko: '이번', en: 'this (coming) one (이번 휴가, 이번 주말)' },
+        { ko: '휴가', en: 'vacation' },
+        { ko: '이번', en: 'this time' },
         { ko: '여행을 계획하다', en: 'to plan a trip' },
-        { ko: '표를 사다', en: 'to buy a ticket' },
-        { ko: '숙소를 예약하다', en: 'to book a place to stay' },
-        { ko: '짐을 싸다 ↔ 짐을 풀다', en: 'to pack your bags ↔ to unpack' },
-        { ko: '출발하다 ↔ 도착하다', en: 'to set off ↔ to get there' },
-        { ko: '묵다', en: 'to stay the night somewhere (호텔에서 묵다)' },
-        { ko: '그래요?', en: 'Really? Is that so?' },
+        { ko: '표를 사다', en: 'to buy tickets' },
+        { ko: '숙소를 예약하다', en: 'to book an accommodation' },
+        { ko: '짐을 싸다 ↔ 짐을 풀다', en: 'to pack luggage ↔ to unpack luggage' },
+        { ko: '출발하다 ↔ 도착하다', en: 'to depart ↔ to arrive' },
+        { ko: '묵다', en: 'to stay' },
+        { ko: '그래요?', en: 'really?' },
       ],
     },
     {
@@ -36,12 +36,12 @@ export const chapter17Lesson: Lesson = {
       conceptId: 'vocabulary.lodging',
       textbookRef: { volume: 1, page: 211 },
       items: [
-        { ko: '숙소', en: 'anywhere you sleep while traveling' },
-        { ko: '호텔', en: 'a hotel' },
-        { ko: '콘도', en: 'a resort flat with a kitchen, often for families' },
-        { ko: '펜션', en: 'a holiday cottage or guesthouse, often by the sea or mountains' },
-        { ko: '민박', en: 'a room in a local family’s home' },
-        { ko: '유스 호스텔', en: 'a cheap hostel, often with shared rooms' },
+        { ko: '숙소', en: 'accommodation' },
+        { ko: '호텔', en: 'hotel' },
+        { ko: '콘도', en: 'membership resort' },
+        { ko: '펜션', en: 'cottage' },
+        { ko: '민박', en: 'B&B (bed and breakfast)' },
+        { ko: '유스 호스텔', en: 'youth hostel' },
       ],
     },
     {
@@ -50,20 +50,20 @@ export const chapter17Lesson: Lesson = {
       conceptId: 'vocabulary.travel-destinations',
       textbookRef: { volume: 1, page: 214 },
       items: [
-        { ko: '산 / 등산', en: 'a mountain / hiking' },
-        { ko: '바다 / 해수욕장', en: 'the sea / a beach for swimming' },
-        { ko: '강 / 호수', en: 'a river / a lake' },
-        { ko: '섬', en: 'an island' },
-        { ko: '온천', en: 'a hot spring' },
-        { ko: '유적지', en: 'a historic site, ruins' },
-        { ko: '민속촌', en: 'a village showing how people lived long ago' },
-        { ko: '놀이공원', en: 'a theme park with rides' },
-        { ko: '경치가 좋다', en: 'to have beautiful scenery' },
-        { ko: '아름답다', en: 'to be beautiful (아름다워요)' },
-        { ko: '유명하다', en: 'to be well known' },
-        { ko: '구경하다 / 관람하다', en: 'to look around, sightsee / to watch or view (a show, a museum)' },
-        { ko: '꼭', en: 'be sure to, without fail (꼭 가세요)' },
-        { ko: '다음', en: 'next (다음 휴가)' },
+        { ko: '산 / 등산', en: 'mountain / hiking' },
+        { ko: '바다 / 해수욕장', en: 'sea / beach' },
+        { ko: '강 / 호수', en: 'river / lake' },
+        { ko: '섬', en: 'island' },
+        { ko: '온천', en: 'hot spring' },
+        { ko: '유적지', en: 'historic site' },
+        { ko: '민속촌', en: 'folk village' },
+        { ko: '놀이공원', en: 'amusement park' },
+        { ko: '경치가 좋다', en: 'to be scenic' },
+        { ko: '아름답다', en: 'to be beautiful' },
+        { ko: '유명하다', en: 'to be famous' },
+        { ko: '구경하다 / 관람하다', en: 'to sightsee / to watch' },
+        { ko: '꼭', en: 'definitely' },
+        { ko: '다음', en: 'next' },
       ],
     },
   ],

@@ -2,8 +2,8 @@ import type { Lesson } from '../schemas'
 
 /**
  * Chapter 16 · 집 구하기 (Finding a House) · Book 1, pages 200–209.
- * The Korean word lists follow the textbook so the app matches what you study (cited by page).
- * Objectives, English glosses, explanations, and example sentences are original, not copied from the book.
+ * The word lists follow the textbook, Korean and English, so flashcards match what you study (cited by page).
+ * Objectives, explanations, and example sentences are original, not copied from the book.
  */
 export const chapter16Lesson: Lesson = {
   chapterId: 'ch16',
@@ -19,13 +19,13 @@ export const chapter16Lesson: Lesson = {
       conceptId: 'vocabulary.housing-types',
       textbookRef: { volume: 1, page: 201 },
       items: [
-        { ko: '아파트', en: 'a flat in a tall apartment block' },
-        { ko: '빌라', en: 'a flat in a low building of a few floors (not a luxury villa)' },
-        { ko: '주택', en: 'a house with its own land' },
-        { ko: '오피스텔', en: 'a studio flat in an office-style building' },
-        { ko: '원룸', en: 'a one-room studio with a small kitchen and bathroom' },
-        { ko: '기숙사', en: 'a dormitory run by a company or school' },
-        { ko: '고시원', en: 'a very small, cheap rented room, often with a shared kitchen' },
+        { ko: '아파트', en: 'apartment' },
+        { ko: '빌라', en: 'small apartment' },
+        { ko: '주택', en: 'house' },
+        { ko: '오피스텔', en: 'officetel' },
+        { ko: '원룸', en: 'studio apartment' },
+        { ko: '기숙사', en: 'dormitory' },
+        { ko: '고시원', en: 'goshiwon (a small room typically rented by students)' },
       ],
     },
     {
@@ -34,16 +34,16 @@ export const chapter16Lesson: Lesson = {
       conceptId: 'vocabulary.house-hunting',
       textbookRef: { volume: 1, page: 201 },
       items: [
-        { ko: '구하다', en: 'to look for and find (집을 구하다: to find a place to live)' },
-        { ko: '부동산', en: 'an estate agent’s office (부동산에 가다)' },
-        { ko: '집을 알아보다', en: 'to look into homes, ask around' },
-        { ko: '집을 보다', en: 'to go and see a home in person' },
-        { ko: '계약하다 / 계약이 끝나다', en: 'to sign a lease / a lease ends' },
-        { ko: '계약금을 내다', en: 'to pay money to hold the home before the full deposit' },
-        { ko: '보증금', en: 'the deposit you get back when you move out' },
-        { ko: '월세', en: 'rent paid every month' },
-        { ko: '이사하다', en: 'to move to a new home' },
-        { ko: '부탁', en: 'a favor (부탁이 있어요: I have a favor to ask)' },
+        { ko: '구하다', en: 'to find' },
+        { ko: '부동산', en: 'real estate agency' },
+        { ko: '집을 알아보다', en: 'to look for a house' },
+        { ko: '집을 보다', en: 'to view a house' },
+        { ko: '계약하다 / 계약이 끝나다', en: 'to sign the contract / the contract expires (끝나다: to expire/end)' },
+        { ko: '계약금을 내다', en: 'to pay the holding deposit' },
+        { ko: '보증금', en: 'security deposit' },
+        { ko: '월세', en: 'monthly rent' },
+        { ko: '이사하다', en: 'to move' },
+        { ko: '부탁', en: 'favor' },
       ],
     },
     {
@@ -52,16 +52,16 @@ export const chapter16Lesson: Lesson = {
       conceptId: 'vocabulary.living-environment',
       textbookRef: { volume: 1, page: 204 },
       items: [
-        { ko: '넓다 ↔ 좁다', en: 'roomy ↔ cramped' },
-        { ko: '깨끗하다 ↔ 더럽다', en: 'clean ↔ dirty (더러워요)' },
-        { ko: '조용하다 ↔ 시끄럽다', en: 'quiet ↔ noisy (시끄러워요)' },
-        { ko: '편리하다 ↔ 불편하다', en: 'convenient ↔ inconvenient' },
-        { ko: '좋다 ↔ 나쁘다', en: 'good ↔ bad' },
-        { ko: '많다 ↔ 부족하다', en: 'plenty ↔ not enough' },
-        { ko: '교통', en: 'getting around: buses and trains nearby (교통이 편리해요)' },
-        { ko: '전망', en: 'the view from the window (전망이 좋아요)' },
-        { ko: '편의 시설', en: 'shops, banks, hospitals and other places you need nearby' },
-        { ko: '편하다', en: 'to be comfortable, easy' },
+        { ko: '넓다 ↔ 좁다', en: 'to be spacious ↔ to be narrow/small' },
+        { ko: '깨끗하다 ↔ 더럽다', en: 'to be clean ↔ to be dirty' },
+        { ko: '조용하다 ↔ 시끄럽다', en: 'to be quiet ↔ to be noisy' },
+        { ko: '편리하다 ↔ 불편하다', en: 'to be convenient ↔ to be inconvenient' },
+        { ko: '좋다 ↔ 나쁘다', en: 'to be good ↔ to be bad' },
+        { ko: '많다 ↔ 부족하다', en: 'to be many ↔ to be lacking' },
+        { ko: '교통', en: 'transportation' },
+        { ko: '전망', en: 'view' },
+        { ko: '편의 시설', en: 'facilities' },
+        { ko: '편하다', en: 'to be comfortable' },
       ],
     },
   ],

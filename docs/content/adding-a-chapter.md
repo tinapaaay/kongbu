@@ -5,7 +5,7 @@ Chapters are found by folder. To add Chapter 7, create `src/content/chapter-07/`
 | File | What it holds |
 | --- | --- |
 | `concepts.ts` | `export const concepts: Concept[]`: what the chapter teaches, each with a stable ID |
-| `lesson.ts` | vocabulary, grammar, and culture, written in our own words (Korean word lists may follow the book, cited by page) |
+| `lesson.ts` | vocabulary, grammar, and culture. Word lists use the book's words and the book's English meanings (cited by page); objectives, explanations, examples, and culture notes are written in our own words |
 | `questions.ts` | original questions built with `questionMaker('ch7')` and `PROMPTS` from `../questionBuilder` |
 | `index.ts` | `export const chapterContent = { lesson, questions }` |
 

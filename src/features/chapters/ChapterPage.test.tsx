@@ -39,10 +39,10 @@ describe('Chapter 11 page', () => {
     ])
   })
 
-  it('lists vocabulary with English glosses', async () => {
+  it('lists vocabulary with the book’s English meanings', async () => {
     await renderChapter()
     expect(screen.getByText('빨래를 걷다')).toBeInTheDocument()
-    expect(screen.getByText('to bring dry clothes back in')).toBeInTheDocument()
+    expect(screen.getByText('to take down the laundry')).toBeInTheDocument()
   })
 
   it('highlights the target grammar inside examples', async () => {
