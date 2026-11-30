@@ -3,7 +3,7 @@ import buttons from '../components/buttons.module.css'
 import styles from './HowItWorks.module.css'
 
 /** Screens that explain themselves once. */
-export type GuideId = 'quiz' | 'tutor' | 'flashcards' | 'drills'
+export type GuideId = 'quiz' | 'tutor' | 'flashcards' | 'drills' | 'ai-tutor'
 
 export interface GuideStep {
   text: ReactNode

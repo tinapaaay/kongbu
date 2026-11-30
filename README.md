@@ -288,6 +288,8 @@ Implementation: `guided-study` is a session type in `src/domain/learnerData.ts`.
 
 ## Local AI grammar and role-play
 
+During a session it reads as a chat: the tutor on the left, you on the right, a correction under your own message, a thinking bubble while the tutor answers, and a slim reply bar (Enter sends, Shift+Enter adds a line, never mid-syllable while composing Korean).
+
 Each available chapter has **AI grammar & role-play**. Grammar practice asks one original short exercise at a time and explains your answer. Role-play uses one or two short Korean sentences, continues naturally before an English correction, and stops after eight learner replies. Chapter 16 starts with an estate-agent role and a worker looking for an inexpensive one-room flat. Roles and grammar focus are editable before starting.
 
 The final summary counts up to three actual recorded correction patterns; it does not invent mistakes to fill three slots. AI corrections are suggestions, not teacher approval, and never modify exam scores or mastery. Conversations save under the existing browser key and are included in backups. Unsent replies survive request failures on the current page; refreshing discards an unsent draft but restores the last successfully saved conversation.

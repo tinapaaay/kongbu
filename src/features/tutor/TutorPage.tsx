@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState } from 'react'
+import { Fragment, useEffect, useRef, useState } from 'react'
 import { Link, useParams } from 'react-router'
 import { getChapterByNumber, type Chapter, type Lesson } from '../../content'
 import { useChapterContent } from '../../content/useChapterContent'
@@ -11,6 +11,7 @@ import { learnerReplies, summarizeTutor, TUTOR_REPLY_LIMIT, type TutorSession, t
 import { parseChapterNumber } from '../../domain/chapterNumber'
 import { loadTutorCode, rememberTutorCode } from '../../tutor/accessCode'
 import { requestTutor } from '../../tutor/client'
+import { HowItWorks } from '../../practice/HowItWorks'
 import styles from './TutorPage.module.css'
 
 export function TutorPage() {
@@ -40,6 +41,7 @@ function TutorWorkspace({ chapter, lesson }: { chapter: Chapter; lesson: Lesson 
   const controller = useRef<AbortController | null>(null)
   const pending = useRef(false)
   const replyRef = useRef<HTMLElement>(null)
+  const draftRef = useRef<HTMLTextAreaElement>(null)
   const count = learnerReplies(session?.turns ?? [])
   const complete = count >= TUTOR_REPLY_LIMIT
   const currentSettings = session?.settings ?? settings
@@ -76,6 +78,7 @@ function TutorWorkspace({ chapter, lesson }: { chapter: Chapter; lesson: Lesson 
       await saveTutorSession(next)
       setSelectedId(next.id)
       setDraft('')
+      if (draftRef.current) draftRef.current.style.height = ''
     } catch (error) {
       if (!abort.signal.aborted) setProblem(error instanceof Error ? error.message : 'The tutor could not answer. Try again.')
     } finally {
@@ -86,7 +89,7 @@ function TutorWorkspace({ chapter, lesson }: { chapter: Chapter; lesson: Lesson 
   return (
     <>
       <PageHeader title="AI grammar & role-play" gloss={`Chapter ${chapter.number} · ${chapter.titleKo}`} />
-      <p className={styles.intro}>Practice one short turn at a time. Replies and corrections are AI suggestions, separate from your exam scores.</p>
+      {!session && <p className={styles.intro}>Practice one short turn at a time. Replies and corrections are AI suggestions, separate from your exam scores.</p>}
       <Link className={styles.back} to={`/learn/${chapter.number}`}>Back to the lesson</Link>
       {needsCode && <div className={styles.history}>
         <label htmlFor="tutor-code">Private tutor code</label>
@@ -97,7 +100,7 @@ function TutorWorkspace({ chapter, lesson }: { chapter: Chapter; lesson: Lesson 
         <label htmlFor="tutor-history">Saved sessions</label>
         <select id="tutor-history" value={selectedId ?? ''} disabled={busy || !!draft} onChange={(e) => { setSelectedId(e.target.value || null); setProblem(null) }}>
           <option value="">New session</option>
-          {history.map((s) => <option key={s.id} value={s.id}>{new Date(s.startedAt).toLocaleString()} · {s.settings.mode === 'roleplay' ? 'Role-play' : 'Grammar'} · {learnerReplies(s.turns)}/8 replies</option>)}
+          {history.map((s) => <option key={s.id} value={s.id}>{sessionDate(s.startedAt)} · {s.settings.mode === 'roleplay' ? 'Role-play' : 'Grammar'} · {learnerReplies(s.turns)}/{TUTOR_REPLY_LIMIT} replies</option>)}
         </select>
       </div>}
       {!session && <section className={styles.setup} aria-label="Practice setup">
@@ -122,22 +125,85 @@ function TutorWorkspace({ chapter, lesson }: { chapter: Chapter; lesson: Lesson 
         <p className={styles.meta}>Uses a Gemini Free Tier project with usage limits. If its quota runs out, practice waits instead of switching to a paid provider.</p>
       </section>}
       {session && <>
-        <p className={styles.progress}>{currentSettings.mode === 'roleplay' ? 'Role-play' : 'Grammar practice'} · {count} of {TUTOR_REPLY_LIMIT} learner replies{currentSettings.focus && ` · ${currentSettings.focus}`}</p>
+        <HowItWorks
+          id="ai-tutor"
+          title="How AI practice works"
+          steps={[
+            { text: 'Write a short reply in Korean. One or two sentences is enough.' },
+            { text: 'Send it. Shift + Enter starts a new line.', keys: ['Enter'] },
+            { text: 'If something could be said better, a correction appears under your message.' },
+            { text: `After ${TUTOR_REPLY_LIMIT} replies, you see the mistakes you made most, with a tip for each.` },
+          ]}
+        />
+        {/* DESIGN.md "AI tutor": the mode and progress pips, then the chat. */}
+        <div className={styles.sessionBar}>
+          <span className={styles.mode}>
+            {currentSettings.mode === 'roleplay' ? 'Role-play' : 'Grammar practice'}
+            {currentSettings.focus && <span lang="ko"> · {currentSettings.focus}</span>}
+          </span>
+          <span className={styles.progress}>
+            <span className={styles.pips} aria-hidden="true">
+              {Array.from({ length: TUTOR_REPLY_LIMIT }, (_, i) => <span key={i} className={i < count ? styles.pipOn : styles.pip} />)}
+            </span>
+            <span className={styles.count}>{count} of {TUTOR_REPLY_LIMIT} replies</span>
+          </span>
+        </div>
         <ol className={styles.conversation} aria-label="Practice conversation">
-          {session.turns.map((turn, i) => <li key={i}>
-            {turn.user !== null && <section className={styles.learner} aria-label={`Your reply ${i}`}><h2>You</h2><p lang="ko">{turn.user}</p></section>}
-            <section ref={i === session.turns.length - 1 ? replyRef : undefined} tabIndex={-1} className={styles.tutor} aria-label={`Tutor reply ${i + 1}`}>
-              <h2>Tutor</h2><p lang="ko" className={styles.korean}>{turn.reply.replyKo}</p>
-              {turn.reply.explanationEn && <p>{turn.reply.explanationEn}</p>}
-              {turn.reply.correction && <div className={styles.correction}><p><strong>Correction:</strong> <span lang="ko">{turn.reply.correction.corrected}</span></p><p>{turn.reply.correction.explanationEn}</p></div>}
+          {session.turns.map((turn, i) => <Fragment key={i}>
+            {turn.user !== null && <li className={styles.rowLearner}>
+              <section className={styles.learner} aria-label={`Your reply ${i}`}>
+                <p lang="ko" className={styles.bubbleText}>{turn.user}</p>
+              </section>
+              {/* The correction belongs to your own message, so it hangs right under it. */}
+              {turn.reply.correction && <div className={styles.correction}>
+                <p><span className={styles.better}>Better:</span> <strong lang="ko">{turn.reply.correction.corrected}</strong></p>
+                <p className={styles.why}>{turn.reply.correction.explanationEn}</p>
+              </div>}
+            </li>}
+            <li className={styles.rowTutor}>
+              {currentSettings.mode === 'roleplay' && <span className={styles.speaker} lang="ko">{currentSettings.agentRole}</span>}
+              <section ref={i === session.turns.length - 1 ? replyRef : undefined} tabIndex={-1} className={styles.tutor} aria-label={`Tutor reply ${i + 1}`}>
+                <p lang="ko" className={styles.korean}>{turn.reply.replyKo}</p>
+                {turn.reply.explanationEn && <p className={styles.gloss}>{turn.reply.explanationEn}</p>}
+              </section>
+            </li>
+          </Fragment>)}
+          {/* Your message goes up straight away; if sending fails it returns to the box (nothing is saved until the reply arrives). */}
+          {busy && draft.trim() && <li className={styles.rowLearner}>
+            <section className={`${styles.learner} ${styles.sending}`} aria-label="Your reply, sending">
+              <p lang="ko" className={styles.bubbleText}>{draft.trim()}</p>
             </section>
-          </li>)}
+          </li>}
+          {busy && <li className={styles.rowTutor} aria-hidden="true">
+            <div className={`${styles.tutor} ${styles.typing}`}><span /><span /><span /></div>
+          </li>}
         </ol>
         {!complete ? <form className={styles.composer} onSubmit={(e) => { e.preventDefault(); void send() }}>
-          <label htmlFor="tutor-reply">Your reply in Korean</label>
-          <textarea id="tutor-reply" lang="ko" value={draft} maxLength={1000} disabled={busy} onChange={(e) => setDraft(e.target.value)} aria-describedby="reply-note" />
-          <p id="reply-note" className={styles.meta}>Take your time. Sending uses the AI service; errors keep your unsent reply here.</p>
-          <div><button type="submit" className={buttons.primary} disabled={busy || (needsCode && !accessCode.trim()) || !draft.trim()}>{busy ? 'Tutor is thinking…' : 'Send reply'}</button></div>
+          <label htmlFor="tutor-reply" className={styles.visuallyHidden}>Your reply in Korean</label>
+          <textarea
+            ref={draftRef}
+            id="tutor-reply"
+            lang="ko"
+            rows={1}
+            placeholder="한국어로 대답해 보세요."
+            value={busy ? '' : draft}
+            maxLength={1000}
+            disabled={busy}
+            onChange={(e) => {
+              setDraft(e.target.value)
+              // Grow with the text, up to about four lines.
+              e.target.style.height = 'auto'
+              e.target.style.height = `${Math.min(e.target.scrollHeight, 160)}px`
+            }}
+            onKeyDown={(e) => {
+              // Enter sends; Shift+Enter is a new line. Never send mid-syllable while a Korean keyboard is composing.
+              if (e.key === 'Enter' && !e.shiftKey && !e.nativeEvent.isComposing) {
+                e.preventDefault()
+                void send()
+              }
+            }}
+          />
+          <button type="submit" className={buttons.primary} aria-label="Send reply" disabled={busy || (needsCode && !accessCode.trim()) || !draft.trim()}>Send</button>
         </form> : <section className={styles.summary} aria-label="Session summary">
           <h2>Session complete</h2>
           <p>Your most frequent recorded mistakes and one tip for each:</p>
@@ -146,8 +212,13 @@ function TutorWorkspace({ chapter, lesson }: { chapter: Chapter; lesson: Lesson 
           <button type="button" className={buttons.secondary} onClick={() => setSelectedId(null)}>Start a new session</button>
         </section>}
       </>}
-      {busy && <p role="status">Waiting for the tutor…</p>}
+      {busy && <p role="status" className={session ? styles.visuallyHidden : undefined}>{session ? 'The tutor is answering…' : 'Waiting for the tutor…'}</p>}
       {problem && <p role="alert" className={styles.error}>{problem}</p>}
     </>
   )
+}
+
+/** "Mon 1 Dec, 2:38 am": short and readable, for the saved-session list. */
+function sessionDate(iso: string): string {
+  return new Date(iso).toLocaleString('en-GB', { weekday: 'short', day: 'numeric', month: 'short', hour: 'numeric', minute: '2-digit' })
 }

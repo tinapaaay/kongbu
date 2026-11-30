@@ -29,7 +29,7 @@ describe('AI grammar and role-play', () => {
       await user.click(screen.getByLabelText('Your reply in Korean'))
       await user.paste('회사 가까워요.')
       await user.click(screen.getByRole('button', { name: 'Send reply' }))
-      await screen.findByText(`${i + 1} of 8 learner replies`, { exact: false })
+      await screen.findByText(`${i + 1} of 8 replies`, { exact: false })
     }
     expect(screen.queryByLabelText('Your reply in Korean')).not.toBeInTheDocument()
     expect(screen.getByRole('region', { name: 'Session summary' })).toHaveTextContent('Location particle · 2 times')
@@ -40,6 +40,34 @@ describe('AI grammar and role-play', () => {
     renderApp('/learn/16/tutor', { storage })
     expect(await screen.findByRole('region', { name: 'Session summary' })).toHaveTextContent('Location particle · 2 times')
   }, 15_000)
+
+  it('reads as a chat: Enter sends, Shift+Enter adds a line, and a correction sits under your own message', async () => {
+    const user = userEvent.setup()
+    renderApp('/learn/16/tutor', { storage: new MemoryStorage() })
+    vi.mocked(requestTutor).mockResolvedValue(opening)
+    await user.click(await screen.findByRole('button', { name: 'Start AI practice' }))
+    await screen.findByText(opening.replyKo)
+
+    vi.mocked(requestTutor).mockResolvedValue({
+      replyKo: '회사에서 가까운 원룸이 있어요.',
+      explanationEn: 'Use 에서 to say near a place.',
+      correction: { original: '회사 가까워요', corrected: '회사에서 가까워요.', explanationEn: 'Use the reference-location particle.', conceptId: 'other', pattern: 'Location particle' },
+    })
+    const box = screen.getByLabelText('Your reply in Korean')
+    await user.type(box, '회사 가까워요.{Shift>}{Enter}{/Shift}원룸 있어요?')
+    expect(requestTutor).toHaveBeenCalledTimes(1)
+    expect(box).toHaveValue('회사 가까워요.\n원룸 있어요?')
+    await user.keyboard('{Enter}')
+    await screen.findByText('1 of 8 replies')
+    expect(requestTutor).toHaveBeenCalledTimes(2)
+
+    // The correction hangs under the learner's message, not inside the tutor's reply.
+    const mine = screen.getByRole('region', { name: 'Your reply 1' })
+    const row = mine.closest('li')!
+    expect(row).toHaveTextContent('Better: 회사에서 가까워요.')
+    expect(screen.getByRole('region', { name: 'Tutor reply 2' })).not.toHaveTextContent('Better:')
+    expect(screen.getByRole('region', { name: 'Tutor reply 2' })).toHaveTextContent('Use 에서 to say near a place.')
+  })
 
   it('keeps an unsent reply and does not add a turn when the backend fails', async () => {
     const user = userEvent.setup()
@@ -52,6 +80,8 @@ describe('AI grammar and role-play', () => {
     await user.type(screen.getByLabelText('Your reply in Korean'), '저렴한 원룸을 찾고 있어요.')
     await user.click(screen.getByRole('button', { name: 'Send reply' }))
     expect(await screen.findByRole('alert')).toHaveTextContent('backend is unavailable')
+    // The bubble shown while sending is gone, and the text is back in the box to try again.
+    expect(screen.queryByRole('region', { name: 'Your reply, sending' })).not.toBeInTheDocument()
     expect(screen.getByLabelText('Your reply in Korean')).toHaveValue('저렴한 원룸을 찾고 있어요.')
     expect(readSaved(storage).tutorSessions[0].turns).toHaveLength(1)
     expect(screen.getByRole('button', { name: 'Send reply' })).toBeEnabled()

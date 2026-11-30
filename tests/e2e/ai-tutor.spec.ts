@@ -22,10 +22,10 @@ test('AI role-play has bounded turns, local history, and an accessible correctio
   for (let i = 0; i < 8; i++) {
     await page.getByLabel('Your reply in Korean').fill('회사 가까워요.')
     await page.getByRole('button', { name: 'Send reply' }).click()
-    await expect(page.getByText(`${i + 1} of 8 learner replies`, { exact: false })).toBeVisible()
+    await expect(page.getByText(`${i + 1} of 8 replies`, { exact: false })).toBeVisible()
     if (i === 0) {
       await page.reload()
-      await expect(page.getByText('1 of 8 learner replies', { exact: false })).toBeVisible()
+      await expect(page.getByText('1 of 8 replies', { exact: false })).toBeVisible()
     }
   }
   const summary = page.getByRole('region', { name: 'Session summary' })
@@ -58,7 +58,7 @@ test('Gemini quota errors preserve the unsent reply and stop without automatic r
   await page.getByRole('button', { name: 'Send reply' }).click()
   await expect(page.getByRole('alert')).toContainText('will not switch to a paid provider')
   await expect(page.getByLabel('Your reply in Korean')).toHaveValue('저렴한 원룸을 찾고 있어요.')
-  await expect(page.getByText('0 of 8 learner replies', { exact: false })).toBeVisible()
+  await expect(page.getByText('0 of 8 replies', { exact: false })).toBeVisible()
   await expect(page.getByRole('button', { name: 'Send reply' })).toBeEnabled()
   expect(requests).toBe(2)
 })
