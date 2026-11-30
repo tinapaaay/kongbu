@@ -7,6 +7,7 @@ import {
   cardsForLesson,
   cardStates,
   dueCountsByChapter,
+  levelChanges,
   localDay,
   NEW_WORDS_PER_SESSION,
   reviewStats,
@@ -96,7 +97,9 @@ describe('word stats', () => {
       due: 1,
       fresh: 2,
       learned: 1,
+      practicing: 1,
       nextDueOn: localDay(day(10)),
+      nextDueCount: 1,
     })
   })
 
@@ -123,5 +126,15 @@ describe('cards from a lesson', () => {
     const cards = cardsForLesson(lesson)
     expect(cards.map((c) => c.id)).toEqual(['ch11:빨래하다', 'ch11:널다', 'ch11:닦다'])
     expect(cards[2]).toMatchObject({ groupKo: '청소', groupEn: 'Cleaning', en: 'wipe' })
+  })
+})
+
+describe('what a session changed', () => {
+  it('finds words that moved up a level and words that became learned', () => {
+    const history = [review('a', 'got-it', day(1)), review('a', 'got-it', day(2)), review('b', 'got-it', day(1))]
+    const before = cardStates(history)
+    const after = cardStates([...history, review('a', 'got-it', day(5)), review('b', 'again', day(5)), review('c', 'got-it', day(5))])
+    const ids = ['ch11:a', 'ch11:b', 'ch11:c']
+    expect(levelChanges(before, after, ids)).toEqual({ movedUp: ['ch11:a', 'ch11:c'], newlyLearned: ['ch11:a'] })
   })
 })

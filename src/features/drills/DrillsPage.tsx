@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState } from 'react'
-import { Link, useParams, useSearchParams } from 'react-router'
+import { Link, useLocation, useParams, useSearchParams } from 'react-router'
 import buttons from '../../components/buttons.module.css'
 import { NotFoundPage } from '../../components/NotFoundPage'
 import { useDocumentTitle } from '../../components/useDocumentTitle'
@@ -8,7 +8,8 @@ import { useChapterContent } from '../../content/useChapterContent'
 import { useLearnerData } from '../../data/learnerDataContext'
 import { parseChapterNumber } from '../../domain/chapterNumber'
 import { defaultMakeId, shuffle } from '../../domain/random'
-import { buildReviewSession, drillHistory, reviewStats } from '../../domain/words/spacedReview'
+import { buildReviewSession, cardStates, drillHistory, levelChanges, reviewStats } from '../../domain/words/spacedReview'
+import { SessionSummary } from '../../practice/SessionSummary'
 import styles from './DrillsPage.module.css'
 
 const MARKERS = ['①', '②', '③', '④']
@@ -23,11 +24,13 @@ export function DrillsPage({ now = () => new Date() }: { now?: () => Date }) {
   const conceptId = useSearchParams()[0].get('concept')
   const { drills = [] } = useChapterContent(chapter?.id ?? '')
   const chosen = conceptId ? drills.filter((d) => d.conceptId === conceptId) : drills
+  // A new visit to the same address ("Drill 10 more") starts a fresh session.
+  const visit = useLocation().key
   useDocumentTitle(chapter ? `${chapter.number} ${chapter.titleKo} · Form drills` : 'Form drills')
   if (!chapter || chosen.length === 0) return <NotFoundPage />
   return (
     <DrillSession
-      key={`${chapter.id}:${conceptId ?? 'all'}`}
+      key={`${chapter.id}:${conceptId ?? 'all'}:${visit}`}
       chapterNumber={chapter.number}
       titleKo={chapter.titleKo}
       conceptId={conceptId}
@@ -50,6 +53,12 @@ function DrillSession({ chapterNumber, titleKo, conceptId, drills, now }: DrillS
   // Chosen once when the page opens, like a quiz: answering doesn't reshuffle the session.
   const [queue, setQueue] = useState(() => buildReviewSession(drills, drillHistory(data), now()))
   const [startSize] = useState(queue.length)
+  // Where things stood when the session opened, so the summary can show what changed.
+  const [opening] = useState(() => ({
+    ids: queue.map((d) => d.id),
+    states: cardStates(drillHistory(data)),
+    stats: reviewStats(drills, drillHistory(data), now()),
+  }))
   // Each drill's four forms in a shuffled order, fixed for this visit, so the answer's position teaches nothing.
   const [orders] = useState(() => new Map(drills.map((d) => [d.id, shuffle([d.answer, ...d.wrong])])))
   const [picked, setPicked] = useState<string | null>(null)
@@ -200,36 +209,50 @@ function DrillSession({ chapterNumber, titleKo, conceptId, drills, now }: DrillS
             <p className={styles.hint}>Keys: 1–4 choose · Enter goes on</p>
           </>
         ) : (
-          <section className={styles.done} aria-labelledby="done-heading">
-            <h2 id="done-heading" className={styles.doneTitle}>
-              {startSize === 0 ? 'All caught up' : 'Done for today'}
-            </h2>
-            {startSize > 0 && (
-              <p>
-                <span className={styles.num}>{firstTry.right}</span> of <span className={styles.num}>{startSize}</span>{' '}
-                right the first time.
-              </p>
-            )}
-            <Summary drills={drills} now={now} />
-            <div className={styles.controls}>
-              <Link to={exitTo} className={buttons.primary}>
-                Back to the chapter
-              </Link>
-            </div>
-          </section>
+          <DrillsDone
+            drills={drills}
+            opening={opening}
+            practiced={startSize}
+            rightFirstTime={firstTry.right}
+            exitTo={exitTo}
+            now={now}
+          />
         )}
       </main>
     </>
   )
 }
 
-function Summary({ drills, now }: { drills: Drill[]; now: () => Date }) {
+/** The session summary for form drills: what you achieved, then what comes next. */
+function DrillsDone({
+  drills,
+  opening,
+  practiced,
+  rightFirstTime,
+  exitTo,
+  now,
+}: {
+  drills: Drill[]
+  opening: { ids: string[]; states: ReturnType<typeof cardStates>; stats: ReturnType<typeof reviewStats> }
+  practiced: number
+  rightFirstTime: number
+  exitTo: string
+  now: () => Date
+}) {
   const { data } = useLearnerData()
-  const stats = reviewStats(drills, drillHistory(data), now())
+  const changes = levelChanges(opening.states, cardStates(drillHistory(data)), opening.ids)
+  const answerById = new Map(drills.map((d) => [d.id, d.answer]))
   return (
-    <p className={styles.meta}>
-      <span className={styles.num}>{stats.learned}</span> of <span className={styles.num}>{stats.total}</span> forms
-      learned · <span className={styles.num}>{stats.fresh}</span> not tried yet
-    </p>
+    <SessionSummary
+      unit="form"
+      practiced={practiced}
+      rightFirstTime={rightFirstTime}
+      before={opening.stats}
+      after={reviewStats(drills, drillHistory(data), now())}
+      movedUp={changes.movedUp.length}
+      newlyLearned={changes.newlyLearned.map((id) => answerById.get(id) ?? id)}
+      exitTo={exitTo}
+      verb="Drill"
+    />
   )
 }

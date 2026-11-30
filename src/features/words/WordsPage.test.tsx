@@ -99,9 +99,14 @@ describe('Word practice (flashcards)', () => {
       await user.click(screen.getByRole('button', { name: 'Got it' }))
     }
     const done = screen.getByRole('region', { name: 'Done for today' })
-    expect(done).toHaveTextContent(`You went through ${NEW_WORDS_PER_SESSION} words.`)
-    expect(done).toHaveTextContent(`${cards.length - NEW_WORDS_PER_SESSION} not seen yet · next review tomorrow`)
+    expect(done).toHaveTextContent(`${NEW_WORDS_PER_SESSION} words practiced`)
+    expect(done).toHaveTextContent(`${NEW_WORDS_PER_SESSION} of ${NEW_WORDS_PER_SESSION} right the first time`)
+    expect(done).toHaveTextContent(`${NEW_WORDS_PER_SESSION} words moved up a level`)
+    expect(done).toHaveTextContent(`Next review tomorrow: ${NEW_WORDS_PER_SESSION} words.`)
+    // The bar now shows the ten as practicing.
+    expect(within(done).getByRole('img', { name: `0 learned, ${NEW_WORDS_PER_SESSION} practicing, ${cards.length - NEW_WORDS_PER_SESSION} not started, of ${cards.length} words` })).toBeInTheDocument()
     expect(within(done).getByRole('link', { name: 'Back to the chapter' })).toHaveAttribute('href', '/learn/11#words')
+    expect(within(done).getByRole('link', { name: `Study ${NEW_WORDS_PER_SESSION} more` })).toHaveAttribute('href', '/learn/11/words')
   })
 
   it('says "all caught up" when every word was studied today', async () => {
@@ -114,7 +119,7 @@ describe('Word practice (flashcards)', () => {
       reviewedAt: now,
     }))
     await openWords(storageWith({ wordReviews }))
-    expect(screen.getByRole('region', { name: 'All caught up' })).toHaveTextContent(`0 not seen yet`)
+    expect(screen.getByRole('region', { name: 'All caught up' })).toHaveTextContent('Next review tomorrow')
   })
 })
 

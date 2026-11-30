@@ -2,6 +2,7 @@ import { Link } from 'react-router'
 import buttons from '../../components/buttons.module.css'
 import { formatReviewDay } from '../../components/formatDate'
 import type { WordStats } from '../../domain/words/spacedReview'
+import { ProgressMeter } from '../../practice/ProgressMeter'
 import styles from './StudyTile.module.css'
 
 interface StudyTileProps {
@@ -30,9 +31,13 @@ export function StudyTile({ id, kind, labelKo, labelEn, description, stats, unit
         <span lang="ko">{labelKo}</span> <span className={styles.english}>{labelEn}</span>
       </h2>
       <p className={styles.description}>{description}</p>
+      <ProgressMeter unit={unit} total={stats.total} learned={stats.learned} practicing={stats.practicing} />
       <p className={styles.status}>
         <Waiting stats={stats} plural={plural} />
       </p>
+      {stats.fresh < stats.total && stats.learned < stats.total && (
+        <p className={styles.description}>A {unit} counts as learned after you get it right on 3 different days.</p>
+      )}
       <div className={styles.action}>
         <Link to={to} className={buttons.secondary}>
           {toStudy > 0 ? `${verb} ${plural(toStudy)}` : `Open ${labelEn.toLowerCase()}`}
@@ -49,7 +54,7 @@ function Waiting({ stats, plural }: { stats: WordStats; plural: (n: number) => s
   if (stats.fresh > 0) {
     return (
       <>
-        {stats.learned} of {plural(stats.total)} learned. {stats.fresh} not started yet.
+        {stats.total - stats.fresh} of {plural(stats.total)} practiced. {stats.fresh} not started yet.
       </>
     )
   }

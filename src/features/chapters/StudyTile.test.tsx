@@ -30,7 +30,9 @@ describe('Study tile: one plain line about what is waiting', () => {
 
   it('part-way through, it says how many are learned and how many not started', async () => {
     const tile = await wordTile(reviewsAt(0, 'got-it', 2))
-    expect(tile).toHaveTextContent(`0 of ${cards.length} words learned. ${cards.length - 2} not started yet.`)
+    expect(tile).toHaveTextContent(`2 of ${cards.length} words practiced. ${cards.length - 2} not started yet.`)
+    expect(tile).toHaveTextContent('A word counts as learned after you get it right on 3 different days.')
+    expect(screen.getByRole('img', { name: `0 learned, 2 practicing, ${cards.length - 2} not started, of ${cards.length} words` })).toBeInTheDocument()
   })
 
   it('when everything is scheduled, it says when the next review is', async () => {
