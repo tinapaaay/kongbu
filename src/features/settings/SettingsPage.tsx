@@ -116,7 +116,7 @@ export function SettingsPage({ download = downloadTextFile, now = systemNow }: S
             Download backup
           </h2>
           <p className={styles.meta}>
-            Saves every quiz, answer, flashcard and drill review, and chapter visit as one file. This browser has{' '}
+            Saves every quiz, answer, flashcard and drill review, chapter visit, and AI tutor conversation as one file. This browser has{' '}
             <strong>{count(data.sessions.length, 'quiz', 'quizzes')}</strong> and{' '}
             <strong>{count(data.attempts.length, 'answer', 'answers')}</strong> saved.
           </p>

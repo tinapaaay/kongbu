@@ -14,6 +14,7 @@ import { StartPracticeButton } from './StartPracticeButton'
 import { FormDrillCard } from './FormDrillCard'
 import { WordPracticeCard } from './WordPracticeCard'
 import styles from './ChapterPage.module.css'
+import buttons from '../../components/buttons.module.css'
 
 export function ChapterPage() {
   const chapterNumber = parseChapterNumber(useParams().chapterNumber)
@@ -41,6 +42,7 @@ export function ChapterPage() {
           {/* The practice exam is the chapter's main action, so it comes first. */}
           <StartPracticeButton chapterId={chapter.id} progress={progress} variant="secondary" />
           <StartPracticeButton chapterId={chapter.id} progress={progress} variant="secondary" mode="guided-study" />
+          <Link className={buttons.secondary} to={`/learn/${chapter.number}/tutor`}>AI grammar &amp; role-play</Link>
         </>}
       />
       {lesson ? (

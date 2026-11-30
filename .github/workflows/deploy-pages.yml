@@ -32,6 +32,7 @@ jobs:
       - run: npm run build
         env:
           KONGBU_BASE: /kongbu/
+          VITE_TUTOR_API_URL: ${{ vars.VITE_TUTOR_API_URL }}
       - run: npm run check:content-split
       # GitHub Pages has no server-side routing: serve the app for any unknown path,
       # so refreshing /kongbu/learn/11 still opens the app.

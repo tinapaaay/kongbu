@@ -6,6 +6,7 @@ import { configDefaults, defineConfig } from 'vitest/config'
 export default defineConfig({
   // GitHub Pages serves the app from /kongbu/; local dev, tests and previews use /.
   base: process.env.KONGBU_BASE ?? '/',
+  server: { proxy: { '/api/tutor': 'http://127.0.0.1:8787' } },
   plugins: [
     react(),
     // Makes Kongbu installable (Add to Home Screen) and able to open offline after the first visit.

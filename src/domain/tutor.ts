@@ -1,0 +1,71 @@
+import { z } from 'zod'
+
+export const TUTOR_REPLY_LIMIT = 8
+export const tutorSettingsSchema = z.object({
+  mode: z.enum(['grammar', 'roleplay']),
+  focus: z.string().max(120),
+  agentRole: z.string().min(1).max(200),
+  learnerGoal: z.string().min(1).max(300),
+}).strict()
+
+export const tutorReplySchema = z.object({
+  replyKo: z.string().min(1).max(800),
+  explanationEn: z.string().max(800).nullable(),
+  correction: z.object({
+    original: z.string().min(1).max(1000),
+    corrected: z.string().min(1).max(1000),
+    explanationEn: z.string().min(1).max(500),
+    conceptId: z.string().min(1).max(120),
+    pattern: z.string().min(1).max(120),
+  }).strict().nullable(),
+}).strict()
+export const tutorTurnSchema = z.object({ user: z.string().min(1).max(1000).nullable(), reply: tutorReplySchema })
+export const tutorSessionSchema = z.object({
+  id: z.string().min(1),
+  chapterId: z.string().regex(/^ch([1-9]|[1-5]\d|60)$/),
+  startedAt: z.iso.datetime(),
+  settings: tutorSettingsSchema,
+  turns: z.array(tutorTurnSchema).min(1).max(TUTOR_REPLY_LIMIT + 1),
+})
+export type TutorSettings = z.infer<typeof tutorSettingsSchema>
+export type TutorReply = z.infer<typeof tutorReplySchema>
+export type TutorTurn = z.infer<typeof tutorTurnSchema>
+export type TutorSession = z.infer<typeof tutorSessionSchema>
+
+export const tutorRequestSchema = z.object({
+  settings: tutorSettingsSchema,
+  context: z.object({
+    chapterNumber: z.number().int().min(1).max(60),
+    title: z.string().min(1).max(120),
+    vocabulary: z.array(z.string().max(120)).max(80),
+    grammar: z.array(z.object({ id: z.string().max(120), pattern: z.string().max(120), explanation: z.string().max(1200) })).max(12),
+  }).strict(),
+  turns: z.array(tutorTurnSchema).max(TUTOR_REPLY_LIMIT),
+  message: z.string().trim().min(1).max(1000).nullable(),
+}).strict().superRefine((value, ctx) => {
+  const opening = value.turns.length === 0
+  if (opening !== (value.message === null)) ctx.addIssue({ code: 'custom', message: 'Start once, then send a learner reply.' })
+  if (!opening && value.turns[0].user !== null) ctx.addIssue({ code: 'custom', message: 'Opening turn is missing.' })
+  if (value.turns.slice(1).some((t) => t.user === null)) ctx.addIssue({ code: 'custom', message: 'Only the opening turn can omit a learner reply.' })
+  if (learnerReplies(value.turns) >= TUTOR_REPLY_LIMIT) ctx.addIssue({ code: 'custom', message: 'This session is complete.' })
+})
+export type TutorRequest = z.infer<typeof tutorRequestSchema>
+
+export function learnerReplies(turns: TutorTurn[]): number {
+  return turns.filter((t) => t.user !== null).length
+}
+
+/** Summaries count observed corrections, never invented "top three" mistakes. */
+export function summarizeTutor(turns: TutorTurn[]) {
+  const groups = new Map<string, { pattern: string; count: number; example: string; tip: string }>()
+  for (const turn of turns) {
+    const c = turn.reply.correction
+    if (!c || turn.user === null) continue
+    // General categories can contain several distinct mistakes; keep their patterns separate.
+    const general = ['vocabulary', 'word-order', 'spelling', 'other'].includes(c.conceptId)
+    const key = general ? `${c.conceptId}:${c.pattern.trim().toLowerCase()}` : c.conceptId
+    const previous = groups.get(key)
+    groups.set(key, { pattern: c.pattern, count: (previous?.count ?? 0) + 1, example: c.corrected, tip: c.explanationEn })
+  }
+  return [...groups.values()].sort((a, b) => b.count - a.count).slice(0, 3)
+}

@@ -593,3 +593,9 @@ Boxes have a 1px Border rule. Answer choices and inputs use a 1px Outline rule. 
 - **Don't** reveal answer colors before submission. (Form drills count each choice as its own submission, so they show the result at once.)
 - **Do** use original explanations, examples, and questions.
 - **Don't** reproduce textbook photos, illustrations, characters, logos, page scans, or exam questions.
+
+## AI tutor
+
+AI grammar and role-play extend the chapter lesson. Use the existing body type, Korean heading-sm replies, neutral setup and composer, pale-blue learner messages, and white tutor messages with Border rules. Corrections are text suggestions under a divider, not scored quiz results. Setup names both roles and discloses the chapter and conversation sent to Google Gemini before Start. One send action is enabled at a time, with waiting, offline, retry, empty, and completed states. After eight learner replies, replace the composer with a word-bank summary counting actual recorded corrections. Existing practice exams remain the chapter’s first action.
+
+The hosted personal tutor shows a password field for a private tutor code, using the existing labeled-input tokens. Keep the code only in the current tab, separate from learner-data backups, and make it editable for retry. This is a personal access gate, without accounts or public registration. Disclose Cloudflare as the hosted backend and Google Gemini as the AI provider.

@@ -1,0 +1,63 @@
+# Local AI tutor
+
+## Start it
+
+Requires Node 22.18+ (the backend imports the shared TypeScript contract using Node's built-in type stripping), dependencies already installed, and a Google AI Studio account with an eligible Gemini Free Tier project. A Gemini/Google AI Pro app subscription is not needed for this setup.
+
+1. Copy `.env.tutor.example` to `.env.tutor.local`.
+2. In [Google AI Studio](https://aistudio.google.com/apikey), choose a project that shows **Free Tier** with **no Cloud Billing account linked**. Create a Gemini API key there. Do not enable billing, redeem Cloud credits into this project, or choose a paid tier for this trial.
+3. Edit the private file on your computer and set `GEMINI_API_KEY`, then `GEMINI_FREE_TIER_CONFIRMED=true` after verifying that project. Do not paste the key into chat, the website, a `VITE_` variable, or Git. The file is ignored; the committed example is empty.
+4. Run `npm run tutor:server` in one terminal.
+5. Run `npm run dev` in another. Open a chapter and choose **AI grammar & role-play**.
+
+The only allowed model is `gemini-3.5-flash-lite`, currently listed with free text input/output on Google's Free Tier. Other model values fail before sending a request. Restart after configuration changes. The backend reads only `GEMINI_API_KEY`; old `OPENAI_API_KEY` settings are unused. It never calls OpenAI, retries a quota error automatically, or falls back to another model/provider. No new npm dependency is required.
+
+**Free Tier is a Google project setting, not a request parameter.** The API has no “free-only” request flag, and this backend cannot inspect a project's billing status using a Gemini key. `GEMINI_FREE_TIER_CONFIRMED` records an operator check and blocks requests until true; it cannot detect billing enabled later. Keep that project unbilled. If you later change project or billing, reset the confirmation to false and verify again. Quota exhaustion stops practice until quota resets; do not upgrade to continue this free setup.
+
+The server logs only whether a key is configured. `/api/tutor/health` reports readiness, the model/provider and confirmation boolean, never credentials.
+
+The server binds to `127.0.0.1:8787`. Vite proxies `/api/tutor` to it, so the browser uses the same site origin and never sees the Gemini credential. Local frontend origins on ports 5173 and 4174 are accepted. If Vite uses another port, set `TUTOR_ALLOWED_ORIGINS` to a comma-separated list of its exact browser origins and restart the backend. These are origin checks, not public-user authentication.
+
+## What goes where
+
+- `src/domain/tutor.ts`: shared runtime schemas and types, the eight-reply limit, and correction-count summaries. It imports no textbook content. Both frontend and backend validate the same shape.
+- `src/features/tutor/`: chapter setup, conversation, corrections, retry, saved-session selection, and summary UI. Korean is rendered as text, never HTML from the model.
+- `src/tutor/client.ts`: calls the application's backend; no provider key or provider request is present in frontend code.
+- `server/tutor.mjs`: fixed teaching instructions, bounded conversation context, Gemini Interactions JSON output schema, timeout and output validation.
+- `server/index.mjs`: loopback HTTP server, origin and JSON checks, a 64 KiB body limit, two concurrent calls, and 40 requests per process per hour. The request window resets on restart. Each request allows at most 2,200 output tokens. These are local request limits, not a guarantee of a particular API bill.
+- Learner-data schema **7** adds `tutorSessions`. Migration 6 → 7 preserves all existing quiz, word, drill, and guided-study records. The localStorage key remains **`hangul-lab:learner-data`**. The repository preserves longer conversations against delayed shorter saves from another tab; simultaneous different replies at the same turn remain a single-tab workflow.
+
+The request contains the chosen chapter's vocabulary and original grammar explanation, session settings, and this conversation only. The tutor does not inherit ChatGPT memories or this development chat. It has no web or other tool access. Requests use `store: false`; this does not promise zero provider retention. Google may use Free Tier inputs and outputs to improve products; do not enter personal or confidential information. `store: false` disables stored interaction state, not those free-service data-use terms.
+
+No AI reply can create a scored quiz attempt or mark a chapter mastered. Corrections must quote a substring of the current learner message and name a known grammar id or a small general category. Summaries aggregate those recorded corrections deterministically. The UI and backend both stop after eight learner replies. An opening greeting is not counted as a learner reply.
+
+## Failures and limits
+
+Missing key: the backend returns a clear setup error. Missing server, timeout, rate limit, refusal, incomplete JSON, or a misattributed correction: show an error and retain the unsent reply for retry. No failed turn is recorded. Moving away cancels the browser request; an already-started provider request may still finish and incur usage. Refresh restores saved conversation, not unsent drafts. AI output still needs learning-quality evaluation: the prompt requests beginner language and chapter scope, but a schema cannot prove linguistic correctness.
+
+The hosted deployment is a personal tutor, protected by a private access code and a durable shared usage counter. It has no public sign-up or individual accounts. Multi-user hosting would need separate authentication and per-user usage controls. Do not expose this loopback server through a public tunnel or hide a shared access secret in the frontend. `VITE_TUTOR_API_URL` can select an eventual public API endpoint; it must never contain credentials.
+
+## Verification
+
+`npm run verify` includes server tests with a stubbed Gemini transport and browser tests with deterministic API fixtures. They exercise boundaries without contacting a real provider. A passing fixture test does not establish that a real model response was observed. Configure a private key and perform a short real-session smoke test before relying on teaching quality.
+
+Official references: [Gemini pricing](https://ai.google.dev/gemini-api/docs/pricing), [billing and free projects](https://ai.google.dev/gemini-api/docs/billing), [Interactions API](https://ai.google.dev/gemini-api/docs/interactions), [structured outputs](https://ai.google.dev/gemini-api/docs/structured-output), [API keys](https://ai.google.dev/gemini-api/docs/api-key).
+
+## Personal hosting on Cloudflare Workers Free
+
+Deployed API: `https://kongbu-tutor.kongbu.workers.dev/api/tutor`. Its public `/health` endpoint reports readiness without credentials. Practice requests require the private code.
+
+The frontend stays on GitHub Pages, preserving its origin and browser progress. Only `worker/index.mjs` is deployed to Cloudflare. It reuses the same Gemini adapter and validates the same request/reply shapes. No learner-data migration is needed for hosting.
+
+- Use a **Workers Free** account and a **Gemini Free Tier** project without linked billing. Do not upgrade either account. Free limits fail closed rather than adding paid capacity. A model name alone cannot enforce Google's project billing state.
+- `wrangler.jsonc` declares the API, its exact permitted origin `https://tinapaaay.github.io`, and one SQLite-backed Durable Object. SQLite Durable Objects are available on Workers Free. CORS permits that origin; the access code protects requests even if a script spoofs Origin.
+- Generate a random `TUTOR_ACCESS_CODE` of at least 32 characters and keep it in `.env.tutor.local`, alongside `GEMINI_API_KEY`. Upload **only these two values** with Wrangler's encrypted secret storage, never as Wrangler vars or frontend build variables. The production code fails closed until both secrets and the verified Free Tier setting are present.
+- The Durable Object atomically reserves **20 requests per UTC hour and 60 per UTC day**, across regions and restarts. Failed provider calls still count. It stores only time-window counters, not messages or keys. When unavailable, no Gemini call is made. Cloudflare's own free quotas are separate.
+- `npm run tutor:build` validates/bundles the Worker without publishing. `npm run tutor:deploy` publishes it after authentication. Keep `.wrangler/` and `.dev.vars*` ignored.
+- Set GitHub Actions repository variable **`VITE_TUTOR_API_URL`** to `https://<your-worker>.workers.dev/api/tutor`. This URL is public configuration, not a credential. The Pages workflow uses it only for the production build; verification uses the local fixture endpoint.
+- The hosted tutor asks for your private code before its first request. It is sent as an Authorization header over HTTPS, kept only in this tab's sessionStorage, and excluded from progress/backup data. It is not the Gemini key. If sessionStorage is blocked, the current page can still use the typed code.
+- After deploying, check `/api/tutor/health`, verify an unauthenticated POST is rejected, then make one authorized request through the Pages app. Test a wrong code and a real Chapter 16 reply. Do not log request bodies, Authorization headers, or secrets. Worker observability is disabled in this config.
+
+GitHub Pages needs the tutor frontend changes released as well as the endpoint variable. Publishing only the API does not update an older Pages build. `main` remains unchanged until the feature PR is merged or an explicitly approved branch release is dispatched.
+
+Hosting references: [Workers Free pricing](https://developers.cloudflare.com/workers/platform/pricing/), [SQLite Durable Object free limits](https://developers.cloudflare.com/durable-objects/platform/pricing/), [Worker secrets](https://developers.cloudflare.com/workers/configuration/secrets/).

@@ -1,6 +1,7 @@
 import { Navigate, Route, Routes } from 'react-router'
 import { AppLayout } from './AppLayout'
 import { QuizLayout } from './QuizLayout'
+import { TutorPage } from '../features/tutor/TutorPage'
 import { DashboardPage } from '../features/dashboard/DashboardPage'
 import { ChapterLibraryPage } from '../features/chapters/ChapterLibraryPage'
 import { ChapterPage } from '../features/chapters/ChapterPage'
@@ -27,6 +28,7 @@ export function AppRoutes() {
         <Route index element={<DashboardPage />} />
         <Route path="learn" element={<ChapterLibraryPage />} />
         <Route path="learn/:chapterNumber" element={<ChapterPage />} />
+        <Route path="learn/:chapterNumber/tutor" element={<TutorPage />} />
         <Route path="practice" element={<Navigate to="/practice/mistakes" replace />} />
         <Route path="practice/mistakes" element={<MistakesPage />} />
         <Route path="quiz/:sessionId/results" element={<ResultsPage />} />

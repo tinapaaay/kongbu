@@ -15,10 +15,13 @@
     "design:lint": "design.md lint DESIGN.md",
     "test:e2e": "playwright test",
     "check:secrets": "node scripts/check-no-secrets.mjs",
-    "verify": "npm run lint && npm run typecheck && npm test && npm run design:lint && npm run design:check-type && npm run build && npm run check:content-split && npm run check:secrets && npm run test:e2e",
+    "verify": "npm run lint && npm run typecheck && npm test && npm run design:lint && npm run design:check-type && npm run build && npm run check:content-split && npm run check:secrets && npm run tutor:build && npm run test:e2e",
     "design:check-type": "node scripts/check-type-scale.mjs",
     "check:content-split": "node scripts/check-content-split.mjs",
-    "export:review": "node scripts/export-review.mjs"
+    "export:review": "node scripts/export-review.mjs",
+    "tutor:server": "node --env-file-if-exists=.env.tutor.local server/index.mjs",
+    "tutor:deploy": "wrangler deploy",
+    "tutor:build": "wrangler deploy --dry-run --outdir .wrangler/build"
   },
   "dependencies": {
     "@fontsource/titillium-web": "5.3.0",
@@ -43,6 +46,7 @@
     "typescript": "~7.0.2",
     "vite": "^8.3.6",
     "vite-plugin-pwa": "2.0.0",
-    "vitest": "5.1.1"
+    "vitest": "5.1.1",
+    "wrangler": "4.169.1"
   }
 }
