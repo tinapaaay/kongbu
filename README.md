@@ -264,7 +264,7 @@ Implementation: `guided-study` is a session type in `src/domain/learnerData.ts`.
 ## Form drills
 
 - Chapters 11–17 have drills (131 in all). They show a **Form drills** tile next to Word practice, and each grammar box that changes a word's form has **Drill the forms**. Particles like (으)로 and 에서/까지 have no drills: they only attach to a noun, so there is no form to practice.
-- A drill shows a dictionary form plus an ending (닦다 + -아야/어야 되다) and four forms. You see the result and the rule right away; a missed drill comes round again before you finish.
+- A drill shows a dictionary form plus an ending (닦다 + -아야/어야 되다) and four forms. Right after you answer, you see the result, the right form with its English meaning (닦아야 돼요 have to wipe), and the rule; a missed drill comes round again before you finish. Every drill must have a `meaning`, and `npm test` checks it.
 - Drills use the same spaced review as flashcards, and the Dashboard's **Due for review** box lists both words and forms.
 - Drills live in `src/content/chapter-NN/drills.ts`, built with `drillMaker('chN')`. `npm test` checks them: four different forms, a grammar concept from the same chapter, and at least 8 drills per grammar point.
 

@@ -47,6 +47,8 @@ describe('Form drills', () => {
     await user.click(formButton(drill.answer))
     expect(screen.getByRole('status')).toHaveTextContent('Right.')
     expect(screen.getByRole('status')).toHaveTextContent(drill.explanation)
+    // The right form's meaning in English, so the drill teaches what it means.
+    expect(screen.getByRole('status')).toHaveTextContent(`${drill.answer} ${drill.meaning}`)
     expect(formButton(drill.answer)).toHaveTextContent('Correct')
     expect(readSaved(storage).drillReviews).toMatchObject([
       { drillId: drill.id, chapterId: 'ch11', conceptId: drill.conceptId, chosen: drill.answer, correct: true },
@@ -65,6 +67,7 @@ describe('Form drills', () => {
     expect(screen.getByRole('status')).toHaveTextContent('Not quite')
     expect(formButton(drill.wrong[0])).toHaveTextContent('Your answer')
     expect(formButton(drill.answer)).toHaveTextContent('Correct answer')
+    expect(screen.getByRole('status')).toHaveTextContent(drill.meaning)
     expect(readSaved(storage).drillReviews).toMatchObject([{ drillId: drill.id, chosen: drill.wrong[0], correct: false }])
 
     await user.click(screen.getByRole('button', { name: 'Next' }))

@@ -151,6 +151,8 @@ export const drillSchema = z.object({
   ending: z.string().min(1),
   /** The correct form, e.g. "닦아야 돼요". */
   answer: z.string().min(1),
+  /** What the correct form means in English, e.g. "have to wipe". Shown after answering. */
+  meaning: z.string().min(1),
   /** Three wrong forms, each a mistake learners really make. Shown in a shuffled order with the answer. */
   wrong: z.array(z.string().min(1)).length(3, 'Every drill needs exactly three wrong forms'),
   /** Shown right after answering: the rule in one or two sentences. */

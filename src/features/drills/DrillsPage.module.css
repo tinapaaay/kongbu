@@ -176,6 +176,24 @@
   font-weight: 700;
 }
 
+/* The right form and its English: Korean in bold, the translation in Gloss maroon, as everywhere in the app. */
+.meaning {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 0 var(--spacing-sm);
+}
+
+.meaningKo {
+  font-size: 18px;
+  font-weight: 700;
+  line-height: 1.7;
+}
+
+.meaningEn {
+  color: var(--color-gloss);
+}
+
 .controls {
   display: flex;
   justify-content: flex-end;
