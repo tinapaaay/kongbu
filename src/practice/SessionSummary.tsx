@@ -15,7 +15,6 @@ interface SessionSummaryProps {
   /** Stats when the session opened and now, so the bar can grow from one to the other. */
   before: WordStats
   after: WordStats
-  movedUp: number
   /** Korean of each item that became learned in this session. */
   newlyLearned: string[]
   exitTo: string
@@ -27,7 +26,7 @@ interface SessionSummaryProps {
  * DESIGN.md "Session summary": what you achieved first (a big number, the bar growing, what moved up),
  * then what comes next. It reports only what really happened; it never invents praise.
  */
-export function SessionSummary({ unit, practiced, rightFirstTime, before, after, movedUp, newlyLearned, exitTo, verb }: SessionSummaryProps) {
+export function SessionSummary({ unit, practiced, rightFirstTime, before, after, newlyLearned, exitTo, verb }: SessionSummaryProps) {
   const { pathname, search } = useLocation()
   const plural = (n: number) => `${unit}${n === 1 ? '' : 's'}`
   const more = Math.min(after.fresh, 10) + after.due
@@ -61,14 +60,6 @@ export function SessionSummary({ unit, practiced, rightFirstTime, before, after,
               the first time
             </span>
           </li>
-          {movedUp > 0 && (
-            <li>
-              <span className={styles.check} aria-hidden="true">✓</span>
-              <span>
-                <span className={styles.num}>{movedUp}</span> {plural(movedUp)} moved up a level
-              </span>
-            </li>
-          )}
           {newlyLearned.length > 0 && (
             <li className={styles.learned}>
               <span className={styles.check} aria-hidden="true">✓</span>
@@ -86,7 +77,7 @@ export function SessionSummary({ unit, practiced, rightFirstTime, before, after,
       {after.nextDueOn && (
         <p className={styles.next}>
           Next review {formatReviewDay(after.nextDueOn)}: <span className={styles.num}>{after.nextDueCount}</span>{' '}
-          {plural(after.nextDueCount)}. Coming back on different days is what makes them stick.
+          {plural(after.nextDueCount)}.
         </p>
       )}
 

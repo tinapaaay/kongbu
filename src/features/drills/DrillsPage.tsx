@@ -187,7 +187,7 @@ function DrillSession({ chapterNumber, titleKo, conceptId, drills, now }: DrillS
 
             {picked !== null && (
               <div className={styles.feedback} role="status">
-                <p className={styles.result}>{picked === drill.answer ? 'Right.' : 'Not quite. This one comes back before you finish.'}</p>
+                <p className={styles.result}>{picked === drill.answer ? 'Right.' : 'Not quite.'}</p>
                 {/* What the right form means, so a drill teaches meaning as well as spelling. */}
                 <p className={styles.meaning}>
                   <span lang="ko" className={styles.meaningKo}>
@@ -249,7 +249,6 @@ function DrillsDone({
       rightFirstTime={rightFirstTime}
       before={opening.stats}
       after={reviewStats(drills, drillHistory(data), now())}
-      movedUp={changes.movedUp.length}
       newlyLearned={changes.newlyLearned.map((id) => answerById.get(id) ?? id)}
       exitTo={exitTo}
       verb="Drill"

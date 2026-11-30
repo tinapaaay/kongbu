@@ -20,7 +20,7 @@ export const chapter14Drills: Drill[] = [
     answer: '앉으세요',
     meaning: 'please sit down',
     wrong: ['앉세요', '앉아세요', '안즈세요'],
-    explanation: '앉다 ends in a consonant, so it takes -으세요: 앉으세요.',
+    explanation: '앉다 ends in a consonant, so it takes -으세요.',
   }),
   d({
     id: 'ch14-d002',
@@ -31,7 +31,7 @@ export const chapter14Drills: Drill[] = [
     answer: '오세요',
     meaning: 'please come',
     wrong: ['오으세요', '와세요', '올세요'],
-    explanation: '오다 ends in a vowel, so it takes -세요: 오세요.',
+    explanation: '오다 ends in a vowel, so it takes -세요.',
   }),
   d({
     id: 'ch14-d003',
@@ -42,7 +42,7 @@ export const chapter14Drills: Drill[] = [
     answer: '여세요',
     meaning: 'please open (it)',
     wrong: ['열으세요', '열세요', '여으세요'],
-    explanation: '열다 ends in ㄹ. The ㄹ drops before -세요 and no 으 is added: 여세요.',
+    explanation: '열다 ends in ㄹ. The ㄹ drops before -세요 and no 으 is added.',
   }),
   d({
     id: 'ch14-d004',
@@ -53,7 +53,7 @@ export const chapter14Drills: Drill[] = [
     answer: '닫으세요',
     meaning: 'please close (it)',
     wrong: ['닫세요', '다드세요', '닫아세요'],
-    explanation: '닫다 (to close) is regular and ends in a consonant: 닫으세요.',
+    explanation: '닫다 (to close) is regular and ends in a consonant.',
   }),
   d({
     id: 'ch14-d005',
@@ -64,7 +64,7 @@ export const chapter14Drills: Drill[] = [
     answer: '걸으세요',
     meaning: 'please walk',
     wrong: ['걷으세요', '걸세요', '걷세요'],
-    explanation: '걷다 changes ㄷ to ㄹ before 으: 걸으세요.',
+    explanation: '걷다 changes ㄷ to ㄹ before 으.',
   }),
   d({
     id: 'ch14-d006',
@@ -75,7 +75,7 @@ export const chapter14Drills: Drill[] = [
     answer: '들으세요',
     meaning: 'please listen',
     wrong: ['듣으세요', '들세요', '드세요'],
-    explanation: '듣다 changes ㄷ to ㄹ: 들으세요. 드세요 is the polite form of 먹다, a different word.',
+    explanation: '듣다 changes ㄷ to ㄹ. 드세요 is the polite form of 먹다, a different word.',
   }),
   d({
     id: 'ch14-d007',
@@ -86,7 +86,7 @@ export const chapter14Drills: Drill[] = [
     answer: '기다리세요',
     meaning: 'please wait',
     wrong: ['기다리으세요', '기다려세요', '기다릴세요'],
-    explanation: '기다리다 ends in a vowel, so it takes -세요: 기다리세요.',
+    explanation: '기다리다 ends in a vowel, so it takes -세요.',
   }),
   d({
     id: 'ch14-d008',
@@ -97,7 +97,7 @@ export const chapter14Drills: Drill[] = [
     answer: '건너가세요',
     meaning: 'please cross',
     wrong: ['건너가으세요', '건너갈세요', '건너가서요'],
-    explanation: '건너가다 ends in a vowel: 건너가세요.',
+    explanation: '건너가다 ends in a vowel.',
   }),
   d({
     id: 'ch14-d009',
@@ -119,6 +119,6 @@ export const chapter14Drills: Drill[] = [
     answer: '만드세요',
     meaning: 'please make (it)',
     wrong: ['만들으세요', '만들세요', '만드으세요'],
-    explanation: '만들다 ends in ㄹ, which drops before -세요: 만드세요.',
+    explanation: '만들다 ends in ㄹ, which drops before -세요.',
   }),
 ]

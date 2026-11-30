@@ -11,8 +11,8 @@ interface StudyTileProps {
   kind: 'vocabulary' | 'grammar'
   labelKo: string
   labelEn: string
-  /** One line: what this is. */
-  description: string
+  /** One line: what this is, only where the title alone doesn't say it. */
+  description?: string
   stats: WordStats
   /** "word" or "form", for "8 words due today". */
   unit: string
@@ -30,12 +30,11 @@ export function StudyTile({ id, kind, labelKo, labelEn, description, stats, unit
       <h2 id={id} className={styles.title}>
         <span lang="ko">{labelKo}</span> <span className={styles.english}>{labelEn}</span>
       </h2>
-      <p className={styles.description}>{description}</p>
+      {description && <p className={styles.description}>{description}</p>}
+      {/* The meter's legend states the counts, so the text below only adds what it can't: what's due, or when to come back. */}
       <ProgressMeter unit={unit} total={stats.total} learned={stats.learned} practicing={stats.practicing} />
-      <p className={styles.status}>
-        <Waiting stats={stats} plural={plural} />
-      </p>
-      {stats.fresh < stats.total && stats.learned < stats.total && (
+      <Waiting stats={stats} plural={plural} />
+      {stats.learned === 0 && stats.practicing > 0 && (
         <p className={styles.description}>A {unit} counts as learned after you get it right on 3 different days.</p>
       )}
       <div className={styles.action}>
@@ -47,16 +46,11 @@ export function StudyTile({ id, kind, labelKo, labelEn, description, stats, unit
   )
 }
 
-/** One plain phrase about what is waiting, most urgent first. */
+/** What the meter can't show: words due today, or when to come back once everything is scheduled. */
 function Waiting({ stats, plural }: { stats: WordStats; plural: (n: number) => string }) {
-  if (stats.due > 0) return <>{plural(stats.due)} due today</>
-  if (stats.fresh === stats.total) return <>{plural(stats.total)} to start</>
-  if (stats.fresh > 0) {
-    return (
-      <>
-        {stats.total - stats.fresh} of {plural(stats.total)} practiced. {stats.fresh} not started yet.
-      </>
-    )
+  if (stats.due > 0) return <p className={styles.status}>{plural(stats.due)} due today</p>
+  if (stats.fresh === 0 && stats.nextDueOn) {
+    return <p className={styles.status}>All caught up. Next review {formatReviewDay(stats.nextDueOn)}.</p>
   }
-  return <>All caught up.{stats.nextDueOn && <> Next review {formatReviewDay(stats.nextDueOn)}.</>}</>
+  return null
 }

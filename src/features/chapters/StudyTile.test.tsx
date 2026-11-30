@@ -20,17 +20,19 @@ async function wordTile(wordReviews: WordReview[] = []) {
 }
 
 describe('Study tile: one plain line about what is waiting', () => {
-  it('a new learner sees how many words there are to start', async () => {
-    expect(await wordTile()).toHaveTextContent(`${cards.length} words to start`)
+  it('a new learner sees the counts once, in the bar’s legend, with no repeated sentence', async () => {
+    const tile = await wordTile()
+    expect(tile).toHaveTextContent(`${cards.length} not started`)
+    expect(tile).not.toHaveTextContent('to start')
   })
 
   it('words due come first', async () => {
     expect(await wordTile(reviewsAt(3, 'again', 2))).toHaveTextContent('2 words due today')
   })
 
-  it('part-way through, it says how many are learned and how many not started', async () => {
+  it('part-way through, the bar shows practicing and explains what learned means, once', async () => {
     const tile = await wordTile(reviewsAt(0, 'got-it', 2))
-    expect(tile).toHaveTextContent(`2 of ${cards.length} words practiced. ${cards.length - 2} not started yet.`)
+    expect(tile).not.toHaveTextContent('not started yet')
     expect(tile).toHaveTextContent('A word counts as learned after you get it right on 3 different days.')
     expect(screen.getByRole('img', { name: `0 learned, 2 practicing, ${cards.length - 2} not started, of ${cards.length} words` })).toBeInTheDocument()
   })

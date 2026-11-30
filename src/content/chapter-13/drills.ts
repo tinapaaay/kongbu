@@ -31,7 +31,7 @@ export const chapter13Drills: Drill[] = [
     answer: '갈 거예요',
     meaning: "(I'm) going to go",
     wrong: ['가을 거예요', '갈 꺼예요', '가 거예요'],
-    explanation: '가다 ends in a vowel, so ㄹ joins it: 갈 거예요.',
+    explanation: '가다 ends in a vowel, so ㄹ joins it.',
   }),
   d({
     id: 'ch13-d003',
@@ -42,7 +42,7 @@ export const chapter13Drills: Drill[] = [
     answer: '만들 거예요',
     meaning: "(I'm) going to make (it)",
     wrong: ['만들을 거예요', '만드을 거예요', '만드 거예요'],
-    explanation: '만들다 already ends in ㄹ, so add only 거예요: 만들 거예요.',
+    explanation: '만들다 already ends in ㄹ, so add only 거예요.',
   }),
   d({
     id: 'ch13-d004',
@@ -64,7 +64,7 @@ export const chapter13Drills: Drill[] = [
     answer: '쉴 거예요',
     meaning: "(I'm) going to rest",
     wrong: ['쉬을 거예요', '쉴을 거예요', '쉬 거예요'],
-    explanation: '쉬다 ends in a vowel, so ㄹ joins it: 쉴 거예요.',
+    explanation: '쉬다 ends in a vowel, so ㄹ joins it.',
   }),
   d({
     id: 'ch13-d006',
@@ -75,7 +75,7 @@ export const chapter13Drills: Drill[] = [
     answer: '걸을 거예요',
     meaning: "(I'm) going to walk",
     wrong: ['걷을 거예요', '걸 거예요', '걷 거예요'],
-    explanation: '걷다 (to walk) changes ㄷ to ㄹ before a vowel: 걸을 거예요.',
+    explanation: '걷다 (to walk) changes ㄷ to ㄹ before a vowel.',
   }),
   d({
     id: 'ch13-d007',
@@ -86,7 +86,7 @@ export const chapter13Drills: Drill[] = [
     answer: '들을 거예요',
     meaning: "(I'm) going to listen",
     wrong: ['듣을 거예요', '들 거예요', '듯을 거예요'],
-    explanation: '듣다 changes ㄷ to ㄹ before a vowel, like 걷다: 들을 거예요.',
+    explanation: '듣다 changes ㄷ to ㄹ before a vowel, like 걷다.',
   }),
   d({
     id: 'ch13-d008',
@@ -97,7 +97,7 @@ export const chapter13Drills: Drill[] = [
     answer: '놀 거예요',
     meaning: "(I'm) going to hang out",
     wrong: ['놀을 거예요', '노을 거예요', '놀 꺼예요'],
-    explanation: '놀다 already ends in ㄹ, so add only 거예요: 놀 거예요.',
+    explanation: '놀다 already ends in ㄹ, so add only 거예요.',
   }),
   d({
     id: 'ch13-d009',
@@ -108,7 +108,7 @@ export const chapter13Drills: Drill[] = [
     answer: '운동할 거예요',
     meaning: "(I'm) going to exercise",
     wrong: ['운동하을 거예요', '운동해 거예요', '운동할 거에요'],
-    explanation: '-하다 words end in a vowel, so ㄹ joins 하: 운동할 거예요.',
+    explanation: '-하다 words end in a vowel, so ㄹ joins 하.',
   }),
   d({
     id: 'ch13-d010',
@@ -119,7 +119,7 @@ export const chapter13Drills: Drill[] = [
     answer: '씻을 거예요',
     meaning: "(I'm) going to wash",
     wrong: ['씨을 거예요', '씻 거예요', '씻을 꺼예요'],
-    explanation: '씻다 ends in a consonant and keeps its ㅅ: 씻을 거예요.',
+    explanation: '씻다 ends in a consonant and keeps its ㅅ.',
   }),
   // ---------- grammar.mot-cannot ----------
   d({
@@ -131,7 +131,7 @@ export const chapter13Drills: Drill[] = [
     answer: '못 가요',
     meaning: "(I) can't go",
     wrong: ['가 못해요', '못 가어요', '못하 가요'],
-    explanation: '못 goes right before the verb, with a space: 못 가요. The long form is 가지 못해요.',
+    explanation: '못 goes right before the verb, with a space. The long form is 가지 못해요.',
   }),
   d({
     id: 'ch13-d012',
@@ -142,7 +142,7 @@ export const chapter13Drills: Drill[] = [
     answer: '못 먹어요',
     meaning: "(I) can't eat",
     wrong: ['먹 못해요', '못 먹아요', '먹어 못요'],
-    explanation: 'Put 못 before the verb: 못 먹어요.',
+    explanation: 'Put 못 before the verb.',
   }),
   d({
     id: 'ch13-d013',
@@ -153,7 +153,7 @@ export const chapter13Drills: Drill[] = [
     answer: '공부를 못 해요',
     meaning: "(I) can't study",
     wrong: ['못 공부해요', '공부 못을 해요', '못 공부를 해요'],
-    explanation: 'With a noun + 하다 verb, 못 goes between them: 공부를 못 해요.',
+    explanation: 'With a noun + 하다 verb, 못 goes between them.',
   }),
   d({
     id: 'ch13-d014',
@@ -164,7 +164,7 @@ export const chapter13Drills: Drill[] = [
     answer: '운동을 못 해요',
     meaning: "(I) can't exercise",
     wrong: ['못 운동해요', '운동 못을 해요', '운동을 해 못요'],
-    explanation: '운동하다 is 운동 + 하다, so 못 goes in the middle: 운동을 못 해요.',
+    explanation: '운동하다 is 운동 + 하다, so 못 goes in the middle.',
   }),
   d({
     id: 'ch13-d015',
@@ -175,7 +175,7 @@ export const chapter13Drills: Drill[] = [
     answer: '청소를 못 해요',
     meaning: "(I) can't clean",
     wrong: ['못 청소해요', '청소 못을 해요', '청소를 못 하어요'],
-    explanation: 'Noun + 하다 verbs split around 못: 청소를 못 해요.',
+    explanation: 'Noun + 하다 verbs split around 못.',
   }),
   d({
     id: 'ch13-d016',
@@ -186,7 +186,7 @@ export const chapter13Drills: Drill[] = [
     answer: '못 마셔요',
     meaning: "(I) can't drink",
     wrong: ['마셔 못요', '못 마사요', '못 마시요'],
-    explanation: '못 comes first, then the verb as usual: 못 마셔요.',
+    explanation: '못 comes first, then the verb as usual.',
   }),
   d({
     id: 'ch13-d017',
@@ -197,7 +197,7 @@ export const chapter13Drills: Drill[] = [
     answer: '못 만났어요',
     meaning: "(I) couldn't meet (them)",
     wrong: ['만나 못했어요', '못 만나었어요', '못 만났서요'],
-    explanation: 'For the past, 못 stays in front and the verb takes the past: 못 만났어요.',
+    explanation: 'For the past, 못 stays in front and the verb takes the past.',
   }),
   d({
     id: 'ch13-d018',
@@ -219,7 +219,7 @@ export const chapter13Drills: Drill[] = [
     answer: '쉬지 못해요',
     meaning: "(I) can't rest",
     wrong: ['쉬지 못하요', '쉬 못해요', '쉬지 안 못해요'],
-    explanation: 'Stem + -지 못해요: 쉬지 못해요.',
+    explanation: 'Stem + -지 못해요.',
   }),
   d({
     id: 'ch13-d020',
@@ -230,6 +230,6 @@ export const chapter13Drills: Drill[] = [
     answer: '일어나지 못했어요',
     meaning: "(I) couldn't get up",
     wrong: ['일어나 못했어요', '일어났지 못했어요', '일어나지 못하었어요'],
-    explanation: 'The past goes on 못하다, not on the first verb: 일어나지 못했어요.',
+    explanation: 'The past goes on 못하다, not on the first verb.',
   }),
 ]

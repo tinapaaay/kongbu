@@ -20,7 +20,7 @@ export const chapter17Drills: Drill[] = [
     answer: '먹을 때',
     meaning: 'when (I) eat',
     wrong: ['먹 때', '먹는 때', '머글 때'],
-    explanation: '먹다 ends in a consonant, so it takes -을 때: 먹을 때.',
+    explanation: '먹다 ends in a consonant, so it takes -을 때.',
   }),
   d({
     id: 'ch17-d002',
@@ -31,7 +31,7 @@ export const chapter17Drills: Drill[] = [
     answer: '잘 때',
     meaning: 'when (I) sleep',
     wrong: ['자을 때', '자는 때', '잘을 때'],
-    explanation: '자다 ends in a vowel, so ㄹ joins it: 잘 때.',
+    explanation: '자다 ends in a vowel, so ㄹ joins it.',
   }),
   d({
     id: 'ch17-d003',
@@ -42,7 +42,7 @@ export const chapter17Drills: Drill[] = [
     answer: '만들 때',
     meaning: 'when (I) make (it)',
     wrong: ['만들을 때', '만드는 때', '만드을 때'],
-    explanation: '만들다 already ends in ㄹ: 만들 때.',
+    explanation: '만들다 already ends in ㄹ.',
   }),
   d({
     id: 'ch17-d004',
@@ -53,7 +53,7 @@ export const chapter17Drills: Drill[] = [
     answer: '더울 때',
     meaning: "when it's hot",
     wrong: ['덥을 때', '더운 때', '덥 때'],
-    explanation: '덥다 is an ㅂ word: ㅂ becomes 우, then ㄹ: 더울 때.',
+    explanation: '덥다 is an ㅂ word: ㅂ becomes 우, then ㄹ.',
   }),
   d({
     id: 'ch17-d005',
@@ -64,7 +64,7 @@ export const chapter17Drills: Drill[] = [
     answer: '추울 때',
     meaning: "when it's cold",
     wrong: ['춥을 때', '추운 때', '춥는 때'],
-    explanation: '춥다 is an ㅂ word: 추울 때.',
+    explanation: '춥다 is an ㅂ word.',
   }),
   d({
     id: 'ch17-d006',
@@ -75,7 +75,7 @@ export const chapter17Drills: Drill[] = [
     answer: '들을 때',
     meaning: 'when (I) listen',
     wrong: ['듣을 때', '들 때', '듣는 때'],
-    explanation: '듣다 changes ㄷ to ㄹ before a vowel: 들을 때.',
+    explanation: '듣다 changes ㄷ to ㄹ before a vowel.',
   }),
   d({
     id: 'ch17-d007',
@@ -86,7 +86,7 @@ export const chapter17Drills: Drill[] = [
     answer: '바쁠 때',
     meaning: "when (I'm) busy",
     wrong: ['바뻘 때', '바쁘을 때', '바쁜 때'],
-    explanation: '바쁘다 ends in a vowel, so ㄹ joins it: 바쁠 때.',
+    explanation: '바쁘다 ends in a vowel, so ㄹ joins it.',
   }),
   d({
     id: 'ch17-d008',
@@ -108,7 +108,7 @@ export const chapter17Drills: Drill[] = [
     answer: '여행할 때',
     meaning: 'when (I) travel',
     wrong: ['여행하을 때', '여행해 때', '여행하는 때'],
-    explanation: '-하다 words end in a vowel: 여행할 때.',
+    explanation: '-하다 words end in a vowel.',
   }),
   d({
     id: 'ch17-d010',
@@ -119,7 +119,7 @@ export const chapter17Drills: Drill[] = [
     answer: '왔을 때',
     meaning: 'when (I) came',
     wrong: ['올 때', '오았을 때', '왔은 때'],
-    explanation: 'For something already finished, use the past: 왔을 때. 올 때 would mean \'on the way here\'.',
+    explanation: 'For something already finished, use the past. 올 때 would mean \'on the way here\'.',
   }),
   // ---------- grammar.euryeogo-hada ----------
   d({
@@ -131,7 +131,7 @@ export const chapter17Drills: Drill[] = [
     answer: '가려고 해요',
     meaning: "(I'm) planning to go",
     wrong: ['가으려고 해요', '갈려고 해요', '가러고 해요'],
-    explanation: '가다 ends in a vowel, so it takes -려고: 가려고 해요. 갈려고 is said but not written.',
+    explanation: '가다 ends in a vowel, so it takes -려고. 갈려고 is said but not written.',
   }),
   d({
     id: 'ch17-d012',
@@ -142,7 +142,7 @@ export const chapter17Drills: Drill[] = [
     answer: '먹으려고 해요',
     meaning: "(I'm) planning to eat",
     wrong: ['먹려고 해요', '먹을려고 해요', '머그려고 해요'],
-    explanation: '먹다 ends in a consonant, so it takes -으려고: 먹으려고 해요.',
+    explanation: '먹다 ends in a consonant, so it takes -으려고.',
   }),
   d({
     id: 'ch17-d013',
@@ -153,7 +153,7 @@ export const chapter17Drills: Drill[] = [
     answer: '놀려고 해요',
     meaning: "(I'm) planning to hang out",
     wrong: ['노려고 해요', '놀으려고 해요', '놀을려고 해요'],
-    explanation: '놀다 ends in ㄹ, which stays before -려고: 놀려고 해요.',
+    explanation: '놀다 ends in ㄹ, which stays before -려고.',
   }),
   d({
     id: 'ch17-d014',
@@ -164,7 +164,7 @@ export const chapter17Drills: Drill[] = [
     answer: '만들려고 해요',
     meaning: "(I'm) planning to make (it)",
     wrong: ['만드려고 해요', '만들으려고 해요', '만들을려고 해요'],
-    explanation: 'The ㄹ of 만들다 stays before -려고: 만들려고 해요.',
+    explanation: 'The ㄹ of 만들다 stays before -려고.',
   }),
   d({
     id: 'ch17-d015',
@@ -175,7 +175,7 @@ export const chapter17Drills: Drill[] = [
     answer: '들으려고 해요',
     meaning: "(I'm) planning to listen",
     wrong: ['듣으려고 해요', '들려고 해요', '들을려고 해요'],
-    explanation: '듣다 changes ㄷ to ㄹ before 으: 들으려고 해요.',
+    explanation: '듣다 changes ㄷ to ㄹ before 으.',
   }),
   d({
     id: 'ch17-d016',
@@ -186,7 +186,7 @@ export const chapter17Drills: Drill[] = [
     answer: '걸으려고 해요',
     meaning: "(I'm) planning to walk",
     wrong: ['걷으려고 해요', '걸려고 해요', '걸을려고 해요'],
-    explanation: '걷다 changes ㄷ to ㄹ before 으: 걸으려고 해요.',
+    explanation: '걷다 changes ㄷ to ㄹ before 으.',
   }),
   d({
     id: 'ch17-d017',
@@ -197,7 +197,7 @@ export const chapter17Drills: Drill[] = [
     answer: '쉬려고 해요',
     meaning: "(I'm) planning to rest",
     wrong: ['쉴려고 해요', '쉬으려고 해요', '쉬러고 해요'],
-    explanation: '쉬다 ends in a vowel: 쉬려고 해요.',
+    explanation: '쉬다 ends in a vowel.',
   }),
   d({
     id: 'ch17-d018',
@@ -208,7 +208,7 @@ export const chapter17Drills: Drill[] = [
     answer: '이사하려고 해요',
     meaning: "(I'm) planning to move",
     wrong: ['이사할려고 해요', '이사하으려고 해요', '이사해려고 해요'],
-    explanation: '-하다 words take -려고: 이사하려고 해요.',
+    explanation: '-하다 words take -려고.',
   }),
   d({
     id: 'ch17-d019',
@@ -219,7 +219,7 @@ export const chapter17Drills: Drill[] = [
     answer: '찾으려고 해요',
     meaning: "(I'm) planning to look for (it)",
     wrong: ['찾려고 해요', '찾을려고 해요', '차즈려고 해요'],
-    explanation: '찾다 ends in a consonant: 찾으려고 해요.',
+    explanation: '찾다 ends in a consonant.',
   }),
   d({
     id: 'ch17-d020',
@@ -230,6 +230,6 @@ export const chapter17Drills: Drill[] = [
     answer: '묵으려고 해요',
     meaning: "(I'm) planning to stay",
     wrong: ['묵려고 해요', '묵을려고 해요', '무그려고 해요'],
-    explanation: '묵다 ends in a consonant: 묵으려고 해요.',
+    explanation: '묵다 ends in a consonant.',
   }),
 ]

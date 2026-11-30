@@ -236,7 +236,6 @@ function WordsDone({
       rightFirstTime={opening.ids.filter((id) => !missed.has(id)).length}
       before={opening.stats}
       after={reviewStats(cards, wordHistory(data), now())}
-      movedUp={changes.movedUp.length}
       newlyLearned={changes.newlyLearned.map((id) => koById.get(id) ?? id)}
       exitTo={exitTo}
       verb="Study"

@@ -20,7 +20,7 @@ export const chapter16Drills: Drill[] = [
     answer: '쉬고 싶어요',
     meaning: 'I want to rest',
     wrong: ['쉬 싶어요', '쉬어 싶어요', '쉬고 싶어 해요'],
-    explanation: 'For your own wish, stem + -고 싶어요: 쉬고 싶어요. -고 싶어 해요 is for someone else.',
+    explanation: 'For your own wish, stem + -고 싶어요. -고 싶어 해요 is for someone else.',
   }),
   d({
     id: 'ch16-d002',
@@ -31,7 +31,7 @@ export const chapter16Drills: Drill[] = [
     answer: '먹고 싶어요',
     meaning: 'I want to eat',
     wrong: ['먹어 싶어요', '먹고 싶아요', '먹고 십어요'],
-    explanation: '-고 attaches straight to the stem: 먹고 싶어요. 싶다 takes -어요.',
+    explanation: '-고 attaches straight to the stem. 싶다 takes -어요.',
   }),
   d({
     id: 'ch16-d003',
@@ -42,7 +42,7 @@ export const chapter16Drills: Drill[] = [
     answer: '이사하고 싶어요',
     meaning: 'I want to move',
     wrong: ['이사해고 싶어요', '이사하 싶어요', '이사하고 싶어 해요'],
-    explanation: '-고 goes on the stem 이사하: 이사하고 싶어요.',
+    explanation: '-고 goes on the stem 이사하.',
   }),
   d({
     id: 'ch16-d004',
@@ -53,7 +53,7 @@ export const chapter16Drills: Drill[] = [
     answer: '살고 싶어요',
     meaning: 'I want to live (there)',
     wrong: ['사고 싶어요', '살아 싶어요', '살고 싶어여'],
-    explanation: '살다 keeps its ㄹ before -고: 살고 싶어요. 사고 싶어요 means \'want to buy\'.',
+    explanation: '살다 keeps its ㄹ before -고. 사고 싶어요 means \'want to buy\'.',
   }),
   d({
     id: 'ch16-d005',
@@ -64,7 +64,7 @@ export const chapter16Drills: Drill[] = [
     answer: '배우고 싶어요',
     meaning: 'I want to learn',
     wrong: ['배워 싶어요', '배우 싶어요', '배우고 싶어 해요'],
-    explanation: 'Stem + -고 싶어요: 배우고 싶어요.',
+    explanation: 'Stem + -고 싶어요.',
   }),
   d({
     id: 'ch16-d006',
@@ -75,7 +75,7 @@ export const chapter16Drills: Drill[] = [
     answer: '보고 싶어 해요',
     meaning: '(someone else) wants to see',
     wrong: ['보고 싶어요', '보고 싶어 하어요', '보고 싶 해요'],
-    explanation: "For someone else's wish, use -고 싶어 해요: 보고 싶어 해요.",
+    explanation: "For someone else's wish, use -고 싶어 해요.",
   }),
   d({
     id: 'ch16-d007',
@@ -86,7 +86,7 @@ export const chapter16Drills: Drill[] = [
     answer: '일하고 싶어 해요',
     meaning: '(someone else) wants to work',
     wrong: ['일하고 싶어요', '일해고 싶어 해요', '일하고 싶어 하요'],
-    explanation: "Someone else's wish: 일하고 싶어 해요.",
+    explanation: "Someone else's wish.",
   }),
   d({
     id: 'ch16-d008',
@@ -97,7 +97,7 @@ export const chapter16Drills: Drill[] = [
     answer: '가고 싶어 했어요',
     meaning: '(someone else) wanted to go',
     wrong: ['가고 싶었어 해요', '가고 싶어 하었어요', '가 싶어 했어요'],
-    explanation: 'The past goes on 하다 at the end: 가고 싶어 했어요.',
+    explanation: 'The past goes on 하다 at the end.',
   }),
   // ---------- grammar.jiman-contrast ----------
   d({
@@ -109,7 +109,7 @@ export const chapter16Drills: Drill[] = [
     answer: '싸지만',
     meaning: "(it's) cheap, but…",
     wrong: ['싸치만', '싸만', '싸지마'],
-    explanation: 'Add -지만 straight to the stem: 싸지만.',
+    explanation: 'Add -지만 straight to the stem.',
   }),
   d({
     id: 'ch16-d010',
@@ -120,7 +120,7 @@ export const chapter16Drills: Drill[] = [
     answer: '좋지만',
     meaning: "(it's) good, but…",
     wrong: ['좋치만', '조치만', '좋만'],
-    explanation: 'It sounds like [조치만], but the spelling keeps 좋: 좋지만.',
+    explanation: 'It sounds like [조치만], but the spelling keeps 좋.',
   }),
   d({
     id: 'ch16-d011',
@@ -131,7 +131,7 @@ export const chapter16Drills: Drill[] = [
     answer: '비싸지만',
     meaning: "(it's) expensive, but…",
     wrong: ['비싸치만', '비쌌만', '비싸지면'],
-    explanation: 'Stem + -지만: 비싸지만.',
+    explanation: 'Stem + -지만.',
   }),
   d({
     id: 'ch16-d012',
@@ -142,7 +142,7 @@ export const chapter16Drills: Drill[] = [
     answer: '좁지만',
     meaning: "(it's) small, but…",
     wrong: ['좁어지만', '조지만', '좁치만'],
-    explanation: '-지만 attaches to the stem without any change: 좁지만.',
+    explanation: '-지만 attaches to the stem without any change.',
   }),
   d({
     id: 'ch16-d013',
@@ -153,7 +153,7 @@ export const chapter16Drills: Drill[] = [
     answer: '멀지만',
     meaning: "(it's) far, but…",
     wrong: ['머지만', '멀으지만', '멀어지만'],
-    explanation: '멀다 keeps its ㄹ before -지만: 멀지만.',
+    explanation: '멀다 keeps its ㄹ before -지만.',
   }),
   d({
     id: 'ch16-d014',
@@ -164,7 +164,7 @@ export const chapter16Drills: Drill[] = [
     answer: '피곤하지만',
     meaning: "(I'm) tired, but…",
     wrong: ['피곤해지만', '피곤지만', '피곤하치만'],
-    explanation: '-하다 words keep 하: 피곤하지만.',
+    explanation: '-하다 words keep 하.',
   }),
   d({
     id: 'ch16-d015',
@@ -175,7 +175,7 @@ export const chapter16Drills: Drill[] = [
     answer: '먹었지만',
     meaning: '(I) ate, but…',
     wrong: ['먹었만', '먹엇지만', '먹지만었어요'],
-    explanation: 'For the past, the past stem 먹었 takes -지만: 먹었지만.',
+    explanation: 'For the past, the past stem 먹었 takes -지만.',
   }),
   d({
     id: 'ch16-d016',
@@ -186,7 +186,7 @@ export const chapter16Drills: Drill[] = [
     answer: '왔지만',
     meaning: '(it) came, but…',
     wrong: ['오았지만', '왔만', '와지만'],
-    explanation: 'The past of 오다 is 왔, then -지만: 왔지만.',
+    explanation: 'The past of 오다 is 왔, then -지만.',
   }),
   d({
     id: 'ch16-d017',

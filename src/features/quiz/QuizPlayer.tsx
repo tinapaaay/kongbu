@@ -227,7 +227,6 @@ export function QuizPlayer({ initial }: { initial: ActiveSession }) {
         {revealed && question && (
           <div ref={feedbackRef} tabIndex={-1} className={`${styles.feedback} ${selected === question.correctChoiceId ? styles.feedbackCorrect : styles.feedbackWrong}`} role="region" aria-label="Answer feedback">
             <h2 className={styles.feedbackTitle}>{selected === question.correctChoiceId ? 'Right.' : 'Not quite.'}</h2>
-            <p>Correct answer: <strong lang="ko">{question.choices.find((c) => c.id === question.correctChoiceId)?.text}</strong></p>
             <p>{question.explanation}</p>
             <Link to={`/learn/${chapter?.number}#${studyAnchorId(question.conceptId)}`}>Review <span lang="ko">{getConcept(question.conceptId)?.label ?? 'this'}</span> in the lesson</Link>
           </div>

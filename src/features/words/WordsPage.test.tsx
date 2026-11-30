@@ -110,7 +110,8 @@ describe('Word practice (flashcards)', () => {
     const done = screen.getByRole('region', { name: 'Done for today' })
     expect(done).toHaveTextContent(`${NEW_WORDS_PER_SESSION} words practiced`)
     expect(done).toHaveTextContent(`${NEW_WORDS_PER_SESSION} of ${NEW_WORDS_PER_SESSION} right the first time`)
-    expect(done).toHaveTextContent(`${NEW_WORDS_PER_SESSION} words moved up a level`)
+    // Said once: no separate "moved up a level" line, no extra tip.
+    expect(done).not.toHaveTextContent('moved up a level')
     expect(done).toHaveTextContent(`Next review tomorrow: ${NEW_WORDS_PER_SESSION} words.`)
     // The bar now shows the ten as practicing.
     expect(within(done).getByRole('img', { name: `0 learned, ${NEW_WORDS_PER_SESSION} practicing, ${cards.length - NEW_WORDS_PER_SESSION} not started, of ${cards.length} words` })).toBeInTheDocument()
@@ -136,7 +137,7 @@ describe('Word practice on the chapter page and Dashboard', () => {
   it('the chapter page offers the next study session', async () => {
     renderApp('/learn/11')
     const box = await screen.findByRole('region', { name: '단어 연습 Word practice' })
-    expect(box).toHaveTextContent(`${cards.length} words to start`)
+    expect(box).toHaveTextContent(`${cards.length} not started`)
     expect(within(box).getByRole('link', { name: `Study ${NEW_WORDS_PER_SESSION} words` })).toHaveAttribute(
       'href',
       '/learn/11/words',
