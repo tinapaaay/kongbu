@@ -82,6 +82,15 @@ describe('Word practice (flashcards)', () => {
     expect(screen.getByText(cards[0].ko)).toBeInTheDocument()
   })
 
+  it('lets fast typists press Space then 2 straight away (the double-tap delay is for taps only)', async () => {
+    // A frozen clock: no time passes between the two keys.
+    vi.spyOn(performance, 'now').mockImplementation(() => 5000)
+    const user = userEvent.setup()
+    const storage = await openWords()
+    await user.keyboard(' 2')
+    expect(readSaved(storage).wordReviews).toMatchObject([{ cardId: cards[0].id, result: 'got-it' }])
+  })
+
   it('works from the keyboard: Space shows the meaning, 2 is Got it', async () => {
     const user = userEvent.setup()
     const storage = await openWords()

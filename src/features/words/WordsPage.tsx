@@ -22,7 +22,10 @@ import styles from './WordsPage.module.css'
 
 type FirstSide = 'ko' | 'en'
 
-/** Taps this soon after the meaning appears are ignored, so a double tap can't grade a card by accident. */
+/**
+ * Taps and clicks this soon after the meaning appears are ignored, so a double tap on "Show meaning" can't
+ * grade a card by accident. Keys skip it: pressing Space then 2 is two deliberate keys, however fast.
+ */
 const GRADE_DELAY_MS = 300
 
 /**
@@ -73,8 +76,9 @@ function WordStudy({ chapterNumber, titleKo, cards, now }: WordStudyProps) {
     setShown(true)
   }
 
-  async function grade(result: 'again' | 'got-it') {
-    if (!card || saving || performance.now() - shownAt.current < GRADE_DELAY_MS) return
+  async function grade(result: 'again' | 'got-it', from: 'pointer' | 'key' = 'pointer') {
+    if (!card || saving) return
+    if (from === 'pointer' && performance.now() - shownAt.current < GRADE_DELAY_MS) return
     setSaving(true)
     try {
       await recordWordReview({
@@ -104,9 +108,9 @@ function WordStudy({ chapterNumber, titleKo, cards, now }: WordStudyProps) {
         event.preventDefault()
         show()
       } else if (shown && event.key === '1') {
-        void grade('again')
+        void grade('again', 'key')
       } else if (shown && event.key === '2') {
-        void grade('got-it')
+        void grade('got-it', 'key')
       }
     }
     window.addEventListener('keydown', onKeyDown)
