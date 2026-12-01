@@ -297,6 +297,8 @@ The final summary counts up to three actual recorded correction patterns; it doe
 
 See [local AI setup and architecture](docs/AI-TUTOR.md). The public GitHub Pages site cannot run a Node server; the personal hosted API uses Cloudflare Workers Free. Nothing is sent to Google Gemini until you start AI practice; the existing quizzes, words, and drills keep working without it.
 
+AI practice sends the chapter’s full grammar rules and side notes. Retries of the same turn use a 15-minute reply-recovery window to avoid duplicate AI calls; hosted replies are temporarily cached as described in the [tutor architecture](docs/AI-TUTOR.md#duplicate-sends-and-retry-recovery).
+
 The tutor now uses Gemini (`gemini-3.5-flash-lite`) through a verified Free Tier project. There is no OpenAI fallback or automatic model switch. Google controls project billing: verify **Free Tier / no linked billing account** before enabling `GEMINI_FREE_TIER_CONFIRMED`. A free-eligible model does not make requests free on a paid project. Quota errors retain your draft and stop the request. See the setup guide for free-tier data-use terms.
 
 For the public personal tutor, see [Cloudflare hosting setup](docs/AI-TUTOR.md#personal-hosting-on-cloudflare-workers-free). Only the API runs on Cloudflare; the website and browser progress stay on GitHub Pages. The hosted tutor asks for a private access code and shares a persistent 20/hour, 60/day request allowance.

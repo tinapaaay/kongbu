@@ -4,8 +4,9 @@ import { handleTutorRequest, PersonalBudget } from './handler.mjs'
 export class TutorBudget extends DurableObject {
   constructor(ctx, env) {
     super(ctx, env)
-    this.budget = new PersonalBudget(ctx)
+    this.budget = new PersonalBudget(ctx, env)
   }
+  alarm() { return this.budget.alarm() }
   fetch(request) { return this.budget.fetch(request) }
 }
 

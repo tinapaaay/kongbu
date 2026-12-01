@@ -1,5 +1,7 @@
 import { createServer } from 'node:http'
 import { pathToFileURL } from 'node:url'
+import { ReplyReplay, requestKey } from './replay.mjs'
+import { tutorRequestSchema } from '../src/domain/tutor.ts'
 import { answerTutor, TutorError, TUTOR_MODEL } from './tutor.mjs'
 
 /** Loopback only: this local prototype is not a publicly authenticated service. */
@@ -7,6 +9,7 @@ export function createTutorServer({ apiKey = process.env.GEMINI_API_KEY, model =
   let windowStart = now()
   let requests = 0
   let inFlight = 0
+  const replay = new ReplyReplay({ now })
   return createServer(async (req, res) => {
     const send = (status, data) => {
       res.writeHead(status, { 'Content-Type': 'application/json', 'Cache-Control': 'no-store', 'X-Content-Type-Options': 'nosniff' })
@@ -17,7 +20,6 @@ export function createTutorServer({ apiKey = process.env.GEMINI_API_KEY, model =
     if (!origins.includes(req.headers.origin)) return send(403, { error: 'This local tutor only accepts requests from the configured Kongbu origin.' })
     if (!req.headers['content-type']?.startsWith('application/json')) return send(415, { error: 'Send JSON only.' })
     if (now() - windowStart >= 3_600_000) { windowStart = now(); requests = 0 }
-    if (requests >= hourlyLimit || inFlight >= 2) return send(429, { error: 'Local tutor request limit reached. Try again later.' })
     const chunks = []
     let bytes = 0
     try {
@@ -28,12 +30,19 @@ export function createTutorServer({ apiKey = process.env.GEMINI_API_KEY, model =
       }
       let data
       try { data = JSON.parse(Buffer.concat(chunks).toString('utf8')) } catch { return send(400, { error: 'Invalid JSON' }) }
-      // Reserve the request after reading too: slow requests cannot bypass the budget.
-      if (requests >= hourlyLimit || inFlight >= 2) return send(429, { error: 'Local tutor request limit reached. Try again later.' })
-      requests++
-      inFlight++
-      try { send(200, await answerTutor(data, { apiKey, model, freeTierConfirmed, fetchImpl })) }
-      finally { inFlight-- }
+      const parsed = tutorRequestSchema.safeParse(data)
+      if (!parsed.success) return send(400, { error: 'This practice request is invalid or the session is complete.' })
+      const id = requestKey(req.headers['idempotency-key'])
+      const reply = await replay.run(id, parsed.data, async () => {
+        // Only a new provider call uses quota and concurrency, never a recovered retry.
+        if (now() - windowStart >= 3_600_000) { windowStart = now(); requests = 0 }
+        if (requests >= hourlyLimit || inFlight >= 2) throw new TutorError(429, 'Local tutor request limit reached. Try again later.')
+        requests++
+        inFlight++
+        try { return await answerTutor(parsed.data, { apiKey, model, freeTierConfirmed, fetchImpl }) }
+        finally { inFlight-- }
+      })
+      send(200, reply)
     } catch (error) {
       if (!res.headersSent) send(error instanceof TutorError ? error.status : 500, { error: error instanceof TutorError ? error.message : 'The tutor could not complete this request. Try again.' })
     }

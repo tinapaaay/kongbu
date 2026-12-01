@@ -38,7 +38,13 @@ export const tutorRequestSchema = z.object({
     chapterNumber: z.number().int().min(1).max(60),
     title: z.string().min(1).max(120),
     vocabulary: z.array(z.string().max(120)).max(80),
-    grammar: z.array(z.object({ id: z.string().max(120), pattern: z.string().max(120), explanation: z.string().max(1200) })).max(12),
+    grammar: z.array(z.object({
+      id: z.string().max(120), pattern: z.string().max(120), explanation: z.string().max(1200),
+      // Optional for older deployed clients; new clients send the complete teaching guidance.
+      meaning: z.string().max(1200).optional(),
+      rules: z.array(z.object({ when: z.string().max(1200), form: z.string().max(1200), example: z.string().max(1200) }).strict()).max(20).optional(),
+      notes: z.array(z.string().max(2000)).max(20).optional(),
+    }).strict()).max(12),
   }).strict(),
   turns: z.array(tutorTurnSchema).max(TUTOR_REPLY_LIMIT),
   message: z.string().trim().min(1).max(1000).nullable(),
