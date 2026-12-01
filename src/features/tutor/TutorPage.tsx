@@ -40,6 +40,7 @@ function TutorWorkspace({ chapter, lesson }: { chapter: Chapter; lesson: Lesson 
   const [problem, setProblem] = useState<string | null>(null)
   const controller = useRef<AbortController | null>(null)
   const pending = useRef(false)
+  const attempt = useRef<{ payload: string; id: string } | null>(null)
   const replyRef = useRef<HTMLElement>(null)
   const draftRef = useRef<HTMLTextAreaElement>(null)
   const count = learnerReplies(session?.turns ?? [])
@@ -60,15 +61,18 @@ function TutorWorkspace({ chapter, lesson }: { chapter: Chapter; lesson: Lesson 
     try {
       const user = session ? draft.trim() : null
       if (needsCode) rememberTutorCode(accessCode.trim())
-      const reply = await requestTutor({
+      const request = {
         settings: currentSettings,
         context: {
           chapterNumber: chapter.number, title: chapter.titleKo,
           vocabulary: lesson.vocabulary.flatMap((g) => g.items.map((i) => i.ko)).slice(0, 80),
-          grammar: lesson.grammar.map((g) => ({ id: g.conceptId, pattern: g.pattern, explanation: g.explanationEn })),
+          grammar: lesson.grammar.map((g) => ({ id: g.conceptId, pattern: g.pattern, meaning: g.meaningEn, explanation: g.explanationEn, rules: g.rules, notes: g.notes })),
         },
         turns: session?.turns ?? [], message: user,
-      }, abort.signal, needsCode ? accessCode.trim() : '')
+      }
+      const payload = JSON.stringify(request)
+      if (attempt.current?.payload !== payload) attempt.current = { payload, id: crypto.randomUUID() }
+      const reply = await requestTutor(request, abort.signal, needsCode ? accessCode.trim() : '', attempt.current.id)
       if (abort.signal.aborted) return
       const next: TutorSession = {
         id: session?.id ?? crypto.randomUUID(), chapterId: chapter.id,
@@ -77,6 +81,7 @@ function TutorWorkspace({ chapter, lesson }: { chapter: Chapter; lesson: Lesson 
       }
       await saveTutorSession(next)
       setSelectedId(next.id)
+      attempt.current = null
       setDraft('')
       if (draftRef.current) draftRef.current.style.height = ''
     } catch (error) {
@@ -120,9 +125,9 @@ function TutorWorkspace({ chapter, lesson }: { chapter: Chapter; lesson: Lesson 
           <textarea id="tutor-goal" value={settings.learnerGoal} maxLength={300} disabled={busy} onChange={(e) => setSettings({ ...settings, learnerGoal: e.target.value })} />
         </>}
         <p className={styles.meta}>Role-play uses one or two Korean sentences. If needed, a short English correction follows. After eight of your replies, you’ll see up to three recurring mistakes and a tip for each.</p>
-        <p className={styles.privacy}>Starting sends this chapter’s vocabulary and grammar, your settings, and this session’s messages to your tutor backend and Google Gemini. The hosted tutor runs on Cloudflare. Conversations are saved in this browser and included in backups. Google may use free-tier conversations to improve its products. Avoid personal or confidential details.</p>
+        <p className={styles.privacy}>Starting sends this chapter’s vocabulary and grammar, your settings, and this session’s messages to your tutor backend and Google Gemini. The hosted tutor runs on Cloudflare and temporarily caches AI replies with a 15-minute recovery window for duplicate sends. Conversations are saved in this browser and included in backups. Google may use free-tier conversations to improve its products. Avoid personal or confidential details.</p>
         <div><button type="button" className={buttons.primary} disabled={busy || (needsCode && !accessCode.trim()) || !settings.agentRole.trim() || !settings.learnerGoal.trim()} onClick={send}>{busy ? 'Starting…' : 'Start AI practice'}</button></div>
-        <p className={styles.meta}>Uses a Gemini Free Tier project with usage limits. If its quota runs out, practice waits instead of switching to a paid provider.</p>
+        <p className={styles.meta}>Uses a Gemini Free Tier project. The hosted allowance is 20 requests per UTC hour and 60 per UTC day. A full eight-reply session uses nine requests, including the opening. Failed AI calls count; recovered duplicate sends do not. Provider quota may run out sooner. Practice then waits instead of switching to a paid provider.</p>
       </section>}
       {session && <>
         <HowItWorks

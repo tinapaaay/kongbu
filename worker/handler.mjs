@@ -1,4 +1,5 @@
 import { answerTutor, TutorError, TUTOR_MODEL } from '../server/tutor.mjs'
+import { ReplyReplay, requestKey } from '../server/replay.mjs'
 import { tutorRequestSchema } from '../src/domain/tutor.ts'
 
 const MAX_BODY_BYTES = 64 * 1024
@@ -7,10 +8,36 @@ export const DAILY_LIMIT = 60
 
 /** One durable counter for this personal tutor, shared across regions and restarts. */
 export class PersonalBudget {
-  constructor(ctx) { this.storage = ctx.storage }
+  constructor(ctx, env = {}, answer = answerTutor) {
+    this.storage = ctx.storage
+    this.env = env
+    this.answer = answer
+    this.replay = new ReplyReplay({ storage: this.storage })
+  }
+
+  alarm() { return this.replay.alarm() }
+
+  async reply(request) {
+    try {
+      const id = requestKey(request.headers.get('Idempotency-Key'))
+      const body = tutorRequestSchema.parse(await request.json())
+      const reply = await this.replay.run(id, body, async () => {
+        if (!await this.reserve()) throw new TutorError(429, 'Personal tutor limit reached (20 requests per UTC hour, 60 per UTC day). Failed AI calls also count. Your draft is safe.')
+        return this.answer(body, { apiKey: this.env.GEMINI_API_KEY, model: this.env.GEMINI_MODEL, freeTierConfirmed: this.env.GEMINI_FREE_TIER_CONFIRMED === 'true' })
+      })
+      return Response.json(reply)
+    } catch (error) {
+      return Response.json({ error: error instanceof TutorError ? error.message : 'The tutor could not complete this request. Your draft is safe; try again later.' }, { status: error instanceof TutorError ? error.status : 503 })
+    }
+  }
 
   async fetch(request) {
     if (request.method !== 'POST') return new Response(null, { status: 405 })
+    if (new URL(request.url).pathname === '/reply') return this.reply(request)
+    return new Response(null, { status: await this.reserve() ? 204 : 429 })
+  }
+
+  async reserve() {
     const date = new Date().toISOString()
     const day = date.slice(0, 10)
     const hour = date.slice(0, 13)
@@ -22,7 +49,7 @@ export class PersonalBudget {
       await tx.put('budget', { day, hour, daily: daily + 1, hourly: hourly + 1 })
       return true
     })
-    return new Response(null, { status: allowed ? 204 : 429 })
+    return allowed
   }
 }
 
@@ -63,14 +90,14 @@ export function sameSecret(given, expected) {
 }
 
 /** API only: no frontend assets, browser-visible provider key, or public signup. */
-export async function handleTutorRequest(request, env, answer = answerTutor) {
+export async function handleTutorRequest(request, env) {
   const origin = request.headers.get('Origin')
   const headers = { 'Content-Type': 'application/json', 'Cache-Control': 'no-store', 'X-Content-Type-Options': 'nosniff', Vary: 'Origin' }
   const allowedOrigin = origin === env.ALLOWED_ORIGIN
   if (allowedOrigin) {
     headers['Access-Control-Allow-Origin'] = origin
     headers['Access-Control-Allow-Methods'] = 'POST, GET, OPTIONS'
-    headers['Access-Control-Allow-Headers'] = 'Content-Type, Authorization'
+    headers['Access-Control-Allow-Headers'] = 'Content-Type, Authorization, Idempotency-Key'
     headers['Access-Control-Max-Age'] = '600'
   }
   const send = (status, data) => new Response(JSON.stringify(data), { status, headers })
@@ -85,15 +112,15 @@ export async function handleTutorRequest(request, env, answer = answerTutor) {
   if (!sameSecret(request.headers.get('Authorization') ?? '', `Bearer ${env.TUTOR_ACCESS_CODE}`)) return send(401, { error: 'Enter your private tutor code. The code is missing or incorrect.' })
   if (!request.headers.get('Content-Type')?.startsWith('application/json')) return send(415, { error: 'Send JSON only.' })
   try {
-    const body = await readJson(request)
-    if (!tutorRequestSchema.safeParse(body).success) return send(400, { error: 'This practice request is invalid or the session is complete.' })
-    // The binding is internal; visitors cannot bypass this counter via a public URL.
+    const id = requestKey(request.headers.get('Idempotency-Key'))
+    const parsed = tutorRequestSchema.safeParse(await readJson(request))
+    if (!parsed.success) return send(400, { error: 'This practice request is invalid or the session is complete.' })
+    // The same durable object owns quota and replay recovery across regions and worker restarts.
     const budget = env.TUTOR_LIMITS.get(env.TUTOR_LIMITS.idFromName('personal-tutor'))
-    const reservation = await budget.fetch('https://budget.internal/reserve', { method: 'POST' })
-    if (reservation.status === 429) return send(429, { error: 'Personal tutor limit reached (20 requests per UTC hour, 60 per UTC day). Wait for the limit to reset; your draft is safe.' })
-    if (!reservation.ok) throw new Error('Budget unavailable')
-    const reply = await answer(body, { apiKey: env.GEMINI_API_KEY, model: env.GEMINI_MODEL, freeTierConfirmed: true })
-    return send(200, reply)
+    const result = await budget.fetch('https://budget.internal/reply', {
+      method: 'POST', headers: { 'Content-Type': 'application/json', ...(id ? { 'Idempotency-Key': id } : {}) }, body: JSON.stringify(parsed.data),
+    })
+    return send(result.status, await result.json())
   } catch (error) {
     return send(error instanceof TutorError ? error.status : 503, { error: error instanceof TutorError ? error.message : 'The tutor could not complete this request. Your draft is safe; try again later.' })
   }

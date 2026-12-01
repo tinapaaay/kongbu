@@ -2,10 +2,10 @@ import { tutorReplySchema, type TutorReply, type TutorRequest } from '../domain/
 
 const endpoint = import.meta.env.VITE_TUTOR_API_URL || `${import.meta.env.BASE_URL}api/tutor`
 
-export async function requestTutor(request: TutorRequest, signal: AbortSignal, accessCode = ''): Promise<TutorReply> {
+export async function requestTutor(request: TutorRequest, signal: AbortSignal, accessCode = '', requestId: string = crypto.randomUUID()): Promise<TutorReply> {
   let response: Response
   try {
-    response = await fetch(endpoint, { method: 'POST', headers: { 'Content-Type': 'application/json', ...(accessCode.trim() ? { Authorization: `Bearer ${accessCode.trim()}` } : {}) }, body: JSON.stringify(request), signal })
+    response = await fetch(endpoint, { method: 'POST', headers: { 'Content-Type': 'application/json', 'Idempotency-Key': requestId, ...(accessCode.trim() ? { Authorization: `Bearer ${accessCode.trim()}` } : {}) }, body: JSON.stringify(request), signal })
   } catch (error) {
     if (signal.aborted) throw error
     throw new Error('The tutor is not reachable. Check your connection and try again. Your reply is still here.')

@@ -4,6 +4,7 @@ import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
 import { requestTutor } from '../../tutor/client'
 import { renderApp } from '../../test/renderApp'
 import { readSaved } from '../../test/seed'
+import { loadChapterContent } from '../../content'
 import { MemoryStorage } from '../../data/storage'
 
 vi.mock('../../tutor/client', () => ({ requestTutor: vi.fn() }))
@@ -24,6 +25,8 @@ describe('AI grammar and role-play', () => {
     await user.click(screen.getByRole('button', { name: 'Start AI practice' }))
     await screen.findByText(opening.replyKo)
     expect(vi.mocked(requestTutor).mock.calls[0][0]).toMatchObject({ settings: { mode: 'roleplay' }, context: { chapterNumber: 16 } })
+    const grammar = vi.mocked(requestTutor).mock.calls[0][0].context.grammar
+    expect(grammar).toEqual((await loadChapterContent('ch16')).lesson!.grammar.map((g) => ({ id: g.conceptId, pattern: g.pattern, meaning: g.meaningEn, explanation: g.explanationEn, rules: g.rules, notes: g.notes })))
     for (let i = 0; i < 8; i++) {
       vi.mocked(requestTutor).mockResolvedValue({ ...opening, replyKo: i === 7 ? '수고하셨어요!' : '보증금은 얼마까지 괜찮으세요?', correction: i < 2 ? { original: '회사 가까워요', corrected: '회사에서 가까워요.', explanationEn: 'Use the reference-location particle.', conceptId: 'other', pattern: 'Location particle' } : null })
       await user.click(screen.getByLabelText('Your reply in Korean'))
@@ -85,6 +88,30 @@ describe('AI grammar and role-play', () => {
     expect(screen.getByLabelText('Your reply in Korean')).toHaveValue('저렴한 원룸을 찾고 있어요.')
     expect(readSaved(storage).tutorSessions[0].turns).toHaveLength(1)
     expect(screen.getByRole('button', { name: 'Send reply' })).toBeEnabled()
+  })
+
+  it('reuses the request ID after a lost reply and changes it when the message changes', async () => {
+    const user = userEvent.setup()
+    renderApp('/learn/16/tutor', { storage: new MemoryStorage() })
+    vi.mocked(requestTutor).mockRejectedValueOnce(new Error('Connection lost')).mockResolvedValue(opening)
+    const start = await screen.findByRole('button', { name: 'Start AI practice' })
+    expect(screen.getByText(/A full eight-reply session uses nine requests/)).toBeInTheDocument()
+    await user.click(start)
+    await screen.findByRole('alert')
+    const firstId = vi.mocked(requestTutor).mock.calls[0][3]
+    await user.click(start)
+    await screen.findByText(opening.replyKo)
+    expect(vi.mocked(requestTutor).mock.calls[1][3]).toBe(firstId)
+    vi.mocked(requestTutor).mockRejectedValue(new Error('Connection lost'))
+    await user.type(screen.getByLabelText('Your reply in Korean'), '안녕하세요.')
+    await user.click(screen.getByRole('button', { name: 'Send reply' }))
+    await screen.findByRole('alert')
+    const nextId = vi.mocked(requestTutor).mock.calls[2][3]
+    expect(nextId).not.toBe(firstId)
+    await user.type(screen.getByLabelText('Your reply in Korean'), ' 집을 찾고 있어요.')
+    await user.click(screen.getByRole('button', { name: 'Send reply' }))
+    await screen.findByRole('alert')
+    expect(vi.mocked(requestTutor).mock.calls[3][3]).not.toBe(nextId)
   })
 
   it('asks for a private code on the hosted site and keeps it out of saved progress', async () => {

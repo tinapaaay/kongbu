@@ -13,7 +13,7 @@ async function start(options = {}) {
   servers.push(server)
   await new Promise((resolve) => server.listen(0, '127.0.0.1', resolve))
   const url = `http://127.0.0.1:${server.address().port}/api/tutor`
-  return { url, post: (body = request, origin = 'http://localhost:5173') => fetch(url, { method: 'POST', headers: { Origin: origin, 'Content-Type': 'application/json' }, body: JSON.stringify(body) }) }
+  return { url, post: (body = request, origin = 'http://localhost:5173', headers = {}) => fetch(url, { method: 'POST', headers: { Origin: origin, 'Content-Type': 'application/json', ...headers }, body: JSON.stringify(body) }) }
 }
 
 describe('local tutor backend', () => {
@@ -92,4 +92,53 @@ describe('local tutor backend', () => {
     await expect(answerTutor(request, { apiKey: 'unit-test-key', freeTierConfirmed: true, fetchImpl: transport })).resolves.toEqual(reply)
   })
 
+})
+
+
+describe('grammar guidance and correction boundaries', () => {
+  it('preserves full rules and side notes through the real HTTP adapter to Gemini', async () => {
+    const grammar = [{ id: 'grammar.neun-geot', pattern: '-는 것', meaning: 'An activity as a noun', explanation: 'Name an action.',
+      rules: [{ when: 'Stem ends in ㄹ', form: 'Drop ㄹ before 는', example: '놀다 → 노는 것' }],
+      notes: ['The object particle may be omitted.', '것이 can contract to 게.'] }]
+    const transport = vi.fn(async () => modelResult())
+    const server = await start({ fetchImpl: transport })
+    expect((await server.post({ ...request, context: { ...request.context, grammar } })).status).toBe(200)
+    const payload = JSON.parse(transport.mock.calls[0][1].body)
+    expect(JSON.parse(payload.input).chapter.grammar).toEqual(grammar)
+    expect(payload.system_instruction).toContain('accepted variants and omissions')
+    expect(payload.system_instruction).toContain('if uncertain, use null')
+    const invalid = { ...grammar[0], notes: ['x'.repeat(2001)] }
+    expect((await server.post({ ...request, context: { ...request.context, grammar: [invalid] } })).status).toBe(400)
+    expect(transport).toHaveBeenCalledTimes(1)
+  })
+
+  it.each([
+    { original: '저는 노는 것이 좋아요.', corrected: '저는 노는 것이 좋아요.', conceptId: 'other' },
+    { original: '저는 노는 것이 좋아요.', corrected: '  저는 노는 것이 좋아요.  ', conceptId: 'other' },
+    { original: '저는 노는 것이 좋아요.', corrected: '저는 노는 게 좋아요.', conceptId: 'invented.grammar' },
+    { original: '보내지 않은 문장', corrected: '다른 문장', conceptId: 'other' },
+  ])('rejects a structurally invalid correction: $conceptId / $original', async (correction) => {
+    const input = { ...request, turns: [{ user: null, reply }], message: '저는 노는 것이 좋아요.' }
+    await expect(answerTutor(input, { apiKey: 'unit-test-key', freeTierConfirmed: true,
+      fetchImpl: async () => modelResult({ ...reply, correction: { ...correction, pattern: 'Practice', explanationEn: 'Example' } }),
+    })).rejects.toMatchObject({ status: 502 })
+  })
+
+  it('accepts no correction for a valid contracted learner reply', async () => {
+    const input = { ...request, turns: [{ user: null, reply }], message: '저는 노는 게 좋아요.' }
+    await expect(answerTutor(input, { apiKey: 'unit-test-key', freeTierConfirmed: true, fetchImpl: async () => modelResult() })).resolves.toEqual(reply)
+  })
+
+  it('coalesces local retries and replays success without charging the hourly limit twice', async () => {
+    const transport = vi.fn(async () => modelResult())
+    const server = await start({ hourlyLimit: 1, fetchImpl: transport })
+    const headers = { 'Idempotency-Key': '118b6962-7c45-47ec-ade0-9a095797c121' }
+    const results = await Promise.all([server.post(request, undefined, headers), server.post(request, undefined, headers)])
+    expect(results.map((r) => r.status)).toEqual([200, 200])
+    expect((await server.post(request, undefined, headers)).status).toBe(200)
+    expect(transport).toHaveBeenCalledTimes(1)
+    expect((await server.post({ ...request, context: { ...request.context, title: '다른 제목' } }, undefined, headers)).status).toBe(409)
+    expect((await server.post(request, undefined, { 'Idempotency-Key': 'invalid' })).status).toBe(400)
+    expect((await server.post()).status).toBe(429)
+  })
 })
