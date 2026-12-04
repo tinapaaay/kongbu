@@ -1,4 +1,4 @@
-/* DESIGN.md "Form drills": the quiz's distraction-free frame and its answer-choice rows, with feedback right away. */
+/* Shared by form drills and listening (DESIGN.md "Form drills", "Listening"): the quiz's distraction-free frame and its answer-choice rows, with feedback right away. */
 .bar {
   position: sticky;
   top: 0;

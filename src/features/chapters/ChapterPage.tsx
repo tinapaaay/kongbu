@@ -12,6 +12,7 @@ import { LessonContent } from './LessonContent'
 import { PracticeExamCard } from './PracticeExamCard'
 import { StartPracticeButton } from './StartPracticeButton'
 import { FormDrillCard } from './FormDrillCard'
+import { ListeningCard } from './ListeningCard'
 import { WordPracticeCard } from './WordPracticeCard'
 import styles from './ChapterPage.module.css'
 import buttons from '../../components/buttons.module.css'
@@ -27,7 +28,7 @@ export function ChapterPage() {
 
   const chapter = chapterNumber === null ? undefined : getChapterByNumber(chapterNumber)
   // Downloads this chapter's lesson the first time; shows "Loading…" meanwhile.
-  const { lesson, drills = [] } = useChapterContent(chapter?.id ?? '')
+  const { lesson, drills = [], listening = [] } = useChapterContent(chapter?.id ?? '')
   if (!chapter) return <NotFoundPage />
 
   const progress = chapterProgress(chapter.id, data, conceptIdsForChapter(chapter.id))
@@ -48,10 +49,11 @@ export function ChapterPage() {
       {lesson ? (
         <>
           <LessonContent lesson={lesson} />
-          {/* DESIGN.md "Practice area": two quiet study tiles, then the practice exam as the main action. */}
+          {/* DESIGN.md "Practice area": quiet study tiles, then the practice exam as the main action. */}
           <div className={styles.studyRow}>
             <WordPracticeCard chapterNumber={chapter.number} lesson={lesson} />
             <FormDrillCard chapterNumber={chapter.number} drills={drills} />
+            <ListeningCard chapterNumber={chapter.number} items={listening} />
           </div>
           <PracticeExamCard chapterId={chapter.id} progress={progress} />
         </>

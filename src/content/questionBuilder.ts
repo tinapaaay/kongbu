@@ -1,4 +1,4 @@
-import type { ChapterId, ChoiceId, Drill, Question } from './schemas'
+import type { ChapterId, ChoiceId, Drill, ListeningItem, Question } from './schemas'
 
 /*
   Shared by every chapter's questions.ts, so all chapters build questions the same way.
@@ -43,4 +43,28 @@ export type DrillInput = Omit<Drill, 'chapterId' | 'source' | 'reviewStatus' | '
 /** Like questionMaker, for form drills: fills in the chapter, marks them original, and starts them as drafts. */
 export function drillMaker(chapterId: ChapterId): (input: DrillInput) => Drill {
   return (input) => ({ ...input, chapterId, source: 'original', reviewStatus: input.reviewStatus ?? 'draft' })
+}
+
+/** A listening item as a chapter writes it: four plain strings for choices; drillMaker-style shared fields left out. */
+export type ListeningInput = Omit<ListeningItem, 'chapterId' | 'choices' | 'audio' | 'source' | 'reviewStatus'> & {
+  reviewStatus?: ListeningItem['reviewStatus']
+  choices: [string, string, string, string]
+}
+
+/** Every listening item so far is read by the device's own Korean voice (ADR-003): nothing is recorded or redistributed. */
+export const DEVICE_SPEECH_AUDIO = {
+  source: 'device-speech',
+  licence: 'No recording. The original script is read aloud on the learner’s own device by its built-in Korean voice.',
+} as const
+
+/** Like questionMaker, for listening items: fills in the chapter and audio record, marks them original, starts them as drafts. */
+export function listeningMaker(chapterId: ChapterId): (input: ListeningInput) => ListeningItem {
+  return (input) => ({
+    ...input,
+    chapterId,
+    choices: input.choices.map((text, i) => ({ id: ids[i], text })),
+    audio: DEVICE_SPEECH_AUDIO,
+    source: 'original',
+    reviewStatus: input.reviewStatus ?? 'draft',
+  })
 }

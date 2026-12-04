@@ -1,6 +1,6 @@
 import { afterEach, describe, expect, it, vi } from 'vitest'
 import { googleKorean, installFakeSpeech, removeFakeSpeech, samantha, yuna } from '../test/fakeSpeech'
-import { koreanVoice, speakKorean } from './speech'
+import { koreanVoice, speakKorean, speakKoreanLines } from './speech'
 
 const v = (x: object) => x as SpeechSynthesisVoice
 
@@ -68,5 +68,47 @@ describe('speakKorean', () => {
     const pending = speakKorean('사과', () => {})
     await vi.advanceTimersByTimeAsync(2000)
     expect(await pending).toBe('no-voice')
+  })
+})
+
+describe('speakKoreanLines', () => {
+  afterEach(() => removeFakeSpeech())
+
+  it('queues every line at once, in order, so iPhone plays them all from one tap', async () => {
+    const engine = installFakeSpeech()
+    const onEnd = vi.fn()
+    const outcome = await speakKoreanLines([{ ko: '방이 있어요?', speaker: 'man' }, { ko: '네, 있어요.', speaker: 'woman' }], onEnd)
+    expect(outcome).toBe('started')
+    expect(engine.spoken).toEqual(['방이 있어요?', '네, 있어요.'])
+    expect(onEnd).not.toHaveBeenCalled()
+    engine.finish()
+    expect(onEnd).toHaveBeenCalledTimes(1)
+  })
+
+  it('gives two speakers different pitches', async () => {
+    const engine = installFakeSpeech()
+    const pitches: number[] = []
+    engine.speak.mockImplementation((u) => {
+      pitches.push(u.pitch)
+      engine.spoken.push(u.text)
+    })
+    await speakKoreanLines([{ ko: '가', speaker: 'man' }, { ko: '나', speaker: 'woman' }], () => {})
+    expect(pitches[0]).toBeLessThan(pitches[1])
+  })
+
+  it('ends once when stopped, and stops what was playing before', async () => {
+    const engine = installFakeSpeech()
+    const onEnd = vi.fn()
+    await speakKoreanLines([{ ko: '하나' }, { ko: '둘' }], onEnd)
+    engine.cancel()
+    engine.finish()
+    expect(onEnd).toHaveBeenCalledTimes(1)
+    expect(engine.cancel).toHaveBeenCalled()
+  })
+
+  it('reports a missing Korean voice without speaking', async () => {
+    const engine = installFakeSpeech([samantha])
+    expect(await speakKoreanLines([{ ko: '하나' }], () => {})).toBe('no-voice')
+    expect(engine.spoken).toEqual([])
   })
 })

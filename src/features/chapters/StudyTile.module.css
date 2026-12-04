@@ -52,3 +52,8 @@
 .action {
   margin-top: var(--spacing-xs);
 }
+
+/* DESIGN.md study-tile-listening: the same tile with a Primary edge, since listening is neither words nor grammar. */
+.listening {
+  border-left-color: var(--color-primary);
+}

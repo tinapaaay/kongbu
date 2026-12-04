@@ -8,6 +8,7 @@ import {
   hasContent,
   getQuestionsForChapter,
   drills,
+  listening,
   roleplays,
   lessons,
   questions,
@@ -18,7 +19,7 @@ import { validateContent, type ContentBundle } from './validate'
 /** A chapter with no content yet, for "nothing here" checks. Found, not hard-coded, so adding chapters never breaks these tests. */
 const EMPTY = chapters.find((c) => c.contentStatus === 'planned')!
 
-const real: ContentBundle = { chapters, concepts, questions, lessons, drills, roleplays }
+const real: ContentBundle = { chapters, concepts, questions, lessons, drills, roleplays, listening }
 
 /** A deep copy, so a test can break one thing without touching the real content. */
 function copy(): ContentBundle {
@@ -172,6 +173,27 @@ describe('validation catches broken content', () => {
     const errors = validateContent(bundle)
     expect(errors).toContain(`drill "${bundle.drills[0].id}" must practice a grammar concept, not "vocabulary.laundry"`)
     expect(errors).toContain('concept "vocabulary.laundry" has only 1 drills (needs 8)')
+  })
+
+  it('checks listening items: real concept, four different choices, and a prompt that never shows Korean', () => {
+    const bundle = copy()
+    const item = bundle.listening![0]
+    item.choices[1].text = item.choices[0].text
+    item.promptEn = `Listen. What is ${item.script[0].ko.slice(0, 2)}?`
+    item.conceptId = 'grammar.not-real'
+    const errors = validateContent(bundle).join('\n')
+    expect(errors).toMatch(new RegExp(`listening item "${item.id}" has two identical choices`))
+    expect(errors).toMatch(/prompt contains Korean/)
+    expect(errors).toMatch(/unknown concept "grammar.not-real"/)
+  })
+
+  it('records where every listening item’s sound comes from, and starts them as original drafts or better', () => {
+    expect(listening.length).toBeGreaterThan(0)
+    for (const item of listening) {
+      expect(item.audio.source).toBe('device-speech')
+      expect(item.audio.licence).toMatch(/No recording/)
+      expect(item.source).toBe('original')
+    }
   })
 
   it('rejects a highlight that is not in its example sentence', () => {

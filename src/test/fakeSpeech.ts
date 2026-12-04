@@ -10,6 +10,7 @@ class FakeUtterance {
   voice: Voice | null = null
   lang = ''
   rate = 1
+  pitch = 1
   onend: (() => void) | null = null
   onerror: (() => void) | null = null
   text: string

@@ -4,12 +4,14 @@ import {
   conceptSchema,
   drillSchema,
   lessonSchema,
+  listeningItemSchema,
   questionSchema,
   roleplayPresetSchema,
   type Chapter,
   type Concept,
   type Drill,
   type Lesson,
+  type ListeningItem,
   type Question,
   type RoleplayPreset,
 } from './schemas'
@@ -23,6 +25,8 @@ export interface ContentBundle {
   drills?: Drill[]
   /** Ready-made AI role-plays. When given, every chapter with a lesson must have at least one. */
   roleplays?: RoleplayPreset[]
+  /** Listening practice. Optional: only some chapters have it. */
+  listening?: ListeningItem[]
 }
 
 /** A grammar point with drills needs at least this many, so a session isn't the same three forms. */
@@ -38,7 +42,7 @@ const CIRCLED_NUMBERS = /[①②③④]/
  * Schemas check each item's shape. This function also checks how items relate:
  * references point to real things, ids are unique, and answer keys make sense.
  */
-export function validateContent({ chapters, concepts, questions, lessons, drills = [], roleplays }: ContentBundle): string[] {
+export function validateContent({ chapters, concepts, questions, lessons, drills = [], roleplays, listening = [] }: ContentBundle): string[] {
   const errors: string[] = []
 
   // 1. Shape of each item.
@@ -48,6 +52,7 @@ export function validateContent({ chapters, concepts, questions, lessons, drills
   checkShapes(errors, 'lesson', lessons, lessonSchema, (l) => l.chapterId)
   checkShapes(errors, 'drill', drills, drillSchema, (d) => d.id)
   checkShapes(errors, 'role-play', roleplays ?? [], roleplayPresetSchema, (r) => r.id)
+  checkShapes(errors, 'listening item', listening, listeningItemSchema, (l) => l.id)
 
   // 2. Chapters: exactly 1–60 in order, ids match numbers, books match numbers.
   chapters.forEach((chapter, index) => {
@@ -167,6 +172,22 @@ export function validateContent({ chapters, concepts, questions, lessons, drills
         errors.push(`chapter ${lesson.chapterId} has a lesson but no AI role-play preset`)
       }
     }
+  }
+
+  // 5d. Listening items: same rules as questions, and the prompt must not give away the script.
+  findDuplicates(listening.map((l) => l.id)).forEach((id) => errors.push(`duplicate listening id "${id}"`))
+  for (const item of listening) {
+    const where = `listening item "${item.id}"`
+    if (!item.id.startsWith(`${item.chapterId}-`)) errors.push(`${where} id does not start with "${item.chapterId}-"`)
+    const concept = conceptById.get(item.conceptId)
+    if (!concept) errors.push(`${where} uses unknown concept "${item.conceptId}"`)
+    else if (concept.chapterId !== item.chapterId) errors.push(`${where} uses concept "${concept.id}" from another chapter`)
+    const choiceIds = item.choices.map((c) => c.id).sort().join('')
+    if (choiceIds !== 'abcd') errors.push(`${where} must use choice ids a, b, c, d once each`)
+    const texts = item.choices.map((c) => c.text.trim())
+    if (new Set(texts).size !== texts.length) errors.push(`${where} has two identical choices`)
+    if (/[가-힣]/.test(item.promptEn)) errors.push(`${where} prompt contains Korean, which could give the script away`)
+    if (CIRCLED_NUMBERS.test(item.explanation)) errors.push(`${where} explanation mentions ①–④`)
   }
 
   // 6. Available chapters must be complete; planned chapters must be empty.

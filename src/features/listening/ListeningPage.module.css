@@ -1,0 +1,112 @@
+/* DESIGN.md "Listening": the form-drill frame, plus a Play button and a script panel that opens after answering. */
+.prompt {
+  float: left;
+  width: 100%;
+  padding: 0;
+  margin-bottom: var(--spacing-sm);
+  font-size: 20px;
+  font-weight: 700;
+  line-height: 1.4;
+}
+
+.player {
+  clear: both;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--spacing-sm) var(--spacing-md);
+  margin: var(--spacing-sm) 0 var(--spacing-lg);
+}
+
+/* DESIGN.md play-button: a filled Primary Strong pill; Stop swaps to the subtle fill so the state is visible. */
+.play,
+.stop {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--spacing-sm);
+  min-height: var(--spacing-touch-target);
+  padding: 0 var(--spacing-lg) 0 var(--spacing-md);
+  border-radius: var(--rounded-full);
+  font: 700 16px/1.5 var(--font-ko);
+  cursor: pointer;
+}
+
+.play {
+  border: 2px solid var(--color-primary-strong);
+  background: var(--color-primary-strong);
+  color: var(--color-surface);
+}
+
+.stop {
+  border: 2px solid var(--color-primary-strong);
+  background: var(--color-primary-subtle);
+  color: var(--color-primary-strong);
+}
+
+.play:focus-visible,
+.stop:focus-visible,
+.linkButton:focus-visible {
+  outline: 3px solid var(--color-primary-strong);
+  outline-offset: 2px;
+}
+
+.problem {
+  flex-basis: 100%;
+  color: var(--color-secondary);
+  font-size: 14px;
+  line-height: 1.5;
+}
+
+.assist {
+  margin-top: var(--spacing-md);
+  color: var(--color-secondary);
+  font-size: 14px;
+  line-height: 1.5;
+}
+
+.linkButton {
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--color-primary-strong);
+  font: inherit;
+  font-weight: 700;
+  text-decoration: underline;
+  cursor: pointer;
+}
+
+.script {
+  margin-top: var(--spacing-md);
+  padding: var(--spacing-md) var(--spacing-lg);
+  background: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: var(--rounded-md);
+}
+
+.scriptTitle {
+  margin-bottom: var(--spacing-xs);
+  color: var(--color-secondary);
+  font-size: 14px;
+  font-weight: 700;
+  line-height: 1.5;
+}
+
+.lines {
+  display: grid;
+  gap: var(--spacing-xs);
+  margin: 0 0 var(--spacing-sm);
+  padding: 0;
+  list-style: none;
+  font-size: 18px;
+  line-height: 1.7;
+}
+
+.speaker {
+  color: var(--color-secondary);
+  font-size: 14px;
+  font-weight: 700;
+}
+
+.english {
+  color: var(--color-gloss);
+}

@@ -402,6 +402,24 @@ components:
     textColor: "{colors.primary-strong}"
     rounded: "{rounded.full}"
     size: "{spacing.touch-target}"
+  play-button:
+    backgroundColor: "{colors.primary-strong}"
+    textColor: "{colors.surface}"
+    typography: "{typography.body-strong}"
+    rounded: "{rounded.full}"
+    height: "{spacing.touch-target}"
+  play-button-playing:
+    backgroundColor: "{colors.primary-subtle}"
+    textColor: "{colors.primary-strong}"
+    typography: "{typography.body-strong}"
+    rounded: "{rounded.full}"
+    height: "{spacing.touch-target}"
+  listening-script:
+    backgroundColor: "{colors.surface}"
+    textColor: "{colors.on-surface}"
+    typography: "{typography.korean-md}"
+    rounded: "{rounded.md}"
+    padding: "{spacing.md}"
   study-tile:
     backgroundColor: "{colors.surface}"
     textColor: "{colors.on-surface}"
@@ -599,9 +617,11 @@ Boxes have a 1px Border rule. Answer choices and inputs use a 1px Outline rule. 
 
 **This week (Dashboard).** Seven day cells, Monday to Sunday: a studied day shows ✓ in the active style, any other day a "–". Each cell's hidden text says what was studied ("Tue: 3 flashcards, 2 form drills"). Below, the number of study days, then a two-column list of what was studied, each kind with its own count and label (quiz answers, flashcards, form drills, AI replies) in Secondary at 14px. Never merge kinds into one number: a flashcard is not a quiz answer. Chapter progress counts only chapters that have content, then one quiet line: "51 more coming later. See all 60 chapters".
 
-**Practice area.** A chapter ends with one practice area, in this order: two study tiles side by side (one column on phones), then the practice exam box. The exam keeps its 2px Reading border, exam-beige fill, and primary button, because it is the chapter's main action; the tiles are smaller and quieter, so nothing competes with it. Each study tile is a white box with a 6px left edge in its section color (Vocabulary for **단어 연습 Word practice**, Grammar for **형태 연습 Form drills**), a heading-sm Korean title with the English tab label, a description only where the title alone doesn't say it (Form drills gives an example), a progress meter, a line only for what the meter can't show ("8 words due today" or "All caught up. Next review tomorrow."), a quiet note that something counts as learned after it is right on 3 different days (shown only while nothing is learned yet, when that question comes up), and a secondary button that names the amount ("Study 10 words"). Say each thing once: the meter's legend carries the counts, so no sentence repeats them. Counts show what you have done, never only what is missing: "0 learned" on day one made a good session look like nothing happened. Only chapters with drills show the Form drills tile; Word practice then takes the full row. When words or forms are due, the Dashboard lists them by chapter in Due for review.
+**Practice area.** A chapter ends with one practice area, in this order: two or three study tiles side by side (one column on phones), then the practice exam box. The exam keeps its 2px Reading border, exam-beige fill, and primary button, because it is the chapter's main action; the tiles are smaller and quieter, so nothing competes with it. Each study tile is a white box with a 6px left edge in its section color (Vocabulary for **단어 연습 Word practice**, Grammar for **형태 연습 Form drills**), a heading-sm Korean title with the English tab label, a description only where the title alone doesn't say it (Form drills gives an example), a progress meter, a line only for what the meter can't show ("8 words due today" or "All caught up. Next review tomorrow."), a quiet note that something counts as learned after it is right on 3 different days (shown only while nothing is learned yet, when that question comes up), and a secondary button that names the amount ("Study 10 words"). Say each thing once: the meter's legend carries the counts, so no sentence repeats them. Counts show what you have done, never only what is missing: "0 learned" on day one made a good session look like nothing happened. Only chapters with drills show the Form drills tile; Word practice then takes the full row. When words or forms are due, the Dashboard lists them by chapter in Due for review.
 
 **Grammar practice.** Each grammar box ends with a 1px Border rule, a secondary "Practice this grammar" button, and one quiet line: how many questions the quiz has. It starts the same short concept review that Mistakes offers. An unfinished exam doesn't affect it. While other practice (Study with tutor or a concept review) is unfinished, the button is hidden and the line says so and links to it, so there is never a button that only redirects. "Drill the forms" is always there: drills never touch an unfinished quiz.
+
+**Listening.** Original listening practice in the same frame as form drills ([ADR-003](docs/ADR-003-korean-playback.md)). The prompt says in English what to listen for and never shows Korean, so it can't give the script away. Below it, a **Play button**: a filled Primary Strong pill with a play triangle and the word "Play" (then "Play again"); while playing it turns pale blue with a stop square and reads "Stop". It is bigger and louder than the round Listen button because here the sound is the question, not a helper. Speech starts only when pressed, only one clip plays, and moving on or leaving stops it. Choices are answer-choice rows marked ①–④, with results shown at once as in drills. The script (Korean lines, speaker as "Man:"/"Woman:" in Secondary, then the English in Gloss maroon) stays hidden until you answer. Before answering, a quiet underlined "Read the script instead" opens it for anyone who can't listen; those answers are reported apart ("With the script: 1 of 1 right"), never added to the listening score. On a device with no Korean voice, the Play button says so in Secondary and nothing is answered for you. On the chapter page a third study tile, **듣기 Listening**, has a Primary left edge (listening is neither words nor grammar), no progress meter because nothing is saved yet, and a "Start listening" secondary button.
 
 **Form drills.** Quick conjugation practice in the same quiz frame. The prompt is the dictionary form, a quiet "+", and the ending in Example color, because the ending is the grammar being practiced (like a highlighted example). Four forms follow as answer-choice rows with ①–④. Unlike a practice exam, a drill shows its result the moment you choose: the right form turns Success with "Correct" or "Correct answer", a wrong choice turns Error with "Your answer", and an exam-beige box shows "Right." or "Not quite.", the right form with its English meaning in Gloss maroon (닦아야 돼요 have to wipe), then the rule, which doesn't repeat the form, with Next (primary). Every wrong form is a mistake learners really make; forms that are also correct are never offered as wrong. On the chapter page, drills appear as the Form drills study tile in the practice area, and each grammar box adds a secondary "Drill the forms" link. Only chapters with drills show them.
 

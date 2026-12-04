@@ -84,6 +84,7 @@ There are two kinds of tests.
 | `installable-offline.spec.ts` | The manifest and icons make the app installable; after one visit, every page and chapter opens with no internet, even after a reload (Chrome only: Playwright's service worker support is reliable only there) |
 | `backup.spec.ts` | A backup made in one browser profile restores in a completely separate one, and wrong files are rejected |
 | `accessibility.spec.ts` | Every screen passes automated WCAG 2.1 AA checks (axe), a quiz can be taken by keyboard alone, and focus is visible |
+| `listening.spec.ts` | Listening opens from Chapter 16, passes WCAG 2.1 AA checks before and after answering, fits a phone, and changes no saved data |
 
 **On GitHub:** pull requests run `npm run verify` (the Checks workflow), and the deploy to GitHub Pages runs it again before publishing. A failing check stops the deploy.
 
@@ -243,7 +244,7 @@ Kongbu is a **Progressive Web App**: on Android and desktop Chrome, use **Instal
 
 A **service worker** (`vite-plugin-pwa`) saves every built file the first time the app opens, including each chapter, so after one visit lesson and practice pages open offline. AI practice still needs the local backend and an internet connection. The update notice appears when a new version has been downloaded. The new version loads only when you tap Reload, so a deploy never interrupts a quiz. Browser tests turn the service worker off (`serviceWorkers: 'block'` in `playwright.config.ts`) except in `installable-offline.spec.ts`, because it would answer requests that tests block on purpose.
 
-**Listening.** The speaker buttons on words, grammar examples and flashcards read the Korean aloud with the device's own Korean voice (the browser's Web Speech API). Only voices that run on the device are used, so no text is sent anywhere and it works offline; network voices such as Chrome's "Google 한국의" are ignored. If a device has no Korean voice, the button says so and studying carries on as text. On iPhone, Korean voices can be added in Settings → Accessibility → Spoken Content → Voices. Why this approach, and what is still to check by hand: [docs/ADR-003-korean-playback.md](docs/ADR-003-korean-playback.md).
+**Listening.** The speaker buttons on words, grammar examples and flashcards read the Korean aloud with the device's own Korean voice (the browser's Web Speech API). Only voices that run on the device are used, so no text is sent anywhere and it works offline; network voices such as Chrome's "Google 한국의" are ignored. If a device has no Korean voice, the button says so and studying carries on as text. On iPhone, Korean voices can be added in Settings → Accessibility → Spoken Content → Voices. Chapter 16 also has [listening practice](#listening-practice) built on the same voices. Why this approach, and what is still to check by hand: [docs/ADR-003-korean-playback.md](docs/ADR-003-korean-playback.md).
 
 The icons in `public/` are drawn by `swift scripts/make-icons.swift` (macOS, with the system Korean font). Run it again only if the icon design changes.
 
@@ -301,6 +302,16 @@ Implementation: `guided-study` is a session type in `src/domain/learnerData.ts`.
 - Drills use the same spaced review as flashcards, and the Dashboard's **Due for review** box lists both words and forms.
 - Drills live in `src/content/chapter-NN/drills.ts`, built with `drillMaker('chN')`. `npm test` checks them: four different forms, a grammar concept from the same chapter, and at least 8 drills per grammar point.
 
+## Listening practice
+
+- **Pilot: Chapter 16 only, 8 draft items** (issue #21). The chapter page shows a **듣기 Listening** tile; the screen is at `/learn/16/listening`.
+- Press **Play** to hear an original Korean script read by your device's own Korean voice, then choose one of four answers. Speech starts only when you press it, only one clip plays at a time, and pressing Stop, moving on or leaving the screen stops it. Dialogues use a slightly lower and higher pitch for the man and the woman.
+- The script and its English stay hidden until you answer. **Read the script instead** is there for anyone who can't listen (no sound, hearing, a noisy place); those answers are reported separately at the end and never added to the listening score.
+- With no Korean voice on the device, the screen says so and answers nothing for you; you can try again or read the script.
+- **Nothing is saved yet.** Listening doesn't change chapter progress, mastery, exam results or the saved-data version (still 9). A later step can add saved results with a new version.
+- **Offline and privacy:** items download with their chapter, so they open offline once the chapter has been opened. Sound comes from the device's own voice (ADR-003), so no text leaves the device and nothing is recorded or redistributed. Each item records this in `audio.source` and `audio.licence`.
+- Items live in `src/content/chapter-NN/listening.ts`, built with `listeningMaker('chN')`. `npm test` checks them: a concept from the same chapter, four different choices, a prompt with no Korean in it (so it can't give the script away) and an audio-source record.
+
 ## Screens and URLs
 
 | URL | Screen |
@@ -313,6 +324,7 @@ Implementation: `guided-study` is a session type in `src/domain/learnerData.ts`.
 | `/learn/16/tutor` | AI grammar practice or eight-reply role-play, with locally saved conversations |
 | `/learn/11/words` | Flashcards for a chapter's words (no main navigation) |
 | `/learn/11/drills` | Form drills for a chapter's grammar. `?concept=grammar.eul-geyo` drills one grammar point |
+| `/learn/16/listening` | Listening practice, for chapters that have it (no main navigation) |
 | `/quiz/:sessionId` | Quiz (no main navigation) |
 | `/quiz/:sessionId/results` | Results |
 | `/settings` | Settings |

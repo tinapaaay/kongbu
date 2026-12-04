@@ -11,6 +11,7 @@ import { MistakesPage } from '../features/mistakes/MistakesPage'
 import { SettingsPage } from '../features/settings/SettingsPage'
 import { WordsPage } from '../features/words/WordsPage'
 import { DrillsPage } from '../features/drills/DrillsPage'
+import { ListeningPage } from '../features/listening/ListeningPage'
 import { PrefetchChapters } from './PrefetchChapters'
 import { NotFoundPage } from '../components/NotFoundPage'
 
@@ -44,6 +45,9 @@ export function AppRoutes() {
       </Route>
       <Route path="learn/:chapterNumber/drills" element={<QuizLayout />}>
         <Route index element={<DrillsPage />} />
+      </Route>
+      <Route path="learn/:chapterNumber/listening" element={<QuizLayout />}>
+        <Route index element={<ListeningPage />} />
       </Route>
     </Routes>
     </>

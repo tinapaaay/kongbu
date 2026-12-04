@@ -162,6 +162,36 @@ export const drillSchema = z.object({
 })
 export type Drill = z.infer<typeof drillSchema>
 
+/* ---------- Listening practice (hear original Korean, then answer) ---------- */
+
+/** One spoken line. A speaker is only given for dialogues, so the device can tell two voices apart. */
+export const listeningLineSchema = z.object({
+  speaker: z.enum(['man', 'woman']).optional(),
+  ko: z.string().min(1),
+})
+export type ListeningLine = z.infer<typeof listeningLineSchema>
+
+export const listeningItemSchema = z.object({
+  id: z.string().regex(/^ch\d+-l\d{3}$/, 'Listening ids look like "ch16-l001"'),
+  chapterId: chapterIdSchema,
+  /** The one concept this item practises. */
+  conceptId: z.string(),
+  /** What to listen for, shown before playing. Never contains the script or the answer. */
+  promptEn: z.string().min(5).max(160),
+  /** The original script, read aloud. Hidden until you answer or choose to read it. */
+  script: z.array(listeningLineSchema).min(1).max(6),
+  /** The script in English, shown with it after answering. */
+  scriptEn: z.string().min(3),
+  choices: z.array(choiceSchema).length(4, 'A listening item needs exactly four choices'),
+  correctChoiceId: choiceIdSchema,
+  explanation: z.string().min(10),
+  /** Where the sound comes from, and its licence. */
+  audio: z.object({ source: z.literal('device-speech'), licence: z.string().min(10) }),
+  source: z.literal('original'),
+  reviewStatus: z.enum(['draft', 'ai-reviewed', 'approved']),
+})
+export type ListeningItem = z.infer<typeof listeningItemSchema>
+
 /** One chapter's study material, loaded on demand. Chapters without content have no lesson and no questions. */
 /**
  * A ready-made AI role-play for one chapter. Choosing it fills the tutor's existing settings
@@ -189,4 +219,6 @@ export interface ChapterContent {
   drills?: Drill[]
   /** Ready-made AI role-plays. Every chapter with a lesson needs at least one. */
   roleplays?: RoleplayPreset[]
+  /** Listening practice, for chapters that have it. */
+  listening?: ListeningItem[]
 }

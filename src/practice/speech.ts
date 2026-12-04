@@ -54,6 +54,44 @@ export async function speakKorean(text: string, onEnd: () => void): Promise<Spea
   return 'started'
 }
 
+/** One line to say. Lines with different speakers get a slightly different pitch, so a dialogue sounds like two people. */
+export interface SpokenLine {
+  ko: string
+  speaker?: 'man' | 'woman'
+}
+
+const PITCH = { man: 0.85, woman: 1.15 } as const
+
+/**
+ * Says several Korean lines in order, as one clip (listening practice). Stops anything already speaking first.
+ * All lines are queued inside the tap, which iPhone requires. `onEnd` runs once: after the last line,
+ * or as soon as the clip is stopped or fails.
+ */
+export async function speakKoreanLines(lines: SpokenLine[], onEnd: () => void): Promise<SpeakOutcome> {
+  const s = synth()
+  if (!s) return 'unsupported'
+  const voice = koreanVoice(await voicesSoon(s))
+  if (!voice) return 'no-voice'
+  s.cancel()
+  let ended = false
+  const end = () => {
+    if (ended) return
+    ended = true
+    onEnd()
+  }
+  lines.forEach((line, i) => {
+    const utterance = new SpeechSynthesisUtterance(line.ko)
+    utterance.voice = voice
+    utterance.lang = voice.lang
+    utterance.rate = 0.9
+    utterance.pitch = line.speaker ? PITCH[line.speaker] : 1
+    utterance.onerror = end
+    if (i === lines.length - 1) utterance.onend = end
+    s.speak(utterance)
+  })
+  return 'started'
+}
+
 /** Stops any speech now. */
 export function stopSpeaking() {
   synth()?.cancel()

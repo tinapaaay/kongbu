@@ -11,7 +11,7 @@ import { defaultMakeId, shuffle } from '../../domain/random'
 import { buildReviewSession, cardStates, drillHistory, levelChanges, reviewStats } from '../../domain/words/spacedReview'
 import { HowItWorks } from '../../practice/HowItWorks'
 import { SessionSummary } from '../../practice/SessionSummary'
-import styles from './DrillsPage.module.css'
+import styles from '../../practice/practiceScreen.module.css'
 
 const MARKERS = ['①', '②', '③', '④']
 
