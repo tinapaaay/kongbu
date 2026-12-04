@@ -30,7 +30,7 @@ Milestone 11 acted on an outside review: progress is safe with several tabs open
 | 12. Design critique fixes | Done |
 | Polish: smaller critique items | Done |
 
-The full plan, decisions, and acceptance checks are in [docs/PHASE-0-PLAN.md](docs/PHASE-0-PLAN.md). The proposed approach for Phase 2 (save locally first, then sync to Supabase) is in [docs/ADR-002-local-first-sync.md](docs/ADR-002-local-first-sync.md). How words are read aloud is in [docs/ADR-003-korean-playback.md](docs/ADR-003-korean-playback.md).
+The full plan, decisions, and acceptance checks are in [docs/PHASE-0-PLAN.md](docs/PHASE-0-PLAN.md). The proposed approach for Phase 2 (save locally first, then sync to Supabase) is in [docs/ADR-002-local-first-sync.md](docs/ADR-002-local-first-sync.md). How words are read aloud is in [docs/ADR-003-korean-playback.md](docs/ADR-003-korean-playback.md). When saved data needs a new version, with a checklist for every change, is in [docs/ADR-004-saved-data-versions.md](docs/ADR-004-saved-data-versions.md).
 
 ## Local setup
 
@@ -172,7 +172,7 @@ src/
   test/           Shared test setup
 tests/e2e/        Playwright browser tests
 scripts/          Build checks (secrets, type scale, content split)
-docs/             Plan, decision records (ADR-002, ADR-003), and design references
+docs/             Plan, decision records (ADR-002 to ADR-004), and design references
 ```
 
 
@@ -222,6 +222,7 @@ The rules in `src/domain/` are plain TypeScript functions with no screens or sto
 Progress is saved in the browser's localStorage under one key, `hangul-lab:learner-data`, as a single JSON value. The key keeps the app's old name on purpose: renaming it would make existing progress look empty. Each change rewrites the whole value in one step, so it is never half-saved.
 
 - **Reload safe:** chapter visits, unfinished quizzes, submitted quizzes, and answers survive refreshes.
+- **Saved-data versions:** saved progress is now version 9. Before changing what is saved, read [ADR-004](docs/ADR-004-saved-data-versions.md): it says when a change needs a new version (anything the learner would mind losing, or any rename or move) and when an optional field is enough, with a checklist. `src/data/schemaVersion.test.ts` fails if the version changes without an upgrade step and a test for it.
 - **Unfinished quizzes:** there are two separate slots. One holds an unfinished practice exam; the other holds unfinished practice (Study with tutor or a short concept review). So you can leave an exam half done, practice any chapter, and come back to the exam exactly as you left it: same questions, order, answers, position and timing. A slot never replaces its quiz with a new one; you finish or resume it first. Form drills and flashcards never use a slot. (Saved data version 8 split the old single slot; older progress and backups upgrade automatically.)
 - **Several tabs:** every change starts from the latest saved copy, not the tab's own older copy, so a forgotten tab can't erase work from another tab. Tabs also update when another tab saves.
 - **Format versions:** saved data has a `schemaVersion` (now 7). Older saved data and backups are upgraded when loaded. Version 1 → 2 moved old household-word answers to the new laundry, cleaning, and cooking concepts. Version 2 → 3 added flashcard reviews (`wordReviews`), one saved fact per Again or Got it; when each word is due is calculated from them. Version 3 → 4 added form-drill answers (`drillReviews`). Version 4 → 5 added `wordSummaries` and `drillSummaries` for compaction. Version 5 → 6 allows guided-study sessions. Version 6 → 7 adds AI tutor conversations without changing earlier progress.

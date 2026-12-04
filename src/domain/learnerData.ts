@@ -163,8 +163,8 @@ export const learnerDataSchema = z.object({
   /** When a backup file was last downloaded. null means never. */
   lastBackupAt: isoDateTime.nullable(),
   /**
-   * Until when the Dashboard's backup reminder stays hidden ("Remind me later"). Optional, so data without it
-   * is still valid and no new saved-data version is needed: missing simply means "not hidden".
+   * Until when the Dashboard's backup reminder stays hidden ("Remind me later"). Optional, without a new saved-data
+   * version (docs/ADR-004): missing means "not hidden", and if an older app tab drops it, the reminder only comes back early.
    */
   backupReminderSnoozedUntil: isoDateTime.optional(),
 })

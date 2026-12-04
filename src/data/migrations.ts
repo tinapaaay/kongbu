@@ -1,6 +1,6 @@
 /**
- * Saved data carries a schemaVersion. When the format changes in a later phase,
- * add a step here that upgrades version N to N + 1, so old saved progress keeps working.
+ * Saved data carries a schemaVersion. When the format changes, add a step here that upgrades version N to N + 1,
+ * so old saved progress keeps working. When a change needs a new version, and the checklist: docs/ADR-004-saved-data-versions.md.
  */
 export const CURRENT_SCHEMA_VERSION = 9
 
