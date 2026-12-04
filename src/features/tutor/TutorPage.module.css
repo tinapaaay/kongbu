@@ -6,6 +6,8 @@
 .setup label, .history label { font-weight: 700; }
 .setup input, .setup textarea, .setup select, .history select, .history input { font: inherit; min-height: var(--spacing-touch-target); width: 100%; min-width: 0; padding: var(--spacing-sm); border: 1px solid var(--color-outline); border-radius: var(--rounded-sm); background: var(--color-surface); color: var(--color-on-surface); }
 .setup textarea { min-height: 100px; resize: vertical; }
+/* DESIGN.md "AI tutor": the chosen scenario's situation, in a word-bank strip so it reads as the brief. */
+.situation { margin: 0; padding: var(--spacing-sm) var(--spacing-md); border-radius: var(--rounded-sm); background: var(--color-word-bank); line-height: 1.5; }
 .meta, .privacy { font-size: 14px; color: var(--color-secondary); line-height: 1.5; }
 .privacy { margin: var(--spacing-md) 0; }
 .summary { max-width: 68ch; padding: var(--spacing-lg); background: var(--color-word-bank); border-radius: var(--rounded-md); display: grid; gap: var(--spacing-md); }

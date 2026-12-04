@@ -1,6 +1,6 @@
 import { Fragment, useEffect, useRef, useState } from 'react'
 import { Link, useParams } from 'react-router'
-import { getChapterByNumber, type Chapter, type Lesson } from '../../content'
+import { getChapterByNumber, type Chapter, type Lesson, type RoleplayPreset } from '../../content'
 import { useChapterContent } from '../../content/useChapterContent'
 import { NotFoundPage } from '../../components/NotFoundPage'
 import { PageHeader } from '../../components/PageHeader'
@@ -17,22 +17,34 @@ import styles from './TutorPage.module.css'
 export function TutorPage() {
   const number = parseChapterNumber(useParams().chapterNumber)
   const chapter = number === null ? undefined : getChapterByNumber(number)
-  const { lesson } = useChapterContent(chapter?.id ?? '')
+  const { lesson, roleplays = [] } = useChapterContent(chapter?.id ?? '')
   if (!chapter) return <NotFoundPage />
   if (!lesson) return <Notice><p>This chapter needs lesson content before AI practice is available.</p><Link to="/learn">Choose an available chapter</Link></Notice>
-  return <TutorWorkspace key={chapter.id} chapter={chapter} lesson={lesson} />
+  return <TutorWorkspace key={chapter.id} chapter={chapter} lesson={lesson} presets={roleplays} />
 }
 
-function TutorWorkspace({ chapter, lesson }: { chapter: Chapter; lesson: Lesson }) {
+/** Set in the scenario list when you write your own role and goal. */
+const CUSTOM = 'custom'
+
+function TutorWorkspace({ chapter, lesson, presets }: { chapter: Chapter; lesson: Lesson; presets: RoleplayPreset[] }) {
   const { data, saveTutorSession } = useLearnerData()
   const history = data.tutorSessions.filter((s) => s.chapterId === chapter.id)
   const [selectedId, setSelectedId] = useState<string | null>(() => history.at(-1)?.id ?? null)
   const session = history.find((s) => s.id === selectedId)
+  // Role-play starts from the chapter's first ready-made scenario; you can pick another or write your own.
+  const [scenarioId, setScenarioId] = useState(presets[0]?.id ?? CUSTOM)
+  const scenario = presets.find((p) => p.id === scenarioId)
   const [settings, setSettings] = useState<TutorSettings>({
     mode: 'grammar', focus: '',
-    agentRole: chapter.number === 16 ? '부동산 직원' : '친절한 동료',
-    learnerGoal: chapter.number === 16 ? '회사 근처의 저렴한 원룸을 찾는 외국인 근로자' : `${chapter.titleKo}에 대해 이야기하는 초급 학습자`,
+    agentRole: presets[0]?.agentRole ?? '친절한 동료',
+    learnerGoal: presets[0]?.learnerGoal ?? `${chapter.titleKo}에 대해 이야기하는 초급 학습자`,
   })
+  /** Fills the new session's settings from a scenario. Only the setup changes: nothing is sent, nothing saved. */
+  function chooseScenario(id: string, mode: TutorSettings['mode'] = settings.mode) {
+    setScenarioId(id)
+    const preset = presets.find((p) => p.id === id)
+    setSettings(preset ? { mode, focus: preset.focus, agentRole: preset.agentRole, learnerGoal: preset.learnerGoal } : { ...settings, mode })
+  }
   const needsCode = Boolean(import.meta.env.VITE_TUTOR_API_URL)
   const [accessCode, setAccessCode] = useState(loadTutorCode)
   const [draft, setDraft] = useState('')
@@ -113,9 +125,27 @@ function TutorWorkspace({ chapter, lesson }: { chapter: Chapter; lesson: Lesson 
       </div>}
       {!session && <section className={styles.setup} aria-label="Practice setup">
         <label htmlFor="tutor-mode">Practice mode</label>
-        <select id="tutor-mode" value={settings.mode} disabled={busy} onChange={(e) => setSettings({ ...settings, mode: e.target.value as TutorSettings['mode'] })}>
+        <select
+          id="tutor-mode"
+          value={settings.mode}
+          disabled={busy}
+          onChange={(e) => {
+            const mode = e.target.value as TutorSettings['mode']
+            // Switching to role-play applies the chosen scenario, including its grammar focus.
+            if (mode === 'roleplay' && scenario) chooseScenario(scenario.id, mode)
+            else setSettings({ ...settings, mode })
+          }}
+        >
           <option value="grammar">Grammar practice</option><option value="roleplay">Role-play</option>
         </select>
+        {settings.mode === 'roleplay' && presets.length > 0 && <>
+          <label htmlFor="tutor-scenario">Scenario</label>
+          <select id="tutor-scenario" value={scenarioId} disabled={busy} onChange={(e) => chooseScenario(e.target.value)} aria-describedby={scenario ? 'tutor-situation' : undefined}>
+            {presets.map((p) => <option key={p.id} value={p.id}>{p.titleEn}</option>)}
+            <option value={CUSTOM}>Write my own</option>
+          </select>
+          {scenario && <p id="tutor-situation" className={styles.situation}>{scenario.situationEn}</p>}
+        </>}
         <label htmlFor="tutor-focus">Grammar focus</label>
         <select id="tutor-focus" value={settings.focus} disabled={busy} onChange={(e) => setSettings({ ...settings, focus: e.target.value })}>
           <option value="">Mix this chapter’s grammar</option>
@@ -123,9 +153,10 @@ function TutorWorkspace({ chapter, lesson }: { chapter: Chapter; lesson: Lesson 
         </select>
         {settings.mode === 'roleplay' && <>
           <label htmlFor="tutor-role">Tutor’s role</label>
-          <input id="tutor-role" value={settings.agentRole} maxLength={200} disabled={busy} onChange={(e) => setSettings({ ...settings, agentRole: e.target.value })} />
+          {/* Editing either box makes it your own scenario; the ready-made one stays in the list to pick again. */}
+          <input id="tutor-role" lang="ko" value={settings.agentRole} maxLength={200} disabled={busy} onChange={(e) => { setScenarioId(CUSTOM); setSettings({ ...settings, agentRole: e.target.value }) }} />
           <label htmlFor="tutor-goal">Your role and goal</label>
-          <textarea id="tutor-goal" value={settings.learnerGoal} maxLength={300} disabled={busy} onChange={(e) => setSettings({ ...settings, learnerGoal: e.target.value })} />
+          <textarea id="tutor-goal" lang="ko" value={settings.learnerGoal} maxLength={300} disabled={busy} onChange={(e) => { setScenarioId(CUSTOM); setSettings({ ...settings, learnerGoal: e.target.value }) }} />
         </>}
         <p className={styles.meta}>Role-play uses one or two Korean sentences. If needed, a short English correction follows. After eight of your replies, you’ll see up to three recurring mistakes and a tip for each.</p>
         <p className={styles.privacy}>Starting sends this chapter’s vocabulary and grammar, your settings, and this session’s messages to your tutor backend and Google Gemini. The hosted tutor runs on Cloudflare and temporarily caches AI replies with a 15-minute recovery window for duplicate sends. Conversations are saved in this browser and included in backups. Google may use free-tier conversations to improve its products. Avoid personal or confidential details.</p>

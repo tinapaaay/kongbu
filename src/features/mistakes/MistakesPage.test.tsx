@@ -9,7 +9,10 @@ const EUL = 'grammar.eul-geyo'
 const WASTE = 'vocabulary.waste-disposal'
 const CLEANING = 'vocabulary.cleaning'
 
-const daysAgo = (n: number) => new Date(Date.now() - n * 86_400_000).toISOString()
+// The clock is read once, so answers from the same quiz share one exact time. Reading it per answer let the
+// milliseconds differ now and then, which made the order of same-quiz mistakes (and this test) flaky.
+const NOW = Date.now()
+const daysAgo = (n: number) => new Date(NOW - n * 86_400_000).toISOString()
 
 /**
  * -(으)ㄹ게요: missed twice, both still open.

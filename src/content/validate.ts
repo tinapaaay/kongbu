@@ -5,11 +5,13 @@ import {
   drillSchema,
   lessonSchema,
   questionSchema,
+  roleplayPresetSchema,
   type Chapter,
   type Concept,
   type Drill,
   type Lesson,
   type Question,
+  type RoleplayPreset,
 } from './schemas'
 
 export interface ContentBundle {
@@ -19,6 +21,8 @@ export interface ContentBundle {
   lessons: Lesson[]
   /** Form drills. Optional: most chapters don't have them yet. */
   drills?: Drill[]
+  /** Ready-made AI role-plays. When given, every chapter with a lesson must have at least one. */
+  roleplays?: RoleplayPreset[]
 }
 
 /** A grammar point with drills needs at least this many, so a session isn't the same three forms. */
@@ -34,7 +38,7 @@ const CIRCLED_NUMBERS = /[①②③④]/
  * Schemas check each item's shape. This function also checks how items relate:
  * references point to real things, ids are unique, and answer keys make sense.
  */
-export function validateContent({ chapters, concepts, questions, lessons, drills = [] }: ContentBundle): string[] {
+export function validateContent({ chapters, concepts, questions, lessons, drills = [], roleplays }: ContentBundle): string[] {
   const errors: string[] = []
 
   // 1. Shape of each item.
@@ -43,6 +47,7 @@ export function validateContent({ chapters, concepts, questions, lessons, drills
   checkShapes(errors, 'question', questions, questionSchema, (q) => q.id)
   checkShapes(errors, 'lesson', lessons, lessonSchema, (l) => l.chapterId)
   checkShapes(errors, 'drill', drills, drillSchema, (d) => d.id)
+  checkShapes(errors, 'role-play', roleplays ?? [], roleplayPresetSchema, (r) => r.id)
 
   // 2. Chapters: exactly 1–60 in order, ids match numbers, books match numbers.
   chapters.forEach((chapter, index) => {
@@ -143,6 +148,25 @@ export function validateContent({ chapters, concepts, questions, lessons, drills
   for (const drill of drills) drillsPerConcept.set(drill.conceptId, (drillsPerConcept.get(drill.conceptId) ?? 0) + 1)
   for (const [conceptId, count] of drillsPerConcept) {
     if (count < MIN_DRILLS_PER_CONCEPT) errors.push(`concept "${conceptId}" has only ${count} drills (needs ${MIN_DRILLS_PER_CONCEPT})`)
+  }
+
+  // 5c. AI role-play presets: in their own chapter, focused on that chapter's own grammar.
+  if (roleplays) {
+    findDuplicates(roleplays.map((r) => r.id)).forEach((id) => errors.push(`duplicate role-play id "${id}"`))
+    for (const preset of roleplays) {
+      const where = `role-play "${preset.id}"`
+      if (!preset.id.startsWith(`${preset.chapterId}-`)) errors.push(`${where} id does not start with "${preset.chapterId}-"`)
+      const lesson = lessons.find((l) => l.chapterId === preset.chapterId)
+      if (!lesson) errors.push(`${where} belongs to a chapter without a lesson`)
+      else if (!lesson.grammar.some((g) => g.pattern === preset.focus)) {
+        errors.push(`${where} focus "${preset.focus}" is not one of this chapter's grammar patterns`)
+      }
+    }
+    for (const lesson of lessons) {
+      if (!roleplays.some((r) => r.chapterId === lesson.chapterId)) {
+        errors.push(`chapter ${lesson.chapterId} has a lesson but no AI role-play preset`)
+      }
+    }
   }
 
   // 6. Available chapters must be complete; planned chapters must be empty.

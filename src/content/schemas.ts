@@ -163,9 +163,30 @@ export const drillSchema = z.object({
 export type Drill = z.infer<typeof drillSchema>
 
 /** One chapter's study material, loaded on demand. Chapters without content have no lesson and no questions. */
+/**
+ * A ready-made AI role-play for one chapter. Choosing it fills the tutor's existing settings
+ * (role, goal, grammar focus); it is never saved itself, so its id only needs to be unique and stable.
+ */
+export const roleplayPresetSchema = z.object({
+  id: z.string().regex(/^ch\d+-r\d{2}$/, 'Role-play ids look like "ch18-r01"'),
+  chapterId: chapterIdSchema,
+  /** A short name for the list, in English. */
+  titleEn: z.string().min(3).max(60),
+  /** The situation, shown before Start so you know what you are agreeing to practice. */
+  situationEn: z.string().min(20).max(300),
+  /** Same limits as the tutor's settings, so a preset always fits. */
+  agentRole: z.string().min(1).max(200),
+  learnerGoal: z.string().min(1).max(300),
+  /** One of this chapter's grammar patterns, exactly as the lesson writes it. */
+  focus: z.string().min(1).max(120),
+})
+export type RoleplayPreset = z.infer<typeof roleplayPresetSchema>
+
 export interface ChapterContent {
   lesson?: Lesson
   questions: Question[]
   /** Form drills, for chapters that have them. */
   drills?: Drill[]
+  /** Ready-made AI role-plays. Every chapter with a lesson needs at least one. */
+  roleplays?: RoleplayPreset[]
 }

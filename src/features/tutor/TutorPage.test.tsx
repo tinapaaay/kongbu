@@ -44,6 +44,54 @@ describe('AI grammar and role-play', () => {
     expect(await screen.findByRole('region', { name: 'Session summary' })).toHaveTextContent('Location particle · 2 times')
   }, 15_000)
 
+  it('offers a ready-made role-play that shows its situation and fills the settings, without calling the AI', async () => {
+    const user = userEvent.setup()
+    renderApp('/learn/18/tutor', { storage: new MemoryStorage() })
+    await screen.findByRole('heading', { name: 'AI grammar & role-play' })
+    await user.selectOptions(screen.getByLabelText('Practice mode'), 'roleplay')
+    const scenario = screen.getByLabelText('Scenario')
+    expect(scenario).toHaveValue('ch18-r01')
+    expect(scenario).toHaveAccessibleDescription(/photography club/)
+    expect(screen.getByLabelText('Tutor’s role')).toHaveValue('사진 동호회 회원')
+    expect((screen.getByLabelText('Your role and goal') as HTMLTextAreaElement).value).toContain('사진 동호회')
+    expect(screen.getByLabelText('Grammar focus')).toHaveValue('-(으)ㄹ까요?')
+    expect(requestTutor).not.toHaveBeenCalled()
+
+    // Your own role and goal still work, and are what Start sends.
+    await user.selectOptions(scenario, 'custom')
+    await user.clear(screen.getByLabelText('Tutor’s role'))
+    await user.type(screen.getByLabelText('Tutor’s role'), '카페 직원')
+    expect(screen.getByLabelText('Scenario')).toHaveValue('custom')
+    expect(requestTutor).not.toHaveBeenCalled()
+    vi.mocked(requestTutor).mockResolvedValue(opening)
+    await user.click(screen.getByRole('button', { name: 'Start AI practice' }))
+    await screen.findByText(opening.replyKo)
+    expect(vi.mocked(requestTutor).mock.calls[0][0]).toMatchObject({
+      settings: { mode: 'roleplay', agentRole: '카페 직원', focus: '-(으)ㄹ까요?' },
+      context: { chapterNumber: 18 },
+    })
+  })
+
+  it('keeps a saved session’s own settings when a new scenario is chosen', async () => {
+    const user = userEvent.setup()
+    const storage = new MemoryStorage()
+    const view = renderApp('/learn/18/tutor', { storage })
+    await screen.findByRole('heading', { name: 'AI grammar & role-play' })
+    await user.selectOptions(screen.getByLabelText('Practice mode'), 'roleplay')
+    vi.mocked(requestTutor).mockResolvedValue(opening)
+    await user.click(screen.getByRole('button', { name: 'Start AI practice' }))
+    await screen.findByText(opening.replyKo)
+    const before = readSaved(storage).tutorSessions[0]
+    view.unmount()
+    renderApp('/learn/18/tutor', { storage })
+    await user.selectOptions(await screen.findByLabelText('Saved sessions'), '')
+    await user.selectOptions(screen.getByLabelText('Practice mode'), 'roleplay')
+    await user.selectOptions(screen.getByLabelText('Scenario'), 'custom')
+    await user.type(screen.getByLabelText('Tutor’s role'), '!')
+    expect(readSaved(storage).tutorSessions).toEqual([before])
+    expect(requestTutor).toHaveBeenCalledTimes(1)
+  })
+
   it('reads as a chat: Enter sends, Shift+Enter adds a line, and a correction sits under your own message', async () => {
     const user = userEvent.setup()
     const storage = new MemoryStorage()

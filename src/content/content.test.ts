@@ -8,6 +8,7 @@ import {
   hasContent,
   getQuestionsForChapter,
   drills,
+  roleplays,
   lessons,
   questions,
   type Question,
@@ -17,7 +18,7 @@ import { validateContent, type ContentBundle } from './validate'
 /** A chapter with no content yet, for "nothing here" checks. Found, not hard-coded, so adding chapters never breaks these tests. */
 const EMPTY = chapters.find((c) => c.contentStatus === 'planned')!
 
-const real: ContentBundle = { chapters, concepts, questions, lessons, drills }
+const real: ContentBundle = { chapters, concepts, questions, lessons, drills, roleplays }
 
 /** A deep copy, so a test can break one thing without touching the real content. */
 function copy(): ContentBundle {
@@ -147,6 +148,15 @@ describe('validation catches broken content', () => {
     const bundle = copy()
     bundle.chapters.splice(10, 1)
     expect(validateContent(bundle).join('\n')).toMatch(/expected 60 chapters/)
+  })
+
+  it('gives every chapter with a lesson an AI role-play on its own grammar', () => {
+    const bundle = copy()
+    bundle.roleplays = bundle.roleplays!.filter((r) => r.chapterId !== 'ch18')
+    bundle.roleplays[0] = { ...bundle.roleplays[0], focus: '-지만' }
+    const errors = validateContent(bundle)
+    expect(errors).toContain('chapter ch18 has a lesson but no AI role-play preset')
+    expect(errors).toContain(`role-play "${bundle.roleplays[0].id}" focus "-지만" is not one of this chapter's grammar patterns`)
   })
 
   it('rejects a drill whose answer is also listed as a wrong form', () => {
