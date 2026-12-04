@@ -38,15 +38,10 @@ describe('Chapter Library', () => {
     expect(screen.getByText('위치와 장소')).toBeInTheDocument()
   })
 
-  it('lists the chapters you can study first, on both book tabs', async () => {
-    for (const path of ['/learn', '/learn?book=2']) {
-      await renderAt(path)
-      const ready = screen.getByRole('region', { name: 'Available now' })
-      expect(within(ready).getByRole('link', { name: /1 자기소개 Self Introduction · Book 1/ })).toHaveAttribute('href', '/learn/1')
-      expect(within(ready).getByRole('link', { name: /11 집안일 Household Chores · Book 1/ })).toHaveAttribute('href', '/learn/11')
-      expect(within(ready).getByRole('link', { name: /12 대중교통 Public Transportation · Book 1/ })).toHaveAttribute('href', '/learn/12')
-      document.body.innerHTML = ''
-    }
+  it('has no separate "Available now" list: the table already links every chapter with content', async () => {
+    await renderAt('/learn')
+    expect(screen.queryByRole('region', { name: 'Available now' })).not.toBeInTheDocument()
+    expect(screen.getByRole('link', { name: '자기소개' })).toHaveAttribute('href', '/learn/1')
   })
 
   it('shows every chapter as not started for a new learner', async () => {

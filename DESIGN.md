@@ -368,12 +368,6 @@ components:
     textColor: "{colors.secondary}"
     typography: "{typography.gloss}"
     padding: "{spacing.md}"
-  available-now:
-    backgroundColor: "{colors.primary-subtle}"
-    textColor: "{colors.primary-strong}"
-    typography: "{typography.tab-label}"
-    rounded: "{rounded.md}"
-    padding: "{spacing.md}"
   update-notice:
     backgroundColor: "{colors.primary-subtle}"
     textColor: "{colors.primary-strong}"
@@ -590,8 +584,6 @@ Boxes have a 1px Border rule. Answer choices and inputs use a 1px Outline rule. 
 **Status labels.** Not Started, Visited, Practiced, and Mastered are rounded pills that always contain the status word. Scores show their sample, such as `8/10`.
 
 **Review labels.** "Draft question · not yet reviewed" and "Reviewed by AI · not teacher-checked" appear as quiet outlined pills for draft and AI-reviewed questions, respectively. Form drills show "Draft form · not yet reviewed" the same way while they are drafts.
-
-**Available now.** A pale-blue box above the chapter table on Learn. Its caps label uses the tab-label style in Primary Strong, and it lists each chapter that has content as a link: number, underlined Korean title, then a plain English gloss. It appears on both book tabs, so a learner never has to scroll past chapters without content to find one.
 
 **Update notice.** A pale-blue strip above the navigation, in the page flow (not floating, no shadow), with a 1px Border rule below. "A new version of Kongbu is ready. Your progress is saved." with a primary Reload and a secondary Later. A new version never loads by itself, so a deploy can't interrupt a quiz. The first time the app is saved for offline use, the same strip says "Kongbu now works offline on this device." with OK.
 
