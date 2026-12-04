@@ -94,7 +94,7 @@ describe('Mistake Review: list', () => {
     await user.click(within(screen.getByRole('region', { name: '-(으)ㄹ게요' })).getByRole('button', { name: /^Practice this concept/ }))
 
     expect(await screen.findByRole('heading', { level: 1, name: "Review: I'll (promise or offer)" })).toBeInTheDocument()
-    const quiz = readSaved(storage).activeSession!
+    const quiz = readSaved(storage).practiceSession!
     expect(quiz).toMatchObject({ type: 'concept-review', conceptId: EUL })
     expect(quiz.questionIds).toEqual(expect.arrayContaining(['ch11-q004', 'ch11-q006']))
     expect(quiz.questionIds.length).toBeLessThanOrEqual(5)

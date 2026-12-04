@@ -13,17 +13,18 @@ interface StartPracticeButtonProps {
 /**
  * Starts, resumes, or retakes the chapter's practice exam. Used at the top of the chapter
  * (so the main action is visible without scrolling) and again in the card at the end.
- * Shows nothing while a quiz in another chapter is unfinished; the card at the end explains why.
+ * Shows nothing while a quiz of the same kind is unfinished elsewhere; the card at the end explains why.
+ * An unfinished exam doesn't hide Study with tutor, or the other way round: they are saved separately.
  */
 export function StartPracticeButton({ chapterId, progress, variant = 'primary', mode = 'chapter-practice' }: StartPracticeButtonProps) {
   const { start, starting, resumable, otherActive } = useStartPractice(chapterId, mode)
-  if (otherActive || (resumable && (resumable.type === 'guided-study') !== (mode === 'guided-study'))) return null
+  if (otherActive) return null
 
   let label = mode === 'guided-study'
     ? 'Study with tutor'
     : progress.latestScore ? 'Take another practice exam' : 'Start practice exam'
   if (resumable) {
-    label = resumable.type === 'guided-study'
+    label = mode === 'guided-study'
       ? `Resume study (${resumable.checkedQuestionIds?.length ?? 0}/${resumable.questionIds.length} checked)`
       : `Resume practice exam (${Object.keys(resumable.answers).length}/${resumable.questionIds.length} answered)`
   }

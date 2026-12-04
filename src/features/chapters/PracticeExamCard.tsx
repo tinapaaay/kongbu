@@ -9,8 +9,9 @@ import styles from './PracticeExamCard.module.css'
 
 /** The end of the chapter: start, resume, or retake the practice exam. */
 export function PracticeExamCard({ chapterId, progress }: { chapterId: string; progress: ChapterProgress }) {
-  const { problem, questionCount, otherActive, resumable } = useStartPractice(chapterId)
-  const otherChapter = otherActive ? getChapter(otherActive.chapterId) : undefined
+  const exam = useStartPractice(chapterId)
+  const study = useStartPractice(chapterId, 'guided-study')
+  const { problem, questionCount } = exam
 
   return (
     <section className={styles.card} aria-labelledby="practice">
@@ -33,31 +34,28 @@ export function PracticeExamCard({ chapterId, progress }: { chapterId: string; p
         </p>
       )}
 
-      {otherActive ? (
+      <div className={styles.actions}>
+        <StartPracticeButton chapterId={chapterId} progress={progress} />
+        <StartPracticeButton chapterId={chapterId} progress={progress} variant="secondary" mode="guided-study" />
+      </div>
+      {/* A button is hidden while a quiz of its kind is unfinished elsewhere; say why instead of leaving a gap. */}
+      {exam.otherActive && (
         <p className={styles.notice}>
-          You have an unfinished quiz in Chapter {otherChapter?.number}.{' '}
-          <Link to={`/quiz/${otherActive.id}`}>Resume it</Link> before starting a new one.
+          You have an unfinished practice exam in Chapter {getChapter(exam.otherActive.chapterId)?.number}.{' '}
+          <Link to={`/quiz/${exam.otherActive.id}`}>Resume it</Link> before starting a new one.
         </p>
-      ) : (
-        <>
-          <div className={styles.actions}>
-            <StartPracticeButton chapterId={chapterId} progress={progress} />
-            <StartPracticeButton chapterId={chapterId} progress={progress} variant="secondary" mode="guided-study" />
-          </div>
-          {resumable ? (
-            // Only one quiz can be open at a time, so the other button is hidden; say why instead of leaving a gap.
-            <p className={styles.meta}>
-              {resumable.type === 'guided-study'
-                ? 'Finish your tutor session to start a practice exam.'
-                : 'Finish your practice exam to study with the tutor.'}
-            </p>
-          ) : (
-            <p className={styles.meta}>
-              Want feedback after each answer? Study with tutor shows the right answer and the explanation as you go. It
-              uses Kongbu’s own explanations, not AI.
-            </p>
-          )}
-        </>
+      )}
+      {study.otherActive && (
+        <p className={styles.notice}>
+          You have unfinished practice in Chapter {getChapter(study.otherActive.chapterId)?.number}.{' '}
+          <Link to={`/quiz/${study.otherActive.id}`}>Resume it</Link> to study with the tutor here.
+        </p>
+      )}
+      {!exam.otherActive && !study.otherActive && (
+        <p className={styles.meta}>
+          Want feedback after each answer? Study with tutor shows the right answer and the explanation as you go. It
+          uses Kongbu’s own explanations, not AI.
+        </p>
       )}
 
       {problem && (

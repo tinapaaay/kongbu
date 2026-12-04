@@ -62,7 +62,7 @@ export function LearnerDataProvider({ repository, now = systemNow, children }: L
         await run(() => repository.recordChapterVisit(chapterId, now()))
       },
       saveActiveSession: async (session: Parameters<LearnerRepository['saveActiveSession']>[0]) => {
-        await run(() => repository.saveActiveSession(session))
+        return run(() => repository.saveActiveSession(session))
       },
       submitSession: async (...args: Parameters<LearnerRepository['submitSession']>) => {
         await run(() => repository.submitSession(...args))

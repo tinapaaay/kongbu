@@ -82,7 +82,7 @@ export function parseBackup(text: string): ParseBackupResult {
       quizzes: data.sessions.length,
       answers: data.attempts.length,
       chaptersVisited: Object.keys(data.chapterVisits).length,
-      hasUnfinishedQuiz: data.activeSession !== null,
+      hasUnfinishedQuiz: data.activeSession !== null || data.practiceSession !== null,
     },
   }
 }

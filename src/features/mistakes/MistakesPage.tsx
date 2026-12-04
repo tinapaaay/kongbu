@@ -117,10 +117,10 @@ export function MistakesPage() {
             )}
           </form>
 
-          {data.activeSession && (
+          {data.practiceSession && (
             <Notice>
               <p>
-                You have an unfinished quiz. <Link to={`/quiz/${data.activeSession.id}`}>Finish it</Link> to practice a
+                You have unfinished practice. <Link to={`/quiz/${data.practiceSession.id}`}>Finish it</Link> to practice a
                 concept from here.
               </p>
             </Notice>

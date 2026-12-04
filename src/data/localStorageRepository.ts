@@ -1,5 +1,5 @@
 import { tutorSessionSchema } from '../domain/tutor'
-import { emptyLearnerData, learnerDataSchema, type LearnerData } from '../domain/learnerData'
+import { emptyLearnerData, learnerDataSchema, slotFor, type LearnerData } from '../domain/learnerData'
 import { compactReviews } from '../domain/words/compaction'
 import { SaveError, type LearnerRepository, type LoadResult } from './LearnerRepository'
 import { migrate } from './migrations'
@@ -139,8 +139,12 @@ export function createLocalStorageRepository(
     async saveActiveSession(session) {
       const current = latest()
       // A late save must never bring back a quiz that was already submitted, here or in another tab.
-      if (session && current.sessions.some((s) => s.id === session.id)) return current
-      return write({ ...current, activeSession: session })
+      if (current.sessions.some((s) => s.id === session.id)) return current
+      const slot = slotFor(session.type)
+      // A different unfinished quiz already in this slot is never replaced (another tab may have started it).
+      const holding = current[slot]
+      if (holding && holding.id !== session.id) return current
+      return write({ ...current, [slot]: session } as LearnerData)
     },
 
     async submitSession(session, attempts) {
@@ -152,6 +156,7 @@ export function createLocalStorageRepository(
         sessions: [...current.sessions, session],
         attempts: [...current.attempts, ...attempts],
         activeSession: current.activeSession?.id === session.id ? null : current.activeSession,
+        practiceSession: current.practiceSession?.id === session.id ? null : current.practiceSession,
       })
     },
 

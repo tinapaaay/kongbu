@@ -12,7 +12,7 @@ import { seededRandom } from '../../domain/random'
 import { createBackup, parseBackup } from '../../data/backup'
 import { MemoryStorage } from '../../data/storage'
 import { renderApp } from '../../test/renderApp'
-import { readSaved, storageWith } from '../../test/seed'
+import { readSaved, storageWith, unfinished } from '../../test/seed'
 
 const now = new Date('2026-11-30T05:00:00Z')
 const byId = new Map(questions.map((q) => [q.id, q]))
@@ -30,7 +30,7 @@ describe('Study with tutor', () => {
     const user = userEvent.setup()
     await user.click((await screen.findAllByRole('button', { name: 'Study with tutor' }))[0])
     await screen.findByRole('button', { name: 'Check answer' })
-    const saved = readSaved(storage).activeSession!
+    const saved = readSaved(storage).practiceSession!
     expect(saved.type).toBe('guided-study')
     expect(saved.questionIds).toHaveLength(10)
     expect(saved.questionIds.every((id) => byId.get(id)?.chapterId === 'ch11')).toBe(true)
@@ -38,7 +38,7 @@ describe('Study with tutor', () => {
 
   it('reveals feedback only after checking, locks the first answer, and survives refresh and backup', async () => {
     const study = makeStudy()
-    const storage = storageWith({ activeSession: study })
+    const storage = storageWith(unfinished(study))
     const view = renderApp(`/quiz/${study.id}`, { storage })
     const user = userEvent.setup()
     const question = byId.get(study.questionIds[0])!
@@ -56,10 +56,10 @@ describe('Study with tutor', () => {
     expect(feedback).toHaveTextContent(question.explanation)
     for (const radio of screen.getAllByRole('radio')) expect(radio).toBeDisabled()
     await user.keyboard('1234')
-    expect(readSaved(storage).activeSession?.answers[question.id]).toBe(wrong.id)
-    expect(activeSessionSchema.parse(readSaved(storage).activeSession).checkedQuestionIds).toContain(question.id)
+    expect(readSaved(storage).practiceSession?.answers[question.id]).toBe(wrong.id)
+    expect(activeSessionSchema.parse(readSaved(storage).practiceSession).checkedQuestionIds).toContain(question.id)
     const backup = parseBackup(createBackup(readSaved(storage), now))
-    expect(backup.ok && backup.data.activeSession?.checkedQuestionIds).toContain(question.id)
+    expect(backup.ok && backup.data.practiceSession?.checkedQuestionIds).toContain(question.id)
     view.unmount()
     renderApp(`/quiz/${study.id}`, { storage })
     expect(await screen.findByRole('region', { name: 'Answer feedback' })).toHaveTextContent(question.explanation)
@@ -68,7 +68,7 @@ describe('Study with tutor', () => {
 
   it('finishes with first-answer results and mistakes without creating an exam score', async () => {
     const study = makeStudy()
-    const storage = storageWith({ activeSession: study })
+    const storage = storageWith(unfinished(study))
     renderApp(`/quiz/${study.id}`, { storage })
     const user = userEvent.setup()
     await screen.findByRole('button', { name: 'Check answer' })
@@ -83,7 +83,7 @@ describe('Study with tutor', () => {
     await user.click(screen.getByRole('button', { name: 'Finish study' }))
     await screen.findByRole('heading', { name: 'Results', level: 1 })
     const saved = readSaved(storage)
-    expect(saved.activeSession).toBeNull()
+    expect(saved.practiceSession).toBeNull()
     expect(saved.sessions[0]).toMatchObject({ type: 'guided-study', correctCount: 9, totalCount: 10 })
     expect(listMistakes(saved.attempts)).toHaveLength(1)
     const progress = chapterProgress('ch11', saved, conceptIdsForChapter('ch11'))
@@ -108,13 +108,24 @@ describe('Study with tutor', () => {
     expect(screen.queryByRole('button', { name: 'Take another practice exam' })).not.toBeInTheDocument()
   })
 
-  it('explains why Study with tutor is missing while a practice exam is unfinished', async () => {
+  it('can study with the tutor while a practice exam stays saved, then resume the exam untouched', async () => {
     const exam = buildChapterSession({ chapterId: 'ch11', questions, attempts: [], now, random: seededRandom(1) })
     if (!exam.ok) throw new Error('Expected an exam')
-    renderApp('/learn/11', { storage: storageWith({ activeSession: exam.session }) })
+    const half = quizReducer(exam.session, { type: 'select', questionId: exam.session.questionIds[0], choiceId: 'b' })
+    const storage = storageWith(unfinished(half))
+    const view = renderApp('/learn/11', { storage })
+    const user = userEvent.setup()
     const card = await screen.findByRole('region', { name: /Practice exam/ })
-    expect(within(card).queryByRole('button', { name: 'Study with tutor' })).not.toBeInTheDocument()
-    expect(card).toHaveTextContent('Finish your practice exam to study with the tutor.')
+    expect(within(card).getByRole('button', { name: /Resume practice exam/ })).toBeInTheDocument()
+    await user.click(within(card).getByRole('button', { name: 'Study with tutor' }))
+    await screen.findByRole('button', { name: 'Check answer' })
+    const saved = readSaved(storage)
+    expect(saved.practiceSession?.type).toBe('guided-study')
+    expect(saved.activeSession).toEqual(half)
+    view.unmount()
+    renderApp(`/quiz/${half.id}`, { storage })
+    expect(await screen.findByRole('group', { name: /^1\./ })).toBeInTheDocument()
+    expect(screen.getAllByRole('radio').find((r) => (r as HTMLInputElement).checked)).toBeDefined()
   })
 
   it('enforces checking and locking in the rules, not just disabled buttons', () => {

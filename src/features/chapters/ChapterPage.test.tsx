@@ -1,4 +1,4 @@
-import { screen, within } from '@testing-library/react'
+import { cleanup, screen, within } from '@testing-library/react'
 import userEvent from '@testing-library/user-event'
 import { describe, expect, it, vi } from 'vitest'
 import { chapters, getLesson, getQuestionsForChapter, studyAnchorId } from '../../content/allContent'
@@ -135,21 +135,55 @@ describe('Practicing one grammar point', () => {
     const conceptId = getLesson('ch11')!.grammar[1].conceptId
     await userEvent.click(within(grammarBox()).getByRole('button', { name: /^Practice this grammar/ }))
     await screen.findByRole('heading', { level: 1 })
-    const quiz = readSaved(storage).activeSession
+    const quiz = readSaved(storage).practiceSession
     expect(quiz).toMatchObject({ type: 'concept-review', chapterId: 'ch11', conceptId })
     expect(quiz?.questionIds.length).toBeGreaterThan(0)
     expect(quiz?.questionIds.length).toBeLessThanOrEqual(5)
   })
 
-  it('points to the unfinished quiz instead of starting another', async () => {
+  it('keeps grammar practice open while a practice exam is unfinished, and leaves the exam untouched', async () => {
     const storage = await renderChapter()
     await userEvent.click(screen.getAllByRole('button', { name: 'Start practice exam' })[0])
     await screen.findByRole('heading', { level: 1, name: 'Practice exam' })
+    const exam = readSaved(storage).activeSession
+    cleanup()
     renderApp('/learn/11', { storage })
-    await screen.findAllByRole('region', { name: '문법 Grammar2' })
-    const box = screen.getAllByRole('region', { name: '문법 Grammar2' }).at(-1)!
+    await userEvent.click(within(await screen.findByRole('region', { name: '문법 Grammar2' })).getByRole('button', { name: /^Practice this grammar/ }))
+    await screen.findByRole('heading', { level: 1 })
+    const saved = readSaved(storage)
+    expect(saved.practiceSession?.type).toBe('concept-review')
+    expect(saved.activeSession).toEqual(exam)
+  })
+
+  it('points to unfinished practice instead of starting another, but keeps form drills', async () => {
+    const storage = await renderChapter()
+    await userEvent.click(within(grammarBox()).getByRole('button', { name: /^Practice this grammar/ }))
+    await screen.findByRole('heading', { level: 1 })
+    cleanup()
+    renderApp('/learn/11', { storage })
+    const box = await screen.findByRole('region', { name: '문법 Grammar2' })
     expect(within(box).queryByRole('button', { name: /^Practice this grammar/ })).not.toBeInTheDocument()
-    expect(within(box).getByRole('link', { name: 'Resume it' })).toHaveAttribute('href', `/quiz/${readSaved(storage).activeSession?.id}`)
+    expect(within(box).getByRole('link', { name: 'Drill the forms' })).toBeInTheDocument()
+    expect(within(box).getByRole('link', { name: 'Resume it' })).toHaveAttribute('href', `/quiz/${readSaved(storage).practiceSession?.id}`)
+  })
+
+  it('with a Chapter 11 exam unfinished, Chapter 18 still offers drills, grammar quizzes and Study with tutor (issue #16)', async () => {
+    const storage = await renderChapter()
+    await userEvent.click(screen.getAllByRole('button', { name: 'Start practice exam' })[0])
+    await screen.findByRole('heading', { level: 1, name: 'Practice exam' })
+    const exam = readSaved(storage).activeSession
+    cleanup()
+    renderApp('/learn/18', { storage })
+    const box = await screen.findByRole('region', { name: '문법 Grammar1' })
+    expect(within(box).getByRole('link', { name: 'Drill the forms' })).toHaveAttribute('href', expect.stringContaining('/learn/18/drills'))
+    expect(within(box).getByRole('button', { name: /^Practice this grammar/ })).toBeInTheDocument()
+    const card = screen.getByRole('region', { name: /Practice exam/ })
+    expect(card).toHaveTextContent('unfinished practice exam in Chapter 11')
+    await userEvent.click(within(card).getByRole('button', { name: 'Study with tutor' }))
+    await screen.findByRole('button', { name: 'Check answer' })
+    const saved = readSaved(storage)
+    expect(saved.practiceSession).toMatchObject({ type: 'guided-study', chapterId: 'ch18' })
+    expect(saved.activeSession).toEqual(exam)
   })
 })
 

@@ -10,12 +10,13 @@ interface PracticeConceptButtonProps {
 }
 
 /**
- * Starts a short review quiz on one concept. Renders nothing while another quiz is unfinished;
- * the screen shows one notice about that instead of a disabled button on every row.
+ * Starts a short review quiz on one concept. Renders nothing while other practice is unfinished
+ * (an unfinished exam doesn't count: it is saved separately); the screen shows one notice about that
+ * instead of a disabled button on every row.
  */
 export function PracticeConceptButton({ conceptId, label = 'Practice', variant = 'secondary' }: PracticeConceptButtonProps) {
   const review = useStartConceptReview()
-  if (review.hasUnfinishedQuiz) return null
+  if (review.pendingPractice) return null
   const name = getConcept(conceptId)?.labelEn ?? conceptId
   return (
     <>

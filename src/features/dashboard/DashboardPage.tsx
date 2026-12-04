@@ -11,6 +11,7 @@ import { conceptStats, weakConcepts } from '../../domain/progress/mistakes'
 import { currentChapter, nextStep, type NextStep } from '../../domain/progress/nextStep'
 import { drillHistory, dueCountsByChapter, wordHistory } from '../../domain/words/spacedReview'
 import { PracticeConceptButton } from '../../practice/PracticeConceptButton'
+import { quizKindLabel } from '../../practice/quizKindLabel'
 import styles from './DashboardPage.module.css'
 
 export function DashboardPage() {
@@ -228,6 +229,12 @@ function NextStepPanel({ step }: { step: NextStep }) {
           {title}
         </h2>
         <p className={styles.meta}>{detail}</p>
+        {step.kind === 'resume-quiz' && step.alsoUnfinished && (
+          <p className={styles.meta}>
+            Also unfinished: {quizKindLabel(step.alsoUnfinished.session)}, Chapter {step.alsoUnfinished.chapter.number}.{' '}
+            <Link to={`/quiz/${step.alsoUnfinished.session.id}`}>Resume it</Link>
+          </p>
+        )}
       </div>
       <Link to={to} className={buttons.primary}>
         {action}
@@ -241,9 +248,9 @@ function describeStep(step: NextStep) {
     case 'resume-quiz':
       return {
         label: 'Next step',
-        title: `Resume Chapter ${step.chapter.number} practice`,
+        title: `Resume Chapter ${step.chapter.number} ${step.session.type === 'chapter-practice' ? 'practice exam' : 'practice'}`,
         detail: `${step.answered} of ${step.total} questions answered. Your answers are saved.`,
-        action: step.session.type === 'guided-study' ? 'Resume study' : 'Resume quiz',
+        action: step.session.type === 'guided-study' ? 'Resume study' : step.session.type === 'chapter-practice' ? 'Resume exam' : 'Resume quiz',
         to: `/quiz/${step.session.id}`,
       }
     case 'review-mistakes': {

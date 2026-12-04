@@ -49,9 +49,9 @@ describe('Dashboard for a returning learner', () => {
         },
       }),
     )
-    const next = section('Resume Chapter 11 practice')
+    const next = section('Resume Chapter 11 practice exam')
     expect(within(next).getByText(/1 of 2 questions answered/)).toBeInTheDocument()
-    expect(within(next).getByRole('link', { name: 'Resume quiz' })).toHaveAttribute('href', '/quiz/quiz-9')
+    expect(within(next).getByRole('link', { name: 'Resume exam' })).toHaveAttribute('href', '/quiz/quiz-9')
   })
 
   it('shows weak concepts with their evidence and sends the learner to review', async () => {

@@ -2,7 +2,7 @@
  * Saved data carries a schemaVersion. When the format changes in a later phase,
  * add a step here that upgrades version N to N + 1, so old saved progress keeps working.
  */
-export const CURRENT_SCHEMA_VERSION = 7
+export const CURRENT_SCHEMA_VERSION = 8
 
 type Migration = (data: Record<string, unknown>) => Record<string, unknown>
 
@@ -61,6 +61,20 @@ function addReviewSummaries(data: Record<string, unknown>): Record<string, unkno
   }
 }
 
+/**
+ * Version 7 → 8: an unfinished exam and unfinished practice get separate slots, so practicing never
+ * blocks or replaces a saved exam. A saved guided study or concept review moves, unchanged, to the
+ * new practice slot; a practice exam stays where it is.
+ */
+function splitSessionSlots(data: Record<string, unknown>): Record<string, unknown> {
+  const active = data.activeSession
+  const isPractice =
+    typeof active === 'object' && active !== null && (active as Record<string, unknown>).type !== 'chapter-practice'
+  return isPractice
+    ? { ...data, activeSession: null, practiceSession: active }
+    : { ...data, practiceSession: data.practiceSession ?? null }
+}
+
 /** Upgrades keyed by the version they upgrade FROM. */
 const migrations: Record<number, Migration> = {
   1: splitHouseholdChores,
@@ -72,6 +86,7 @@ const migrations: Record<number, Migration> = {
   5: (data) => data,
   // Version 6 → 7 adds AI tutor conversations; preserve all existing progress.
   6: (data) => ({ ...data, tutorSessions: [] }),
+  7: splitSessionSlots,
 }
 
 export type MigrationResult =

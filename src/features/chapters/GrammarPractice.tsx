@@ -10,6 +10,7 @@ import styles from './LessonContent.module.css'
 /**
  * DESIGN.md "Grammar practice": a short quiz on just this grammar point, at the end of its box.
  * It is the same concept review that Mistakes offers, so it counts as practice but not toward mastery.
+ * Form drills are always available: they keep their own history and never touch an unfinished quiz.
  */
 export function GrammarPractice({ chapterId, conceptId }: { chapterId: string; conceptId: string }) {
   const { data } = useLearnerData()
@@ -19,36 +20,36 @@ export function GrammarPractice({ chapterId, conceptId }: { chapterId: string; c
   if (count === 0 && drillCount === 0) return null
   const number = getChapter(chapterId)?.number
 
-  const active = data.activeSession
+  // Only unfinished practice (guided study or a concept review) holds back the quiz button; an exam doesn't.
+  const pending = data.practiceSession
+  const quizAvailable = count > 0 && !pending
   return (
     <div className={styles.grammarPractice}>
-      {active ? (
-        <p className={styles.grammarPracticeNote}>
-          Finish your unfinished quiz first. <Link to={`/quiz/${active.id}`}>Resume it</Link>
-        </p>
-      ) : (
-        <>
-          {count > 0 && <PracticeConceptButton conceptId={conceptId} label="Practice this grammar" />}
-          {drillCount > 0 && (
-            <Link to={`/learn/${number}/drills?concept=${encodeURIComponent(conceptId)}`} className={buttons.secondary}>
-              Drill the forms
-            </Link>
-          )}
-          <p className={styles.grammarPracticeNote}>
-            {count > 0 && (
-              <>
-                <span className={styles.num}>{Math.min(count, REVIEW_SIZE)}</span> questions on just this grammar
-              </>
-            )}
-            {count > 0 && drillCount > 0 && ' · '}
-            {drillCount > 0 && (
-              <>
-                <span className={styles.num}>{drillCount}</span> form drills
-              </>
-            )}
-          </p>
-        </>
+      {quizAvailable && <PracticeConceptButton conceptId={conceptId} label="Practice this grammar" />}
+      {drillCount > 0 && (
+        <Link to={`/learn/${number}/drills?concept=${encodeURIComponent(conceptId)}`} className={buttons.secondary}>
+          Drill the forms
+        </Link>
       )}
+      <p className={styles.grammarPracticeNote}>
+        {quizAvailable && (
+          <>
+            <span className={styles.num}>{Math.min(count, REVIEW_SIZE)}</span> questions on just this grammar
+          </>
+        )}
+        {quizAvailable && drillCount > 0 && ' · '}
+        {drillCount > 0 && (
+          <>
+            <span className={styles.num}>{drillCount}</span> form drills
+          </>
+        )}
+        {count > 0 && pending && (
+          <>
+            {drillCount > 0 && ' · '}
+            Finish your unfinished practice to quiz this grammar. <Link to={`/quiz/${pending.id}`}>Resume it</Link>
+          </>
+        )}
+      </p>
     </div>
   )
 }

@@ -6,7 +6,7 @@ import type { ActiveSession } from '../../domain/learnerData'
 import { buildChapterSession } from '../../domain/quiz/buildSession'
 import { seededRandom, sequentialIds } from '../../domain/random'
 import { renderApp } from '../../test/renderApp'
-import { readSaved, storageWith } from '../../test/seed'
+import { readSaved, storageWith, unfinished } from '../../test/seed'
 
 const questionsById = new Map(questions.map((q) => [q.id, q]))
 
@@ -24,7 +24,7 @@ function makeQuiz(): ActiveSession {
   return result.session
 }
 
-async function openQuiz(quiz = makeQuiz(), storage = storageWith({ activeSession: quiz })) {
+async function openQuiz(quiz = makeQuiz(), storage = storageWith(unfinished(quiz))) {
   const user = userEvent.setup()
   const view = renderApp(`/quiz/${quiz.id}`, { storage })
   await screen.findByRole('group', { name: /^1\./ })
@@ -172,7 +172,7 @@ describe('Quiz player: exiting', () => {
     await user.click(screen.getByRole('button', { name: /Exit quiz/ }))
     await user.click(within(await screen.findByRole('dialog')).getByRole('button', { name: 'Leave quiz' }))
 
-    expect(await screen.findByRole('link', { name: 'Resume quiz' })).toHaveAttribute('href', `/quiz/${quiz.id}`)
+    expect(await screen.findByRole('link', { name: 'Resume exam' })).toHaveAttribute('href', `/quiz/${quiz.id}`)
     expect(readSaved(storage).activeSession?.answers[quiz.questionIds[0]]).toBe('d')
   })
 })

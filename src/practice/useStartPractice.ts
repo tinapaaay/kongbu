@@ -3,11 +3,14 @@ import { useNavigate } from 'react-router'
 import { forgetFailedChapters, getConcept, loadChapterContent } from '../content'
 import { useChapterContent } from '../content/useChapterContent'
 import { useLearnerData } from '../data/learnerDataContext'
+import { slotFor, type ActiveSession } from '../domain/learnerData'
 import { buildChapterSession, buildConceptReview } from '../domain/quiz/buildSession'
 
 /**
- * Starting a chapter practice exam. If a quiz is already unfinished, the learner
- * resumes it instead, so a half-done quiz is never thrown away by accident.
+ * Starting a chapter practice exam or guided study ("Study with tutor").
+ * They use different slots, so an unfinished exam never blocks study and study never touches the exam.
+ * If a quiz of the same kind is already unfinished, the learner resumes it instead,
+ * so a half-done quiz is never thrown away by accident.
  */
 export function useStartPractice(chapterId: string, mode: 'chapter-practice' | 'guided-study' = 'chapter-practice') {
   const { data, saveActiveSession } = useLearnerData()
@@ -15,13 +18,14 @@ export function useStartPractice(chapterId: string, mode: 'chapter-practice' | '
   const [starting, setStarting] = useState(false)
   const [problem, setProblem] = useState<string | null>(null)
 
-  const active = data.activeSession
+  const pending: ActiveSession | null = data[slotFor(mode)]
   const { questions } = useChapterContent(chapterId)
   const questionCount = questions.length
+  const isResumable = pending?.chapterId === chapterId && pending.type === mode
 
   async function start() {
-    if (active) {
-      navigate(`/quiz/${active.id}`)
+    if (pending) {
+      navigate(`/quiz/${pending.id}`)
       return
     }
     setStarting(true)
@@ -37,8 +41,9 @@ export function useStartPractice(chapterId: string, mode: 'chapter-practice' | '
       setStarting(false)
       return
     }
-    await saveActiveSession(result.session)
-    navigate(`/quiz/${result.session.id}`)
+    const saved = await saveActiveSession(result.session)
+    // If another tab started a quiz of this kind first, open that one rather than a quiz that wasn't saved.
+    navigate(`/quiz/${saved[slotFor(mode)]?.id ?? result.session.id}`)
   }
 
   return {
@@ -46,27 +51,27 @@ export function useStartPractice(chapterId: string, mode: 'chapter-practice' | '
     starting,
     problem,
     questionCount,
-    /** An unfinished quiz in this chapter. */
-    resumable: active?.chapterId === chapterId ? active : null,
-    /** An unfinished quiz in a different chapter, which must be finished first. */
-    otherActive: active && active.chapterId !== chapterId ? active : null,
+    /** An unfinished quiz of this kind in this chapter. */
+    resumable: isResumable ? pending : null,
+    /** An unfinished quiz of this kind elsewhere (another chapter, or a concept review), to finish first. */
+    otherActive: pending && !isResumable ? pending : null,
   }
 }
 
 /**
- * Starting a short quiz on one concept, from Mistakes. Like a practice exam,
- * an unfinished quiz is resumed instead of being replaced.
+ * Starting a short quiz on one concept, from Mistakes, Results or a grammar box. It shares the practice
+ * slot with guided study, never the exam slot. An unfinished practice quiz is resumed instead of being replaced.
  */
 export function useStartConceptReview() {
   const { data, saveActiveSession } = useLearnerData()
   const navigate = useNavigate()
   const [starting, setStarting] = useState<string | null>(null)
   const [problem, setProblem] = useState<string | null>(null)
-  const active = data.activeSession
+  const pending = data.practiceSession
 
   async function start(conceptId: string) {
-    if (active) {
-      navigate(`/quiz/${active.id}`)
+    if (pending) {
+      navigate(`/quiz/${pending.id}`)
       return
     }
     setStarting(conceptId)
@@ -87,9 +92,9 @@ export function useStartConceptReview() {
       setStarting(null)
       return
     }
-    await saveActiveSession(result.session)
-    navigate(`/quiz/${result.session.id}`)
+    const saved = await saveActiveSession(result.session)
+    navigate(`/quiz/${saved.practiceSession?.id ?? result.session.id}`)
   }
 
-  return { start, starting, problem, hasUnfinishedQuiz: active !== null }
+  return { start, starting, problem, pendingPractice: pending }
 }

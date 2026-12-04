@@ -38,6 +38,32 @@ export const activeSessionSchema = z.object({
 })
 export type ActiveSession = z.infer<typeof activeSessionSchema>
 
+/*
+  Two separate slots for unfinished quizzes, so practice never has to touch a saved exam:
+  - the exam slot holds a chapter practice exam (the only kind that counts toward mastery);
+  - the practice slot holds guided study or a concept review.
+  Each slot holds at most one quiz, and a new quiz never replaces one that is still unfinished.
+*/
+const examSlotSchema = activeSessionSchema.extend({ type: z.literal('chapter-practice') })
+const practiceSlotSchema = activeSessionSchema.extend({ type: z.enum(['concept-review', 'guided-study']) })
+
+export type SessionSlot = 'activeSession' | 'practiceSession'
+
+/** Which slot a quiz of this kind is saved in. */
+export function slotFor(type: SessionType): SessionSlot {
+  return type === 'chapter-practice' ? 'activeSession' : 'practiceSession'
+}
+
+/** Every unfinished quiz, the exam first. */
+export function unfinishedSessions(data: Pick<LearnerData, SessionSlot>): ActiveSession[] {
+  return [data.activeSession, data.practiceSession].filter((s): s is ActiveSession => s !== null)
+}
+
+/** The unfinished quiz with this id, in either slot. */
+export function findUnfinished(data: Pick<LearnerData, SessionSlot>, id: string | undefined): ActiveSession | undefined {
+  return unfinishedSessions(data).find((s) => s.id === id)
+}
+
 /** A submitted quiz. The score is stored as a convenience; attempts remain the source of truth. */
 export const completedSessionSchema = z.object({
   id: z.string().min(1),
@@ -116,9 +142,12 @@ export const reviewSummarySchema = z.object({
 export type ReviewSummaryRecord = z.infer<typeof reviewSummarySchema>
 
 export const learnerDataSchema = z.object({
-  schemaVersion: z.literal(7),
+  schemaVersion: z.literal(8),
   chapterVisits: z.record(z.string(), chapterVisitSchema),
-  activeSession: activeSessionSchema.nullable(),
+  /** The unfinished practice exam, if any. */
+  activeSession: examSlotSchema.nullable(),
+  /** The unfinished guided study or concept review, if any. Kept apart so it never replaces an exam. */
+  practiceSession: practiceSlotSchema.nullable(),
   sessions: z.array(completedSessionSchema),
   attempts: z.array(attemptSchema),
   /** Flashcard answers, oldest first. */
@@ -139,9 +168,10 @@ export type LearnerData = z.infer<typeof learnerDataSchema>
 /** A brand-new learner: no visits, no quizzes, no attempts, no flashcard or drill reviews. */
 export function emptyLearnerData(): LearnerData {
   return {
-    schemaVersion: 7,
+    schemaVersion: 8,
     chapterVisits: {},
     activeSession: null,
+    practiceSession: null,
     sessions: [],
     attempts: [],
     wordReviews: [],

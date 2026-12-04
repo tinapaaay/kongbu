@@ -17,8 +17,11 @@ export interface LearnerRepository {
    */
   watch(onChange: (data: LearnerData) => void): () => void
   recordChapterVisit(chapterId: string, now: Date): Promise<LearnerData>
-  /** Saves the quiz in progress, or clears it with null. */
-  saveActiveSession(session: ActiveSession | null): Promise<LearnerData>
+  /**
+   * Saves a quiz in progress in its slot (exam or practice). Changes nothing if that quiz was already
+   * submitted, or if a different unfinished quiz holds the slot: check the returned data for which one is there.
+   */
+  saveActiveSession(session: ActiveSession): Promise<LearnerData>
   /** Saves a submitted quiz and its attempts together. Submitting the same quiz twice changes nothing. */
   submitSession(session: CompletedSession, attempts: Attempt[]): Promise<LearnerData>
   /** Saves one flashcard answer. Saving the same review twice changes nothing. */

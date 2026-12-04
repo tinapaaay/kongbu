@@ -10,7 +10,8 @@ export interface LearnerDataContextValue {
   /** Set when the latest change couldn't be saved. Cleared by the next successful save. */
   saveProblem: SaveError['kind'] | null
   recordChapterVisit(chapterId: string): Promise<void>
-  saveActiveSession(session: ActiveSession | null): Promise<void>
+  /** Returns the saved data, so a caller can see which quiz holds the slot. */
+  saveActiveSession(session: ActiveSession): Promise<LearnerData>
   submitSession(session: CompletedSession, attempts: Attempt[]): Promise<void>
   recordWordReview(review: WordReview): Promise<void>
   recordDrillReview(review: DrillReview): Promise<void>
