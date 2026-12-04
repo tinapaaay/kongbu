@@ -1,4 +1,3 @@
-import { Link } from 'react-router'
 import { SectionHeader } from '../../components/SectionHeader'
 import { getChapter } from '../../content'
 import { percent, type ChapterProgress } from '../../domain/progress/chapterProgress'
@@ -38,17 +37,18 @@ export function PracticeExamCard({ chapterId, progress }: { chapterId: string; p
         <StartPracticeButton chapterId={chapterId} progress={progress} />
         <StartPracticeButton chapterId={chapterId} progress={progress} variant="secondary" mode="guided-study" />
       </div>
-      {/* A button is hidden while a quiz of its kind is unfinished elsewhere; say why instead of leaving a gap. */}
+      {/* Only one exam and one study session are kept unfinished at a time. Say why a button opens another chapter. */}
       {exam.otherActive && (
-        <p className={styles.notice}>
-          You have an unfinished practice exam in Chapter {getChapter(exam.otherActive.chapterId)?.number}.{' '}
-          <Link to={`/quiz/${exam.otherActive.id}`}>Resume it</Link> before starting a new one.
+        <p className={styles.meta}>
+          One practice exam is kept at a time. Finish your Chapter {getChapter(exam.otherActive.chapterId)?.number} exam, then
+          start this chapter’s.
         </p>
       )}
       {study.otherActive && (
-        <p className={styles.notice}>
-          You have unfinished practice in Chapter {getChapter(study.otherActive.chapterId)?.number}.{' '}
-          <Link to={`/quiz/${study.otherActive.id}`}>Resume it</Link> to study with the tutor here.
+        <p className={styles.meta}>
+          {study.otherActive.type === 'guided-study'
+            ? `One study session is kept at a time. Finish Chapter ${getChapter(study.otherActive.chapterId)?.number}’s, then study this chapter with the tutor.`
+            : 'Finish your grammar quiz first, then study this chapter with the tutor.'}
         </p>
       )}
       {!exam.otherActive && !study.otherActive && (

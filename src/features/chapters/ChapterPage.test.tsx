@@ -178,12 +178,53 @@ describe('Practicing one grammar point', () => {
     expect(within(box).getByRole('link', { name: 'Drill the forms' })).toHaveAttribute('href', expect.stringContaining('/learn/18/drills'))
     expect(within(box).getByRole('button', { name: /^Practice this grammar/ })).toBeInTheDocument()
     const card = screen.getByRole('region', { name: /Practice exam/ })
-    expect(card).toHaveTextContent('unfinished practice exam in Chapter 11')
+    expect(card).toHaveTextContent('Finish your Chapter 11 exam, then start this chapter’s.')
     await userEvent.click(within(card).getByRole('button', { name: 'Study with tutor' }))
     await screen.findByRole('button', { name: 'Check answer' })
     const saved = readSaved(storage)
     expect(saved.practiceSession).toMatchObject({ type: 'guided-study', chapterId: 'ch18' })
     expect(saved.activeSession).toEqual(exam)
+  })
+})
+
+describe('Exam and study buttons (always in place, always naming their kind)', () => {
+  it('with a Chapter 12 exam and Chapter 11 study unfinished, Chapter 11 says which is which', async () => {
+    const storage = await renderChapter()
+    await userEvent.click(screen.getAllByRole('button', { name: 'Study with tutor' })[0])
+    await screen.findByRole('button', { name: 'Check answer' })
+    cleanup()
+    renderApp('/learn/12', { storage })
+    await userEvent.click((await screen.findAllByRole('button', { name: 'Start practice exam' }))[0])
+    await screen.findByRole('heading', { level: 1, name: 'Practice exam' })
+    const exam = readSaved(storage).activeSession!
+    cleanup()
+
+    renderApp('/learn/11', { storage })
+    const card = await screen.findByRole('region', { name: /Practice exam/ })
+    const examButton = within(card).getByRole('button', { name: 'Resume Chapter 12 exam (0/10 answered)' })
+    expect(within(card).getByRole('button', { name: 'Resume study with tutor (0/10 checked)' })).toBeInTheDocument()
+    expect(card).toHaveTextContent('One practice exam is kept at a time.')
+    // The banner shows the same two buttons, in the same order.
+    expect(screen.getAllByRole('button', { name: /^Resume / }).map((b) => b.textContent)).toEqual([
+      'Resume Chapter 12 exam (0/10 answered)',
+      'Resume study with tutor (0/10 checked)',
+      'Resume Chapter 12 exam (0/10 answered)',
+      'Resume study with tutor (0/10 checked)',
+    ])
+    await userEvent.click(examButton)
+    expect(await screen.findByRole('heading', { level: 1, name: 'Practice exam' })).toBeInTheDocument()
+    expect(readSaved(storage).activeSession).toEqual(exam)
+  })
+
+  it('names a grammar quiz that is holding the study slot', async () => {
+    const storage = await renderChapter()
+    await userEvent.click(within(screen.getByRole('region', { name: '문법 Grammar2' })).getByRole('button', { name: /^Practice this grammar/ }))
+    await screen.findByRole('heading', { level: 1 })
+    cleanup()
+    renderApp('/learn/11', { storage })
+    const card = await screen.findByRole('region', { name: /Practice exam/ })
+    expect(within(card).getByRole('button', { name: /^Resume grammar quiz \(0\/\d+ answered\)$/ })).toBeInTheDocument()
+    expect(card).toHaveTextContent('Finish your grammar quiz first')
   })
 })
 
