@@ -30,7 +30,7 @@ Milestone 11 acted on an outside review: progress is safe with several tabs open
 | 12. Design critique fixes | Done |
 | Polish: smaller critique items | Done |
 
-The full plan, decisions, and acceptance checks are in [docs/PHASE-0-PLAN.md](docs/PHASE-0-PLAN.md). The proposed approach for Phase 2 (save locally first, then sync to Supabase) is in [docs/ADR-002-local-first-sync.md](docs/ADR-002-local-first-sync.md).
+The full plan, decisions, and acceptance checks are in [docs/PHASE-0-PLAN.md](docs/PHASE-0-PLAN.md). The proposed approach for Phase 2 (save locally first, then sync to Supabase) is in [docs/ADR-002-local-first-sync.md](docs/ADR-002-local-first-sync.md). How words are read aloud is in [docs/ADR-003-korean-playback.md](docs/ADR-003-korean-playback.md).
 
 ## Local setup
 
@@ -171,7 +171,7 @@ src/
   test/           Shared test setup
 tests/e2e/        Playwright browser tests
 scripts/          Build checks (secrets, type scale, content split)
-docs/             Plan, decision records (ADR-002), and design references
+docs/             Plan, decision records (ADR-002, ADR-003), and design references
 ```
 
 
@@ -235,6 +235,8 @@ Progress is saved in the browser's localStorage under one key, `hangul-lab:learn
 Kongbu is a **Progressive Web App**: on Android and desktop Chrome, use **Install app**; on iPhone, Safari's **Share → Add to Home Screen**. It then opens full screen with its own icon.
 
 A **service worker** (`vite-plugin-pwa`) saves every built file the first time the app opens, including each chapter, so after one visit lesson and practice pages open offline. AI practice still needs the local backend and an internet connection. The update notice appears when a new version has been downloaded. The new version loads only when you tap Reload, so a deploy never interrupts a quiz. Browser tests turn the service worker off (`serviceWorkers: 'block'` in `playwright.config.ts`) except in `installable-offline.spec.ts`, because it would answer requests that tests block on purpose.
+
+**Listening.** The speaker buttons on words, grammar examples and flashcards read the Korean aloud with the device's own Korean voice (the browser's Web Speech API). Only voices that run on the device are used, so no text is sent anywhere and it works offline; network voices such as Chrome's "Google 한국의" are ignored. If a device has no Korean voice, the button says so and studying carries on as text. On iPhone, Korean voices can be added in Settings → Accessibility → Spoken Content → Voices. Why this approach, and what is still to check by hand: [docs/ADR-003-korean-playback.md](docs/ADR-003-korean-playback.md).
 
 The icons in `public/` are drawn by `swift scripts/make-icons.swift` (macOS, with the system Korean font). Run it again only if the icon design changes.
 

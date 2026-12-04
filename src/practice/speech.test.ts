@@ -1,0 +1,72 @@
+import { afterEach, describe, expect, it, vi } from 'vitest'
+import { googleKorean, installFakeSpeech, removeFakeSpeech, samantha, yuna } from '../test/fakeSpeech'
+import { koreanVoice, speakKorean } from './speech'
+
+const v = (x: object) => x as SpeechSynthesisVoice
+
+describe('koreanVoice', () => {
+  it('picks a Korean voice that runs on the device', () => {
+    expect(koreanVoice([v(samantha), v(yuna)])?.name).toBe('Yuna')
+  })
+
+  it('never picks a network voice, so no text leaves the device', () => {
+    expect(koreanVoice([v(googleKorean), v(samantha)])).toBeNull()
+  })
+
+  it('never lets an English voice read Korean', () => {
+    expect(koreanVoice([v(samantha)])).toBeNull()
+  })
+
+  it('prefers the device’s default Korean voice', () => {
+    const minsu = { ...yuna, name: 'Minsu', default: true }
+    expect(koreanVoice([v(yuna), v(minsu)])?.name).toBe('Minsu')
+  })
+
+  it('accepts ko_KR spelling', () => {
+    expect(koreanVoice([v({ ...yuna, lang: 'ko_KR' })])?.name).toBe('Yuna')
+  })
+})
+
+describe('speakKorean', () => {
+  afterEach(() => {
+    removeFakeSpeech()
+    vi.useRealTimers()
+  })
+
+  it('says "unsupported" when the browser has no speech', async () => {
+    expect(await speakKorean('사과', () => {})).toBe('unsupported')
+  })
+
+  it('says "no-voice" when there is no Korean device voice', async () => {
+    const engine = installFakeSpeech([samantha, googleKorean])
+    expect(await speakKorean('사과', () => {})).toBe('no-voice')
+    expect(engine.speak).not.toHaveBeenCalled()
+  })
+
+  it('speaks with the Korean voice, stopping anything already playing first', async () => {
+    const engine = installFakeSpeech()
+    const first = vi.fn()
+    await speakKorean('사과', first)
+    await speakKorean('배', () => {})
+    expect(engine.spoken).toEqual(['사과', '배'])
+    expect(engine.cancel).toHaveBeenCalledTimes(2)
+    expect(first).toHaveBeenCalledOnce()
+    expect(engine.current()?.voice?.name).toBe('Yuna')
+    expect(engine.current()?.lang).toBe('ko-KR')
+  })
+
+  it('waits for voices that load late', async () => {
+    const engine = installFakeSpeech([])
+    const pending = speakKorean('사과', () => {})
+    engine.loadVoices([yuna])
+    expect(await pending).toBe('started')
+  })
+
+  it('gives up if no voices ever load', async () => {
+    vi.useFakeTimers()
+    installFakeSpeech([])
+    const pending = speakKorean('사과', () => {})
+    await vi.advanceTimersByTimeAsync(2000)
+    expect(await pending).toBe('no-voice')
+  })
+})

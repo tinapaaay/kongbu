@@ -19,6 +19,7 @@ import {
 } from '../../domain/words/spacedReview'
 import { HowItWorks } from '../../practice/HowItWorks'
 import { SessionSummary } from '../../practice/SessionSummary'
+import { SpeakButton } from '../../practice/SpeakButton'
 import styles from './WordsPage.module.css'
 
 type FirstSide = 'ko' | 'en'
@@ -189,6 +190,8 @@ function WordStudy({ chapterNumber, titleKo, cards, now }: WordStudyProps) {
                   )}
                 </div>
               )}
+              {/* Only once the Korean is on screen, so it never gives away a hidden answer. Keyed by card: the next card stops this one. */}
+              {(firstSide === 'ko' || shown) && <SpeakButton key={card.id} text={card.ko} className={styles.listen} />}
             </div>
 
             <div className={styles.controls}>

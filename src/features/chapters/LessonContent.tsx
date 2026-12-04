@@ -2,6 +2,7 @@ import { useEffect } from 'react'
 import { useLocation } from 'react-router'
 import { studyAnchorId, type GrammarPoint, type Lesson } from '../../content'
 import { SectionHeader } from '../../components/SectionHeader'
+import { SpeakButton } from '../../practice/SpeakButton'
 import { GrammarPractice } from './GrammarPractice'
 import styles from './LessonContent.module.css'
 
@@ -54,7 +55,10 @@ export function LessonContent({ lesson }: { lesson: Lesson }) {
               <dl className={styles.vocabList}>
                 {group.items.map((item) => (
                   <div key={item.ko} className={styles.vocabItem}>
-                    <dt lang="ko">{item.ko}</dt>
+                    <dt>
+                      <span lang="ko">{item.ko}</span>
+                      <SpeakButton text={item.ko} />
+                    </dt>
                     <dd className={styles.gloss}>{item.en}</dd>
                   </div>
                 ))}
@@ -143,11 +147,12 @@ function GrammarSection({ point, number, chapterId }: { point: GrammarPoint; num
             </span>
             <ul>
               {point.examples.map((example) => (
-                <li key={example.ko}>
+                <li key={example.ko} className={styles.exampleItem}>
                   <span lang="ko">
                     <Highlighted text={example.ko} highlight={example.highlight} />
                   </span>
                   <span className={styles.gloss}>{example.en}</span>
+                  <SpeakButton text={example.ko} className={styles.exampleListen} />
                 </li>
               ))}
             </ul>

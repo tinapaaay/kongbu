@@ -392,6 +392,16 @@ components:
     backgroundColor: "{colors.surface}"
     textColor: "{colors.gloss}"
     typography: "{typography.heading-sm}"
+  listen-button:
+    backgroundColor: "{colors.surface}"
+    textColor: "{colors.primary-strong}"
+    rounded: "{rounded.full}"
+    size: "{spacing.touch-target}"
+  listen-button-playing:
+    backgroundColor: "{colors.primary-subtle}"
+    textColor: "{colors.primary-strong}"
+    rounded: "{rounded.full}"
+    size: "{spacing.touch-target}"
   study-tile:
     backgroundColor: "{colors.surface}"
     textColor: "{colors.on-surface}"
@@ -556,6 +566,8 @@ Boxes have a 1px Border rule. Answer choices and inputs use a 1px Outline rule. 
 **Section tabs.** Grammar, vocabulary, conversation, culture, and reading each use their book color. The tab includes both Korean and English. Do not invent new section colors.
 
 **Vocabulary entries.** Korean term in bold, English gloss beneath it in maroon. Group related terms under colored headings that follow the book's category style. Word cards flow in columns at their natural height, so a long list never leaves empty boxes beside it.
+
+**Listen button.** A round 44px icon button (speaker icon, Primary Strong, no border, so a list of words stays calm) beside each vocabulary word, each grammar example, and the flashcard's Korean. It reads the Korean aloud with the device's own Korean voice ([ADR-003](docs/ADR-003-korean-playback.md)). While playing it turns pale blue with a stop square, and its name changes from "Listen: 사과" to "Stop: 사과"; pressing it again stops. Only one clip plays at a time, and leaving the screen stops it. On a device with no Korean voice it says "No Korean voice on this device." in Secondary beside it. On flashcards it appears only once the Korean is on screen, so it never gives away the answer, and it never grades the card.
 
 **Grammar entries.** Pattern title, short explanation, a conjugation table with gray rules, and examples where the target form is highlighted in Example color. On phones (below 768px) the table never hides a column: each rule becomes a block with its condition on top in Secondary, then the form (bold) and example side by side. The condition stays the row's header for screen readers.
 

@@ -109,6 +109,10 @@
 }
 
 .vocabItem dt {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--spacing-sm);
   font-weight: 700;
 }
 
@@ -188,6 +192,24 @@
   padding: 0;
   display: grid;
   gap: var(--spacing-sm);
+}
+
+/* Example sentence on the left, its Listen button on the right (DESIGN.md "Listen button"). */
+.exampleItem {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  column-gap: var(--spacing-sm);
+  align-items: start;
+}
+
+.exampleItem > :not(.exampleListen) {
+  grid-column: 1;
+}
+
+.exampleListen {
+  grid-column: 2;
+  grid-row: 1 / span 2;
+  align-self: center;
 }
 
 .exampleMark {

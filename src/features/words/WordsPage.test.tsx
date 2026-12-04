@@ -6,6 +6,7 @@ import { MemoryStorage } from '../../data/storage'
 import type { WordReview } from '../../domain/learnerData'
 import { cardsForLesson, NEW_WORDS_PER_SESSION } from '../../domain/words/spacedReview'
 import { renderApp } from '../../test/renderApp'
+import { installFakeSpeech, removeFakeSpeech } from '../../test/fakeSpeech'
 import { readSaved, storageWith } from '../../test/seed'
 
 const cards = cardsForLesson(getLesson('ch11')!)
@@ -82,6 +83,29 @@ describe('Word practice (flashcards)', () => {
 
     await user.click(screen.getByRole('button', { name: 'Show meaning' }))
     expect(screen.getByText(cards[0].ko)).toBeInTheDocument()
+  })
+
+  it('offers Listen only once the Korean is showing, and listening never grades the card', async () => {
+    const engine = installFakeSpeech()
+    try {
+      const user = userEvent.setup()
+      const storage = await openWords()
+      await user.click(screen.getByRole('button', { name: 'English' }))
+      // English first: the Korean is the hidden answer, so there is nothing to listen to yet.
+      expect(screen.queryByRole('button', { name: /^Listen/ })).not.toBeInTheDocument()
+
+      await user.click(screen.getByRole('button', { name: 'Show meaning' }))
+      await user.click(screen.getByRole('button', { name: `Listen: ${cards[0].ko}` }))
+      expect(engine.spoken).toEqual([cards[0].ko])
+      expect(readSaved(storage)?.wordReviews ?? []).toHaveLength(0)
+      expect(cardsLeft()).toBe(`${NEW_WORDS_PER_SESSION} cards left`)
+
+      // Grading moves on to the next card and stops the old one's speech.
+      await user.click(screen.getByRole('button', { name: 'Got it' }))
+      expect(engine.speaking).toBe(false)
+    } finally {
+      removeFakeSpeech()
+    }
   })
 
   it('lets fast typists press Space then 2 straight away (the double-tap delay is for taps only)', async () => {
