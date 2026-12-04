@@ -46,7 +46,8 @@ describe('AI grammar and role-play', () => {
 
   it('reads as a chat: Enter sends, Shift+Enter adds a line, and a correction sits under your own message', async () => {
     const user = userEvent.setup()
-    renderApp('/learn/16/tutor', { storage: new MemoryStorage() })
+    const storage = new MemoryStorage()
+    renderApp('/learn/16/tutor', { storage })
     vi.mocked(requestTutor).mockResolvedValue(opening)
     await user.click(await screen.findByRole('button', { name: 'Start AI practice' }))
     await screen.findByText(opening.replyKo)
@@ -63,6 +64,14 @@ describe('AI grammar and role-play', () => {
     await user.keyboard('{Enter}')
     await screen.findByText('1 of 8 replies')
     expect(requestTutor).toHaveBeenCalledTimes(2)
+    // Your reply's time is saved for the Dashboard's study days; the opening has none, and none is sent to the tutor.
+    const saved = readSaved(storage).tutorSessions[0].turns
+    expect(saved[0].at).toBeUndefined()
+    expect(saved[1].at).toMatch(/^\d{4}-\d\d-\d\dT/)
+    const third = vi.mocked(requestTutor).mockResolvedValue(opening)
+    await user.type(box, '네{Enter}')
+    await screen.findByText('2 of 8 replies')
+    expect(JSON.stringify(third.mock.calls.at(-1)![0].turns)).not.toContain('"at"')
 
     // The correction hangs under the learner's message, not inside the tutor's reply.
     const mine = screen.getByRole('region', { name: 'Your reply 1' })

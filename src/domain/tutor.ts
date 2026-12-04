@@ -20,12 +20,18 @@ export const tutorReplySchema = z.object({
   }).strict().nullable(),
 }).strict()
 export const tutorTurnSchema = z.object({ user: z.string().min(1).max(1000).nullable(), reply: tutorReplySchema })
+/**
+ * A turn as saved in learner data. `at` is when the learner sent that reply, so the Dashboard can count it
+ * as study that day. Saved from data version 9 on; older turns have none and are never back-dated.
+ * It stays on this device: requests to the tutor send turns without it.
+ */
+export const savedTutorTurnSchema = tutorTurnSchema.extend({ at: z.iso.datetime().optional() })
 export const tutorSessionSchema = z.object({
   id: z.string().min(1),
   chapterId: z.string().regex(/^ch([1-9]|[1-5]\d|60)$/),
   startedAt: z.iso.datetime(),
   settings: tutorSettingsSchema,
-  turns: z.array(tutorTurnSchema).min(1).max(TUTOR_REPLY_LIMIT + 1),
+  turns: z.array(savedTutorTurnSchema).min(1).max(TUTOR_REPLY_LIMIT + 1),
 })
 export type TutorSettings = z.infer<typeof tutorSettingsSchema>
 export type TutorReply = z.infer<typeof tutorReplySchema>

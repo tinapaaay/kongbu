@@ -75,7 +75,7 @@ test('a new learner completes the core workflow and can return later', async ({ 
   await page.reload()
   await expectHeading(page, '오늘의 공부')
   await expect(page.getByRole('region', { name: 'Chapter progress' })).toContainText(/Practiced|Mastered/)
-  await expect(page.getByRole('region', { name: 'This week' })).toContainText('10 questions answered')
+  await expect(page.getByRole('region', { name: 'This week' })).toContainText('10 quiz answers')
 })
 
 test('chapter filters keep other chapters out of a quiz', async ({ page }) => {

@@ -68,7 +68,9 @@ function TutorWorkspace({ chapter, lesson }: { chapter: Chapter; lesson: Lesson 
           vocabulary: lesson.vocabulary.flatMap((g) => g.items.map((i) => i.ko)).slice(0, 80),
           grammar: lesson.grammar.map((g) => ({ id: g.conceptId, pattern: g.pattern, meaning: g.meaningEn, explanation: g.explanationEn, rules: g.rules, notes: g.notes })),
         },
-        turns: session?.turns ?? [], message: user,
+        // Saved reply times stay on this device; the tutor only needs what was said.
+        turns: (session?.turns ?? []).map(({ user: said, reply: answer }) => ({ user: said, reply: answer })),
+        message: user,
       }
       const payload = JSON.stringify(request)
       if (attempt.current?.payload !== payload) attempt.current = { payload, id: crypto.randomUUID() }
@@ -77,7 +79,8 @@ function TutorWorkspace({ chapter, lesson }: { chapter: Chapter; lesson: Lesson 
       const next: TutorSession = {
         id: session?.id ?? crypto.randomUUID(), chapterId: chapter.id,
         startedAt: session?.startedAt ?? new Date().toISOString(), settings: currentSettings,
-        turns: [...(session?.turns ?? []), { user, reply }],
+        // `at` records when you replied, so the Dashboard counts it as study today. The opening has none.
+        turns: [...(session?.turns ?? []), user === null ? { user, reply } : { user, reply, at: new Date().toISOString() }],
       }
       await saveTutorSession(next)
       setSelectedId(next.id)

@@ -2,7 +2,7 @@
  * Saved data carries a schemaVersion. When the format changes in a later phase,
  * add a step here that upgrades version N to N + 1, so old saved progress keeps working.
  */
-export const CURRENT_SCHEMA_VERSION = 8
+export const CURRENT_SCHEMA_VERSION = 9
 
 type Migration = (data: Record<string, unknown>) => Record<string, unknown>
 
@@ -87,6 +87,10 @@ const migrations: Record<number, Migration> = {
   // Version 6 → 7 adds AI tutor conversations; preserve all existing progress.
   6: (data) => ({ ...data, tutorSessions: [] }),
   7: splitSessionSlots,
+  // Version 8 → 9: AI tutor replies save when they were sent (turn.at), so the Dashboard can count them as
+  // study. Older replies are left without a date rather than guessed. The version goes up so an older app
+  // tab, which would drop the new field when it saves a conversation, refuses to save over it.
+  8: (data) => data,
 }
 
 export type MigrationResult =

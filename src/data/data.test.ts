@@ -62,7 +62,7 @@ describe('localStorage repository: loading', () => {
 
   it('refuses to overwrite data saved by a newer version', async () => {
     const storage = new MemoryStorage()
-    const newer = JSON.stringify({ schemaVersion: 9, everything: 'new' })
+    const newer = JSON.stringify({ schemaVersion: 10, everything: 'new' })
     storage.setItem(STORAGE_KEY, newer)
     const repository = createLocalStorageRepository(storage)
 
@@ -268,7 +268,7 @@ describe('backups', () => {
     ['plain text', 'hello', /couldn't be read/],
     ['another JSON file', JSON.stringify({ name: 'shopping list' }), /isn't a Kongbu backup/],
     ['damaged data', JSON.stringify({ app: 'kongbu', kind: 'backup', data: { schemaVersion: 1, attempts: 5 } }), /damaged/],
-    ['a newer version', JSON.stringify({ app: 'kongbu', kind: 'backup', data: { schemaVersion: 10 } }), /newer version/],
+    ['a newer version', JSON.stringify({ app: 'kongbu', kind: 'backup', data: { schemaVersion: 11 } }), /newer version/],
   ])('rejects %s with a clear message', (_label, text, message) => {
     const result = parseBackup(text)
     expect(result.ok).toBe(false)
@@ -278,17 +278,17 @@ describe('backups', () => {
 
 describe('migrations', () => {
   it('accepts the current version unchanged', () => {
-    expect(migrate({ schemaVersion: 8, a: 1 })).toEqual({ ok: true, data: { schemaVersion: 8, a: 1 } })
+    expect(migrate({ schemaVersion: 9, a: 1 })).toEqual({ ok: true, data: { schemaVersion: 9, a: 1 } })
   })
 
-  it('version 2 → 8 keeps all progress and starts with no flashcard or drill reviews', () => {
+  it('version 2 → 9 keeps all progress and starts with no flashcard or drill reviews', () => {
     const saved = { ...emptyLearnerData(), schemaVersion: 2, attempts: [makeAttempt({ questionId: 'ch11-q004', isCorrect: true })] }
     // Version 2 data had neither field at all.
     const v2 = Object.fromEntries(Object.entries(saved).filter(([key]) => !['wordReviews', 'drillReviews', 'wordSummaries', 'drillSummaries'].includes(key)))
     const result = migrate(v2)
     expect(result.ok).toBe(true)
     const data = learnerDataSchema.parse(result.ok && result.data)
-    expect(data.schemaVersion).toBe(8)
+    expect(data.schemaVersion).toBe(9)
     expect(data.attempts).toHaveLength(1)
     expect(data.wordReviews).toEqual([])
     expect(data.drillReviews).toEqual([])
@@ -314,11 +314,11 @@ describe('migrations', () => {
     })
     const old = { ...sampleData(), schemaVersion: 5, activeSession }
     const result = migrate(old)
-    expect(result).toEqual({ ok: true, data: { ...old, schemaVersion: 8, tutorSessions: [] } })
+    expect(result).toEqual({ ok: true, data: { ...old, schemaVersion: 9, tutorSessions: [] } })
     expect(learnerDataSchema.parse(result.ok && result.data).activeSession).toEqual(activeSession)
   })
 
-  it('version 7 → 8 moves unfinished guided study to the practice slot, unchanged, and keeps an exam in place', () => {
+  it('version 7 → 9 moves unfinished guided study to the practice slot, unchanged, and keeps an exam in place', () => {
     const base = activeSessionSchema.parse({
       ...makeSession({ id: 'unfinished', correctCount: 0, totalCount: 1 }),
       answers: { 'ch11-q001': 'b' },
@@ -329,13 +329,22 @@ describe('migrations', () => {
     const { practiceSession: _none, ...v7 } = { ...sampleData(), schemaVersion: 7 }
     const study = { ...base, type: 'guided-study' as const }
     const moved = migrate({ ...v7, activeSession: study })
-    expect(moved).toEqual({ ok: true, data: { ...v7, schemaVersion: 8, activeSession: null, practiceSession: study } })
+    expect(moved).toEqual({ ok: true, data: { ...v7, schemaVersion: 9, activeSession: null, practiceSession: study } })
     expect(learnerDataSchema.parse(moved.ok && moved.data).practiceSession).toEqual(study)
 
     const exam = { ...base, type: 'chapter-practice' as const }
     const kept = migrate({ ...v7, activeSession: exam })
-    expect(kept).toEqual({ ok: true, data: { ...v7, schemaVersion: 8, activeSession: exam, practiceSession: null } })
+    expect(kept).toEqual({ ok: true, data: { ...v7, schemaVersion: 9, activeSession: exam, practiceSession: null } })
     expect(learnerDataSchema.safeParse(kept.ok && kept.data).success).toBe(true)
+  })
+
+  it('version 8 → 9 keeps AI conversations as they are, without inventing reply dates', () => {
+    const reply = { replyKo: '네', explanationEn: null, correction: null }
+    const tutor = { id: 'ai-1', chapterId: 'ch11', startedAt: NOW.toISOString(), settings: { mode: 'grammar', focus: '', agentRole: '동료', learnerGoal: '연습' }, turns: [{ user: null, reply }, { user: '안녕', reply }] }
+    const v8 = { ...emptyLearnerData(), schemaVersion: 8, tutorSessions: [tutor] }
+    const result = migrate(v8)
+    expect(result).toEqual({ ok: true, data: { ...v8, schemaVersion: 9 } })
+    expect(learnerDataSchema.parse(result.ok && result.data).tutorSessions[0].turns[1]).not.toHaveProperty('at')
   })
 
   it('a version 7 backup with an unfinished concept review still restores, into the practice slot', () => {
@@ -368,7 +377,7 @@ describe('migrations', () => {
     const result = migrate(v1)
     expect(result.ok).toBe(true)
     const data = learnerDataSchema.parse(result.ok && result.data)
-    expect(data.schemaVersion).toBe(8)
+    expect(data.schemaVersion).toBe(9)
     expect(data.attempts.map((a) => a.conceptId)).toEqual([
       'vocabulary.cleaning',
       'vocabulary.laundry',
@@ -392,6 +401,6 @@ describe('migrations', () => {
   it('rejects non-objects and unknown versions', () => {
     expect(migrate([])).toMatchObject({ ok: false, reason: 'not-an-object' })
     expect(migrate({ schemaVersion: 0 })).toMatchObject({ ok: false, reason: 'missing-version' })
-    expect(migrate({ schemaVersion: 9 })).toMatchObject({ ok: false, reason: 'newer-version' })
+    expect(migrate({ schemaVersion: 10 })).toMatchObject({ ok: false, reason: 'newer-version' })
   })
 })

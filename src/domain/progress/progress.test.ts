@@ -2,7 +2,7 @@ import { describe, expect, it } from 'vitest'
 import { conceptIdsForChapter } from '../../content'
 import { emptyLearnerData, learnerDataSchema, type LearnerData } from '../learnerData'
 import { makeAttempt, makeSession, minutes } from '../testFixtures'
-import { localDateKey, weekActivity } from './activity'
+import { localDateKey, weekActivity, weekTotals } from './activity'
 import { chapterProgress, percent } from './chapterProgress'
 import { conceptStats, listMistakes, weakConcepts } from './mistakes'
 
@@ -230,8 +230,10 @@ describe('weekActivity', () => {
   const friday = new Date(2026, 10, 20, 15, 0)
   const at = (day: number, hour = 10) => new Date(2026, 10, day, hour).toISOString()
 
+  const none = { attempts: [], wordReviews: [], drillReviews: [], tutorSessions: [] }
+
   it('returns Monday to Sunday of the current week', () => {
-    const week = weekActivity([], friday)
+    const week = weekActivity(none, friday)
     expect(week.map((d) => d.weekday)).toEqual(['Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat', 'Sun'])
     expect(week[0].date).toBe('2026-11-16')
     expect(week[6].date).toBe('2026-11-22')
@@ -244,12 +246,74 @@ describe('weekActivity', () => {
       makeAttempt({ questionId: 'q3', isCorrect: false, answeredAt: at(20) }),
       makeAttempt({ questionId: 'q4', isCorrect: true, answeredAt: at(13) }),
     ]
-    expect(weekActivity(attempts, friday).map((d) => d.questions)).toEqual([2, 0, 0, 0, 1, 0, 0])
+    expect(weekActivity({ ...none, attempts }, friday).map((d) => d.questions)).toEqual([2, 0, 0, 0, 1, 0, 0])
+  })
+
+  it('counts a day with only flashcards or only form drills as a study day, under its own label', () => {
+    const week = weekActivity(
+      {
+        ...none,
+        wordReviews: [{ id: 'w1', cardId: 'ch11:빨래하다', chapterId: 'ch11', result: 'got-it', reviewedAt: at(17) }],
+        drillReviews: [{ id: 'd1', drillId: 'ch11-d001', chapterId: 'ch11', conceptId: 'grammar.eul-geyo', chosen: 'x', correct: false, reviewedAt: at(18) }],
+      },
+      friday,
+    )
+    expect(week[1]).toMatchObject({ questions: 0, words: 1, forms: 0, studied: true })
+    expect(week[2]).toMatchObject({ questions: 0, words: 0, forms: 1, studied: true })
+    expect(weekTotals(week)).toEqual({ questions: 0, words: 1, forms: 1, aiReplies: 0, studyDays: 2 })
+  })
+
+  it('counts AI replies by their own saved time, never the opening and never an undated older reply', () => {
+    const reply = { replyKo: '네', explanationEn: null, correction: null }
+    const session = {
+      id: 'ai-1',
+      chapterId: 'ch11',
+      // Started last week: an older reply must not be back-dated to this.
+      startedAt: at(12),
+      settings: { mode: 'grammar' as const, focus: '', agentRole: '동료', learnerGoal: '연습' },
+      turns: [
+        { user: null, reply },
+        { user: '안녕하세요', reply },
+        { user: '반가워요', reply, at: at(19) },
+        { user: '또 만나요', reply, at: at(19, 22) },
+      ],
+    }
+    const week = weekActivity({ ...none, tutorSessions: [session] }, friday)
+    expect(week.map((d) => d.aiReplies)).toEqual([0, 0, 0, 2, 0, 0, 0])
+    expect(weekTotals(week).studyDays).toBe(1)
+  })
+
+  it('counts several kinds on the same day as one study day, and duplicates only once', () => {
+    const attempt = makeAttempt({ questionId: 'q1', isCorrect: true, answeredAt: at(20, 9) })
+    const review = { id: 'w1', cardId: 'ch11:빨래하다', chapterId: 'ch11', result: 'again' as const, reviewedAt: at(20, 23) }
+    const week = weekActivity(
+      // As if a backup were imported twice: the same facts, saved again under another attempt id.
+      { ...none, attempts: [attempt, { ...attempt, id: 'copy' }], wordReviews: [review, review] },
+      friday,
+    )
+    expect(week[4]).toMatchObject({ questions: 1, words: 1, studied: true })
+    expect(weekTotals(week)).toMatchObject({ questions: 1, words: 1, studyDays: 1 })
+  })
+
+  it('splits days at local midnight and starts a new week on Monday', () => {
+    const week = weekActivity(
+      { ...none, attempts: [
+        makeAttempt({ questionId: 'late', isCorrect: true, answeredAt: new Date(2026, 10, 17, 23, 59).toISOString() }),
+        makeAttempt({ questionId: 'early', isCorrect: true, answeredAt: new Date(2026, 10, 18, 0, 1).toISOString() }),
+        makeAttempt({ questionId: 'last-sunday', isCorrect: true, answeredAt: new Date(2026, 10, 15, 23, 59).toISOString() }),
+      ] },
+      friday,
+    )
+    expect(week.map((d) => d.questions)).toEqual([0, 1, 1, 0, 0, 0, 0])
+  })
+
+  it('shows an empty week for a new learner', () => {
+    expect(weekTotals(weekActivity(none, friday))).toEqual({ questions: 0, words: 0, forms: 0, aiReplies: 0, studyDays: 0 })
   })
 
   it('treats Sunday as the end of the week', () => {
     const sunday = new Date(2026, 10, 22, 21, 0)
-    expect(weekActivity([], sunday)[0].date).toBe('2026-11-16')
+    expect(weekActivity(none, sunday)[0].date).toBe('2026-11-16')
     expect(localDateKey(sunday)).toBe('2026-11-22')
   })
 })
@@ -258,7 +322,7 @@ describe('learner data', () => {
   it('starts empty for a new learner, and the empty state is valid', () => {
     const empty = emptyLearnerData()
     expect(empty).toEqual({
-      schemaVersion: 8,
+      schemaVersion: 9,
       tutorSessions: [],
       chapterVisits: {},
       activeSession: null,

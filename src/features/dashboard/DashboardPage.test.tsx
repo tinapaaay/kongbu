@@ -1,5 +1,6 @@
 import { screen, within } from '@testing-library/react'
 import { describe, expect, it } from 'vitest'
+import { chapters } from '../../content/allContent'
 import { makeAttempt, makeSession } from '../../domain/testFixtures'
 import { renderApp } from '../../test/renderApp'
 import { storageWith } from '../../test/seed'
@@ -26,8 +27,15 @@ describe('Dashboard for a new learner', () => {
     await renderDashboard()
     expect(within(section('Weak concepts')).getByText(/appear here after your first practice exam/)).toBeInTheDocument()
     expect(within(section('Chapter progress')).getByText('Not started')).toBeInTheDocument()
-    expect(section('Chapter progress')).toHaveTextContent('All 60 chapters: 0 mastered · 0 practiced · 0 visited · 60 not started')
-    expect(section('This week')).toHaveTextContent('0 questions answered · 0 study days')
+    // Only chapters with content count; the rest are "coming later", found from the content folders, not a fixed number.
+    const available = chapters.filter((c) => c.contentStatus === 'available').length
+    expect(available).toBeGreaterThan(1)
+    expect(section('Chapter progress')).toHaveTextContent(`${available} chapters to study: 0 mastered · 0 practiced · 0 visited · ${available} not started`)
+    expect(section('Chapter progress')).toHaveTextContent(`${60 - available} more coming later.`)
+    expect(within(section('Chapter progress')).getByRole('link', { name: 'See all 60 chapters' })).toHaveAttribute('href', '/learn')
+    const week = section('This week')
+    expect(week).toHaveTextContent('0 study days')
+    expect(within(week).getAllByRole('listitem').slice(-4).map((li) => li.textContent)).toEqual(['0 quiz answers', '0 flashcards', '0 form drills', '0 AI replies'])
     expect(screen.queryByRole('region', { name: 'Recently studied' })).not.toBeInTheDocument()
   })
 })

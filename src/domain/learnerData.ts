@@ -142,7 +142,7 @@ export const reviewSummarySchema = z.object({
 export type ReviewSummaryRecord = z.infer<typeof reviewSummarySchema>
 
 export const learnerDataSchema = z.object({
-  schemaVersion: z.literal(8),
+  schemaVersion: z.literal(9),
   chapterVisits: z.record(z.string(), chapterVisitSchema),
   /** The unfinished practice exam, if any. */
   activeSession: examSlotSchema.nullable(),
@@ -168,7 +168,7 @@ export type LearnerData = z.infer<typeof learnerDataSchema>
 /** A brand-new learner: no visits, no quizzes, no attempts, no flashcard or drill reviews. */
 export function emptyLearnerData(): LearnerData {
   return {
-    schemaVersion: 8,
+    schemaVersion: 9,
     chapterVisits: {},
     activeSession: null,
     practiceSession: null,

@@ -5,7 +5,7 @@ import { PageHeader } from '../../components/PageHeader'
 import { StatusBadge } from '../../components/StatusBadge'
 import { chapters, conceptIdsForChapter, getChapter, getConcept } from '../../content'
 import { useLearnerData } from '../../data/learnerDataContext'
-import { weekActivity } from '../../domain/progress/activity'
+import { weekActivity, weekTotals, type DayActivity } from '../../domain/progress/activity'
 import { chapterProgress, percent, type ChapterStatus } from '../../domain/progress/chapterProgress'
 import { conceptStats, weakConcepts } from '../../domain/progress/mistakes'
 import { currentChapter, nextStep, type NextStep } from '../../domain/progress/nextStep'
@@ -23,10 +23,10 @@ export function DashboardPage() {
   const weak = weakConcepts(data.attempts).slice(0, 3)
   const chapter = currentChapter(data, chapters)
   const progress = chapterProgress(chapter.id, data, conceptIdsForChapter(chapter.id))
-  const counts = statusCounts(data)
-  const week = weekActivity(data.attempts, today)
-  const weekTotal = week.reduce((sum, d) => sum + d.questions, 0)
-  const studyDays = week.filter((d) => d.questions > 0).length
+  const available = chapters.filter((c) => c.contentStatus === 'available')
+  const counts = statusCounts(data, available)
+  const week = weekActivity(data, today)
+  const totals = weekTotals(week)
   const recent = recentlyStudied(data)
   const hasQuizzes = data.sessions.length > 0
 
@@ -110,35 +110,60 @@ export function DashboardPage() {
                 ({percent(progress.latestScore)}%)
               </p>
             )}
-            {/* Each chapter is in exactly one group, so the four numbers add up to the total. */}
+            {/*
+              Progress counts only chapters you can study now (found from the content folders), so chapters
+              still being written never show as "not started". Each is in exactly one group, so the numbers add up.
+            */}
             <p className={styles.meta}>
-              All <span className={styles.num}>{chapters.length}</span> chapters:{' '}
+              <span className={styles.num}>{available.length}</span> chapters to study:{' '}
               <span className={styles.num}>{counts.mastered}</span> mastered ·{' '}
               <span className={styles.num}>{counts.practiced}</span> practiced ·{' '}
               <span className={styles.num}>{counts.visited}</span> visited ·{' '}
               <span className={styles.num}>{counts['not-started']}</span> not started
             </p>
+            {chapters.length > available.length && (
+              <p className={styles.meta}>
+                <span className={styles.num}>{chapters.length - available.length}</span> more coming later.{' '}
+                <Link to="/learn">See all {chapters.length} chapters</Link>
+              </p>
+            )}
           </section>
 
           <section className={styles.box} aria-labelledby="week-heading">
             <h2 id="week-heading" className={styles.boxTitle}>
               This week
             </h2>
+            {/* A day counts if you studied anything: a quiz, flashcards, form drills or an AI reply. */}
             <ol className={styles.week}>
               {week.map((day) => (
-                <li key={day.date} className={day.questions > 0 ? styles.dayActive : styles.day}>
-                  <span>{day.weekday.slice(0, 1)}</span>
-                  <span className={styles.num}>{day.questions > 0 ? day.questions : '–'}</span>
+                <li key={day.date} className={day.studied ? styles.dayActive : styles.day}>
+                  <span aria-hidden="true">{day.weekday.slice(0, 1)}</span>
+                  <span className={styles.num} aria-hidden="true">
+                    {day.studied ? '✓' : '–'}
+                  </span>
                   <span className={styles.visuallyHidden}>
-                    {day.weekday}: {day.questions} questions
+                    {day.weekday}: {dayLabel(day)}
                   </span>
                 </li>
               ))}
             </ol>
             <p className={styles.meta}>
-              <span className={styles.num}>{weekTotal}</span> {weekTotal === 1 ? 'question' : 'questions'} answered ·{' '}
-              <span className={styles.num}>{studyDays}</span> {studyDays === 1 ? 'study day' : 'study days'}
+              <span className={styles.num}>{totals.studyDays}</span> {totals.studyDays === 1 ? 'study day' : 'study days'}
             </p>
+            <ul className={styles.weekKinds}>
+              <li>
+                <span className={styles.num}>{totals.questions}</span> {plural(totals.questions, 'quiz answer')}
+              </li>
+              <li>
+                <span className={styles.num}>{totals.words}</span> {plural(totals.words, 'flashcard')}
+              </li>
+              <li>
+                <span className={styles.num}>{totals.forms}</span> {plural(totals.forms, 'form drill')}
+              </li>
+              <li>
+                <span className={styles.num}>{totals.aiReplies}</span> {plural(totals.aiReplies, 'AI reply', 'AI replies')}
+              </li>
+            </ul>
           </section>
         </div>
       </div>
@@ -292,9 +317,26 @@ function describeStep(step: NextStep) {
   }
 }
 
-function statusCounts(data: Parameters<typeof chapterProgress>[1]): Record<ChapterStatus, number> {
+function plural(count: number, one: string, many = `${one}s`) {
+  return count === 1 ? one : many
+}
+
+/** What a screen reader hears for one day of the week. */
+function dayLabel(day: DayActivity) {
+  if (!day.studied) return 'nothing studied'
+  return [
+    day.questions && `${day.questions} ${plural(day.questions, 'quiz answer')}`,
+    day.words && `${day.words} ${plural(day.words, 'flashcard')}`,
+    day.forms && `${day.forms} ${plural(day.forms, 'form drill')}`,
+    day.aiReplies && `${day.aiReplies} ${plural(day.aiReplies, 'AI reply', 'AI replies')}`,
+  ]
+    .filter(Boolean)
+    .join(', ')
+}
+
+function statusCounts(data: Parameters<typeof chapterProgress>[1], available: typeof chapters): Record<ChapterStatus, number> {
   const counts = { 'not-started': 0, visited: 0, practiced: 0, mastered: 0 }
-  for (const chapter of chapters) counts[chapterProgress(chapter.id, data, conceptIdsForChapter(chapter.id)).status]++
+  for (const chapter of available) counts[chapterProgress(chapter.id, data, conceptIdsForChapter(chapter.id)).status]++
   return counts
 }
 
