@@ -1,5 +1,25 @@
 # Chapter 2 · 생활용품 · draft authoring review
 
+## Revision by Claude (4 December 2026)
+
+This section is current. Where the original authoring notes below disagree with it, this section wins. All items stay `draft`; no human Korean teacher has checked them (that starts with issue #11).
+
+- **Brought up to date with main:** the draft was moved onto current main (saved-data schema version 9, not 7; storage key unchanged). No schema, tutor, worker or secret files changed.
+- **Word lists re-checked** against Book 1 pp.61 and 64: all 27 Korean words and English meanings match exactly.
+- **Role-play preset added** (`ch2-r01`, "Packing up the shared room"), as content validation now requires one per chapter. The situation is original (moving out of a shared dormitory room), not the book's bag-owner dialogue. Its goal uses only Chapter 1–2 grammar, and its focus is 이/가 아니에요.
+- **q010 replaced:** it asked for "the Korean names" of a cell phone, and only one choice held two names, which gave the answer away. It now asks for one word among other devices from the same list (계산기, 컴퓨터, 시계).
+- **q026 replaced:** a discount coupon works the same anywhere, so it didn't test a Korean fact. It now asks how sales on Korean neighbourhood second-hand apps are usually completed (a face-to-face exchange with someone nearby).
+- **Drills d003, d004, d005, d007** now use nouns ending in a vowel (시계, 가위, 컴퓨터, 베개). Before, all eight 이에요/예요 drills ended in a consonant, so the answer was always 이에요. Their wrong forms are 시계에요, 시계이예요 and 시계 예요 (a space inside the word). The grammatical full form 시계이에요 is never used as a wrong answer.
+- **Width check:** Chapter 2 is in the 375px chapter-width test.
+- Keys unchanged: a 7, b 7, c 6, d 6.
+
+**Doubtful items for the teacher:** q004 (its two wrong demonstratives are easy to rule out), q013 and q014 (the prompt narrows the choice on purpose), q025 (bundle promotions: conditions vary by shop), and whether 시계 예요 is a useful distractor for spacing.
+
+---
+
+Original authoring notes by Codex:
+
+
 - Date: 2 December 2026.
 - Author: Codex. No human teacher review or approval is claimed.
 - Status: all 26 questions and 16 drills explicitly remain `draft`. Lessons/concepts have no review-status field; their draft status is recorded here and in source comments. No schema field was added.

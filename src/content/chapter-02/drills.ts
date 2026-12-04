@@ -1,7 +1,11 @@
 import { drillMaker } from '../questionBuilder'
 import type { Drill } from '../schemas'
 
-/** Original draft noun-predicate practice; no drills for the plain ownership particle. */
+/**
+ * Original draft noun-predicate practice; no drills for the plain ownership particle.
+ * 이에요/예요 mixes consonant- and vowel-final nouns. A vowel-final noun's full form (시계이에요) is grammatical,
+ * so it is never offered as a wrong answer.
+ */
 const d = drillMaker('ch2')
 
 export const chapter2Drills: Drill[] = [
@@ -21,24 +25,24 @@ export const chapter2Drills: Drill[] = [
   }),
   d({
     id: 'ch2-d003', reviewStatus: 'draft', conceptId: 'grammar.ieyo-yeyo',
-    base: '안경', ending: '이에요/예요', answer: '안경이에요',
-    meaning: 'are glasses',
-    wrong: ['안경예요', '안경이예요', '안경에요'],
-    explanation: 'The last syllable ends in ㅇ. Retain the copula’s 이 before 에요; keep the noun and its ending together.',
+    base: '시계', ending: '이에요/예요', answer: '시계예요',
+    meaning: 'is a clock or watch',
+    wrong: ['시계에요', '시계이예요', '시계 예요'],
+    explanation: 'The last syllable ends in a vowel, so the copula’s 이 contracts into 예. Keep the noun and its ending together as one word.',
   }),
   d({
     id: 'ch2-d004', reviewStatus: 'draft', conceptId: 'grammar.ieyo-yeyo',
-    base: '가족사진', ending: '이에요/예요', answer: '가족사진이에요',
-    meaning: 'is a family picture',
-    wrong: ['가족사진예요', '가족사진이예요', '가족사진에요'],
-    explanation: 'The last syllable ends in ㄴ. Retain the copula’s 이 before 에요; keep the noun and its ending together.',
+    base: '가위', ending: '이에요/예요', answer: '가위예요',
+    meaning: 'are scissors',
+    wrong: ['가위에요', '가위이예요', '가위 예요'],
+    explanation: 'The last syllable ends in a vowel, so the copula’s 이 contracts into 예. Keep the noun and its ending together as one word.',
   }),
   d({
     id: 'ch2-d005', reviewStatus: 'draft', conceptId: 'grammar.ieyo-yeyo',
-    base: '여권', ending: '이에요/예요', answer: '여권이에요',
-    meaning: 'is a passport',
-    wrong: ['여권예요', '여권이예요', '여권에요'],
-    explanation: 'The last syllable ends in ㄴ. Retain the copula’s 이 before 에요; keep the noun and its ending together.',
+    base: '컴퓨터', ending: '이에요/예요', answer: '컴퓨터예요',
+    meaning: 'is a computer',
+    wrong: ['컴퓨터에요', '컴퓨터이예요', '컴퓨터 예요'],
+    explanation: 'The last syllable ends in a vowel, so the copula’s 이 contracts into 예. Keep the noun and its ending together as one word.',
   }),
   d({
     id: 'ch2-d006', reviewStatus: 'draft', conceptId: 'grammar.ieyo-yeyo',
@@ -49,10 +53,10 @@ export const chapter2Drills: Drill[] = [
   }),
   d({
     id: 'ch2-d007', reviewStatus: 'draft', conceptId: 'grammar.ieyo-yeyo',
-    base: '가방', ending: '이에요/예요', answer: '가방이에요',
-    meaning: 'is a bag',
-    wrong: ['가방예요', '가방이예요', '가방에요'],
-    explanation: 'The last syllable ends in ㅇ. Retain the copula’s 이 before 에요; keep the noun and its ending together.',
+    base: '베개', ending: '이에요/예요', answer: '베개예요',
+    meaning: 'is a pillow',
+    wrong: ['베개에요', '베개이예요', '베개 예요'],
+    explanation: 'The last syllable ends in a vowel, so the copula’s 이 contracts into 예. Keep the noun and its ending together as one word.',
   }),
   d({
     id: 'ch2-d008', reviewStatus: 'draft', conceptId: 'grammar.ieyo-yeyo',

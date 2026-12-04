@@ -67,9 +67,9 @@ export const chapter2Questions: Question[] = [
   }),
   q({
     id: 'ch2-q010', reviewStatus: 'draft', conceptId: 'vocabulary.office-supplies', format: 'vocabulary', difficulty: 1,
-    prompt: 'Which entry gives the Korean names for a “cell phone”?',
-    choices: ['가족사진', '휴대폰/휴대전화', '여권', '화장품'], correctChoiceId: 'b',
-    explanation: '휴대폰 and 휴대전화 name the same kind of portable telephone. The other entries are a family picture, passport and cosmetics.',
+    prompt: 'Which Korean word means “cell phone”?',
+    choices: ['계산기', '휴대폰', '컴퓨터', '시계'], correctChoiceId: 'b',
+    explanation: '휴대폰 (also 휴대전화) is a cell phone. 계산기, 컴퓨터 and 시계 are other devices on the same office list: a calculator, a computer and a clock or watch.',
   }),
   q({
     id: 'ch2-q011', reviewStatus: 'draft', conceptId: 'vocabulary.personal-necessities', format: 'vocabulary', difficulty: 1,
@@ -172,8 +172,8 @@ export const chapter2Questions: Question[] = [
   }),
   q({
     id: 'ch2-q026', reviewStatus: 'draft', conceptId: 'culture.shopping-savings-korea', format: 'reading', difficulty: 2,
-    prompt: 'At a Korean online checkout, what can a 할인 쿠폰 do when its conditions are met?',
-    choices: ['Reserve an out-of-stock product', 'Reduce the price of an eligible order', 'Act as the receipt after payment', 'Show the product’s warranty period'], correctChoiceId: 'b',
-    explanation: 'A discount coupon reduces an eligible purchase price. A reservation, a receipt and warranty information serve different shopping purposes.',
+    prompt: 'You buy a used fan through a Korean neighbourhood second-hand app. How are most of these sales completed?',
+    choices: ['The app ships it from its own warehouse', 'You meet the seller nearby and exchange it in person', 'It goes to the highest bidder in a nationwide auction', 'You collect it from a supermarket service desk'], correctChoiceId: 'b',
+    explanation: 'Korea’s popular second-hand apps connect people who live in the same area, and most sales are a direct, face-to-face exchange. The app is not a warehouse, an auction house or a store pickup counter.',
   }),
 ]
