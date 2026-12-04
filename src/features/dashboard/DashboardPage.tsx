@@ -4,7 +4,9 @@ import buttons from '../../components/buttons.module.css'
 import { PageHeader } from '../../components/PageHeader'
 import { StatusBadge } from '../../components/StatusBadge'
 import { chapters, conceptIdsForChapter, getChapter, getConcept } from '../../content'
+import { downloadTextFile } from '../../data/download'
 import { useLearnerData } from '../../data/learnerDataContext'
+import { BACKUP_SNOOZE_DAYS, backupReminderText, dashboardBackupReminder } from '../../domain/backupReminder'
 import { weekActivity, weekTotals, type DayActivity } from '../../domain/progress/activity'
 import { chapterProgress, percent, type ChapterStatus } from '../../domain/progress/chapterProgress'
 import { conceptStats, weakConcepts } from '../../domain/progress/mistakes'
@@ -40,6 +42,7 @@ export function DashboardPage() {
       />
 
       <NextStepPanel step={step} />
+      <BackupReminderPanel now={today} />
 
       <div className={styles.grid}>
         <section className={styles.box} aria-labelledby="weak-heading">
@@ -124,7 +127,9 @@ export function DashboardPage() {
             {chapters.length > available.length && (
               <p className={styles.meta}>
                 <span className={styles.num}>{chapters.length - available.length}</span> more coming later.{' '}
-                <Link to="/learn">See all {chapters.length} chapters</Link>
+                <Link to="/learn" className={styles.inlineLink}>
+                  See all {chapters.length} chapters
+                </Link>
               </p>
             )}
           </section>
@@ -345,4 +350,55 @@ function recentlyStudied(data: Parameters<typeof chapterProgress>[1]) {
   const latest = [...data.sessions].sort((a, b) => b.submittedAt.localeCompare(a.submittedAt))[0]
   if (!latest) return []
   return conceptStats(data.attempts.filter((a) => a.sessionId === latest.id))
+}
+
+/**
+ * DESIGN.md "Backup reminder": progress lives only in this browser, so the Dashboard repeats the Settings reminder
+ * (same rule) where the learner actually looks. Download fixes it in one tap; "Remind me later" hides it for a few days.
+ */
+function BackupReminderPanel({ now }: { now: Date }) {
+  const { data, exportBackup, snoozeBackupReminder } = useLearnerData()
+  const [done, setDone] = useState<'downloaded' | 'snoozed' | null>(null)
+  const reminder = dashboardBackupReminder(data, now)
+
+  async function download() {
+    const { fileName, text } = await exportBackup()
+    downloadTextFile(fileName, text)
+    setDone('downloaded')
+  }
+
+  async function later() {
+    await snoozeBackupReminder()
+    setDone('snoozed')
+  }
+
+  if (done) {
+    return (
+      <p role="status" className={styles.backupDone}>
+        {done === 'downloaded'
+          ? 'Backup downloaded. Check your Downloads folder.'
+          : `OK, I’ll remind you in ${BACKUP_SNOOZE_DAYS} days. You can back up any time in Settings.`}
+      </p>
+    )
+  }
+  if (!reminder) return null
+
+  return (
+    <section className={styles.backup} aria-labelledby="backup-heading">
+      <h2 id="backup-heading" className={styles.backupTitle}>
+        Back up your progress
+      </h2>
+      <p className={styles.backupText}>
+        {backupReminderText(reminder)} Your progress is saved only in this browser.
+      </p>
+      <div className={styles.backupActions}>
+        <button type="button" className={buttons.secondary} onClick={() => void download()}>
+          Download backup
+        </button>
+        <button type="button" className={styles.backupLater} onClick={() => void later()}>
+          Remind me later
+        </button>
+      </div>
+    </section>
+  )
 }

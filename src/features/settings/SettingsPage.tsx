@@ -1,12 +1,13 @@
 import { useEffect, useId, useState, type ChangeEvent } from 'react'
 import buttons from '../../components/buttons.module.css'
 import { PageHeader } from '../../components/PageHeader'
-import { daysBetween, formatDate } from '../../components/formatDate'
+import { formatDate } from '../../components/formatDate'
 import { MAX_BACKUP_BYTES, parseBackup, type BackupSummary } from '../../data/backup'
 import { downloadTextFile } from '../../data/download'
 import { useLearnerData } from '../../data/learnerDataContext'
 import { isAppleMobileBrowserTab, isStoragePersisted } from '../../data/storageSafety'
 import { formatBytes, savedSizeBytes, STORAGE_BUDGET_BYTES, storageLevel } from '../../data/storageSize'
+import { backupReminder, backupReminderText } from '../../domain/backupReminder'
 import type { LearnerData } from '../../domain/learnerData'
 import styles from './SettingsPage.module.css'
 
@@ -15,8 +16,6 @@ type RestoreState =
   | { step: 'error'; message: string }
   | { step: 'confirm'; fileName: string; data: LearnerData; summary: BackupSummary }
   | { step: 'done'; summary: BackupSummary }
-
-const BACKUP_REMINDER_DAYS = 7
 
 interface SettingsPageProps {
   /** Replaced in tests so no real file download happens. */
@@ -46,16 +45,8 @@ export function SettingsPage({ download = downloadTextFile, now = systemNow }: S
   // Read the clock once when the page opens, not on every render.
   const [openedAt] = useState(now)
 
-  const hasProgress = data.attempts.length > 0 || Object.keys(data.chapterVisits).length > 0
-  const daysSinceBackup = data.lastBackupAt === null ? null : daysBetween(data.lastBackupAt, openedAt)
-  // Say exactly what is true: "never" and "8 days ago" are different situations.
-  const backupReminder = !hasProgress
-    ? null
-    : daysSinceBackup === null
-      ? "You haven't downloaded a backup yet. Download one to keep your progress safe."
-      : daysSinceBackup >= BACKUP_REMINDER_DAYS
-        ? `Your last backup was ${daysSinceBackup} days ago. Download a new one.`
-        : null
+  // The same rule as the Dashboard's reminder; Settings shows it even while the Dashboard's is snoozed.
+  const reminder = backupReminder(data, openedAt)
 
   async function handleDownload() {
     const { fileName, text } = await exportBackup()
@@ -123,7 +114,7 @@ export function SettingsPage({ download = downloadTextFile, now = systemNow }: S
           <p className={styles.meta}>
             Last backup: {data.lastBackupAt ? formatDate(data.lastBackupAt) : 'never'}
           </p>
-          {backupReminder && <p className={styles.reminder}>{backupReminder}</p>}
+          {reminder && <p className={styles.reminder}>{backupReminderText(reminder)}</p>}
           <button type="button" className={buttons.primary} onClick={handleDownload}>
             Download backup
           </button>

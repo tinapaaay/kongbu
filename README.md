@@ -230,7 +230,7 @@ Progress is saved in the browser's localStorage under one key, `hangul-lab:learn
 - **Damaged data:** if saved data can't be read, a copy is kept under `hangul-lab:damaged-copy:<time>` and every page shows a warning. Nothing is silently deleted.
 - **Newer data:** data saved by a newer app version is never overwritten.
 - **Blocked or full storage:** the app keeps working for the current visit and shows a warning.
-- **Backups:** Settings downloads a `kongbu-backup-YYYY-MM-DD.json` file and restores one (backups made under the app's earlier names, `hangul-lab-backup-…` and `gongbu-backup-…`, still restore). A restore file is fully checked and summarized, and nothing is replaced until you confirm.
+- **Backups:** Settings downloads a `kongbu-backup-YYYY-MM-DD.json` file and restores one (backups made under the app's earlier names, `hangul-lab-backup-…` and `gongbu-backup-…`, still restore). A restore file is fully checked and summarized, and nothing is replaced until you confirm. When there is real progress and no backup in 7 days, the Dashboard and Settings both remind you (one rule, in `src/domain/backupReminder.ts`); "Remind me later" hides the Dashboard's reminder for 3 days. That postpone date is an optional saved field, so it did not need a new saved-data version.
 
 ## Installable and offline
 

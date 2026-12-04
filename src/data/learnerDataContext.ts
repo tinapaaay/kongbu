@@ -18,6 +18,8 @@ export interface LearnerDataContextValue {
   /** Marks the backup time and returns the backup file's name and contents. */
   saveTutorSession(session: TutorSession): Promise<void>
   exportBackup(): Promise<{ fileName: string; text: string }>
+  /** "Remind me later": hides the Dashboard's backup reminder for a few days. */
+  snoozeBackupReminder(): Promise<void>
   replaceAll(data: LearnerData): Promise<void>
 }
 

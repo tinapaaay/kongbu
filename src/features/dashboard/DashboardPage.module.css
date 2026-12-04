@@ -1,3 +1,62 @@
+/* DESIGN.md "Backup reminder": word-bank yellow, like the Settings reminder; quieter than the next-step panel. */
+.backup {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--spacing-sm) var(--spacing-md);
+  padding: var(--spacing-md);
+  margin-bottom: var(--spacing-lg);
+  background: var(--color-word-bank);
+  border-radius: var(--rounded-sm);
+}
+
+.backupTitle {
+  flex-basis: 100%;
+  font-size: 16px;
+  font-weight: 700;
+  line-height: 1.5;
+}
+
+.backupText {
+  flex: 1 1 20rem;
+  font-size: 14px;
+  line-height: 1.5;
+}
+
+.backupActions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--spacing-sm);
+}
+
+/* A quiet text button: the download is the action, this only postpones it. */
+.backupLater {
+  min-height: var(--spacing-touch-target);
+  padding: 0 var(--spacing-sm);
+  border: 0;
+  background: transparent;
+  color: var(--color-primary-strong);
+  font: inherit;
+  font-size: 14px;
+  font-weight: 700;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  cursor: pointer;
+}
+
+.backupLater:focus-visible {
+  outline: 3px solid var(--color-primary-strong);
+  outline-offset: 2px;
+}
+
+.backupDone {
+  margin-bottom: var(--spacing-lg);
+  color: var(--color-secondary);
+  font-size: 14px;
+}
+
 .next {
   display: flex;
   justify-content: space-between;
@@ -109,6 +168,13 @@
   color: var(--color-secondary);
   font-size: 14px;
   line-height: 1.5;
+}
+
+/* A link inside a sentence: the app's link color, not the browser's default blue. */
+.inlineLink {
+  color: var(--color-primary-strong);
+  font-weight: 700;
+  text-underline-offset: 3px;
 }
 
 .num {

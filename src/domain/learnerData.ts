@@ -162,6 +162,11 @@ export const learnerDataSchema = z.object({
   tutorSessions: z.array(tutorSessionSchema),
   /** When a backup file was last downloaded. null means never. */
   lastBackupAt: isoDateTime.nullable(),
+  /**
+   * Until when the Dashboard's backup reminder stays hidden ("Remind me later"). Optional, so data without it
+   * is still valid and no new saved-data version is needed: missing simply means "not hidden".
+   */
+  backupReminderSnoozedUntil: isoDateTime.optional(),
 })
 export type LearnerData = z.infer<typeof learnerDataSchema>
 

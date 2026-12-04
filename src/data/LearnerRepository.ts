@@ -30,6 +30,8 @@ export interface LearnerRepository {
   recordDrillReview(review: DrillReview): Promise<LearnerData>
   saveTutorSession(session: TutorSession): Promise<LearnerData>
   markBackedUp(now: Date): Promise<LearnerData>
+  /** Hides the Dashboard's backup reminder until the given time. */
+  snoozeBackupReminder(until: Date): Promise<LearnerData>
   /** Replaces all progress, e.g. from a checked backup. */
   replaceAll(data: LearnerData): Promise<LearnerData>
 }

@@ -1,3 +1,4 @@
+import { BACKUP_SNOOZE_DAYS } from '../domain/backupReminder'
 import { useCallback, useEffect, useMemo, useState, type ReactNode } from 'react'
 import type { LearnerData } from '../domain/learnerData'
 import { backupFileName, createBackup } from './backup'
@@ -84,6 +85,10 @@ export function LearnerDataProvider({ repository, now = systemNow, children }: L
         const at = now()
         const updated = await run(() => repository.markBackedUp(at))
         return { fileName: backupFileName(at), text: createBackup(updated, at) }
+      },
+      snoozeBackupReminder: async () => {
+        const until = new Date(now().getTime() + BACKUP_SNOOZE_DAYS * 86_400_000)
+        await run(() => repository.snoozeBackupReminder(until))
       },
       replaceAll: async (next: LearnerData) => {
         await run(() => repository.replaceAll(next))

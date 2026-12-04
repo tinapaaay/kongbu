@@ -368,6 +368,12 @@ components:
     textColor: "{colors.secondary}"
     typography: "{typography.gloss}"
     padding: "{spacing.md}"
+  backup-reminder:
+    backgroundColor: "{colors.word-bank}"
+    textColor: "{colors.on-surface}"
+    typography: "{typography.body-strong}"
+    rounded: "{rounded.sm}"
+    padding: "{spacing.md}"
   update-notice:
     backgroundColor: "{colors.primary-subtle}"
     textColor: "{colors.primary-strong}"
@@ -584,6 +590,8 @@ Boxes have a 1px Border rule. Answer choices and inputs use a 1px Outline rule. 
 **Status labels.** Not Started, Visited, Practiced, and Mastered are rounded pills that always contain the status word. Scores show their sample, such as `8/10`.
 
 **Review labels.** "Draft question · not yet reviewed" and "Reviewed by AI · not teacher-checked" appear as quiet outlined pills for draft and AI-reviewed questions, respectively. Form drills show "Draft form · not yet reviewed" the same way while they are drafts.
+
+**Backup reminder.** Progress lives only in this browser, so when there is real study to lose (a quiz answer, a flashcard or drill review, or an AI reply) and no backup in 7 days, the Dashboard shows a word-bank yellow box under the next-step panel: "Back up your progress" in body-strong, one plain sentence saying exactly what is true ("never" or "10 days ago"), a secondary Download backup button and a quiet underlined "Remind me later" text button (it hides the box for 3 days). It is yellow and secondary, not blue and primary, so it never competes with the day's study. Settings shows the same sentence by the same rule, even while the Dashboard's is postponed. After either button, a short gray status line says what happened.
 
 **Update notice.** A pale-blue strip above the navigation, in the page flow (not floating, no shadow), with a 1px Border rule below. "A new version of Kongbu is ready. Your progress is saved." with a primary Reload and a secondary Later. A new version never loads by itself, so a deploy can't interrupt a quiz. The first time the app is saved for offline use, the same strip says "Kongbu now works offline on this device." with OK.
 

@@ -188,6 +188,11 @@ export function createLocalStorageRepository(
       return write({ ...current, lastBackupAt: now.toISOString() })
     },
 
+    async snoozeBackupReminder(until) {
+      const current = latest()
+      return write({ ...current, backupReminderSnoozedUntil: until.toISOString() })
+    },
+
     async replaceAll(data) {
       const checked = learnerDataSchema.parse(data)
       readOnly = false
