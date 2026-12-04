@@ -66,7 +66,7 @@ npx playwright install chromium webkit
 | `npm run design:lint` | Checks `DESIGN.md` against the design.md format |
 | `npm run design:check-type` | Fails if any stylesheet uses a font size that isn't a typography level in `DESIGN.md` |
 | `npm run test:e2e` | Runs browser tests against the production build in Chrome, Safari, and iPhone Safari |
-| `npm run check:content-split` | Fails if a chapter's questions are in the main app file instead of their own file |
+| `npm run check:content-split` | Fails if a chapter's questions are in the main app file instead of their own file, or if a download is over its size budget (see [Download size](#download-size)) |
 | `npm run check:secrets` | Fails if anything that looks like a key or token is in `dist/` |
 | `npm run verify` | Runs everything above in order. Use it before every push |
 
@@ -244,6 +244,25 @@ A **service worker** (`vite-plugin-pwa`) saves every built file the first time t
 The icons in `public/` are drawn by `swift scripts/make-icons.swift` (macOS, with the system Korean font). Run it again only if the icon design changes.
 
 Screens use progress only through `useLearnerData()`. Storage details stay in `src/data/`, so Phase 2 can switch to a database by adding a new `LearnerRepository`.
+
+## Download size
+
+The first visit downloads one main JavaScript file. Each chapter is its own file, downloaded only when that chapter is opened. `npm run check:content-split`, part of `npm run verify`, measures them compressed (gzip, roughly what a phone downloads) and fails over budget. The budgets are in `scripts/check-content-split.mjs`.
+
+| File | 5 Dec 2026 | Budget |
+| --- | --- | --- |
+| Main file | 148 KB | 165 KB |
+| Each chapter | 5–8 KB | 15 KB |
+
+What the main file holds (before compression, 487 KB): React's page rendering (`react-dom`) 42%, Zod (checks saved data and content) 18%, all screens 15%, React Router 8%, study rules 3%, and every chapter's concept names about 1 KB per chapter. So 60 chapters add only about 60 KB before compression, and chapters are not the main growth risk. New screens and libraries are.
+
+If the check fails, find what grew before raising the budget:
+
+```bash
+npx vite build --sourcemap --outDir /tmp/kongbu-size
+```
+
+Then compare the main file's source map with a source-map viewer. Usual fixes: load a rarely used screen only when it is opened (`React.lazy`), or keep new content in the chapter's own folder.
 
 ## Study with tutor (no AI required)
 
