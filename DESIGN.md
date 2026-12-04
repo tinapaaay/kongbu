@@ -557,7 +557,7 @@ Boxes have a 1px Border rule. Answer choices and inputs use a 1px Outline rule. 
 
 **Vocabulary entries.** Korean term in bold, English gloss beneath it in maroon. Group related terms under colored headings that follow the book's category style. Word cards flow in columns at their natural height, so a long list never leaves empty boxes beside it.
 
-**Grammar entries.** Pattern title, short explanation, a conjugation table with gray rules, and examples where the target form is highlighted in Example color.
+**Grammar entries.** Pattern title, short explanation, a conjugation table with gray rules, and examples where the target form is highlighted in Example color. On phones (below 768px) the table never hides a column: each rule becomes a block with its condition on top in Secondary, then the form (bold) and example side by side. The condition stays the row's header for screen readers.
 
 **Guided study.** “Study with tutor” is a secondary button after the practice-exam action, in the chapter banner and in the practice exam box (the exam stays first and primary). While one kind of quiz is unfinished, the box says which to finish instead of showing a button that only redirects. The feedback heading matches form drills: “Right.” or “Not quite.” It follows the existing quiz layout and uses one main action at a time: Check answer, Next question, then Finish study. Feedback appears only after checking: the choices turn Success or Error with written labels (so the correct answer is marked once, on its choice, not repeated in the box), then a stored explanation and a lesson link. Checked answers are locked. The mode clearly states that no live AI is connected. Exam mode continues to reveal answers only after submission.
 

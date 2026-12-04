@@ -155,9 +155,20 @@
   border-bottom: 1px solid var(--color-outline);
 }
 
-.rules td {
+.rules td,
+.rules .when {
   padding: var(--spacing-sm);
   border-bottom: 1px solid var(--color-border);
+}
+
+/* The condition is the row's header for screen readers, but reads as ordinary body text. */
+.rules .when {
+  font: inherit;
+  font-size: 16px;
+  line-height: 1.5;
+  letter-spacing: normal;
+  text-transform: none;
+  color: var(--color-on-surface);
 }
 
 .form {
@@ -234,9 +245,44 @@
     grid-template-columns: 1fr;
   }
 
-  .rules th:first-child,
-  .rules td:first-child {
-    display: none;
+  /* DESIGN.md "Grammar entries" on phones: one block per rule, the condition above its form and example. */
+  .rules,
+  .rules tbody {
+    display: block;
+  }
+
+  .rulesHead {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip: rect(0 0 0 0);
+    white-space: nowrap;
+  }
+
+  .rules tr {
+    display: grid;
+    grid-template-columns: auto minmax(0, 1fr);
+    gap: var(--spacing-xs) var(--spacing-md);
+    padding: var(--spacing-sm) 0;
+    border-bottom: 1px solid var(--color-border);
+  }
+
+  .rules td,
+  .rules .when {
+    display: block;
+    padding: 0;
+    border: 0;
+  }
+
+  .rules .when {
+    grid-column: 1 / -1;
+    color: var(--color-secondary);
+    font-size: 14px;
+  }
+
+  .example {
+    overflow-wrap: anywhere;
   }
 }
 

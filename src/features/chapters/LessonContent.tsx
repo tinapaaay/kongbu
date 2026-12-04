@@ -101,23 +101,37 @@ function GrammarSection({ point, number, chapterId }: { point: GrammarPoint; num
           <p className={styles.meaning}>{point.meaningEn}</p>
           <p className={styles.explanation}>{point.explanationEn}</p>
 
-          <table className={styles.rules}>
+          {/*
+            On phones each row becomes a block (condition on top, then form and example), so nothing is hidden.
+            Changing a table's display drops its meaning in some browsers, so the roles are spelled out.
+          */}
+          <table className={styles.rules} role="table">
             <caption className={styles.visuallyHidden}>How to form {point.pattern}</caption>
-            <thead>
-              <tr>
-                <th scope="col">When</th>
-                <th scope="col">Form</th>
-                <th scope="col">Example</th>
+            <thead className={styles.rulesHead} role="rowgroup">
+              <tr role="row">
+                <th scope="col" role="columnheader">
+                  When
+                </th>
+                <th scope="col" role="columnheader">
+                  Form
+                </th>
+                <th scope="col" role="columnheader">
+                  Example
+                </th>
               </tr>
             </thead>
-            <tbody>
+            <tbody role="rowgroup">
               {point.rules.map((rule) => (
-                <tr key={`${rule.when} ${rule.form} ${rule.example}`}>
-                  <td>{rule.when}</td>
-                  <td className={styles.form} lang="ko">
+                <tr key={`${rule.when} ${rule.form} ${rule.example}`} role="row">
+                  <th scope="row" role="rowheader" className={styles.when}>
+                    {rule.when}
+                  </th>
+                  <td className={styles.form} lang="ko" role="cell">
                     {rule.form}
                   </td>
-                  <td lang="ko">{rule.example}</td>
+                  <td className={styles.example} lang="ko" role="cell">
+                    {rule.example}
+                  </td>
                 </tr>
               ))}
             </tbody>
