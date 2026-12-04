@@ -123,13 +123,14 @@ All eight steps pass in the browser tests: open the dashboard, select Chapter 11
 - The 24 Chapter 1 questions (Self Introduction) are marked `ai-reviewed` after an AI-assisted review against Book 1, pages 50–59. They use only the grammar Chapter 1 teaches (입니다/입니까?, 은/는). See the [Chapter 1 review](docs/content/chapter-01-review.md).
 - The 26 Chapter 2 questions and 16 noun-predicate drills (Daily Necessities) are marked `draft`. They were written by Codex and revised by Claude. Vocabulary pairs match Book 1 pp.61/64 exactly; teaching content is original. See the [Chapter 2 review](docs/content/chapter-02-review.md).
 - The 26 Chapter 3 questions and 10 drills (Locations and Places) are marked `draft`, written by Claude. Vocabulary pairs match Book 1 pp.71/74 exactly; teaching content is original. See the [Chapter 3 review](docs/content/chapter-03-review.md).
+- The 26 Chapter 4 questions and 10 drills (Actions and Objects) are marked `draft`, written by Claude. Vocabulary pairs match Book 1 pp.81/84 exactly; teaching content is original. See the [Chapter 4 review](docs/content/chapter-04-review.md).
 - The 26 Chapter 13 questions (Weekend Activities) are marked `ai-reviewed` after an AI-assisted review against Book 1, pages 170–179. See the [Chapter 13 review](docs/content/chapter-13-review.md).
 - The 26 Chapter 14 questions (Getting Directions) are marked `ai-reviewed` after an AI-assisted review against Book 1, pages 180–189. See the [Chapter 14 review](docs/content/chapter-14-review.md).
 - The 27 Chapter 15 questions (Clothing) are marked `ai-reviewed` after an AI-assisted review against Book 1, pages 190–199. See the [Chapter 15 review](docs/content/chapter-15-review.md).
 - The 26 Chapter 16 questions (Finding a House) are marked `ai-reviewed` after an AI-assisted review against Book 1, pages 200–209. See the [Chapter 16 review](docs/content/chapter-16-review.md).
 - The 26 Chapter 17 questions (Vacation) are marked `ai-reviewed` after an AI-assisted review against Book 1, pages 210–219. See the [Chapter 17 review](docs/content/chapter-17-review.md).
 - The 26 Chapter 18 questions and 20 form drills (Hobbies) are still marked `draft`. They were written by Codex and revised by Claude against Book 1, pages 220–229. See the [Chapter 18 review](docs/content/chapter-18-review.md).
-- Chapters 1–3 and 11–18 have content. Other chapters show their real titles with "Content coming later." Further chapters are added one at a time.
+- Chapters 1–4 and 11–18 have content. Other chapters show their real titles with "Content coming later." Further chapters are added one at a time.
 
 **Pending by phase:**
 
@@ -187,6 +188,7 @@ All study material lives in `src/content/`, and screens read it only through `sr
 - `chapter-01/`: the lesson, 6 concepts, and 24 original practice questions that use only Chapter 1 grammar.
 - `chapter-02/`: the draft lesson, 7 concepts, 26 original questions and 16 noun-predicate drills using grammar taught through Chapter 2.
 - `chapter-03/`: the draft lesson, 7 concepts, 26 original questions and 10 drills for 이/가 있어요, 없어요, using grammar taught through Chapter 3.
+- `chapter-04/`: the draft lesson, 6 concepts, 26 original questions and 10 drills for -아요/어요, using grammar taught through Chapter 4.
 - `chapter-11/`: the lesson (vocabulary, grammar, culture), 8 concepts, and 22 original practice questions. Household words are split into laundry, cleaning, and cooking, so one right answer about brooms can't fix a laundry mistake.
 - `chapter-12/`: the lesson, 8 concepts, and 26 original practice questions, at least two per concept, so a mistake can be fixed by a different question. `(으)로` and `~에서 ~까지` are separate concepts, even though the book teaches them on one page.
 - `schemas.ts`: the rules every chapter, concept, question, and lesson must follow.
@@ -294,7 +296,7 @@ Implementation: `guided-study` is a session type in `src/domain/learnerData.ts`.
 
 ## Form drills
 
-- Chapters 2, 3 and 11–18 have drills (177 in all). They show a **Form drills** tile next to Word practice, and each grammar box that changes a word's form has **Drill the forms**. Particles like (으)로 and 에서/까지 have no drills: they only attach to a noun, so there is no form to practice.
+- Chapters 2–4 and 11–18 have drills (187 in all). They show a **Form drills** tile next to Word practice, and each grammar box that changes a word's form has **Drill the forms**. Particles like (으)로 and 에서/까지 have no drills: they only attach to a noun, so there is no form to practice.
 - A drill shows a dictionary form plus an ending (닦다 + -아야/어야 되다) and four forms. Right after you answer, you see the result, the right form with its English meaning (닦아야 돼요 have to wipe), and the rule; a missed drill comes round again before you finish. Every drill must have a `meaning`, and `npm test` checks it.
 - Drills use the same spaced review as flashcards, and the Dashboard's **Due for review** box lists both words and forms.
 - Drills live in `src/content/chapter-NN/drills.ts`, built with `drillMaker('chN')`. `npm test` checks them: four different forms, a grammar concept from the same chapter, and at least 8 drills per grammar point.
