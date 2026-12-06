@@ -12,6 +12,7 @@ import { conceptStats, listMistakes, type MistakeEntry } from '../../domain/prog
 import { PracticeConceptButton } from '../../practice/PracticeConceptButton'
 import { rangeStart, useMistakeFilters, type DateRange } from './useMistakeFilters'
 import styles from './MistakesPage.module.css'
+import { DiscardQuizButton } from '../../practice/DiscardQuizButton'
 
 export function MistakesPage() {
   const { data } = useLearnerData()
@@ -120,8 +121,8 @@ export function MistakesPage() {
           {data.practiceSession && (
             <Notice>
               <p>
-                You have unfinished practice. <Link to={`/quiz/${data.practiceSession.id}`}>Finish it</Link> to practice a
-                concept from here.
+                You have unfinished practice. <Link to={`/quiz/${data.practiceSession.id}`}>Finish it</Link> or{' '}
+                <DiscardQuizButton session={data.practiceSession} /> to practice a concept from here.
               </p>
             </Notice>
           )}

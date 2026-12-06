@@ -170,9 +170,22 @@ describe('Quiz player: exiting', () => {
     expect(currentQuestion()).toBeInTheDocument()
 
     await user.click(screen.getByRole('button', { name: /Exit quiz/ }))
-    await user.click(within(await screen.findByRole('dialog')).getByRole('button', { name: 'Leave quiz' }))
+    await user.click(within(await screen.findByRole('dialog')).getByRole('button', { name: 'Save and leave' }))
 
     expect(await screen.findByRole('link', { name: 'Resume exam' })).toHaveAttribute('href', `/quiz/${quiz.id}`)
     expect(readSaved(storage).activeSession?.answers[quiz.questionIds[0]]).toBe('d')
+  })
+
+  it('can discard the quiz unscored and go back to its chapter to start another', async () => {
+    const { storage, user } = await openQuiz()
+    await user.click(radioFor('d'))
+    await user.click(screen.getByRole('button', { name: /Exit quiz/ }))
+    await user.click(within(await screen.findByRole('dialog')).getByRole('button', { name: 'Discard quiz' }))
+
+    expect((await screen.findAllByRole('button', { name: 'Start practice exam' })).length).toBeGreaterThan(0)
+    const saved = readSaved(storage)
+    expect(saved.activeSession).toBeNull()
+    expect(saved.sessions).toHaveLength(0)
+    expect(saved.attempts).toHaveLength(0)
   })
 })

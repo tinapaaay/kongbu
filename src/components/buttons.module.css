@@ -1,6 +1,7 @@
 /* Shared button and button-like link styles from DESIGN.md. */
 .primary,
-.secondary {
+.secondary,
+.danger {
   display: inline-flex;
   align-items: center;
   justify-content: center;
@@ -27,6 +28,10 @@
   .secondary:hover {
     background: var(--color-neutral);
   }
+
+  .danger:hover {
+    background: var(--color-error-subtle);
+  }
 }
 
 .secondary {
@@ -38,4 +43,28 @@
 .primary:disabled {
   opacity: 0.6;
   cursor: progress;
+}
+
+/* Destructive actions (Discard quiz): Error text and border on white, never filled, so it never looks like the main path. */
+.danger {
+  background: var(--color-surface);
+  color: var(--color-error);
+  border: 1px solid var(--color-error);
+}
+
+.danger:disabled {
+  opacity: 0.6;
+  cursor: progress;
+}
+
+/* A button that sits inside a sentence and looks like the link beside it. */
+.textButton {
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--color-primary-strong);
+  font: inherit;
+  font-weight: 700;
+  text-decoration: underline;
+  cursor: pointer;
 }

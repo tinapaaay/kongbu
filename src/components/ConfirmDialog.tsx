@@ -12,6 +12,10 @@ interface ConfirmDialogProps {
   onCancel(): void
   /** Disables the confirm button while the action runs, so it can't be pressed twice. */
   busy?: boolean
+  /** The confirm button throws something away, so it gets the destructive style instead of primary. */
+  destructive?: boolean
+  /** A third, destructive choice after confirm, such as "Discard quiz" beside "Save and leave". */
+  destructiveAction?: { label: string; onClick(): void }
 }
 
 /**
@@ -19,7 +23,18 @@ interface ConfirmDialogProps {
  * The browser keeps keyboard focus inside it, dims the page, and closes it on Escape.
  * The safe choice (cancel) gets focus first.
  */
-export function ConfirmDialog({ open, title, children, confirmLabel, cancelLabel, onConfirm, onCancel, busy }: ConfirmDialogProps) {
+export function ConfirmDialog({
+  open,
+  title,
+  children,
+  confirmLabel,
+  cancelLabel,
+  onConfirm,
+  onCancel,
+  busy,
+  destructive,
+  destructiveAction,
+}: ConfirmDialogProps) {
   const ref = useRef<HTMLDialogElement>(null)
   const titleId = useId()
 
@@ -47,13 +62,18 @@ export function ConfirmDialog({ open, title, children, confirmLabel, cancelLabel
             {title}
           </h2>
           <div className={styles.content}>{children}</div>
-          <div className={styles.actions}>
+          <div className={destructiveAction ? `${styles.actions} ${styles.stacked}` : styles.actions}>
             <button type="button" className={buttons.secondary} onClick={onCancel} autoFocus>
               {cancelLabel}
             </button>
-            <button type="button" className={buttons.primary} onClick={onConfirm} disabled={busy}>
+            <button type="button" className={destructive ? buttons.danger : buttons.primary} onClick={onConfirm} disabled={busy}>
               {confirmLabel}
             </button>
+            {destructiveAction && (
+              <button type="button" className={buttons.danger} onClick={destructiveAction.onClick} disabled={busy}>
+                {destructiveAction.label}
+              </button>
+            )}
           </div>
         </div>
       )}

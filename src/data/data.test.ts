@@ -161,6 +161,37 @@ describe('localStorage repository: saving', () => {
     expect(data.activeSession).toEqual(exam)
   })
 
+  it('discards an unfinished quiz from its own slot only, and a late save of it never brings it back', async () => {
+    const repository = await ready()
+    const quiz = (id: string, type: 'chapter-practice' | 'guided-study', chapterId: string) => ({
+      id,
+      type,
+      chapterId,
+      startedAt: NOW.toISOString(),
+      questionIds: [`${chapterId}-q001`],
+      choiceOrder: { [`${chapterId}-q001`]: ['a', 'b', 'c', 'd'] as ('a' | 'b' | 'c' | 'd')[] },
+      answers: {},
+      durationsMs: {},
+      currentIndex: 0,
+    })
+    const exam = quiz('exam-1', 'chapter-practice', 'ch11')
+    await repository.saveActiveSession(exam)
+    await repository.saveActiveSession(quiz('study-1', 'guided-study', 'ch18'))
+
+    let data = await repository.discardSession('exam-1')
+    expect(data.activeSession).toBeNull()
+    expect(data.practiceSession?.id).toBe('study-1')
+    expect(data.sessions).toHaveLength(0)
+    expect(data.attempts).toHaveLength(0)
+
+    // The quiz screen saves after every answer; one still on its way must not undo the discard.
+    data = await repository.saveActiveSession({ ...exam, answers: { 'ch11-q001': 'b' } })
+    expect(data.activeSession).toBeNull()
+    // The slot is free for a new exam.
+    data = await repository.saveActiveSession(quiz('exam-2', 'chapter-practice', 'ch12'))
+    expect(data.activeSession?.id).toBe('exam-2')
+  })
+
   it('records a quiz only once, even if submitted twice', async () => {
     const repository = await ready()
     const session = makeSession({ id: 'quiz-1', correctCount: 1, totalCount: 1 })
