@@ -2,6 +2,7 @@ import { SectionHeader } from '../../components/SectionHeader'
 import { getChapter } from '../../content'
 import { percent, type ChapterProgress } from '../../domain/progress/chapterProgress'
 import { QUIZ_SIZE } from '../../domain/quiz/buildSession'
+import { DiscardQuizButton } from '../../practice/DiscardQuizButton'
 import { useStartPractice } from '../../practice/useStartPractice'
 import { StartPracticeButton } from './StartPracticeButton'
 import styles from './PracticeExamCard.module.css'
@@ -40,15 +41,16 @@ export function PracticeExamCard({ chapterId, progress }: { chapterId: string; p
       {/* Only one exam and one study session are kept unfinished at a time. Say why a button opens another chapter. */}
       {exam.otherActive && (
         <p className={styles.meta}>
-          One practice exam is kept at a time. Finish your Chapter {getChapter(exam.otherActive.chapterId)?.number} exam, then
-          start this chapter’s.
+          One practice exam is kept at a time. Finish your Chapter {getChapter(exam.otherActive.chapterId)?.number} exam,
+          or <DiscardQuizButton session={exam.otherActive} /> to start this chapter’s.
         </p>
       )}
       {study.otherActive && (
         <p className={styles.meta}>
           {study.otherActive.type === 'guided-study'
-            ? `One study session is kept at a time. Finish Chapter ${getChapter(study.otherActive.chapterId)?.number}’s, then study this chapter with the tutor.`
-            : 'Finish your grammar quiz first, then study this chapter with the tutor.'}
+            ? `One study session is kept at a time. Finish Chapter ${getChapter(study.otherActive.chapterId)?.number}’s, or `
+            : 'Finish your grammar quiz first, or '}
+          <DiscardQuizButton session={study.otherActive} /> to study this chapter with the tutor.
         </p>
       )}
       {!exam.otherActive && !study.otherActive && (

@@ -4,6 +4,7 @@ import { getChapter } from '../../content'
 import { useChapterContent } from '../../content/useChapterContent'
 import { useLearnerData } from '../../data/learnerDataContext'
 import { REVIEW_SIZE } from '../../domain/quiz/buildSession'
+import { DiscardQuizButton } from '../../practice/DiscardQuizButton'
 import { PracticeConceptButton } from '../../practice/PracticeConceptButton'
 import styles from './LessonContent.module.css'
 
@@ -46,7 +47,8 @@ export function GrammarPractice({ chapterId, conceptId }: { chapterId: string; c
         {count > 0 && pending && (
           <>
             {drillCount > 0 && ' · '}
-            Finish your unfinished practice to quiz this grammar. <Link to={`/quiz/${pending.id}`}>Resume it</Link>
+            Finish your unfinished practice to quiz this grammar. <Link to={`/quiz/${pending.id}`}>Resume it</Link> or{' '}
+            <DiscardQuizButton session={pending} />
           </>
         )}
       </p>

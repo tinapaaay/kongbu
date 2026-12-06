@@ -22,6 +22,11 @@ export interface LearnerRepository {
    * submitted, or if a different unfinished quiz holds the slot: check the returned data for which one is there.
    */
   saveActiveSession(session: ActiveSession): Promise<LearnerData>
+  /**
+   * Throws away an unfinished quiz without scoring it, from whichever slot holds it.
+   * A late save of that quiz from this tab can't bring it back afterwards.
+   */
+  discardSession(sessionId: string): Promise<LearnerData>
   /** Saves a submitted quiz and its attempts together. Submitting the same quiz twice changes nothing. */
   submitSession(session: CompletedSession, attempts: Attempt[]): Promise<LearnerData>
   /** Saves one flashcard answer. Saving the same review twice changes nothing. */

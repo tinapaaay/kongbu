@@ -12,6 +12,8 @@ export interface LearnerDataContextValue {
   recordChapterVisit(chapterId: string): Promise<void>
   /** Returns the saved data, so a caller can see which quiz holds the slot. */
   saveActiveSession(session: ActiveSession): Promise<LearnerData>
+  /** Throws away an unfinished quiz unscored, so another of its kind can start. */
+  discardSession(sessionId: string): Promise<void>
   submitSession(session: CompletedSession, attempts: Attempt[]): Promise<void>
   recordWordReview(review: WordReview): Promise<void>
   recordDrillReview(review: DrillReview): Promise<void>

@@ -21,7 +21,7 @@ import styles from './QuizPlayer.module.css'
 const MAX_VIEW_MS = 10 * 60 * 1000
 
 export function QuizPlayer({ initial }: { initial: ActiveSession }) {
-  const { saveActiveSession, submitSession } = useLearnerData()
+  const { saveActiveSession, submitSession, discardSession } = useLearnerData()
   const navigate = useNavigate()
   const [session, dispatch] = useReducer(quizReducer, initial)
   const [dialog, setDialog] = useState<'none' | 'submit' | 'exit'>('none')
@@ -101,6 +101,13 @@ export function QuizPlayer({ initial }: { initial: ActiveSession }) {
     const scored = scoreSession(final, questionsById, new Date())
     // Saving the result clears the unfinished quiz; the page then shows the results.
     await submitSession(scored.session, scored.attempts)
+  }
+
+  /** Throws the quiz away unscored and returns to its chapter, where a new one can start. */
+  async function discard() {
+    // Leave first: once the quiz is cleared, this address would show "Quiz not found".
+    navigate(chapter ? `/learn/${chapter.number}#practice` : '/')
+    await discardSession(session.id)
   }
 
   // Keyboard shortcuts: 1–4 choose an answer; ← → change question (except inside the answer list,
@@ -320,12 +327,14 @@ export function QuizPlayer({ initial }: { initial: ActiveSession }) {
       <ConfirmDialog
         open={dialog === 'exit'}
         title="Leave this quiz?"
-        confirmLabel="Leave quiz"
+        confirmLabel="Save and leave"
         cancelLabel="Keep going"
         onCancel={() => setDialog('none')}
         onConfirm={() => navigate('/')}
+        destructiveAction={{ label: 'Discard quiz', onClick: () => void discard() }}
       >
-        <p>Your answers are saved. You can resume from the dashboard or the chapter page.</p>
+        <p>Save and leave keeps your answers, so you can resume from the dashboard or the chapter page.</p>
+        <p>Discard quiz throws it away without scoring it, so you can start a different one.</p>
       </ConfirmDialog>
     </>
   )

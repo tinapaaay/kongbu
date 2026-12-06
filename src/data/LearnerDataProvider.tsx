@@ -65,6 +65,9 @@ export function LearnerDataProvider({ repository, now = systemNow, children }: L
       saveActiveSession: async (session: Parameters<LearnerRepository['saveActiveSession']>[0]) => {
         return run(() => repository.saveActiveSession(session))
       },
+      discardSession: async (sessionId: string) => {
+        await run(() => repository.discardSession(sessionId))
+      },
       submitSession: async (...args: Parameters<LearnerRepository['submitSession']>) => {
         await run(() => repository.submitSession(...args))
         // Now there is progress worth keeping, ask the browser not to clear it. Fine if it says no.

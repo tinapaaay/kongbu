@@ -43,6 +43,11 @@ export function createLocalStorageRepository(
   let current: LearnerData = emptyLearnerData()
   /** True when saved data is from a newer app version and must not be overwritten. */
   let readOnly = false
+  /**
+   * Quizzes discarded in this tab. The quiz screen saves after every change, so a save can still be on its
+   * way after Discard; this keeps it from bringing the quiz back. Kept in memory only, so saved data is unchanged.
+   */
+  const discarded = new Set<string>()
 
   /**
    * The newest saved copy, which another tab may have changed since this tab loaded.
@@ -140,11 +145,25 @@ export function createLocalStorageRepository(
       const current = latest()
       // A late save must never bring back a quiz that was already submitted, here or in another tab.
       if (current.sessions.some((s) => s.id === session.id)) return current
+      if (discarded.has(session.id)) return current
       const slot = slotFor(session.type)
       // A different unfinished quiz already in this slot is never replaced (another tab may have started it).
       const holding = current[slot]
       if (holding && holding.id !== session.id) return current
       return write({ ...current, [slot]: session } as LearnerData)
+    },
+
+    async discardSession(sessionId) {
+      discarded.add(sessionId)
+      const current = latest()
+      const inExam = current.activeSession?.id === sessionId
+      const inPractice = current.practiceSession?.id === sessionId
+      if (!inExam && !inPractice) return current
+      return write({
+        ...current,
+        activeSession: inExam ? null : current.activeSession,
+        practiceSession: inPractice ? null : current.practiceSession,
+      })
     },
 
     async submitSession(session, attempts) {
