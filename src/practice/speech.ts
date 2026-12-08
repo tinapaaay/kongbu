@@ -54,24 +54,59 @@ export async function speakKorean(text: string, onEnd: () => void): Promise<Spea
   return 'started'
 }
 
-/** One line to say. Lines with different speakers get a slightly different pitch, so a dialogue sounds like two people. */
+/** One line to say. A speaker is only given in dialogues. */
 export interface SpokenLine {
   ko: string
   speaker?: 'man' | 'woman'
 }
 
-const PITCH = { man: 0.85, woman: 1.15 } as const
+/** Slow is for learning; normal is the rate the rest of the app uses. */
+export type ListeningSpeed = 'slow' | 'normal'
+export const SPEECH_RATE: Record<ListeningSpeed, number> = { slow: 0.7, normal: 0.9 }
+
+/*
+  Korean device voices whose names tell us they sound male or female (Apple's and common Android/Windows names).
+  The Web Speech API has no gender field, so names are the only clue. Novelty voices like "Grandpa" are a last resort.
+*/
+const MALE_VOICE = /\b(minsu|jinho|injoon|hyunsu|junwoo|reed|eddy|rocko)\b/i
+const FEMALE_VOICE = /\b(yuna|sora|suhyun|yuri|narae|heami|sunhi|jimin|sandy|shelley|flo)\b/i
+const NOVELTY_VOICE = /\b(grandma|grandpa)\b/i
+
+/** Every Korean voice that runs on this device, best first. */
+export function koreanVoices(voices: SpeechSynthesisVoice[]): SpeechSynthesisVoice[] {
+  const korean = voices.filter((v) => v.localService && v.lang.replace('_', '-').toLowerCase().startsWith('ko'))
+  // Novelty voices only when there is nothing else: an odd voice still beats silence.
+  const ordinary = korean.filter((v) => !NOVELTY_VOICE.test(v.name))
+  const pool = ordinary.length > 0 ? ordinary : korean
+  const best = koreanVoice(pool)
+  return best ? [best, ...pool.filter((v) => v !== best)] : []
+}
+
+/**
+ * Who reads what in a dialogue. With two or more Korean voices, the woman gets a female-named voice and the man a
+ * male-named one (or at least a different voice), each at normal pitch. With only one voice, both share it and
+ * the pitch tells them apart: a little lower for the man, a little higher for the woman.
+ */
+export function castVoices(voices: SpeechSynthesisVoice[]): { man: { voice: SpeechSynthesisVoice; pitch: number }; woman: { voice: SpeechSynthesisVoice; pitch: number }; narrator: SpeechSynthesisVoice } | null {
+  const all = koreanVoices(voices)
+  if (all.length === 0) return null
+  const woman = all.find((v) => FEMALE_VOICE.test(v.name)) ?? all.find((v) => !MALE_VOICE.test(v.name)) ?? all[0]
+  const man = all.find((v) => MALE_VOICE.test(v.name)) ?? all.find((v) => v !== woman)
+  if (!man) return { narrator: all[0], man: { voice: all[0], pitch: 0.85 }, woman: { voice: all[0], pitch: 1.15 } }
+  // A second voice that isn't clearly male still gets the lower pitch, so two female voices don't sound alike.
+  return { narrator: all[0], man: { voice: man, pitch: MALE_VOICE.test(man.name) ? 1 : 0.85 }, woman: { voice: woman, pitch: 1 } }
+}
 
 /**
  * Says several Korean lines in order, as one clip (listening practice). Stops anything already speaking first.
  * All lines are queued inside the tap, which iPhone requires. `onEnd` runs once: after the last line,
  * or as soon as the clip is stopped or fails.
  */
-export async function speakKoreanLines(lines: SpokenLine[], onEnd: () => void): Promise<SpeakOutcome> {
+export async function speakKoreanLines(lines: SpokenLine[], onEnd: () => void, speed: ListeningSpeed = 'normal'): Promise<SpeakOutcome> {
   const s = synth()
   if (!s) return 'unsupported'
-  const voice = koreanVoice(await voicesSoon(s))
-  if (!voice) return 'no-voice'
+  const cast = castVoices(await voicesSoon(s))
+  if (!cast) return 'no-voice'
   s.cancel()
   let ended = false
   const end = () => {
@@ -80,11 +115,12 @@ export async function speakKoreanLines(lines: SpokenLine[], onEnd: () => void): 
     onEnd()
   }
   lines.forEach((line, i) => {
+    const role = line.speaker ? cast[line.speaker] : { voice: cast.narrator, pitch: 1 }
     const utterance = new SpeechSynthesisUtterance(line.ko)
-    utterance.voice = voice
-    utterance.lang = voice.lang
-    utterance.rate = 0.9
-    utterance.pitch = line.speaker ? PITCH[line.speaker] : 1
+    utterance.voice = role.voice
+    utterance.lang = role.voice.lang
+    utterance.rate = SPEECH_RATE[speed]
+    utterance.pitch = role.pitch
     utterance.onerror = end
     if (i === lines.length - 1) utterance.onend = end
     s.speak(utterance)

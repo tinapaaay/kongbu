@@ -1,6 +1,6 @@
 import { afterEach, describe, expect, it, vi } from 'vitest'
 import { googleKorean, installFakeSpeech, removeFakeSpeech, samantha, yuna } from '../test/fakeSpeech'
-import { koreanVoice, speakKorean, speakKoreanLines } from './speech'
+import { castVoices, koreanVoice, speakKorean, speakKoreanLines, SPEECH_RATE } from './speech'
 
 const v = (x: object) => x as SpeechSynthesisVoice
 
@@ -110,5 +110,56 @@ describe('speakKoreanLines', () => {
     const engine = installFakeSpeech([samantha])
     expect(await speakKoreanLines([{ ko: '하나' }], () => {})).toBe('no-voice')
     expect(engine.spoken).toEqual([])
+  })
+})
+
+describe('castVoices', () => {
+  const minsu = { ...yuna, name: 'Minsu', voiceURI: 'minsu' }
+  const sora = { ...yuna, name: 'Sora', voiceURI: 'sora' }
+  const grandpa = { ...yuna, name: 'Grandpa (Korean (South Korea))', voiceURI: 'grandpa' }
+
+  it('gives the man a male voice and the woman a female one when the device has both', () => {
+    const cast = castVoices([v(minsu), v(yuna)])!
+    expect(cast.man.voice.name).toBe('Minsu')
+    expect(cast.woman.voice.name).toBe('Yuna')
+    expect(cast.man.pitch).toBe(1)
+  })
+
+  it('with one voice, both share it and pitch tells them apart', () => {
+    const cast = castVoices([v(yuna)])!
+    expect(cast.man.voice).toBe(cast.woman.voice)
+    expect(cast.man.pitch).toBeLessThan(cast.woman.pitch)
+  })
+
+  it('with two female voices, uses both and lowers the second for the man', () => {
+    const cast = castVoices([v(yuna), v(sora)])!
+    expect(cast.man.voice).not.toBe(cast.woman.voice)
+    expect(cast.man.pitch).toBeLessThan(1)
+  })
+
+  it('skips novelty voices while an ordinary Korean voice exists', () => {
+    const cast = castVoices([v(grandpa), v(yuna)])!
+    expect([cast.man.voice.name, cast.woman.voice.name]).toEqual(['Yuna', 'Yuna'])
+  })
+
+  it('never casts a network or English voice', () => {
+    expect(castVoices([v(googleKorean), v(samantha)])).toBeNull()
+  })
+})
+
+describe('listening speed', () => {
+  afterEach(() => removeFakeSpeech())
+
+  it('reads more slowly on Slow', async () => {
+    const engine = installFakeSpeech()
+    const rates: number[] = []
+    engine.speak.mockImplementation((u) => {
+      rates.push(u.rate)
+      engine.spoken.push(u.text)
+    })
+    await speakKoreanLines([{ ko: '하나' }], () => {}, 'slow')
+    await speakKoreanLines([{ ko: '하나' }], () => {}, 'normal')
+    expect(rates).toEqual([SPEECH_RATE.slow, SPEECH_RATE.normal])
+    expect(SPEECH_RATE.slow).toBeLessThan(SPEECH_RATE.normal)
   })
 })

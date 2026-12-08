@@ -40,7 +40,9 @@ The pilot (Chapter 16, 8 items) uses the same device voices rather than recordin
 - **Generated audio files** (a speech service, or the Mac's voices saved to files): consistent sound, but the service's or Apple's licence terms would have to allow publishing the files, and it needs a key or a manual export step.
 - **Device voices, chosen:** free, private, offline, nothing to license or host. Sound differs between devices, which the README says.
 
-Rules carried over: playback only on request, one clip at a time, stop on Stop, Next and leaving. A dialogue is queued line by line inside the tap (iPhone allows speech only from a tap), with a lower pitch for a man and a higher one for a woman. Each item stores `audio: { source: 'device-speech', licence }`, so a later switch to recordings is a content change, not a redesign. Listening results are not saved in the pilot, so saved data stays at version 9.
+Rules carried over: playback only on request, one clip at a time, stop on Stop, Next and leaving. A dialogue is queued line by line inside the tap (iPhone allows speech only from a tap), with a lower pitch for a man and a higher one for a woman.
+
+**Two voices (8 December 2026).** When the device has two or more Korean voices, dialogues use two of them: the woman gets a female-named voice (Yuna, Sora…) and the man a male-named one (Minsu, Jinho…), at normal pitch. The Web Speech API reports no gender, so names are the only clue; a second voice that isn't clearly male keeps the lower pitch. With one voice, the pitch trick remains. Novelty voices ("Grandma", "Grandpa") are used only if nothing else exists. Each item stores `audio: { source: 'device-speech', licence }`, so a later switch to recordings is a content change, not a redesign. Listening results are not saved in the pilot, so saved data stays at version 9.
 
 ## Manual checks still to do
 

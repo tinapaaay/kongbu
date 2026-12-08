@@ -305,7 +305,7 @@ Implementation: `guided-study` is a session type in `src/domain/learnerData.ts`.
 ## Listening practice
 
 - **Chapters 11–18, 8 draft items each (64 in all)** (issue #21). Each of those chapter pages shows a **듣기 Listening** tile; the screen is at `/learn/16/listening` and so on. Scripts are original and avoid the book's own listening items.
-- Press **Play** to hear an original Korean script read by your device's own Korean voice, then choose one of four answers. Speech starts only when you press it, only one clip plays at a time, and pressing Stop, moving on or leaving the screen stops it. Dialogues use a slightly lower and higher pitch for the man and the woman.
+- Press **Play** to hear an original Korean script read by your device's own Korean voice, then choose one of four answers. Speech starts only when you press it, only one clip plays at a time, and pressing Stop, moving on or leaving the screen stops it. In dialogues the man and the woman get two different Korean voices when the device has them (Macs and iPhones usually do); with only one voice, a slightly lower and higher pitch tells them apart.
 - The script and its English stay hidden until you answer. **Read the script instead** is there for anyone who can't listen (no sound, hearing, a noisy place); those answers are reported separately at the end and never added to the listening score.
 - With no Korean voice on the device, the screen says so and answers nothing for you; you can try again or read the script.
 - **Nothing is saved yet.** Listening doesn't change chapter progress, mastery, exam results or the saved-data version (still 9). A later step can add saved results with a new version.
