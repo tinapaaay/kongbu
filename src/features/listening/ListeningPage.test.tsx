@@ -3,6 +3,7 @@ import userEvent from '@testing-library/user-event'
 import { afterEach, describe, expect, it } from 'vitest'
 import { listening } from '../../content/allContent'
 import { MemoryStorage } from '../../data/storage'
+import { SPEECH_RATE } from '../../practice/speech'
 import { installFakeSpeech, removeFakeSpeech, samantha } from '../../test/fakeSpeech'
 import { renderApp } from '../../test/renderApp'
 
@@ -14,14 +15,19 @@ async function openListening(storage = new MemoryStorage()) {
   return storage
 }
 
+/** The question card (a fieldset; the speed toggle inside it is a smaller group). */
+function card() {
+  return screen.getAllByRole('group')[0]
+}
+
 /** The item on screen, found from its prompt. */
 function current() {
-  const legend = screen.getByRole('group').querySelector('legend')!.textContent
+  const legend = card().querySelector('legend')!.textContent
   return ch16.find((l) => l.promptEn === legend)!
 }
 
 function choice(text: string) {
-  return within(screen.getByRole('group')).getByRole('button', { name: new RegExp(`^${text}`) })
+  return within(card()).getByRole('button', { name: new RegExp(`^${text}`) })
 }
 
 function answerOf(item = current()) {
@@ -80,8 +86,9 @@ describe('Listening practice', () => {
     const item = current()
     await user.click(screen.getByRole('button', { name: 'Play' }))
     expect(screen.getByRole('status')).toHaveTextContent('No Korean voice on this device')
-    // Nothing is marked: every choice is still open.
-    expect(within(screen.getByRole('group')).getAllByRole('button').filter((b) => !b.hasAttribute('disabled'))).toHaveLength(6)
+    // Nothing is marked: all four choices are still open.
+    const choiceButtons = within(card()).getAllByRole('button', { name: /[가-힣]/ })
+    expect(choiceButtons.filter((b) => !b.hasAttribute('disabled'))).toHaveLength(4)
 
     await user.click(screen.getByRole('button', { name: 'Read the script instead' }))
     expect(screen.getByRole('heading', { name: /Script \(read before answering\)/ })).toBeInTheDocument()
@@ -107,6 +114,29 @@ describe('Listening practice', () => {
     expect(done).toHaveTextContent('With the script: 1 of 1 right.')
     expect(done).toHaveTextContent('isn’t saved yet')
     expect(saved()).toBe(before)
+  })
+
+  it('plays at the chosen speed and remembers it on this device', async () => {
+    const engine = installFakeSpeech()
+    const rates: number[] = []
+    engine.speak.mockImplementation((u) => {
+      rates.push(u.rate)
+      engine.spoken.push(u.text)
+    })
+    const user = userEvent.setup()
+    localStorage.removeItem('kongbu:listening-speed')
+    await openListening()
+    const speed = screen.getByRole('group', { name: 'Speed' })
+    expect(within(speed).getByRole('button', { name: 'Normal' })).toHaveAttribute('aria-pressed', 'true')
+    await user.click(within(speed).getByRole('button', { name: 'Slow' }))
+    expect(within(speed).getByRole('button', { name: 'Slow' })).toHaveAttribute('aria-pressed', 'true')
+    await user.click(screen.getByRole('button', { name: 'Play' }))
+    expect(rates[0]).toBe(SPEECH_RATE.slow)
+    expect(localStorage.getItem('kongbu:listening-speed')).toBe('slow')
+    // Changing speed stops what is playing, so the next Play uses the new speed.
+    await user.click(within(speed).getByRole('button', { name: 'Normal' }))
+    expect(engine.speaking).toBe(false)
+    localStorage.removeItem('kongbu:listening-speed')
   })
 
   it('answers with keys 1–4', async () => {

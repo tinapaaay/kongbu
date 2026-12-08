@@ -9,13 +9,22 @@
   line-height: 1.4;
 }
 
-.player {
+/* Play and the speed toggle share a row; on a narrow phone the toggle wraps below. */
+.controls {
   clear: both;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: var(--spacing-sm) var(--spacing-md);
+  margin: var(--spacing-sm) 0 var(--spacing-lg);
+}
+
+.player {
   display: flex;
   flex-wrap: wrap;
   align-items: center;
   gap: var(--spacing-sm) var(--spacing-md);
-  margin: var(--spacing-sm) 0 var(--spacing-lg);
 }
 
 /* DESIGN.md play-button: a filled Primary Strong pill; Stop swaps to the subtle fill so the state is visible. */
@@ -109,4 +118,39 @@
 
 .english {
   color: var(--color-gloss);
+}
+
+/* DESIGN.md speed-toggle: a small two-part pill. The chosen speed is filled pale blue, the other plain. */
+.speed {
+  display: inline-flex;
+  padding: 2px;
+  border: 1px solid var(--color-outline);
+  border-radius: var(--rounded-full);
+  background: var(--color-surface);
+}
+
+.speedOn,
+.speedOff {
+  min-height: calc(var(--spacing-touch-target) - 6px);
+  padding: 0 var(--spacing-md);
+  border: 0;
+  border-radius: var(--rounded-full);
+  font: 700 14px/1.5 var(--font-ko);
+  cursor: pointer;
+}
+
+.speedOn {
+  background: var(--color-primary-subtle);
+  color: var(--color-primary-strong);
+}
+
+.speedOff {
+  background: transparent;
+  color: var(--color-secondary);
+}
+
+.speedOn:focus-visible,
+.speedOff:focus-visible {
+  outline: 3px solid var(--color-primary-strong);
+  outline-offset: 2px;
 }

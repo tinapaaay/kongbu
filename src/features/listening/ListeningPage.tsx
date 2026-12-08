@@ -11,6 +11,7 @@ import { HowItWorks } from '../../practice/HowItWorks'
 import drill from '../../practice/practiceScreen.module.css'
 import { stopSpeaking } from '../../practice/speech'
 import { PlayButton } from './PlayButton'
+import { SpeedToggle, useListeningSpeed } from './SpeedToggle'
 import styles from './ListeningPage.module.css'
 
 const MARKERS = ['①', '②', '③', '④']
@@ -43,6 +44,7 @@ function ListeningSession({ chapterNumber, titleKo, items }: { chapterNumber: nu
   const [picked, setPicked] = useState<ChoiceId | null>(null)
   const [scriptOpen, setScriptOpen] = useState(false)
   const [results, setResults] = useState<Result[]>([])
+  const [speed, setSpeed] = useListeningSpeed()
   const nextRef = useRef<HTMLButtonElement>(null)
 
   const item = items[index]
@@ -104,7 +106,7 @@ function ListeningSession({ chapterNumber, titleKo, items }: { chapterNumber: nu
               id="listening"
               title="How listening works"
               steps={[
-                { text: 'Press Play to hear the Korean. Play it as often as you like.' },
+                { text: 'Press Play to hear the Korean. Play it as often as you like, at Slow or Normal speed.' },
                 { text: 'Choose your answer. The script appears after you answer.', keys: ['1–4'] },
                 { text: 'Can’t listen right now? Read the script instead. Those answers are counted separately.' },
                 { text: 'Go on to the next one.', keys: ['Enter'] },
@@ -119,7 +121,10 @@ function ListeningSession({ chapterNumber, titleKo, items }: { chapterNumber: nu
               {item.reviewStatus === 'draft' && <p className={drill.draft}>Draft item · not yet reviewed</p>}
 
               {/* Keyed by item, so moving on unmounts it, which stops any speech. */}
-              <PlayButton key={item.id} lines={item.script} />
+              <div className={styles.controls}>
+                <PlayButton key={item.id} lines={item.script} speed={speed} />
+                <SpeedToggle speed={speed} onChange={setSpeed} />
+              </div>
 
               <div className={drill.choices}>
                 {choices.map((choice, i) => {

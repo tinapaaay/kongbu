@@ -1,13 +1,13 @@
 import { useEffect, useRef, useState } from 'react'
 import type { ListeningLine } from '../../content'
-import { speakKoreanLines, stopSpeaking } from '../../practice/speech'
+import { speakKoreanLines, stopSpeaking, type ListeningSpeed } from '../../practice/speech'
 import styles from './ListeningPage.module.css'
 
 /**
  * DESIGN.md "Play button": the large play control for one listening item. Plays only when pressed, press again
  * to stop, and stops when it leaves the screen. If the device can't play Korean, it says so; nothing is answered for you.
  */
-export function PlayButton({ lines }: { lines: ListeningLine[] }) {
+export function PlayButton({ lines, speed }: { lines: ListeningLine[]; speed: ListeningSpeed }) {
   const [playing, setPlaying] = useState(false)
   const [played, setPlayed] = useState(false)
   const [problem, setProblem] = useState<string | null>(null)
@@ -34,7 +34,7 @@ export function PlayButton({ lines }: { lines: ListeningLine[] }) {
       return
     }
     setProblem(null)
-    const outcome = await speakKoreanLines(lines, () => setNowPlaying(false))
+    const outcome = await speakKoreanLines(lines, () => setNowPlaying(false), speed)
     if (!mounted.current) return
     if (outcome === 'started') {
       setNowPlaying(true)

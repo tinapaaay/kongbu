@@ -8,6 +8,7 @@ test('listening opens from Chapter 16, passes WCAG 2.1 AA checks, and leaves sav
   await page.getByRole('link', { name: 'Start listening' }).click()
   await expectHeading(page, 'Listening')
   await expect(page.getByRole('button', { name: 'Play' })).toBeVisible()
+  await expect(page.getByRole('group', { name: 'Speed' }).getByRole('button', { name: 'Normal' })).toHaveAttribute('aria-pressed', 'true')
   const before = await page.evaluate(() => localStorage.getItem('hangul-lab:learner-data'))
 
   const check = async () => {
@@ -18,8 +19,8 @@ test('listening opens from Chapter 16, passes WCAG 2.1 AA checks, and leaves sav
   await check()
   await page.getByRole('button', { name: 'Read the script instead' }).click()
   await expect(page.getByRole('heading', { name: /Script/ })).toBeVisible()
-  // The Play button is first in the group; the four choices follow it.
-  await page.getByRole('group').getByRole('button').nth(1).click()
+  // The four choices are the card's only buttons named in Korean.
+  await page.locator('fieldset').getByRole('button', { name: /[가-힣]/ }).first().click()
   await expect(page.getByRole('button', { name: 'Next' })).toBeFocused()
   await check()
 
