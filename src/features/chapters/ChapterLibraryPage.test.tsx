@@ -36,8 +36,9 @@ describe('Chapter Library', () => {
     expect(screen.getByRole('link', { name: '생활용품' })).toHaveAttribute('href', '/learn/2')
     expect(screen.getByRole('link', { name: '동작과 사물' })).toHaveAttribute('href', '/learn/4')
     expect(screen.getByRole('link', { name: '날짜와 요일' })).toHaveAttribute('href', '/learn/5')
-    expect(screen.queryByRole('link', { name: '하루 일과' })).not.toBeInTheDocument()
-    expect(screen.getByText('하루 일과')).toBeInTheDocument()
+    expect(screen.getByRole('link', { name: '하루 일과' })).toHaveAttribute('href', '/learn/6')
+    expect(screen.queryByRole('link', { name: '계절과 날씨' })).not.toBeInTheDocument()
+    expect(screen.getByText('계절과 날씨')).toBeInTheDocument()
   })
 
   it('has no separate "Available now" list: the table already links every chapter with content', async () => {
