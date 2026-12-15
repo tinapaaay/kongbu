@@ -31,6 +31,17 @@ The request contains the chosen chapter's vocabulary, grammar meanings, explanat
 
 No AI reply can create a scored quiz attempt or mark a chapter mastered. Corrections must quote a substring of the current learner message and name a known grammar id or a small general category. Summaries aggregate those recorded corrections deterministically. The UI and backend both stop after eight learner replies. An opening greeting is not counted as a learner reply.
 
+## Saved corrections
+
+A learner can keep a correction for practice (issue #22). The rules are in `src/domain/savedCorrections.ts`; the screen is `src/features/corrections/` at `/practice/corrections`.
+
+- **Opt-in and saved once.** An item's id is its conversation id plus its turn number, so repeated clicks, a reload, a second tab, or saving from both the message and the summary all give one item. Saving again never undoes an edit. The same mistake in another turn is a separate correction and can be saved separately. In the summary, the button saves the example shown.
+- **A full copy.** Each item holds the original wording, suggestion, explanation, concept, pattern, and where it came from (conversation, turn, date, mode). If the conversation is ever missing, the item still works and says the conversation is no longer saved, instead of showing a broken link. The app has no button to delete a conversation today; if one is added, saved corrections should stay, because the learner chose to keep them.
+- **Edits sit beside the AI's wording.** They never replace it, so the label “AI suggestion · not teacher-checked” stays true, and a second label says “Edited by you”. Typing the AI's wording back removes the edit. If two tabs edit the same item, the last save wins; an edit to an item removed elsewhere does nothing.
+- **Not graded, not recorded.** The repair, explanation and pattern name stay hidden until an attempt or an explicit reveal. The attempt is compared by the learner, then forgotten. No practice date, score or schedule is saved, so nothing can affect exams, mistakes or mastery. Adding a schedule later needs its own saved fields and rules.
+- **Concepts.** A known grammar id links to its lesson. Vocabulary, word order, spelling, other, and any id the app doesn't know show the AI's pattern as plain text; no concept is created.
+- **Privacy.** Items stay in this browser and in backups. They are never sent to the tutor and never become study content.
+
 ## Failures and limits
 
 Missing key: the backend returns a clear setup error. Missing server, timeout, rate limit, refusal, incomplete JSON, or a misattributed correction: show an error and retain the unsent reply for retry. No failed turn is recorded. Moving away cancels the browser request; an already-started provider request may still finish and incur usage. Refresh restores saved conversation, not unsent drafts. The backend also rejects unchanged corrections (after Unicode and whitespace normalization), corrections quoting text absent from the current learner message, and unknown correction concepts. These are structural checks, not proof that a Korean correction is right. AI output still needs learning-quality evaluation: the prompt requests beginner language and chapter scope, but a schema cannot prove linguistic correctness.

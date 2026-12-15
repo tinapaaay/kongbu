@@ -17,7 +17,7 @@ describe('tutor history', () => {
   it('counts learner replies, not the tutor opening, and summarizes only actual corrections', () => {
     expect(learnerReplies([opening, corrected, corrected])).toBe(2)
     expect(summarizeTutor([opening])).toEqual([])
-    expect(summarizeTutor([opening, corrected, corrected])).toEqual([{ pattern: 'Location particle', count: 2, example: '회사에서 가까워요.', tip: 'Use 에서 for the reference location here.' }])
+    expect(summarizeTutor([opening, corrected, corrected])).toEqual([{ pattern: 'Location particle', count: 2, example: '회사에서 가까워요.', tip: 'Use 에서 for the reference location here.', turnIndex: 2 }])
   })
 
   it('keeps distinct general patterns separate and returns the three most frequent', () => {
@@ -35,7 +35,7 @@ describe('tutor history', () => {
   it('migrates version 6 without changing quiz, word, or drill history', () => {
     const { tutorSessions: _unused, ...old } = { ...emptyLearnerData(), schemaVersion: 6 }
     const result = migrate(old)
-    expect(result).toEqual({ ok: true, data: { ...old, schemaVersion: 10, tutorSessions: [] } })
+    expect(result).toEqual({ ok: true, data: { ...old, schemaVersion: 11, tutorSessions: [] } })
     expect(learnerDataSchema.safeParse(result.ok && result.data).success).toBe(true)
   })
 

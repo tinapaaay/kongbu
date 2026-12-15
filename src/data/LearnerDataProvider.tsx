@@ -94,6 +94,16 @@ export function LearnerDataProvider({ repository, now = systemNow, children }: L
       saveTutorSession: async (session: Parameters<LearnerRepository['saveTutorSession']>[0]) => {
         await run(() => repository.saveTutorSession(session))
       },
+      saveCorrection: async (item: Parameters<LearnerRepository['saveCorrection']>[0]) => {
+        await run(() => repository.saveCorrection(item))
+        void requestPersistentStorage()
+      },
+      editSavedCorrection: async (id: string, wording: { corrected: string; explanationEn: string }) => {
+        await run(() => repository.editSavedCorrection(id, wording, now()))
+      },
+      removeSavedCorrection: async (id: string) => {
+        await run(() => repository.removeSavedCorrection(id))
+      },
       exportBackup: async () => {
         const at = now()
         const updated = await run(() => repository.markBackedUp(at))

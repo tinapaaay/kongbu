@@ -1,5 +1,5 @@
 import { Fragment, useEffect, useRef, useState } from 'react'
-import { Link, useParams } from 'react-router'
+import { Link, useParams, useSearchParams } from 'react-router'
 import { getChapterByNumber, type Chapter, type Lesson, type RoleplayPreset } from '../../content'
 import { useChapterContent } from '../../content/useChapterContent'
 import { NotFoundPage } from '../../components/NotFoundPage'
@@ -12,6 +12,7 @@ import { parseChapterNumber } from '../../domain/chapterNumber'
 import { loadTutorCode, rememberTutorCode } from '../../tutor/accessCode'
 import { requestTutor } from '../../tutor/client'
 import { HowItWorks } from '../../practice/HowItWorks'
+import { SaveCorrectionButton } from './SaveCorrectionButton'
 import styles from './TutorPage.module.css'
 
 export function TutorPage() {
@@ -29,7 +30,11 @@ const CUSTOM = 'custom'
 function TutorWorkspace({ chapter, lesson, presets }: { chapter: Chapter; lesson: Lesson; presets: RoleplayPreset[] }) {
   const { data, saveTutorSession } = useLearnerData()
   const history = data.tutorSessions.filter((s) => s.chapterId === chapter.id)
-  const [selectedId, setSelectedId] = useState<string | null>(() => history.at(-1)?.id ?? null)
+  // A saved correction links back to its conversation with ?session=…; otherwise the latest one opens.
+  const [searchParams] = useSearchParams()
+  const [selectedId, setSelectedId] = useState<string | null>(
+    () => (history.find((s) => s.id === searchParams.get('session')) ?? history.at(-1))?.id ?? null,
+  )
   const session = history.find((s) => s.id === selectedId)
   // Role-play starts from the chapter's first ready-made scenario; you can pick another or write your own.
   const [scenarioId, setScenarioId] = useState(presets[0]?.id ?? CUSTOM)
@@ -111,6 +116,7 @@ function TutorWorkspace({ chapter, lesson, presets }: { chapter: Chapter; lesson
       <PageHeader title="AI grammar & role-play" gloss={`Chapter ${chapter.number} · ${chapter.titleKo}`} />
       {!session && <p className={styles.intro}>Practice one short turn at a time. Replies and corrections are AI suggestions, separate from your exam scores.</p>}
       <Link className={styles.back} to={`/learn/${chapter.number}`}>Back to the lesson</Link>
+      {data.savedCorrections.length > 0 && <Link className={`${styles.back} ${styles.savedLink}`} to="/practice/corrections">Practice saved corrections ({data.savedCorrections.length})</Link>}
       {needsCode && <div className={styles.history}>
         <label htmlFor="tutor-code">Private tutor code</label>
         <input id="tutor-code" type="password" autoComplete="off" spellCheck={false} maxLength={256} value={accessCode} disabled={busy} onChange={(e) => setAccessCode(e.target.value)} aria-describedby="tutor-code-note" />
@@ -159,7 +165,7 @@ function TutorWorkspace({ chapter, lesson, presets }: { chapter: Chapter; lesson
           <textarea id="tutor-goal" lang="ko" value={settings.learnerGoal} maxLength={300} disabled={busy} onChange={(e) => { setScenarioId(CUSTOM); setSettings({ ...settings, learnerGoal: e.target.value }) }} />
         </>}
         <p className={styles.meta}>Role-play uses one or two Korean sentences. If needed, a short English correction follows. After eight of your replies, you’ll see up to three recurring mistakes and a tip for each.</p>
-        <p className={styles.privacy}>Starting sends this chapter’s vocabulary and grammar, your settings, and this session’s messages to your tutor backend and Google Gemini. The hosted tutor runs on Cloudflare and temporarily caches AI replies with a 15-minute recovery window for duplicate sends. Conversations are saved in this browser and included in backups. Google may use free-tier conversations to improve its products. Avoid personal or confidential details.</p>
+        <p className={styles.privacy}>Starting sends this chapter’s vocabulary and grammar, your settings, and this session’s messages to your tutor backend and Google Gemini. The hosted tutor runs on Cloudflare and temporarily caches AI replies with a 15-minute recovery window for duplicate sends. Conversations are saved in this browser and included in backups; so are corrections you choose to save for practice. Google may use free-tier conversations to improve its products. Avoid personal or confidential details.</p>
         <div><button type="button" className={buttons.primary} disabled={busy || (needsCode && !accessCode.trim()) || !settings.agentRole.trim() || !settings.learnerGoal.trim()} onClick={send}>{busy ? 'Starting…' : 'Start AI practice'}</button></div>
         <p className={styles.meta}>Uses a Gemini Free Tier project. The hosted allowance is 20 requests per UTC hour and 60 per UTC day. A full eight-reply session uses nine requests, including the opening. Failed AI calls count; recovered duplicate sends do not. Provider quota may run out sooner. Practice then waits instead of switching to a paid provider.</p>
       </section>}
@@ -197,6 +203,7 @@ function TutorWorkspace({ chapter, lesson, presets }: { chapter: Chapter; lesson
               {turn.reply.correction && <div className={styles.correction}>
                 <p><span className={styles.better}>Better:</span> <strong lang="ko">{turn.reply.correction.corrected}</strong></p>
                 <p className={styles.why}>{turn.reply.correction.explanationEn}</p>
+                <SaveCorrectionButton session={session} turnIndex={i} />
               </div>}
             </li>}
             <li className={styles.rowTutor}>
@@ -246,7 +253,7 @@ function TutorWorkspace({ chapter, lesson, presets }: { chapter: Chapter; lesson
         </form> : <section className={styles.summary} aria-label="Session summary">
           <h2>Session complete</h2>
           <p>Your most frequent recorded mistakes and one tip for each:</p>
-          {summary.length ? <ol>{summary.map((item) => <li key={item.pattern}><strong>{item.pattern} · {item.count} {item.count === 1 ? 'time' : 'times'}</strong><p lang="ko">{item.example}</p><p>{item.tip}</p></li>)}</ol> : <p>No corrections were recorded. Well done! That is not a teacher’s assessment of mastery.</p>}
+          {summary.length ? <ol>{summary.map((item) => <li key={item.turnIndex}><strong>{item.pattern} · {item.count} {item.count === 1 ? 'time' : 'times'}</strong><p lang="ko">{item.example}</p><p>{item.tip}</p><SaveCorrectionButton session={session} turnIndex={item.turnIndex} /></li>)}</ol> : <p>No corrections were recorded. Well done! That is not a teacher’s assessment of mastery.</p>}
           {summary.length > 0 && summary.length < 3 && <p>Only {summary.length} mistake {summary.length === 1 ? 'pattern was' : 'patterns were'} recorded; no extra mistakes were invented.</p>}
           <button type="button" className={buttons.secondary} onClick={() => setSelectedId(null)}>Start a new session</button>
         </section>}

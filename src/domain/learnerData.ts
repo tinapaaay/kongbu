@@ -1,4 +1,5 @@
 import { z } from 'zod'
+import { savedCorrectionSchema } from './savedCorrections'
 import { tutorSessionSchema } from './tutor'
 import { chapterIdSchema, choiceIdSchema } from '../content/schemas'
 
@@ -189,7 +190,7 @@ export const reviewSummarySchema = z.object({
 export type ReviewSummaryRecord = z.infer<typeof reviewSummarySchema>
 
 export const learnerDataSchema = z.object({
-  schemaVersion: z.literal(10),
+  schemaVersion: z.literal(11),
   chapterVisits: z.record(z.string(), chapterVisitSchema),
   /** The unfinished practice exam, if any. */
   activeSession: examSlotSchema.nullable(),
@@ -211,6 +212,8 @@ export const learnerDataSchema = z.object({
   drillSummaries: z.record(z.string(), reviewSummarySchema),
   /** AI conversations and suggested corrections, separate from exam attempts. */
   tutorSessions: z.array(tutorSessionSchema),
+  /** AI corrections the learner chose to practice, oldest first. Never counted as answers, mistakes or mastery. */
+  savedCorrections: z.array(savedCorrectionSchema),
   /** When a backup file was last downloaded. null means never. */
   lastBackupAt: isoDateTime.nullable(),
   /**
@@ -224,7 +227,7 @@ export type LearnerData = z.infer<typeof learnerDataSchema>
 /** A brand-new learner: no visits, no quizzes, no attempts, no flashcard or drill reviews. */
 export function emptyLearnerData(): LearnerData {
   return {
-    schemaVersion: 10,
+    schemaVersion: 11,
     chapterVisits: {},
     activeSession: null,
     practiceSession: null,
@@ -237,6 +240,7 @@ export function emptyLearnerData(): LearnerData {
     wordSummaries: {},
     drillSummaries: {},
     tutorSessions: [],
+    savedCorrections: [],
     lastBackupAt: null,
   }
 }

@@ -1,3 +1,15 @@
+.correctionsLink {
+  margin-bottom: var(--spacing-md);
+}
+
+.correctionsLink a {
+  display: inline-flex;
+  align-items: center;
+  min-height: var(--spacing-touch-target);
+  color: var(--color-primary-strong);
+  font-weight: 700;
+}
+
 .filters {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr)) auto;

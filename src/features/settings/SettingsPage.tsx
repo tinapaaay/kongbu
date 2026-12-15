@@ -107,7 +107,7 @@ export function SettingsPage({ download = downloadTextFile, now = systemNow }: S
             Download backup
           </h2>
           <p className={styles.meta}>
-            Saves every quiz, answer, flashcard and drill review, chapter visit, and AI tutor conversation as one file. This browser has{' '}
+            Saves every quiz, answer, flashcard and drill review, chapter visit, AI tutor conversation, and saved correction as one file. The file can contain what you wrote to the tutor, so keep it private. This browser has{' '}
             <strong>{count(data.sessions.length, 'quiz', 'quizzes')}</strong> and{' '}
             <strong>{count(data.attempts.length, 'answer', 'answers')}</strong> saved.
           </p>
@@ -138,10 +138,12 @@ export function SettingsPage({ download = downloadTextFile, now = systemNow }: S
                 {restore.fileName} was made {restore.summary.exportedAt ? formatDate(restore.summary.exportedAt) : 'on an unknown date'}{' '}
                 and contains {count(restore.summary.quizzes, 'quiz', 'quizzes')},{' '}
                 {count(restore.summary.answers, 'answer', 'answers')}, and{' '}
-                {count(restore.summary.chaptersVisited, 'visited chapter', 'visited chapters')}.
+                {count(restore.summary.chaptersVisited, 'visited chapter', 'visited chapters')}
+                {restore.summary.savedCorrections > 0 && `, plus ${count(restore.summary.savedCorrections, 'saved AI correction', 'saved AI corrections')}`}.
               </p>
               <p className={styles.meta}>
-                This browser's current {count(data.attempts.length, 'answer', 'answers')} will be replaced.
+                This browser's current {count(data.attempts.length, 'answer', 'answers')}
+                {data.savedCorrections.length > 0 && ` and ${count(data.savedCorrections.length, 'saved AI correction', 'saved AI corrections')}`} will be replaced.
               </p>
               <div className={styles.row}>
                 <button type="button" className={buttons.secondary} onClick={() => setRestore({ step: 'idle' })}>
