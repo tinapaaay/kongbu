@@ -1,5 +1,5 @@
 import type { TutorSession } from '../domain/tutor'
-import type { ActiveSession, Attempt, CompletedSession, DrillReview, LearnerData, WordReview } from '../domain/learnerData'
+import type { ActiveSession, Attempt, CompletedSession, DrillReview, LearnerData, MockResult, MockSession, WordReview } from '../domain/learnerData'
 
 /**
  * Every way the app is allowed to read or change saved learner data.
@@ -29,6 +29,15 @@ export interface LearnerRepository {
   discardSession(sessionId: string): Promise<LearnerData>
   /** Saves a submitted quiz and its attempts together. Submitting the same quiz twice changes nothing. */
   submitSession(session: CompletedSession, attempts: Attempt[]): Promise<LearnerData>
+  /**
+   * Saves a mock test in progress in its own slot. Like saveActiveSession, it changes nothing if that test was already
+   * submitted or discarded, or if a different unfinished mock test holds the slot.
+   */
+  saveMockSession(session: MockSession): Promise<LearnerData>
+  /** Throws away an unfinished mock test unscored. A late save of it can't bring it back. */
+  discardMockSession(sessionId: string): Promise<LearnerData>
+  /** Saves a finished mock test and its answers together. Submitting the same test twice (by hand and by the clock) changes nothing. */
+  submitMock(result: MockResult, attempts: Attempt[]): Promise<LearnerData>
   /** Saves one flashcard answer. Saving the same review twice changes nothing. */
   recordWordReview(review: WordReview): Promise<LearnerData>
   /** Saves one form-drill answer. Saving the same answer twice changes nothing. */

@@ -80,6 +80,46 @@ export const completedSessionSchema = z.object({
 })
 export type CompletedSession = z.infer<typeof completedSessionSchema>
 
+/*
+  Mock test: a timed quiz mixing several chapters (issue #24). It is kept apart from chapter quizzes on purpose:
+  it has no single chapter, its own save slot, and its results never count toward a chapter's practice-exam score.
+  Each answer is still saved as a normal attempt with the question's own chapter and concept, so missed questions
+  show up in Mistakes and the results can be broken down by chapter.
+*/
+
+/** An unfinished mock test. Saved after every answer. The deadline is saved, not a countdown, so the clock keeps running while the app is closed. */
+export const mockSessionSchema = z.object({
+  id: z.string().min(1),
+  /** The chapters the learner chose, in chapter order. */
+  chapterIds: z.array(chapterIdSchema).min(1),
+  startedAt: isoDateTime,
+  /** When time runs out. Remaining time is always worked out from this and the current clock. */
+  deadline: isoDateTime,
+  questionIds: z.array(z.string()).min(1),
+  choiceOrder: z.record(z.string(), z.array(choiceIdSchema).length(4)),
+  answers: z.record(z.string(), choiceIdSchema),
+  durationsMs: z.record(z.string(), z.number().nonnegative()),
+  currentIndex: z.number().int().nonnegative(),
+})
+export type MockSession = z.infer<typeof mockSessionSchema>
+
+/** A submitted mock test. Its answers are in `attempts` under the same session id. */
+export const mockResultSchema = z.object({
+  id: z.string().min(1),
+  chapterIds: z.array(chapterIdSchema).min(1),
+  startedAt: isoDateTime,
+  deadline: isoDateTime,
+  /** When it was submitted, or the deadline if time ran out first. */
+  submittedAt: isoDateTime,
+  /** True when time ran out and the test submitted itself. */
+  timedOut: z.boolean(),
+  questionIds: z.array(z.string()).min(1),
+  choiceOrder: z.record(z.string(), z.array(choiceIdSchema).length(4)),
+  correctCount: z.number().int().nonnegative(),
+  totalCount: z.number().int().positive(),
+})
+export type MockResult = z.infer<typeof mockResultSchema>
+
 /** One answered (or skipped) question. Never edited after it is saved. */
 export const attemptSchema = z.object({
   id: z.string().min(1),
@@ -142,13 +182,17 @@ export const reviewSummarySchema = z.object({
 export type ReviewSummaryRecord = z.infer<typeof reviewSummarySchema>
 
 export const learnerDataSchema = z.object({
-  schemaVersion: z.literal(9),
+  schemaVersion: z.literal(10),
   chapterVisits: z.record(z.string(), chapterVisitSchema),
   /** The unfinished practice exam, if any. */
   activeSession: examSlotSchema.nullable(),
   /** The unfinished guided study or concept review, if any. Kept apart so it never replaces an exam. */
   practiceSession: practiceSlotSchema.nullable(),
   sessions: z.array(completedSessionSchema),
+  /** The unfinished mock test, if any. Its own slot, so it never replaces a chapter exam or practice. */
+  mockSession: mockSessionSchema.nullable(),
+  /** Submitted mock tests, oldest first. */
+  mockResults: z.array(mockResultSchema),
   attempts: z.array(attemptSchema),
   /** Flashcard answers, oldest first. */
   wordReviews: z.array(wordReviewSchema),
@@ -173,11 +217,13 @@ export type LearnerData = z.infer<typeof learnerDataSchema>
 /** A brand-new learner: no visits, no quizzes, no attempts, no flashcard or drill reviews. */
 export function emptyLearnerData(): LearnerData {
   return {
-    schemaVersion: 9,
+    schemaVersion: 10,
     chapterVisits: {},
     activeSession: null,
     practiceSession: null,
     sessions: [],
+    mockSession: null,
+    mockResults: [],
     attempts: [],
     wordReviews: [],
     drillReviews: [],

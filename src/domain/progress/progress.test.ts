@@ -165,6 +165,27 @@ describe('chapterProgress', () => {
     expect(result).toMatchObject({ status: 'practiced', conceptsShown: 1, conceptsTotal: 2 })
   })
 
+  it('never masters a chapter from a mock test: its right answers don’t count as covering a concept', () => {
+    const mockResult = {
+      id: 'mock-1',
+      chapterIds: ['ch11' as const],
+      startedAt: minutes(1),
+      deadline: minutes(26),
+      submittedAt: minutes(9),
+      timedOut: false,
+      questionIds: ['ch11-q003'],
+      choiceOrder: { 'ch11-q003': ['a', 'b', 'c', 'd'] as ('a' | 'b' | 'c' | 'd')[] },
+      correctCount: 1,
+      totalCount: 1,
+    }
+    const attempts = [
+      makeAttempt({ questionId: 'ch11-q004', conceptId: EUL, isCorrect: true, answeredAt: minutes(1), sessionId: 'session-1' }),
+      makeAttempt({ questionId: 'ch11-q003', conceptId: MUST, isCorrect: true, answeredAt: minutes(9), sessionId: 'mock-1' }),
+    ]
+    const result = ch11Progress(data({ sessions: [makeSession({ correctCount: 10, totalCount: 10 })], mockResults: [mockResult], attempts }), [EUL, MUST])
+    expect(result).toMatchObject({ status: 'practiced', conceptsShown: 1, conceptsTotal: 2, sessionsCompleted: 1 })
+  })
+
   it('bases mastery on full practice exams, not short concept reviews', () => {
     const attempts = [
       makeAttempt({ questionId: 'ch11-q004', conceptId: EUL, isCorrect: true, answeredAt: minutes(1), sessionId: 'exam' }),
@@ -322,12 +343,14 @@ describe('learner data', () => {
   it('starts empty for a new learner, and the empty state is valid', () => {
     const empty = emptyLearnerData()
     expect(empty).toEqual({
-      schemaVersion: 9,
+      schemaVersion: 10,
       tutorSessions: [],
       chapterVisits: {},
       activeSession: null,
       practiceSession: null,
       sessions: [],
+      mockSession: null,
+      mockResults: [],
       attempts: [],
       wordReviews: [],
       drillReviews: [],

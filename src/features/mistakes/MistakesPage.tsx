@@ -201,6 +201,8 @@ export function MistakesPage() {
 
 function MistakeItem({ entry }: { entry: MistakeEntry }) {
   const { attempt, status } = entry
+  const { data } = useLearnerData()
+  const fromMock = data.mockResults.some((r) => r.id === attempt.sessionId)
   const question = useQuestionsById([attempt.chapterId]).get(attempt.questionId)
   const textOf = (id: string | null) => (id ? (question?.choices.find((c) => c.id === id)?.text ?? id) : null)
   const picked = textOf(attempt.selectedChoiceId)
@@ -240,7 +242,11 @@ function MistakeItem({ entry }: { entry: MistakeEntry }) {
       <p className={styles.meta}>
         Missed {formatDate(attempt.answeredAt)}
         {entry.fixedAt && ` · fixed ${formatDate(entry.fixedAt)}`} ·{' '}
-        <Link to={`/quiz/${attempt.sessionId}/results`}>See that exam</Link>
+        {fromMock ? (
+          <Link to={`/mock/${attempt.sessionId}/results`}>See that mock test</Link>
+        ) : (
+          <Link to={`/quiz/${attempt.sessionId}/results`}>See that exam</Link>
+        )}
       </p>
     </article>
   )

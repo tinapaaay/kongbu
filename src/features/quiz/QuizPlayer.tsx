@@ -11,7 +11,8 @@ import { useQuestionsById } from '../../content/useChapterContent'
 import { StorageNotice } from '../../app/StorageNotice'
 import { useLearnerData } from '../../data/learnerDataContext'
 import type { ActiveSession } from '../../domain/learnerData'
-import { CHOICE_MARKERS, keepBlanksTogether, toPlayableQuestion } from '../../domain/quiz/playableQuestion'
+import { toPlayableQuestion } from '../../domain/quiz/playableQuestion'
+import { QuestionCard } from './QuestionCard'
 import { quizReducer, unansweredQuestionIds, type QuizAction } from '../../domain/quiz/quizReducer'
 import { scoreSession } from '../../domain/quiz/scoreSession'
 import styles from './QuizPlayer.module.css'
@@ -203,49 +204,15 @@ export function QuizPlayer({ initial }: { initial: ActiveSession }) {
         <SectionHeader kind="reading" labelKo="읽기" labelEn="Reading" as="h2" />
 
         {playable ? (
-          <fieldset ref={questionRef} tabIndex={-1} className={styles.question}>
-            <legend className={styles.prompt}>
-              <span className={styles.num}>{index + 1}.</span> <span lang="ko">{playable.prompt}</span>
-            </legend>
-            {playable.reviewStatus === 'draft' && <p className={styles.draft}>Draft question · not yet reviewed</p>}
-            {playable.reviewStatus === 'ai-reviewed' && (
-              <p className={styles.draft}>Reviewed by AI · not teacher-checked</p>
-            )}
-
-            {playable.context && (
-              <div className={styles.context} lang="ko">
-                {keepBlanksTogether(playable.context.text)}
-              </div>
-            )}
-
-            <div className={styles.choices}>
-              {playable.choices.map((choice, i) => {
-                const checked = selected === choice.id
-                const correct = revealed && question?.correctChoiceId === choice.id
-                const wrong = revealed && checked && !correct
-                return (
-                  <label key={choice.id} className={`${styles.choice} ${checked ? styles.choiceSelected : ''} ${correct ? styles.choiceCorrect : wrong ? styles.choiceWrong : ''}`}>
-                    <input
-                      type="radio"
-                      name={`answer-${questionId}`}
-                      value={choice.id}
-                      checked={checked}
-                      disabled={revealed}
-                      onChange={() => dispatch({ type: 'select', questionId, choiceId: choice.id })}
-                      className={styles.radio}
-                    />
-                    <span className={styles.marker} aria-hidden="true">
-                      {CHOICE_MARKERS[i]}
-                    </span>
-                    <span lang="ko" className={styles.choiceText}>
-                      {choice.text}
-                    </span>
-                    {(checked || correct) && <span className={styles.tag}>{correct ? (checked ? 'Your answer · Correct' : 'Correct answer') : wrong ? 'Your answer' : 'Selected'}</span>}
-                  </label>
-                )
-              })}
-            </div>
-          </fieldset>
+          <QuestionCard
+            playable={playable}
+            index={index}
+            selected={selected}
+            revealed={revealed}
+            correctChoiceId={question?.correctChoiceId}
+            onSelect={(choiceId) => dispatch({ type: 'select', questionId, choiceId })}
+            questionRef={questionRef}
+          />
         ) : (
           <p role="alert" className={styles.problem}>
             This question is no longer available. You can still submit the quiz, or exit and start a new one.

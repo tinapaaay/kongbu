@@ -1,0 +1,5 @@
+/* Chapter names in the results link back to the chapter, in the app's link colour. */
+.chapterLink {
+  color: var(--color-primary-strong);
+  font-weight: 700;
+}

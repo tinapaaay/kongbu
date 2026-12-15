@@ -12,6 +12,7 @@ import { chapterProgress, percent, type ChapterStatus } from '../../domain/progr
 import { conceptStats, weakConcepts } from '../../domain/progress/mistakes'
 import { currentChapter, nextStep, type NextStep } from '../../domain/progress/nextStep'
 import { drillHistory, dueCountsByChapter, wordHistory } from '../../domain/words/spacedReview'
+import { MOCK_MINUTES, MOCK_SIZE } from '../../domain/mock/mockTest'
 import { PracticeConceptButton } from '../../practice/PracticeConceptButton'
 import { quizKindLabel } from '../../practice/quizKindLabel'
 import styles from './DashboardPage.module.css'
@@ -134,6 +135,8 @@ export function DashboardPage() {
             )}
           </section>
 
+          <MockTestBox data={data} />
+
           <section className={styles.box} aria-labelledby="week-heading">
             <h2 id="week-heading" className={styles.boxTitle}>
               This week
@@ -194,6 +197,28 @@ export function DashboardPage() {
         </section>
       )}
     </>
+  )
+}
+
+/** A way into timed mock tests: resume the one in progress, or start one, with the latest score for context. */
+function MockTestBox({ data }: { data: Parameters<typeof chapterProgress>[1] }) {
+  const latest = [...data.mockResults].sort((a, b) => b.submittedAt.localeCompare(a.submittedAt))[0]
+  return (
+    <section className={styles.box} aria-labelledby="mock-heading">
+      <h2 id="mock-heading" className={styles.boxTitle}>
+        Mock test
+      </h2>
+      <p className={styles.meta}>
+        {data.mockSession
+          ? 'You have an unfinished mock test. Its clock is still running.'
+          : latest
+            ? <>Last mock test <span className={styles.num}>{latest.correctCount}/{latest.totalCount}</span> ({percent({ correct: latest.correctCount, total: latest.totalCount })}%)</>
+            : `${MOCK_SIZE} questions from several chapters in ${MOCK_MINUTES} minutes, against the clock.`}
+      </p>
+      <Link to={data.mockSession ? `/mock/${data.mockSession.id}` : '/mock'} className={styles.chapterLink}>
+        {data.mockSession ? 'Resume mock test' : 'Start a mock test'}
+      </Link>
+    </section>
   )
 }
 

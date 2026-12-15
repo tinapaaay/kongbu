@@ -79,10 +79,10 @@ export function parseBackup(text: string): ParseBackupResult {
     data,
     summary: {
       exportedAt: typeof file.exportedAt === 'string' ? file.exportedAt : '',
-      quizzes: data.sessions.length,
+      quizzes: data.sessions.length + data.mockResults.length,
       answers: data.attempts.length,
       chaptersVisited: Object.keys(data.chapterVisits).length,
-      hasUnfinishedQuiz: data.activeSession !== null || data.practiceSession !== null,
+      hasUnfinishedQuiz: data.activeSession !== null || data.practiceSession !== null || data.mockSession !== null,
     },
   }
 }

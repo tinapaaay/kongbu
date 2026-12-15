@@ -1,6 +1,6 @@
 import type { TutorSession } from '../domain/tutor'
 import { createContext, useContext } from 'react'
-import type { ActiveSession, Attempt, CompletedSession, DrillReview, LearnerData, WordReview } from '../domain/learnerData'
+import type { ActiveSession, Attempt, CompletedSession, DrillReview, LearnerData, MockResult, MockSession, WordReview } from '../domain/learnerData'
 import type { LoadProblem, SaveError } from './LearnerRepository'
 
 export interface LearnerDataContextValue {
@@ -15,6 +15,9 @@ export interface LearnerDataContextValue {
   /** Throws away an unfinished quiz unscored, so another of its kind can start. */
   discardSession(sessionId: string): Promise<void>
   submitSession(session: CompletedSession, attempts: Attempt[]): Promise<void>
+  saveMockSession(session: MockSession): Promise<LearnerData>
+  discardMockSession(sessionId: string): Promise<void>
+  submitMock(result: MockResult, attempts: Attempt[]): Promise<void>
   recordWordReview(review: WordReview): Promise<void>
   recordDrillReview(review: DrillReview): Promise<void>
   /** Marks the backup time and returns the backup file's name and contents. */

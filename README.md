@@ -227,10 +227,10 @@ The rules in `src/domain/` are plain TypeScript functions with no screens or sto
 Progress is saved in the browser's localStorage under one key, `hangul-lab:learner-data`, as a single JSON value. The key keeps the app's old name on purpose: renaming it would make existing progress look empty. Each change rewrites the whole value in one step, so it is never half-saved.
 
 - **Reload safe:** chapter visits, unfinished quizzes, submitted quizzes, and answers survive refreshes.
-- **Saved-data versions:** saved progress is now version 9. Before changing what is saved, read [ADR-004](docs/ADR-004-saved-data-versions.md): it says when a change needs a new version (anything the learner would mind losing, or any rename or move) and when an optional field is enough, with a checklist. `src/data/schemaVersion.test.ts` fails if the version changes without an upgrade step and a test for it.
-- **Unfinished quizzes:** there are two separate slots. One holds an unfinished practice exam; the other holds unfinished practice (Study with tutor or a short concept review). So you can leave an exam half done, practice any chapter, and come back to the exam exactly as you left it: same questions, order, answers, position and timing. A slot never replaces its quiz with a new one; you finish or resume it first. Form drills and flashcards never use a slot. (Saved data version 8 split the old single slot; older progress and backups upgrade automatically.)
+- **Saved-data versions:** saved progress is now version 10. Before changing what is saved, read [ADR-004](docs/ADR-004-saved-data-versions.md): it says when a change needs a new version (anything the learner would mind losing, or any rename or move) and when an optional field is enough, with a checklist. `src/data/schemaVersion.test.ts` fails if the version changes without an upgrade step and a test for it.
+- **Unfinished quizzes:** there are two separate slots. One holds an unfinished practice exam; the other holds unfinished practice (Study with tutor or a short concept review). So you can leave an exam half done, practice any chapter, and come back to the exam exactly as you left it: same questions, order, answers, position and timing. A slot never replaces its quiz with a new one; you finish or resume it first. Form drills and flashcards never use a slot. (Saved data version 8 split the old single slot; older progress and backups upgrade automatically.) A mock test has a third slot of its own, so it never replaces or is replaced by an exam or practice (version 10).
 - **Several tabs:** every change starts from the latest saved copy, not the tab's own older copy, so a forgotten tab can't erase work from another tab. Tabs also update when another tab saves.
-- **Format versions:** saved data has a `schemaVersion` (now 7). Older saved data and backups are upgraded when loaded. Version 1 → 2 moved old household-word answers to the new laundry, cleaning, and cooking concepts. Version 2 → 3 added flashcard reviews (`wordReviews`), one saved fact per Again or Got it; when each word is due is calculated from them. Version 3 → 4 added form-drill answers (`drillReviews`). Version 4 → 5 added `wordSummaries` and `drillSummaries` for compaction. Version 5 → 6 allows guided-study sessions. Version 6 → 7 adds AI tutor conversations without changing earlier progress.
+- **Format versions:** saved data has a `schemaVersion` (now 7). Older saved data and backups are upgraded when loaded. Version 1 → 2 moved old household-word answers to the new laundry, cleaning, and cooking concepts. Version 2 → 3 added flashcard reviews (`wordReviews`), one saved fact per Again or Got it; when each word is due is calculated from them. Version 3 → 4 added form-drill answers (`drillReviews`). Version 4 → 5 added `wordSummaries` and `drillSummaries` for compaction. Version 5 → 6 allows guided-study sessions. Version 6 → 7 adds AI tutor conversations without changing earlier progress. Version 7 → 8 split the unfinished-quiz slot in two. Version 8 → 9 dates AI replies. Version 9 → 10 adds the mock-test slot (`mockSession`) and finished mock tests (`mockResults`), starting empty.
 - **Staying small (compaction):** each new flashcard or drill answer also folds answers older than 60 days into one summary per word or drill (its box, review count, and last review time), then drops them. The schedule comes out exactly the same (`domain/words/compaction.ts`, tested against the full history). Without this, steady daily use would fill the browser's ~5 MB within a year.
 - **Storage use:** Settings shows how much room saved progress takes, and asks for a backup from 70% full.
 - **Damaged data:** if saved data can't be read, a copy is kept under `hangul-lab:damaged-copy:<time>` and every page shows a warning. Nothing is silently deleted.
@@ -286,6 +286,20 @@ Implementation: `guided-study` is a session type in `src/domain/learnerData.ts`.
 - Exit asks first and keeps the quiz to resume later.
 - In a practice exam or concept review, answers and explanations are never shown before submission. Study with tutor is the deliberate exception: it shows each one right after you check that answer, and checked answers are locked.
 
+## Mock test
+
+A timed practice test across several chapters (issue #24), at `/mock` or from the Dashboard's **Mock test** box. It is practice in the style of a reading test, not an official EPS-TOPIK exam, and its questions are the app's own original ones.
+
+- **Choosing:** tick any chapters that have content (your studied chapters are ticked to start with). The test has 20 reading questions, shared evenly between the chosen chapters and, within each chapter, between its topics, with no question twice. If the chosen chapters have fewer than 20 questions, the screen says how many there are and starts nothing.
+- **Fixed once started:** the questions, their order and the order of each question's choices are saved when the test starts, so a reload shows exactly the same test.
+- **The clock:** 25 minutes, with no pause. The saved thing is the deadline, not a countdown, so after a reload, a locked phone or a closed tab the time left is worked out again from the deadline. The timer turns red and a screen-reader message speaks at five minutes and at one minute. The clock runs on your device, so it is a study aid, not a tamper-proof exam timer.
+- **Time running out** submits the test once, by itself. If you come back after the deadline, it is submitted as soon as it opens, dated at the deadline. Pressing Submit as time runs out still records one result, because both the screen and the saved data ignore a second submit of the same test.
+- **Scoring:** unanswered questions count as wrong. No right or wrong is shown until you submit. Results show the score, the score per chapter and the topics you missed, then every answer with its explanation.
+- **What it changes:** missed questions appear in Mistakes (linked back to the mock test). It never changes a chapter's mastery or exam results: mastery still needs a chapter practice exam, and mock answers don't count toward a chapter's "every topic answered correctly".
+- **Its own slot:** one unfinished mock test at a time, kept apart from an unfinished exam or practice. Exit offers **Save and leave** (the clock keeps running) or **Discard test**. The Dashboard and `/mock` show **Resume mock test** while one is open; a new one can start only after it is submitted or discarded.
+- **Offline:** questions come from chapter files the app has already saved, so a test of chapters you've opened works offline. If a chapter file isn't saved yet, starting fails with a message and nothing is started. The clock keeps running offline.
+- Listening questions are not in mock tests yet.
+
 ## Studying words
 
 - Each chapter ends with a practice area: **Word practice** and (where a chapter has drills) **Form drills** tiles, then the practice exam. The Dashboard's **Due for review** box lists words and forms due by chapter once you've used them.
@@ -309,7 +323,7 @@ Implementation: `guided-study` is a session type in `src/domain/learnerData.ts`.
 - **Slow / Normal** beside Play sets the reading speed. Slow is for learning; Normal is closer to the exam. The choice is remembered on this device (not in your saved data or backups).
 - The script and its English stay hidden until you answer. **Read the script instead** is there for anyone who can't listen (no sound, hearing, a noisy place); those answers are reported separately at the end and never added to the listening score.
 - With no Korean voice on the device, the screen says so and answers nothing for you; you can try again or read the script.
-- **Nothing is saved yet.** Listening doesn't change chapter progress, mastery, exam results or the saved-data version (still 9). A later step can add saved results with a new version.
+- **Nothing is saved yet.** Listening doesn't change chapter progress, mastery, exam results or the saved-data version (still 10). A later step can add saved results with a new version.
 - **Offline and privacy:** items download with their chapter, so they open offline once the chapter has been opened. Sound comes from the device's own voice (ADR-003), so no text leaves the device and nothing is recorded or redistributed. Each item records this in `audio.source` and `audio.licence`.
 - Items live in `src/content/chapter-NN/listening.ts`, built with `listeningMaker('chN')`. `npm test` checks them: a concept from the same chapter, four different choices, a prompt with no Korean in it (so it can't give the script away) and an audio-source record.
 
@@ -328,6 +342,9 @@ Implementation: `guided-study` is a session type in `src/domain/learnerData.ts`.
 | `/learn/16/listening` | Listening practice, for chapters that have it (no main navigation) |
 | `/quiz/:sessionId` | Quiz (no main navigation) |
 | `/quiz/:sessionId/results` | Results |
+| `/mock` | Mock test: choose chapters, or resume the unfinished one |
+| `/mock/:sessionId` | Mock test in progress (no main navigation) |
+| `/mock/:sessionId/results` | Mock test results |
 | `/settings` | Settings |
 
 ## Local AI grammar and role-play

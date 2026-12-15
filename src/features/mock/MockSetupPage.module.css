@@ -1,0 +1,91 @@
+.box {
+  display: grid;
+  gap: var(--spacing-md);
+  justify-items: start;
+  padding: var(--spacing-lg);
+  margin-bottom: var(--spacing-lg);
+  border: 1px solid var(--color-border);
+  border-radius: var(--rounded-md);
+}
+
+.boxTitle {
+  font-size: 20px;
+  line-height: 1.4;
+  font-weight: 700;
+}
+
+/* Chapters in as many columns as fit; each row is a full touch target. */
+.chapters {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(180px, 1fr));
+  gap: var(--spacing-xs) var(--spacing-md);
+  width: 100%;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  min-width: 0;
+}
+
+.chapter {
+  display: flex;
+  align-items: center;
+  gap: var(--spacing-sm);
+  min-height: var(--spacing-touch-target);
+  cursor: pointer;
+}
+
+.chapter input {
+  width: 20px;
+  height: 20px;
+  accent-color: var(--color-primary);
+}
+
+.quick {
+  display: flex;
+  gap: var(--spacing-md);
+}
+
+.rules {
+  display: grid;
+  gap: var(--spacing-xs);
+  padding-left: var(--spacing-lg);
+  color: var(--color-secondary);
+  font-size: 14px;
+  line-height: 1.5;
+}
+
+.problem {
+  color: var(--color-error);
+  font-weight: 700;
+}
+
+.past {
+  display: grid;
+  gap: var(--spacing-sm);
+  list-style: none;
+  padding: 0;
+}
+
+.num {
+  font-family: var(--font-label);
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+}
+
+.meta {
+  color: var(--color-secondary);
+  font-size: 14px;
+  line-height: 1.5;
+}
+
+.visuallyHidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  margin: -1px;
+  padding: 0;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+  border: 0;
+}

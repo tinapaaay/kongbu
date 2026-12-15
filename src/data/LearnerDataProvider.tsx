@@ -73,6 +73,16 @@ export function LearnerDataProvider({ repository, now = systemNow, children }: L
         // Now there is progress worth keeping, ask the browser not to clear it. Fine if it says no.
         void requestPersistentStorage()
       },
+      saveMockSession: async (session: Parameters<LearnerRepository['saveMockSession']>[0]) => {
+        return run(() => repository.saveMockSession(session))
+      },
+      discardMockSession: async (sessionId: string) => {
+        await run(() => repository.discardMockSession(sessionId))
+      },
+      submitMock: async (...args: Parameters<LearnerRepository['submitMock']>) => {
+        await run(() => repository.submitMock(...args))
+        void requestPersistentStorage()
+      },
       recordWordReview: async (review: Parameters<LearnerRepository['recordWordReview']>[0]) => {
         await run(() => repository.recordWordReview(review))
         void requestPersistentStorage()

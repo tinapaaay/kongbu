@@ -14,7 +14,11 @@ export type QuizAction =
   | { type: 'previous' }
   | { type: 'addTime'; questionId: string; ms: number }
 
-export function quizReducer(session: ActiveSession, action: QuizAction): ActiveSession {
+/** What the reducer needs from a quiz. Chapter quizzes and mock tests both have it, so they share one set of rules. */
+export type QuizState = Pick<ActiveSession, 'questionIds' | 'choiceOrder' | 'answers' | 'durationsMs' | 'currentIndex'> &
+  Partial<Pick<ActiveSession, 'type' | 'checkedQuestionIds'>>
+
+export function quizReducer<S extends QuizState>(session: S, action: QuizAction): S {
   const last = session.questionIds.length - 1
   const guided = session.type === 'guided-study'
   const checked = session.checkedQuestionIds ?? []
@@ -52,7 +56,7 @@ export function quizReducer(session: ActiveSession, action: QuizAction): ActiveS
 }
 
 /** Question ids with no answer yet, in quiz order. */
-export function unansweredQuestionIds(session: ActiveSession): string[] {
+export function unansweredQuestionIds(session: Pick<QuizState, 'questionIds' | 'answers'>): string[] {
   return session.questionIds.filter((id) => !session.answers[id])
 }
 

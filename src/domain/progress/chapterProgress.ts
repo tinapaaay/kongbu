@@ -46,7 +46,13 @@ export function chapterProgress(chapterId: string, data: LearnerData, conceptIds
     .filter((s) => s.type === 'chapter-practice')
     .sort((x, y) => x.submittedAt.localeCompare(y.submittedAt))
   const openMistakes = weakConcepts(data.attempts, chapterId).reduce((sum, c) => sum + c.openMistakes, 0)
-  const shown = new Set(data.attempts.filter((a) => a.isCorrect && a.chapterId === chapterId).map((a) => a.conceptId))
+  // A right answer in a mock test doesn't count as covering a concept, so a mock test alone can't master a chapter
+  // (issue #24): the score and coverage rules still need chapter quizzes. Mock answers do open and close mistakes,
+  // like answers anywhere, because a mistake is a mistake wherever it was made.
+  const mockIds = new Set((data.mockResults ?? []).map((m) => m.id))
+  const shown = new Set(
+    data.attempts.filter((a) => a.isCorrect && a.chapterId === chapterId && !mockIds.has(a.sessionId)).map((a) => a.conceptId),
+  )
   const conceptsShown = conceptIds.filter((id) => shown.has(id)).length
   const coverage = { conceptsShown, conceptsTotal: conceptIds.length }
 

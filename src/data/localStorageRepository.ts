@@ -179,6 +179,33 @@ export function createLocalStorageRepository(
       })
     },
 
+    async saveMockSession(session) {
+      const current = latest()
+      if (current.mockResults.some((r) => r.id === session.id)) return current
+      if (discarded.has(session.id)) return current
+      if (current.mockSession && current.mockSession.id !== session.id) return current
+      return write({ ...current, mockSession: session })
+    },
+
+    async discardMockSession(sessionId) {
+      discarded.add(sessionId)
+      const current = latest()
+      if (current.mockSession?.id !== sessionId) return current
+      return write({ ...current, mockSession: null })
+    },
+
+    async submitMock(result, attempts) {
+      const current = latest()
+      // Idempotent: the clock and the Submit button can fire together, or two tabs can both submit.
+      if (current.mockResults.some((r) => r.id === result.id)) return current
+      return write({
+        ...current,
+        mockResults: [...current.mockResults, result],
+        attempts: [...current.attempts, ...attempts],
+        mockSession: current.mockSession?.id === result.id ? null : current.mockSession,
+      })
+    },
+
     async recordWordReview(review) {
       const current = latest()
       // Idempotent, like submitSession: a double tap or a retry is recorded once.

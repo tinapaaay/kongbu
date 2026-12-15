@@ -512,6 +512,18 @@ components:
     typography: "{typography.body-strong}"
     rounded: "{rounded.sm}"
     padding: "{spacing.sm}"
+  mock-timer:
+    backgroundColor: "{colors.surface}"
+    textColor: "{colors.on-surface}"
+    typography: "{typography.number-md}"
+    rounded: "{rounded.sm}"
+    padding: "{spacing.xs}"
+  mock-timer-low:
+    backgroundColor: "{colors.error-subtle}"
+    textColor: "{colors.error}"
+    typography: "{typography.number-md}"
+    rounded: "{rounded.sm}"
+    padding: "{spacing.xs}"
 ---
 
 # Kongbu
@@ -657,6 +669,8 @@ Boxes have a 1px Border rule. Answer choices and inputs use a 1px Outline rule. 
 **Flashcards.** Studying words uses the quiz's distraction-free frame: exam-beige page, no navigation, a white bar with Exit and the chapter. One card at a time: a large white rounded box with only the Korean word, in the section-title size (no group label, so nothing hints at the answer or distracts from it). "Show meaning" (primary) turns it over: the English appears below a 1px Border rule in Gloss maroon at heading-sm size, because it is a translation, as everywhere in the app. Then two buttons: Again (secondary) and Got it (primary). They say what they do in words, not colors, so Again is never red: missing a word is part of learning, not an error. A switch above the card chooses which side shows first (한국어 or English). Keys (explained once in How it works): Space or Enter shows the meaning, 1 is Again, 2 is Got it, at any speed (only taps get the 300 ms double-tap guard).
 
 **Storage use.** The Settings explainer ends with one quiet line in Secondary: "Saved progress uses 0.6 MB of the about 5.0 MB this browser allows." From 70% full it becomes a word-bank yellow strip that starts with a bold "Storage is filling up." (or "Storage is nearly full." from 90%, announced as an alert) and asks for a backup. Yellow, not Error red, because nothing has gone wrong yet.
+
+**Mock test.** A timed test across chapters, in the quiz's distraction-free frame. The setup page is one white box: chapter checkboxes in a grid (number in Titillium, then the Korean title), quiet Select all and Clear text buttons, a short list of rules in Secondary (it is practice, not an official exam; no pause; it doesn't change mastery), and one primary button that names the time and the count ("Start 25-minute test (3 chapters)"). While a test is unfinished the box shows only that test and a Resume button, never a second Start. In the test, the **Mock timer** sits at the right end of the quiz bar in the number-md level, plain on white. In the last five minutes it turns Error Subtle with Error digits, so the change shows at a glance and not only in the digits; a hidden live message says "Five minutes left." and "One minute left." for screen readers. Nothing is revealed before submitting: answer choices show only Selected, and question squares show only answered or not. Exit offers Save and leave (the clock keeps running) and Discard test, as for a quiz. Results reuse the quiz results layout: score, a line saying it is practice and doesn't change mastery, a By chapter table, then only the concepts that were missed.
 
 **Hover.** Hover colors apply only on devices with a mouse (`@media (hover: hover)`). On a phone, a tap would otherwise leave a button looking highlighted after the finger lifts.
 
