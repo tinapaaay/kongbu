@@ -80,8 +80,8 @@ export const chapter9Lesson: Lesson = {
       explanationEn: 'Put 주세요 after the thing you want: 라면 주세요 (Ramen, please). To say how many, the order is thing, number, counting word, then 주세요. Use the native numbers (하나, 둘, 셋 …) with counting words, and 하나, 둘, 셋, 넷 get shorter right before one: 한, 두, 세, 네.',
       rules: [
         { when: 'One thing', form: 'noun + 주세요', example: '탕수육 주세요' },
-        { when: 'How many', form: 'noun + number + counting word + 주세요', example: '라면 두 개 주세요' },
-        { when: '1–4 before a counting word', form: '하나 → 한, 둘 → 두, 셋 → 세, 넷 → 네', example: '한 잔 / 두 병 / 세 개 / 네 명' },
+        { when: 'How many', form: 'noun + number + counter', example: '라면 두 개 주세요' },
+        { when: '하나, 둘, 셋, 넷 before a counting word', form: '한, 두, 세, 네', example: '한 잔 / 두 병 / 세 개 / 네 명' },
         { when: 'Softer', form: 'add 좀 before 주세요', example: '휴지 좀 주세요' },
         { when: 'One more thing', form: 'noun + 도 + 주세요', example: '김밥도 주세요' },
       ],
@@ -103,7 +103,7 @@ export const chapter9Lesson: Lesson = {
       conceptId: 'grammar.hago-and-with', pattern: '하고', meaningEn: 'and (between nouns); with',
       explanationEn: 'Put 하고 between two nouns to list them: 라면하고 김밥 (ramen and gimbap). After a person, 하고 means “with”: 형하고 먹었어요 (I ate with my older brother). 하고 never changes, whatever sound the noun ends in.',
       rules: [
-        { when: 'Two things', form: 'A하고 B, then the particle on B', example: '라면하고 김밥을 먹었어요' },
+        { when: 'Two things (the particle goes on the last one)', form: 'A하고 B', example: '라면하고 김밥을 먹었어요' },
         { when: 'Doing something with someone', form: 'person + 하고 + action', example: '형하고 공원에서 산책했어요' },
         { when: 'Written or formal, after a consonant', form: 'noun + 과', example: '탕수육과 자장면' },
         { when: 'Written or formal, after a vowel', form: 'noun + 와', example: '김치찌개와 된장찌개' },
