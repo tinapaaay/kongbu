@@ -60,6 +60,8 @@
 }
 
 .drill {
+  /* A fieldset grows to fit its widest content unless told it may shrink; this keeps it inside a phone screen. */
+  min-width: 0;
   margin: 0;
   padding: var(--spacing-lg);
   background: var(--color-surface);
@@ -273,4 +275,86 @@
   color: var(--color-secondary);
   font-size: 14px;
   line-height: 1.5;
+}
+
+/* "N forms left" and the Choose/Type switch share a row; on a narrow phone the switch wraps below. */
+.metaRow {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--spacing-sm) var(--spacing-md);
+  margin-bottom: var(--spacing-md);
+}
+
+.metaRow .meta {
+  margin-bottom: 0;
+}
+
+/* DESIGN.md "Typed answer": one Korean text box shaped like an answer-choice row, with Check beside it. */
+.typed {
+  /* The prompt above is floated; clearing it puts the form on its own full-width line. */
+  clear: both;
+  padding-top: var(--spacing-sm);
+  display: grid;
+  /* minmax(0, 1fr): the column may shrink below its content's natural width, so it always fits the drill box. */
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--spacing-xs);
+}
+
+.typedLabel {
+  font-size: 14px;
+  font-weight: 700;
+  line-height: 1.5;
+}
+
+.typedRow {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--spacing-sm);
+}
+
+.input,
+.inputRight,
+.inputWrong {
+  /* Safari gives a text box a built-in width; without width 0 it can push the drill box wider than a phone. */
+  flex: 1 1 220px;
+  width: 0;
+  min-width: 0;
+  min-height: 56px;
+  padding: 0 var(--spacing-md);
+  border: 1px solid var(--color-outline);
+  border-radius: var(--rounded-md);
+  background: var(--color-surface);
+  color: var(--color-on-surface);
+  font: 400 18px/1.7 var(--font-ko);
+}
+
+/* After checking, the box keeps what was typed and takes the result's colors, like a chosen answer row. */
+.inputRight {
+  border: 2px solid var(--color-success);
+  background: var(--color-success-subtle);
+  color: var(--color-success);
+}
+
+.inputWrong {
+  border: 2px solid var(--color-error);
+  background: var(--color-error-subtle);
+  color: var(--color-error);
+}
+
+.typedRow > button {
+  min-height: 56px;
+}
+
+/* What was typed, repeated in the feedback in Error so it can be compared with the right form below it. */
+.typedWrong {
+  color: var(--color-error);
+  font-weight: 700;
+}
+
+/* The lesson link after a drill, in the app's link color. */
+.feedback a {
+  color: var(--color-primary-strong);
+  font-weight: 700;
 }

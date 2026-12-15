@@ -512,6 +512,24 @@ components:
     typography: "{typography.body-strong}"
     rounded: "{rounded.sm}"
     padding: "{spacing.sm}"
+  typed-answer:
+    backgroundColor: "{colors.surface}"
+    textColor: "{colors.on-surface}"
+    typography: "{typography.korean-md}"
+    rounded: "{rounded.md}"
+    padding: "{spacing.md}"
+  typed-answer-right:
+    backgroundColor: "{colors.success-subtle}"
+    textColor: "{colors.success}"
+    typography: "{typography.korean-md}"
+    rounded: "{rounded.md}"
+    padding: "{spacing.md}"
+  typed-answer-wrong:
+    backgroundColor: "{colors.error-subtle}"
+    textColor: "{colors.error}"
+    typography: "{typography.korean-md}"
+    rounded: "{rounded.md}"
+    padding: "{spacing.md}"
   mock-timer:
     backgroundColor: "{colors.surface}"
     textColor: "{colors.on-surface}"
@@ -659,6 +677,8 @@ Boxes have a 1px Border rule. Answer choices and inputs use a 1px Outline rule. 
 **Listening.** Original listening practice in the same frame as form drills ([ADR-003](docs/ADR-003-korean-playback.md)). The prompt says in English what to listen for and never shows Korean, so it can't give the script away. Below it, a **Play button**: a filled Primary Strong pill with a play triangle and the word "Play" (then "Play again"); while playing it turns pale blue with a stop square and reads "Stop". It is bigger and louder than the round Listen button because here the sound is the question, not a helper. Speech starts only when pressed, only one clip plays, and moving on or leaving stops it. Beside it sits a small **Speed toggle**, a two-part outlined pill (Slow, Normal) whose chosen half is filled pale blue with Primary Strong text; it is a pair of toggle buttons (`aria-pressed`), not a link. Changing speed stops a clip that is playing, and the choice is remembered on the device like the How it works guides, outside learner data. In a dialogue the man and the woman get two different Korean voices when the device has them, otherwise a lower and higher pitch. Choices are answer-choice rows marked ①–④, with results shown at once as in drills. The script (Korean lines, speaker as "Man:"/"Woman:" in Secondary, then the English in Gloss maroon) stays hidden until you answer. Before answering, a quiet underlined "Read the script instead" opens it for anyone who can't listen; those answers are reported apart ("With the script: 1 of 1 right"), never added to the listening score. On a device with no Korean voice, the Play button says so in Secondary and nothing is answered for you. On the chapter page a third study tile, **듣기 Listening**, has a Primary left edge (listening is neither words nor grammar), no progress meter because nothing is saved yet, and a "Start listening" secondary button.
 
 **Form drills.** Quick conjugation practice in the same quiz frame. The prompt is the dictionary form, a quiet "+", and the ending in Example color, because the ending is the grammar being practiced (like a highlighted example). Four forms follow as answer-choice rows with ①–④. Unlike a practice exam, a drill shows its result the moment you choose: the right form turns Success with "Correct" or "Correct answer", a wrong choice turns Error with "Your answer", and an exam-beige box shows "Right." or "Not quite.", the right form with its English meaning in Gloss maroon (닦아야 돼요 have to wipe), then the rule, which doesn't repeat the form, with Next (primary). Every wrong form is a mistake learners really make; forms that are also correct are never offered as wrong. On the chapter page, drills appear as the Form drills study tile in the practice area, and each grammar box adds a secondary "Drill the forms" link. Only chapters with drills show them.
+
+**Typed answer.** Form drills can also be answered by typing (Chapter 11 first). The Choose / Type switch is the Speed toggle's two-part pill, on the right of the "forms left" line; it is remembered on the device. In Type mode the choices are replaced by one Korean text box shaped like an answer-choice row (white, 1px Outline, 10px radius, 56px tall, Korean at korean-md size) with its own label above, "Type the form in Korean", which is the only instruction, so nothing is said twice. Check (primary) sits beside it on wide screens and below it on phones, and stays off until something is typed. No placeholder, hint or label ever shows the answer. After Check the box keeps what was typed and turns Success or Error with a 2px border, like a chosen answer row. The feedback box starts with "Right." (or "Right. … is correct too; this is the usual form:" for a listed alternative), "Not quite." or "Not quite: the letters are right, but the spacing is different.", then "You wrote …" in Error bold when wrong, the right form with its meaning, the rule, and "Study this grammar in the lesson" in Primary Strong.
 
 **Progress meter.** A 12px beige track with a full radius, filled from the left by Learned (Success) and then Practicing (Primary), with a legend of three small dots and counts underneath (learned, practicing, not started). Color never stands alone: the legend states every count, and the track carries an image label for screen readers. Practicing shows progress from the first session, long before anything is learned.
 

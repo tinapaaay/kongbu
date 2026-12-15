@@ -157,6 +157,12 @@ export const drillSchema = z.object({
   wrong: z.array(z.string().min(1)).length(3, 'Every drill needs exactly three wrong forms'),
   /** Shown right after answering: the rule in one or two sentences. */
   explanation: z.string().min(10),
+  /**
+   * Present only on drills that can be answered by typing (issue #23). `also` lists every other spelling that is
+   * also right, such as the full 닦아야 되어요 beside 닦아야 돼요. An empty list is a decision too: only the answer
+   * counts. Nothing is guessed, so a drill is typeable only once someone has thought about its alternatives.
+   */
+  typed: z.object({ also: z.array(z.string().min(1)) }).optional(),
   source: z.literal('original'),
   reviewStatus: z.enum(['draft', 'ai-reviewed', 'approved']),
 })

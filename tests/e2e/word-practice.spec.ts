@@ -56,7 +56,7 @@ test('the form drill screen passes WCAG 2.1 AA checks, before and after answerin
     expect(results.violations.map((v) => `${v.id}: ${v.help}`)).toEqual([])
   }
   await check()
-  await page.getByRole('group').getByRole('button').first().click()
+  await page.getByRole('group', { name: /with/ }).getByRole('button').first().click()
   await expect(page.getByRole('button', { name: 'Next' })).toBeFocused()
   await check()
 })

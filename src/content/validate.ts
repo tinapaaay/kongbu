@@ -148,6 +148,16 @@ export function validateContent({ chapters, concepts, questions, lessons, drills
     const forms = [drill.answer, ...drill.wrong].map((f) => f.trim())
     if (new Set(forms).size !== forms.length) errors.push(`${where} has two identical forms`)
     if (CIRCLED_NUMBERS.test(drill.explanation)) errors.push(`${where} explanation mentions ①–④`)
+    if (drill.typed) {
+      const right = [drill.answer, ...drill.typed.also]
+      if (new Set(right).size !== right.length) errors.push(`${where} lists the same typed form twice`)
+      for (const form of right) {
+        // Typed answers are compared exactly after tidying, so the forms themselves must already be tidy.
+        if (form !== form.normalize('NFC').trim().replace(/\s+/g, ' ')) errors.push(`${where} typed form "${form}" has extra spaces or isn't NFC`)
+        if (!/^[가-힣 ]+$/.test(form)) errors.push(`${where} typed form "${form}" must be Hangul syllables and spaces only`)
+        if (drill.wrong.includes(form)) errors.push(`${where} accepts "${form}" but also lists it as wrong`)
+      }
+    }
   }
   const drillsPerConcept = new Map<string, number>()
   for (const drill of drills) drillsPerConcept.set(drill.conceptId, (drillsPerConcept.get(drill.conceptId) ?? 0) + 1)

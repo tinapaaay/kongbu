@@ -163,9 +163,16 @@ export const drillReviewSchema = z.object({
   drillId: z.string().min(1),
   chapterId: chapterIdSchema,
   conceptId: z.string().min(1),
+  /** The form picked, or the text typed (tidied, as it was checked). */
   chosen: z.string().min(1),
   correct: z.boolean(),
   reviewedAt: isoDateTime,
+  /**
+   * 'typed' when the form was typed rather than chosen (issue #23); missing means chosen.
+   * An optional field, not a new saved-data version (ADR-004): a review without it is still a valid review, and if an
+   * older tab drops it, only the word "typed" is lost; the answer, its result and the schedule stay the same.
+   */
+  mode: z.literal('typed').optional(),
 })
 export type DrillReview = z.infer<typeof drillReviewSchema>
 

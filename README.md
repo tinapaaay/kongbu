@@ -314,7 +314,13 @@ A timed practice test across several chapters (issue #24), at `/mock` or from th
 - Chapters 2–18 have drills (277 in all). They show a **Form drills** tile next to Word practice, and each grammar box that changes a word's form has **Drill the forms**. Particles like (으)로 and 에서/까지 have no drills: they only attach to a noun, so there is no form to practice.
 - A drill shows a dictionary form plus an ending (닦다 + -아야/어야 되다) and four forms. Right after you answer, you see the result, the right form with its English meaning (닦아야 돼요 have to wipe), and the rule; a missed drill comes round again before you finish. Every drill must have a `meaning`, and `npm test` checks it.
 - Drills use the same spaced review as flashcards, and the Dashboard's **Due for review** box lists both words and forms.
-- Drills live in `src/content/chapter-NN/drills.ts`, built with `drillMaker('chN')`. `npm test` checks them: four different forms, a grammar concept from the same chapter, and at least 8 drills per grammar point.
+- **Typing the form (Chapter 11 for now, issue #23).** A **Choose / Type** switch at the top of Form drills lets you type the form in Korean instead of picking it. The choice is remembered on this device (not in saved progress or backups). Drills that can't be typed yet are always shown as choices, and the switch only appears in chapters with typeable drills.
+  - **What counts as right:** only the forms the drill lists: its answer plus `typed.also`, written by hand for each drill (for example 닦아야 되어요 beside 닦아야 돼요, or 마시어야 beside 마셔야). Nothing is guessed: no general rule can safely tell a harmless difference from a real mistake in Korean. A drill is typeable only once its alternatives have been decided, even when the list is empty (-(으)ㄹ게요 accepts only 게요).
+  - **Tidied before checking:** Unicode NFC (so Hangul pasted as separate letters still matches), spaces at the ends, repeated spaces, and one final full stop. Nothing else.
+  - **Spacing counts.** 닦아야돼요 is wrong, and the feedback says the letters are right but the spacing differs. Copulas, particles and 게요/께요 are checked exactly.
+  - **The Korean keyboard:** Enter while a syllable is still being built never checks, and Check reads the box's final text. A blank answer can't be checked.
+  - **Saving:** one review per drill shown, like a chosen answer, with `mode: 'typed'` and the tidied text. It feeds the same review schedule and never affects exam mastery. `mode` is an optional field, not a new saved-data version (ADR-004): if an older tab drops it, only the label "typed" is lost.
+- Drills live in `src/content/chapter-NN/drills.ts`, built with `drillMaker('chN')`. `npm test` checks them: four different forms, a grammar concept from the same chapter, and at least 8 drills per grammar point. Typed forms must be tidy Hangul, listed once, and never also listed as wrong.
 
 ## Listening practice
 

@@ -120,37 +120,3 @@
   color: var(--color-gloss);
 }
 
-/* DESIGN.md speed-toggle: a small two-part pill. The chosen speed is filled pale blue, the other plain. */
-.speed {
-  display: inline-flex;
-  padding: 2px;
-  border: 1px solid var(--color-outline);
-  border-radius: var(--rounded-full);
-  background: var(--color-surface);
-}
-
-.speedOn,
-.speedOff {
-  min-height: calc(var(--spacing-touch-target) - 6px);
-  padding: 0 var(--spacing-md);
-  border: 0;
-  border-radius: var(--rounded-full);
-  font: 700 14px/1.5 var(--font-ko);
-  cursor: pointer;
-}
-
-.speedOn {
-  background: var(--color-primary-subtle);
-  color: var(--color-primary-strong);
-}
-
-.speedOff {
-  background: transparent;
-  color: var(--color-secondary);
-}
-
-.speedOn:focus-visible,
-.speedOff:focus-visible {
-  outline: 3px solid var(--color-primary-strong);
-  outline-offset: 2px;
-}

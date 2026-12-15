@@ -6,6 +6,11 @@ import type { Drill } from '../schemas'
  * Each wrong form is a mistake learners really make (wrong vowel, a missing or extra 으, 되요 for 돼요,
  * 께 for 게, a dropped or kept ㅅ). Forms that are also correct, like 개어야 for 개다, are never used as wrong answers.
  * Original practice written for Kongbu. See docs/content/chapter-11-review.md.
+ *
+ * Every drill here can also be typed (issue #23). `typed.also` lists the other spellings that are just as right:
+ * the full 되어요 beside 돼요, and the full stem forms (청소하여야, 버리어야, 개어야, 마시어야, 배우어야, 기다리어야)
+ * beside the usual short ones. Stems whose short form is the only one used (와야, 써야, 일어나야) and -(으)ㄹ게요
+ * (게요, never 께요) accept only the answer.
  */
 
 const d = drillMaker('ch11')
@@ -24,6 +29,7 @@ export const chapter11Drills: Drill[] = [
     meaning: 'have to wipe',
     wrong: ['닦어야 돼요', '닦야 돼요', '닦아야 되요'],
     explanation: 'The last vowel of 닦다 is ㅏ, so it takes -아야. Write 돼요 (short for 되어요), never 되요.',
+    typed: { also: ['닦아야 되어요'] },
   }),
   d({
     id: 'ch11-d002',
@@ -35,6 +41,7 @@ export const chapter11Drills: Drill[] = [
     meaning: 'have to eat',
     wrong: ['먹아야 돼요', '먹야 돼요', '머거야 돼요'],
     explanation: 'The vowel of 먹다 is ㅓ, so it takes -어야. 머거 is how it sounds, but the spelling keeps 먹.',
+    typed: { also: ['먹어야 되어요'] },
   }),
   d({
     id: 'ch11-d003',
@@ -46,6 +53,7 @@ export const chapter11Drills: Drill[] = [
     meaning: 'have to clean',
     wrong: ['청소하야 돼요', '청소하어야 돼요', '청소해야 되요'],
     explanation: 'Every -하다 word becomes -해야.',
+    typed: { also: ['청소해야 되어요', '청소하여야 돼요', '청소하여야 되어요'] },
   }),
   d({
     id: 'ch11-d004',
@@ -57,6 +65,7 @@ export const chapter11Drills: Drill[] = [
     meaning: 'have to throw away',
     wrong: ['버리야 돼요', '버리아야 돼요', '버러야 돼요'],
     explanation: '버리다 ends in ㅣ, which takes -어야, and ㅣ + 어 joins into ㅕ: 버려야.',
+    typed: { also: ['버려야 되어요', '버리어야 돼요', '버리어야 되어요'] },
   }),
   d({
     id: 'ch11-d005',
@@ -68,6 +77,7 @@ export const chapter11Drills: Drill[] = [
     meaning: 'have to fold (clothes)',
     wrong: ['개아야 돼요', '갸야 돼요', '개야 되요'],
     explanation: '개다 ends in ㅐ, and ㅐ + 어 is usually shortened to just ㅐ: 개야 (개어야 is also correct). Write 돼요, not 되요.',
+    typed: { also: ['개야 되어요', '개어야 돼요', '개어야 되어요'] },
   }),
   d({
     id: 'ch11-d006',
@@ -79,6 +89,7 @@ export const chapter11Drills: Drill[] = [
     meaning: 'have to hang (the laundry)',
     wrong: ['너어야 돼요', '널아야 돼요', '너야 돼요'],
     explanation: 'The vowel of 널다 is ㅓ, so it takes -어야. The ㄹ stays before -어: 널어야.',
+    typed: { also: ['널어야 되어요'] },
   }),
   d({
     id: 'ch11-d007',
@@ -90,6 +101,7 @@ export const chapter11Drills: Drill[] = [
     meaning: 'have to write; have to use',
     wrong: ['쓰어야 돼요', '싸야 돼요', '쓰야 돼요'],
     explanation: 'When a stem ends in ㅡ, the ㅡ drops before -어: 쓰 + 어야 → 써야.',
+    typed: { also: ['써야 되어요'] },
   }),
   d({
     id: 'ch11-d008',
@@ -101,6 +113,7 @@ export const chapter11Drills: Drill[] = [
     meaning: 'have to come',
     wrong: ['오어야 돼요', '워야 돼요', '오야 돼요'],
     explanation: '오다 has ㅗ, so it takes -아야, and ㅗ + 아 joins into ㅘ: 와야.',
+    typed: { also: ['와야 되어요'] },
   }),
   d({
     id: 'ch11-d009',
@@ -112,6 +125,7 @@ export const chapter11Drills: Drill[] = [
     meaning: 'have to drink',
     wrong: ['마시야 돼요', '마사야 돼요', '마셔야 되요'],
     explanation: '마시다 ends in ㅣ, so ㅣ + 어 joins into ㅕ: 마셔야. Write 돼요, not 되요.',
+    typed: { also: ['마셔야 되어요', '마시어야 돼요', '마시어야 되어요'] },
   }),
   d({
     id: 'ch11-d010',
@@ -123,6 +137,7 @@ export const chapter11Drills: Drill[] = [
     meaning: 'have to get up',
     wrong: ['일어나아야 돼요', '일어너야 돼요', '일어나어야 돼요'],
     explanation: '일어나다 ends in ㅏ, and ㅏ + 아 is written once: 일어나야.',
+    typed: { also: ['일어나야 되어요'] },
   }),
   d({
     id: 'ch11-d011',
@@ -134,6 +149,7 @@ export const chapter11Drills: Drill[] = [
     meaning: 'have to learn',
     wrong: ['배와야 돼요', '배우야 돼요', '배우아야 돼요'],
     explanation: '배우다 ends in ㅜ, which takes -어야, and ㅜ + 어 joins into ㅝ: 배워야.',
+    typed: { also: ['배워야 되어요', '배우어야 돼요', '배우어야 되어요'] },
   }),
   d({
     id: 'ch11-d012',
@@ -145,6 +161,7 @@ export const chapter11Drills: Drill[] = [
     meaning: 'have to organize',
     wrong: ['정리하야 돼요', '정리히야 돼요', '정리하어야 돼요'],
     explanation: 'Every -하다 word becomes -해야, whatever comes before 하: 정리해야.',
+    typed: { also: ['정리해야 되어요', '정리하여야 돼요', '정리하여야 되어요'] },
   }),
   d({
     id: 'ch11-d013',
@@ -156,6 +173,7 @@ export const chapter11Drills: Drill[] = [
     meaning: 'have to wait',
     wrong: ['기다리야 돼요', '기다러야 돼요', '기다려야 되요'],
     explanation: '기다리다 ends in ㅣ, so ㅣ + 어 joins into ㅕ: 기다려야. Write 돼요, not 되요.',
+    typed: { also: ['기다려야 되어요', '기다리어야 돼요', '기다리어야 되어요'] },
   }),
 
   // ---------- -(으)ㄹ게요 ----------
@@ -169,6 +187,7 @@ export const chapter11Drills: Drill[] = [
     meaning: "I'll wipe (it)",
     wrong: ['닦게요', '닦을께요', '닦알게요'],
     explanation: '닦다 ends in a consonant, so it takes -을게요. It is said [께요] but always written 게요.',
+    typed: { also: [] },
   }),
   d({
     id: 'ch11-d015',
@@ -180,6 +199,7 @@ export const chapter11Drills: Drill[] = [
     meaning: "I'll throw (it) away",
     wrong: ['버리을게요', '버리게요', '버릴께요'],
     explanation: '버리다 ends in a vowel, so ㄹ joins the last syllable. Written 게요, not 께요.',
+    typed: { also: [] },
   }),
   d({
     id: 'ch11-d016',
@@ -191,6 +211,7 @@ export const chapter11Drills: Drill[] = [
     meaning: "I'll make (it)",
     wrong: ['만들을게요', '만드을게요', '만드게요'],
     explanation: '만들다 already ends in ㄹ, so add only 게요. No extra 을, and the ㄹ stays.',
+    typed: { also: [] },
   }),
   d({
     id: 'ch11-d017',
@@ -202,6 +223,7 @@ export const chapter11Drills: Drill[] = [
     meaning: "I'll do (it)",
     wrong: ['하을게요', '하게요', '해게요'],
     explanation: '하다 ends in a vowel, so ㄹ joins it.',
+    typed: { also: [] },
   }),
   d({
     id: 'ch11-d018',
@@ -213,6 +235,7 @@ export const chapter11Drills: Drill[] = [
     meaning: "I'll wash",
     wrong: ['씻게요', '씨을게요', '씻을께요'],
     explanation: '씻다 ends in a consonant, so it takes -을게요. Unlike 짓다, 씻다 keeps its ㅅ.',
+    typed: { also: [] },
   }),
   d({
     id: 'ch11-d019',
@@ -224,6 +247,7 @@ export const chapter11Drills: Drill[] = [
     meaning: "I'll hang (it) out",
     wrong: ['널을게요', '너을게요', '넌게요'],
     explanation: '널다 already ends in ㄹ, so add only 게요.',
+    typed: { also: [] },
   }),
   d({
     id: 'ch11-d020',
@@ -235,6 +259,7 @@ export const chapter11Drills: Drill[] = [
     meaning: "I'll go",
     wrong: ['가을게요', '가게요', '갈께요'],
     explanation: '가다 ends in a vowel, so ㄹ joins it. Written 게요, not 께요.',
+    typed: { also: [] },
   }),
   d({
     id: 'ch11-d021',
@@ -246,6 +271,7 @@ export const chapter11Drills: Drill[] = [
     meaning: "I'll organize (it)",
     wrong: ['정리하을게요', '정리해게요', '정리하게요'],
     explanation: '-하다 words end in a vowel, so ㄹ joins 하.',
+    typed: { also: [] },
   }),
   d({
     id: 'ch11-d022',
@@ -257,6 +283,7 @@ export const chapter11Drills: Drill[] = [
     meaning: "I'll open (it)",
     wrong: ['열을게요', '여을게요', '여게요'],
     explanation: '열다 already ends in ㄹ, so add only 게요.',
+    typed: { also: [] },
   }),
   d({
     id: 'ch11-d023',
@@ -268,6 +295,7 @@ export const chapter11Drills: Drill[] = [
     meaning: "I'll read (it)",
     wrong: ['읽게요', '일을게요', '읽을께요'],
     explanation: '읽다 ends in a consonant (ㄺ), so it takes -을게요, and the spelling keeps 읽.',
+    typed: { also: [] },
   }),
   d({
     id: 'ch11-d024',
@@ -279,6 +307,7 @@ export const chapter11Drills: Drill[] = [
     meaning: "I'll wait",
     wrong: ['기다리을게요', '기다려게요', '기다리게요'],
     explanation: '기다리다 ends in a vowel, so ㄹ joins the last syllable.',
+    typed: { also: [] },
   }),
   d({
     id: 'ch11-d025',
@@ -290,6 +319,7 @@ export const chapter11Drills: Drill[] = [
     meaning: "I'll buy (it)",
     wrong: ['사을게요', '사게요', '쌀게요'],
     explanation: '사다 ends in a vowel, so ㄹ joins it: 살게요 (I’ll buy it). The same form also comes from 살다 (to live).',
+    typed: { also: [] },
   }),
 
   // ---------- ㅅ irregular ----------
@@ -303,6 +333,7 @@ export const chapter11Drills: Drill[] = [
     meaning: '(I) cook (rice); (I) build',
     wrong: ['짓어요', '져요', '지여요'],
     explanation: '짓다 is irregular: the ㅅ drops before an ending that starts with a vowel, and the rest does not join up.',
+    typed: { also: [] },
   }),
   d({
     id: 'ch11-d027',
@@ -314,6 +345,7 @@ export const chapter11Drills: Drill[] = [
     meaning: "I'll cook (the rice)",
     wrong: ['짓을게요', '질게요', '짓게요'],
     explanation: '-을게요 starts with a vowel sound, so the ㅅ of 짓다 drops, but 을 stays.',
+    typed: { also: [] },
   }),
   d({
     id: 'ch11-d028',
@@ -325,6 +357,7 @@ export const chapter11Drills: Drill[] = [
     meaning: 'have to cook (rice); have to build',
     wrong: ['짓어야 돼요', '져야 돼요', '지야 돼요'],
     explanation: 'Before -어야 the ㅅ of 짓다 drops, and 지 + 어 stays two syllables: 지어야.',
+    typed: { also: ['지어야 되어요'] },
   }),
   d({
     id: 'ch11-d029',
@@ -336,6 +369,7 @@ export const chapter11Drills: Drill[] = [
     meaning: 'cook (rice), and then…; because (I) cook',
     wrong: ['짓어서', '져서', '지서'],
     explanation: '-어서 starts with a vowel, so the ㅅ drops. It never shortens to 져서.',
+    typed: { also: [] },
   }),
   d({
     id: 'ch11-d030',
@@ -347,6 +381,7 @@ export const chapter11Drills: Drill[] = [
     meaning: 'cook (rice) and…',
     wrong: ['지고', '지어고', '지으고'],
     explanation: '-고 starts with a consonant, so the ㅅ stays. The ㅅ drops only before vowels.',
+    typed: { also: [] },
   }),
   d({
     id: 'ch11-d031',
@@ -358,6 +393,7 @@ export const chapter11Drills: Drill[] = [
     meaning: '(I) wash',
     wrong: ['씨어요', '셔요', '씻아요'],
     explanation: '씻다 is a regular verb, so it keeps its ㅅ. Only some ㅅ verbs, like 짓다, drop it.',
+    typed: { also: [] },
   }),
   d({
     id: 'ch11-d032',
@@ -369,6 +405,7 @@ export const chapter11Drills: Drill[] = [
     meaning: 'have to wash',
     wrong: ['씨어야 돼요', '셔야 돼요', '씻아야 돼요'],
     explanation: '씻다 keeps its ㅅ before every ending.',
+    typed: { also: ['씻어야 되어요'] },
   }),
   d({
     id: 'ch11-d033',
@@ -380,6 +417,7 @@ export const chapter11Drills: Drill[] = [
     meaning: '(I) take off',
     wrong: ['버어요', '벗아요', '버요'],
     explanation: '벗다 is regular, so the ㅅ stays, and its vowel ㅓ takes -어요.',
+    typed: { also: [] },
   }),
   d({
     id: 'ch11-d034',
@@ -391,6 +429,7 @@ export const chapter11Drills: Drill[] = [
     meaning: "I'll take (it) off",
     wrong: ['버을게요', '벗게요', '벌게요'],
     explanation: '벗다 is regular and ends in a consonant: 벗을게요, with the ㅅ kept.',
+    typed: { also: [] },
   }),
   d({
     id: 'ch11-d035',
@@ -402,5 +441,6 @@ export const chapter11Drills: Drill[] = [
     meaning: '(I) laugh',
     wrong: ['우어요', '웃아요', '워요'],
     explanation: '웃다 (to laugh) is regular, so the ㅅ stays.',
+    typed: { also: [] },
   }),
 ]

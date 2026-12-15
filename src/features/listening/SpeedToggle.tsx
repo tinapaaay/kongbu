@@ -1,6 +1,6 @@
 import { useState } from 'react'
+import { PillToggle } from '../../practice/PillToggle'
 import { stopSpeaking, type ListeningSpeed } from '../../practice/speech'
-import styles from './ListeningPage.module.css'
 
 /*
   The chosen speed is a per-device convenience, like which guides you've seen: it lives outside learner data and
@@ -35,12 +35,14 @@ export function useListeningSpeed(): [ListeningSpeed, (speed: ListeningSpeed) =>
 /** DESIGN.md "Speed toggle": two small buttons beside Play. Slow is for learning; Normal is closer to the exam. */
 export function SpeedToggle({ speed, onChange }: { speed: ListeningSpeed; onChange: (speed: ListeningSpeed) => void }) {
   return (
-    <div role="group" aria-label="Speed" className={styles.speed}>
-      {(['slow', 'normal'] as const).map((value) => (
-        <button key={value} type="button" aria-pressed={speed === value} className={speed === value ? styles.speedOn : styles.speedOff} onClick={() => onChange(value)}>
-          {value === 'slow' ? 'Slow' : 'Normal'}
-        </button>
-      ))}
-    </div>
+    <PillToggle
+      label="Speed"
+      options={[
+        { value: 'slow', label: 'Slow' },
+        { value: 'normal', label: 'Normal' },
+      ]}
+      value={speed}
+      onChange={onChange}
+    />
   )
 }

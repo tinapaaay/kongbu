@@ -167,6 +167,18 @@ describe('validation catches broken content', () => {
     expect(validateContent(bundle)).toContain(`drill "${drill.id}" has two identical forms`)
   })
 
+  it('rejects typed forms that are untidy, not Hangul, repeated, or also listed as wrong', () => {
+    const bundle = structuredClone(real)
+    const drill = bundle.drills!.find((d) => d.typed)!
+    drill.typed = { also: [`${drill.answer} `, 'abc', drill.answer, drill.wrong[0]] }
+    const errors = validateContent(bundle)
+    const where = `drill "${drill.id}"`
+    expect(errors).toContain(`${where} lists the same typed form twice`)
+    expect(errors).toContain(`${where} typed form "${drill.answer} " has extra spaces or isn't NFC`)
+    expect(errors).toContain(`${where} typed form "abc" must be Hangul syllables and spaces only`)
+    expect(errors).toContain(`${where} accepts "${drill.wrong[0]}" but also lists it as wrong`)
+  })
+
   it('rejects a drill on a vocabulary concept, and a grammar point with too few drills', () => {
     const bundle = copy()
     bundle.drills = bundle.drills!.slice(0, 1).map((d) => ({ ...d, conceptId: 'vocabulary.laundry' }))
