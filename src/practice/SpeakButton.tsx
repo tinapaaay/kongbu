@@ -34,9 +34,11 @@ export function SpeakButton({ text, label = text, className }: { text: string; l
       return
     }
     setProblem(null)
+    // Counts as playing while it waits for the device's voices, so leaving the screen stops it then too.
+    playingRef.current = true
     const outcome = await speakKorean(text, () => setNowPlaying(false))
-    if (outcome === 'started') setNowPlaying(true)
-    else if (mounted.current) setProblem(outcome === 'no-voice' ? 'No Korean voice on this device.' : 'This browser can’t play speech.')
+    setNowPlaying(outcome === 'started')
+    if (mounted.current && (outcome === 'no-voice' || outcome === 'unsupported')) setProblem(outcome === 'no-voice' ? 'No Korean voice on this device.' : 'This browser can’t play speech.')
   }
 
   return (

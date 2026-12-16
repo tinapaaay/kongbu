@@ -81,7 +81,7 @@ There are two kinds of tests.
 |---|---|
 | `definition-of-done.spec.ts` | The PRD's Definition of Done end to end, including a refresh mid-quiz and returning later. Also proves chapter filtering and double-submit safety |
 | `offline-and-privacy.spec.ts` | Quizzes work with the network switched off, and ordinary study never contacts another website |
-| `installable-offline.spec.ts` | The manifest and icons make the app installable; after one visit, every page and chapter opens with no internet, even after a reload (Chrome only: Playwright's service worker support is reliable only there) |
+| `installable-offline.spec.ts` | The manifest and icons make the app installable; after one visit, every page and chapter opens with no internet, even after a reload, and listening plays offline with a stand-in voice (Chrome only: Playwright's service worker support is reliable only there) |
 | `backup.spec.ts` | A backup made in one browser profile restores in a completely separate one, and wrong files are rejected |
 | `accessibility.spec.ts` | Every screen passes automated WCAG 2.1 AA checks (axe), a quiz can be taken by keyboard alone, and focus is visible |
 | `saved-corrections.spec.ts` | An AI correction is saved only by choice, practiced, edited and removed with no further AI request, passes WCAG 2.1 AA checks, fits a phone, and creates no exam answers |
@@ -328,11 +328,11 @@ A timed practice test across several chapters (issue #24), at `/mock` or from th
 - **Chapters 5–18, 8 draft items each (112 in all)** (issue #21). Each of those chapter pages shows a **듣기 Listening** tile; the screen is at `/learn/16/listening` and so on. Scripts are original and avoid the book's own listening items.
 - Press **Play** to hear an original Korean script read by your device's own Korean voice, then choose one of four answers. Speech starts only when you press it, only one clip plays at a time, and pressing Stop, moving on or leaving the screen stops it. In dialogues the man and the woman get two different Korean voices when the device has them (Macs and iPhones usually do); with only one voice, a slightly lower and higher pitch tells them apart.
 - **Slow / Normal** beside Play sets the reading speed. Slow is for learning; Normal is closer to the exam. The choice is remembered on this device (not in your saved data or backups).
-- The script and its English stay hidden until you answer. **Read the script instead** is there for anyone who can't listen (no sound, hearing, a noisy place); those answers are reported separately at the end and never added to the listening score.
-- With no Korean voice on the device, the screen says so and answers nothing for you; you can try again or read the script.
+- The script and its English stay hidden until you answer. **Read the script instead** is there for anyone who can't listen (no sound, hearing, a noisy place); those answers are reported separately at the end and never added to the listening score. The same goes for answers you give without hearing the sound (you never pressed Play, or it failed).
+- With no Korean voice on the device, or if the voice fails partway, the screen says so and answers nothing for you; you can try again or read the script.
 - **Nothing is saved yet.** Listening doesn't change chapter progress, mastery, exam results or the saved-data version (still 10). A later step can add saved results with a new version.
-- **Offline and privacy:** items download with their chapter, so they open offline once the chapter has been opened. Sound comes from the device's own voice (ADR-003), so no text leaves the device and nothing is recorded or redistributed. Each item records this in `audio.source` and `audio.licence`.
-- Items live in `src/content/chapter-NN/listening.ts`, built with `listeningMaker('chN')`. `npm test` checks them: a concept from the same chapter, four different choices, a prompt with no Korean in it (so it can't give the script away) and an audio-source record.
+- **Offline and privacy:** items are part of their chapter's file. After one full visit to the app, every chapter's listening opens offline, even one you haven't opened yet (tested in Chromium with a stand-in voice). The sound also works offline if the device has a Korean voice installed; if not, you can still read the script. Sound comes from the device's own voice (ADR-003), so no text leaves the device and nothing is recorded or redistributed. Each item records this in `audio.source` and `audio.licence`.
+- Items live in `src/content/chapter-NN/listening.ts`, built with `listeningMaker('chN')`. `npm test` checks them: a concept from the same chapter, four different choices, a prompt with no Korean in it (so it can't give the script away) and an audio-source record. Browser tests use a stand-in voice to check that sound plays only on request, the script stays hidden, and going back stops it.
 
 ## Screens and URLs
 

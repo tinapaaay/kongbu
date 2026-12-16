@@ -1,10 +1,10 @@
-import { screen, within } from '@testing-library/react'
+import { act, screen, within } from '@testing-library/react'
 import userEvent from '@testing-library/user-event'
 import { afterEach, describe, expect, it } from 'vitest'
 import { listening } from '../../content/allContent'
 import { MemoryStorage } from '../../data/storage'
 import { SPEECH_RATE } from '../../practice/speech'
-import { installFakeSpeech, removeFakeSpeech, samantha } from '../../test/fakeSpeech'
+import { installFakeSpeech, removeFakeSpeech, samantha, yuna } from '../../test/fakeSpeech'
 import { renderApp } from '../../test/renderApp'
 
 const ch16 = listening.filter((l) => l.chapterId === 'ch16')
@@ -95,23 +95,67 @@ describe('Listening practice', () => {
     expect(screen.getByText(item.script[0].ko)).toBeInTheDocument()
   })
 
-  it('reports listening and script-assisted answers apart, and saves nothing', async () => {
-    installFakeSpeech()
+  it('when the sound fails, says so, marks nothing, and plays again on retry', async () => {
+    const engine = installFakeSpeech()
+    const user = userEvent.setup()
+    await openListening()
+    await user.click(screen.getByRole('button', { name: 'Play' }))
+    act(() => engine.fail())
+    expect(screen.getByRole('status')).toHaveTextContent('The sound didn’t play properly')
+    const choiceButtons = within(card()).getAllByRole('button', { name: /[가-힣]/ })
+    expect(choiceButtons.filter((b) => !b.hasAttribute('disabled'))).toHaveLength(4)
+    expect(screen.getByRole('button', { name: 'Read the script instead' })).toBeInTheDocument()
+
+    await user.click(screen.getByRole('button', { name: 'Play again' }))
+    expect(engine.speaking).toBe(true)
+    expect(screen.queryByRole('status')).not.toBeInTheDocument()
+  })
+
+  it('stays silent if you leave while the device is still loading its voices', async () => {
+    const engine = installFakeSpeech([])
+    const user = userEvent.setup()
+    await openListening()
+    await user.click(screen.getByRole('button', { name: 'Play' }))
+    await user.click(screen.getByRole('link', { name: /Exit/ }))
+    await act(async () => engine.loadVoices([yuna]))
+    expect(engine.speak).not.toHaveBeenCalled()
+  })
+
+  it('keeps Stop showing when the browser reports the previous clip’s stop late', async () => {
+    const engine = installFakeSpeech()
+    const user = userEvent.setup()
+    await openListening()
+    await user.click(screen.getByRole('button', { name: 'Play' }))
+    const first = engine.current()!
+    // Real browsers send the "interrupted" event a moment after cancel, not during it.
+    const late = first.onerror!
+    first.onerror = null
+    await user.click(screen.getByRole('button', { name: 'Stop' }))
+    await user.click(screen.getByRole('button', { name: 'Play again' }))
+    act(() => late({ error: 'interrupted' }))
+    expect(screen.getByRole('button', { name: 'Stop' })).toBeInTheDocument()
+  })
+
+  it('reports answers by listening, with the script, and without hearing it apart, and saves nothing', async () => {
+    const engine = installFakeSpeech()
     const user = userEvent.setup()
     const storage = await openListening()
     const saved = () => storage.getItem('hangul-lab:learner-data')
     const before = saved()
 
     for (let i = 0; i < ch16.length; i++) {
-      // The first item is answered with the script open; the second wrongly by ear; the rest right by ear.
+      // First: with the script open. Second: wrong, by ear. Third: never played. Fourth: the sound failed. The rest: right, by ear.
       if (i === 0) await user.click(screen.getByRole('button', { name: 'Read the script instead' }))
+      if (i !== 2) await user.click(screen.getByRole('button', { name: 'Play' }))
+      if (i === 3) act(() => engine.fail())
       await user.click(choice(i === 1 ? wrongOf() : answerOf()))
       await user.click(screen.getByRole('button', { name: i + 1 < ch16.length ? 'Next' : 'See results' }))
     }
 
     const done = screen.getByRole('region', { name: 'Listening done' })
-    expect(done).toHaveTextContent(`By listening: ${ch16.length - 2} of ${ch16.length - 1} right.`)
+    expect(done).toHaveTextContent(`By listening: ${ch16.length - 4} of ${ch16.length - 3} right.`)
     expect(done).toHaveTextContent('With the script: 1 of 1 right.')
+    expect(done).toHaveTextContent('Without hearing it: 2 of 2 right.')
     expect(done).toHaveTextContent('isn’t saved yet')
     expect(saved()).toBe(before)
   })

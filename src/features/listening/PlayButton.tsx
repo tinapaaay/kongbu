@@ -6,13 +6,17 @@ import styles from './ListeningPage.module.css'
 /**
  * DESIGN.md "Play button": the large play control for one listening item. Plays only when pressed, press again
  * to stop, and stops when it leaves the screen. If the device can't play Korean, it says so; nothing is answered for you.
+ * `onHeard(true)` runs when a clip starts, and `onHeard(false)` if it then fails, unless an earlier one played.
  */
-export function PlayButton({ lines, speed }: { lines: ListeningLine[]; speed: ListeningSpeed }) {
+export function PlayButton({ lines, speed, onHeard }: { lines: ListeningLine[]; speed: ListeningSpeed; onHeard: (heard: boolean) => void }) {
   const [playing, setPlaying] = useState(false)
   const [played, setPlayed] = useState(false)
   const [problem, setProblem] = useState<string | null>(null)
   const playingRef = useRef(false)
   const mounted = useRef(true)
+  // The latest press. Browsers report a stopped clip late, which must not switch off the clip after it.
+  const press = useRef(0)
+  const heard = useRef(false)
 
   useEffect(() => {
     mounted.current = true
@@ -28,18 +32,38 @@ export function PlayButton({ lines, speed }: { lines: ListeningLine[]; speed: Li
   }
 
   async function toggle() {
+    const mine = ++press.current
     if (playingRef.current) {
       stopSpeaking()
       setNowPlaying(false)
       return
     }
     setProblem(null)
-    const outcome = await speakKoreanLines(lines, () => setNowPlaying(false), speed)
-    if (!mounted.current) return
+    const heardBefore = heard.current
+    // "Stop" shows at once, so a clip still waiting for the device's voices can be stopped, and leaving stops it too.
+    setNowPlaying(true)
+    const outcome = await speakKoreanLines(
+      lines,
+      (how) => {
+        if (mine !== press.current) return
+        setNowPlaying(false)
+        if (how === 'failed' && mounted.current) {
+          setProblem('The sound didn’t play properly. Try again, or read the script instead.')
+          heard.current = heardBefore
+          onHeard(heardBefore)
+        }
+      },
+      speed,
+    )
+    if (!mounted.current || mine !== press.current) return
     if (outcome === 'started') {
-      setNowPlaying(true)
       setPlayed(true)
-    } else {
+      heard.current = true
+      onHeard(true)
+      return
+    }
+    setNowPlaying(false)
+    if (outcome !== 'stopped') {
       setProblem(
         outcome === 'no-voice'
           ? 'No Korean voice on this device, so this can’t play. Try again, or read the script instead.'
