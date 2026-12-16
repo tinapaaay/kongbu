@@ -8,6 +8,7 @@ import { ChapterPage } from '../features/chapters/ChapterPage'
 import { QuizPage } from '../features/quiz/QuizPage'
 import { ResultsPage } from '../features/results/ResultsPage'
 import { MistakesPage } from '../features/mistakes/MistakesPage'
+import { CorrectionsPage } from '../features/corrections/CorrectionsPage'
 import { SettingsPage } from '../features/settings/SettingsPage'
 import { WordsPage } from '../features/words/WordsPage'
 import { DrillsPage } from '../features/drills/DrillsPage'
@@ -35,6 +36,7 @@ export function AppRoutes() {
         <Route path="learn/:chapterNumber/tutor" element={<TutorPage />} />
         <Route path="practice" element={<Navigate to="/practice/mistakes" replace />} />
         <Route path="practice/mistakes" element={<MistakesPage />} />
+        <Route path="practice/corrections" element={<CorrectionsPage />} />
         <Route path="quiz/:sessionId/results" element={<ResultsPage />} />
         <Route path="mock" element={<MockSetupPage />} />
         <Route path="mock/:sessionId/results" element={<MockResultsPage />} />

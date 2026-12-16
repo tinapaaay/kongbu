@@ -37,6 +37,7 @@ export interface BackupSummary {
   answers: number
   chaptersVisited: number
   hasUnfinishedQuiz: boolean
+  savedCorrections: number
 }
 
 export type ParseBackupResult =
@@ -83,6 +84,7 @@ export function parseBackup(text: string): ParseBackupResult {
       answers: data.attempts.length,
       chaptersVisited: Object.keys(data.chapterVisits).length,
       hasUnfinishedQuiz: data.activeSession !== null || data.practiceSession !== null || data.mockSession !== null,
+      savedCorrections: data.savedCorrections.length,
     },
   }
 }

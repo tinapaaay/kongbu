@@ -49,6 +49,12 @@ export function MistakesPage() {
     <>
       <PageHeader title="Mistakes" eyebrow="Review" />
 
+      {data.savedCorrections.length > 0 && (
+        <p className={styles.correctionsLink}>
+          <Link to="/practice/corrections">Practice saved AI corrections ({data.savedCorrections.length})</Link>
+        </p>
+      )}
+
       {allMistakes.length === 0 ? (
         <Notice>
           <p>

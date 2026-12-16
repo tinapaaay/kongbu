@@ -1,3 +1,4 @@
+import type { SavedCorrection } from '../domain/savedCorrections'
 import type { TutorSession } from '../domain/tutor'
 import type { ActiveSession, Attempt, CompletedSession, DrillReview, LearnerData, MockResult, MockSession, WordReview } from '../domain/learnerData'
 
@@ -43,6 +44,11 @@ export interface LearnerRepository {
   /** Saves one form-drill answer. Saving the same answer twice changes nothing. */
   recordDrillReview(review: DrillReview): Promise<LearnerData>
   saveTutorSession(session: TutorSession): Promise<LearnerData>
+  /** Keeps one AI correction for practice. Saving it again, from any tab, changes nothing, so an edit is never undone. */
+  saveCorrection(item: SavedCorrection): Promise<LearnerData>
+  /** Saves the learner's wording for a kept correction. Changes nothing if it was removed meanwhile. */
+  editSavedCorrection(id: string, wording: { corrected: string; explanationEn: string }, now: Date): Promise<LearnerData>
+  removeSavedCorrection(id: string): Promise<LearnerData>
   markBackedUp(now: Date): Promise<LearnerData>
   /** Hides the Dashboard's backup reminder until the given time. */
   snoozeBackupReminder(until: Date): Promise<LearnerData>

@@ -2,7 +2,7 @@
  * Saved data carries a schemaVersion. When the format changes, add a step here that upgrades version N to N + 1,
  * so old saved progress keeps working. When a change needs a new version, and the checklist: docs/ADR-004-saved-data-versions.md.
  */
-export const CURRENT_SCHEMA_VERSION = 10
+export const CURRENT_SCHEMA_VERSION = 11
 
 type Migration = (data: Record<string, unknown>) => Record<string, unknown>
 
@@ -95,6 +95,10 @@ const migrations: Record<number, Migration> = {
   // The version goes up because an older app tab would drop both when it saves, losing a test in progress and
   // its results; the higher version makes that tab read-only instead.
   9: (data) => ({ ...data, mockSession: data.mockSession ?? null, mockResults: Array.isArray(data.mockResults) ? data.mockResults : [] }),
+  // Version 10 → 11: AI corrections saved for practice (issue #22). Nothing is saved from older conversations: saving is
+  // the learner's choice. The version goes up because an older app tab would drop the list, with the learner's own edits,
+  // when it saves; the higher version makes that tab read-only instead.
+  10: (data) => ({ ...data, savedCorrections: Array.isArray(data.savedCorrections) ? data.savedCorrections : [] }),
 }
 
 export type MigrationResult =

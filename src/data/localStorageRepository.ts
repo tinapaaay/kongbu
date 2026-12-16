@@ -1,3 +1,4 @@
+import { savedCorrectionSchema, withEdit } from '../domain/savedCorrections'
 import { tutorSessionSchema } from '../domain/tutor'
 import { emptyLearnerData, learnerDataSchema, slotFor, type LearnerData } from '../domain/learnerData'
 import { compactReviews } from '../domain/words/compaction'
@@ -227,6 +228,28 @@ export function createLocalStorageRepository(
       // A delayed save from an older tab must not replace a longer conversation.
       if (previous && previous.turns.length >= checked.turns.length) return current
       return write({ ...current, tutorSessions: [...current.tutorSessions.filter((s) => s.id !== checked.id), checked] })
+    },
+
+    async saveCorrection(item) {
+      const checked = savedCorrectionSchema.parse(item)
+      const current = latest()
+      if (current.savedCorrections.some((c) => c.id === checked.id)) return current
+      return write({ ...current, savedCorrections: [...current.savedCorrections, checked] })
+    },
+
+    async editSavedCorrection(id, wording, now) {
+      const current = latest()
+      // Removed in another tab while this one was editing: a late edit must not bring it back.
+      const item = current.savedCorrections.find((c) => c.id === id)
+      if (!item) return current
+      const edited = savedCorrectionSchema.parse(withEdit(item, wording, now))
+      return write({ ...current, savedCorrections: current.savedCorrections.map((c) => (c.id === id ? edited : c)) })
+    },
+
+    async removeSavedCorrection(id) {
+      const current = latest()
+      if (!current.savedCorrections.some((c) => c.id === id)) return current
+      return write({ ...current, savedCorrections: current.savedCorrections.filter((c) => c.id !== id) })
     },
 
     async markBackedUp(now) {

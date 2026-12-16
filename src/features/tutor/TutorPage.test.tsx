@@ -1,9 +1,10 @@
-import { screen } from '@testing-library/react'
+import { screen, within } from '@testing-library/react'
 import userEvent from '@testing-library/user-event'
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
 import { requestTutor } from '../../tutor/client'
 import { renderApp } from '../../test/renderApp'
-import { readSaved } from '../../test/seed'
+import { readSaved, storageWith } from '../../test/seed'
+import { makeTutorSession } from '../../domain/testFixtures'
 import { loadChapterContent } from '../../content'
 import { MemoryStorage } from '../../data/storage'
 
@@ -187,4 +188,37 @@ describe('AI grammar and role-play', () => {
     expect(sessionStorage.getItem('kongbu:tutor-access-code')).toBe('personal-test-code')
   })
 
+
+  it('saves a correction only when asked, once, from the message or the summary', async () => {
+    const user = userEvent.setup()
+    const [opening, general, grammar] = makeTutorSession().turns
+    // Eight replies: the same general mistake in turns 1 to 7, then a grammar one. The summary's example is turn 7.
+    const session = makeTutorSession({ turns: [opening, ...Array.from({ length: 7 }, () => general), grammar] })
+    const storage = storageWith({ tutorSessions: [session] })
+    const view = renderApp('/learn/16/tutor', { storage })
+    const summary = await screen.findByRole('region', { name: 'Session summary' })
+    expect(readSaved(storage).savedCorrections).toEqual([])
+
+    const inSummary = within(summary).getByRole('button', { name: /^Save for practice.*회사에서 가까워요/ })
+    await user.dblClick(inSummary)
+    expect(await within(summary).findByRole('button', { name: /Saved for practice/ })).toHaveFocus()
+    await user.click(within(summary).getByRole('button', { name: /Saved for practice/ }))
+    expect(readSaved(storage).savedCorrections.map((c) => c.id)).toEqual(['tutor-1:7'])
+    // The same correction under its message now reads as saved too; the others don't.
+    const conversation = screen.getByRole('list', { name: 'Practice conversation' })
+    expect(within(conversation).getAllByRole('button', { name: /Saved for practice/ })).toHaveLength(1)
+    expect(within(conversation).getAllByRole('button', { name: /Save for practice/ })).toHaveLength(7)
+
+    view.unmount()
+    renderApp('/learn/16/tutor', { storage })
+    expect(await screen.findByRole('link', { name: 'Practice saved corrections (1)' })).toBeInTheDocument()
+    expect(within(screen.getByRole('region', { name: 'Session summary' })).getByRole('button', { name: /Saved for practice/ })).toBeInTheDocument()
+    expect(requestTutor).not.toHaveBeenCalled()
+  })
+
+  it('opens the conversation a saved correction came from', async () => {
+    const older = makeTutorSession({ id: 'older' })
+    renderApp('/learn/16/tutor?session=older', { storage: storageWith({ tutorSessions: [older, makeTutorSession({ id: 'newer' })] }) })
+    expect(await screen.findByLabelText('Saved sessions')).toHaveValue('older')
+  })
 })

@@ -1,3 +1,4 @@
+import type { SavedCorrection } from '../domain/savedCorrections'
 import type { TutorSession } from '../domain/tutor'
 import { createContext, useContext } from 'react'
 import type { ActiveSession, Attempt, CompletedSession, DrillReview, LearnerData, MockResult, MockSession, WordReview } from '../domain/learnerData'
@@ -20,8 +21,12 @@ export interface LearnerDataContextValue {
   submitMock(result: MockResult, attempts: Attempt[]): Promise<void>
   recordWordReview(review: WordReview): Promise<void>
   recordDrillReview(review: DrillReview): Promise<void>
-  /** Marks the backup time and returns the backup file's name and contents. */
   saveTutorSession(session: TutorSession): Promise<void>
+  /** Keeps one AI correction for practice. Saving it twice changes nothing. */
+  saveCorrection(item: SavedCorrection): Promise<void>
+  editSavedCorrection(id: string, wording: { corrected: string; explanationEn: string }): Promise<void>
+  removeSavedCorrection(id: string): Promise<void>
+  /** Marks the backup time and returns the backup file's name and contents. */
   exportBackup(): Promise<{ fileName: string; text: string }>
   /** "Remind me later": hides the Dashboard's backup reminder for a few days. */
   snoozeBackupReminder(): Promise<void>

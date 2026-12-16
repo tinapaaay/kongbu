@@ -1,5 +1,6 @@
 .intro { max-width: 68ch; margin-bottom: var(--spacing-sm); }
 .back { display: inline-flex; align-items: center; min-height: var(--spacing-touch-target); color: var(--color-primary-strong); margin-bottom: var(--spacing-lg); }
+.savedLink { margin-left: var(--spacing-lg); }
 .setup, .history { display: grid; gap: var(--spacing-sm); max-width: 68ch; }
 .setup { padding: var(--spacing-lg); border: 1px solid var(--color-border); border-radius: var(--rounded-md); background: var(--color-neutral); }
 .history { margin-bottom: var(--spacing-lg); }
@@ -100,6 +101,11 @@
 .better { color: var(--color-secondary); font-weight: 700; }
 .why { color: var(--color-secondary); font-size: 14px; line-height: 1.5; }
 
+/* "Save for practice", then a quiet "Saved" with a link to the list. */
+.save { display: flex; flex-wrap: wrap; align-items: center; gap: var(--spacing-xs) var(--spacing-md); margin-top: var(--spacing-xs); }
+.save a { display: inline-flex; align-items: center; min-height: var(--spacing-touch-target); color: var(--color-primary-strong); font-weight: 700; }
+.savedButton { min-height: var(--spacing-touch-target); padding: 0; border: 0; background: none; color: var(--color-success); font: 700 16px/1.5 var(--font-ko); cursor: default; }
+
 /* "The tutor is answering": three dots that pulse in turn. */
 .typing { grid-auto-flow: column; gap: 5px; align-items: center; min-height: 48px; }
 .typing span { width: 7px; height: 7px; border-radius: var(--rounded-full); background: var(--color-secondary); animation: pulse 1.2s infinite ease-in-out; }
@@ -141,6 +147,7 @@
 .visuallyHidden { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
 
 @media (max-width: 767px) {
+  .savedLink { margin-left: 0; display: flex; margin-top: calc(-1 * var(--spacing-md)); }
   .setup, .summary { padding: var(--spacing-md); }
   .tutor, .learner, .correction { max-width: 92%; }
 }

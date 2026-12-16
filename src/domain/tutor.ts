@@ -67,17 +67,30 @@ export function learnerReplies(turns: TutorTurn[]): number {
   return turns.filter((t) => t.user !== null).length
 }
 
-/** Summaries count observed corrections, never invented "top three" mistakes. */
+/** Corrections that fit no grammar point of the chapter use one of these instead of a concept id. */
+const GENERAL_CORRECTION_CATEGORIES: Record<string, string> = {
+  vocabulary: 'Vocabulary',
+  'word-order': 'Word order',
+  spelling: 'Spelling',
+  other: 'Other',
+}
+
+/** The name of a general category, or undefined for a concept id. */
+export function generalCategoryLabel(conceptId: string): string | undefined {
+  return Object.hasOwn(GENERAL_CORRECTION_CATEGORIES, conceptId) ? GENERAL_CORRECTION_CATEGORIES[conceptId] : undefined
+}
+
+/** Summaries count observed corrections, never invented "top three" mistakes. `turnIndex` is the turn the example comes from. */
 export function summarizeTutor(turns: TutorTurn[]) {
-  const groups = new Map<string, { pattern: string; count: number; example: string; tip: string }>()
-  for (const turn of turns) {
+  const groups = new Map<string, { pattern: string; count: number; example: string; tip: string; turnIndex: number }>()
+  for (const [turnIndex, turn] of turns.entries()) {
     const c = turn.reply.correction
     if (!c || turn.user === null) continue
     // General categories can contain several distinct mistakes; keep their patterns separate.
-    const general = ['vocabulary', 'word-order', 'spelling', 'other'].includes(c.conceptId)
+    const general = generalCategoryLabel(c.conceptId) !== undefined
     const key = general ? `${c.conceptId}:${c.pattern.trim().toLowerCase()}` : c.conceptId
     const previous = groups.get(key)
-    groups.set(key, { pattern: c.pattern, count: (previous?.count ?? 0) + 1, example: c.corrected, tip: c.explanationEn })
+    groups.set(key, { pattern: c.pattern, count: (previous?.count ?? 0) + 1, example: c.corrected, tip: c.explanationEn, turnIndex })
   }
   return [...groups.values()].sort((a, b) => b.count - a.count).slice(0, 3)
 }
