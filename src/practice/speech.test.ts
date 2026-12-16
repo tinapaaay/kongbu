@@ -1,6 +1,6 @@
 import { afterEach, describe, expect, it, vi } from 'vitest'
 import { googleKorean, installFakeSpeech, removeFakeSpeech, samantha, yuna } from '../test/fakeSpeech'
-import { castVoices, koreanVoice, speakKorean, speakKoreanLines, SPEECH_RATE } from './speech'
+import { castVoices, koreanVoice, speakKorean, speakKoreanLines, SPEECH_RATE, stopSpeaking } from './speech'
 
 const v = (x: object) => x as SpeechSynthesisVoice
 
@@ -62,6 +62,31 @@ describe('speakKorean', () => {
     expect(await pending).toBe('started')
   })
 
+  it('never starts if it was stopped while waiting for voices', async () => {
+    const engine = installFakeSpeech([])
+    const pending = speakKorean('사과', () => {})
+    stopSpeaking()
+    engine.loadVoices([yuna])
+    expect(await pending).toBe('stopped')
+    expect(engine.speak).not.toHaveBeenCalled()
+  })
+
+  it('plays only the latest of two clips waiting for voices', async () => {
+    const engine = installFakeSpeech([])
+    const first = speakKorean('사과', () => {})
+    const second = speakKoreanLines([{ ko: '배' }], () => {})
+    engine.loadVoices([yuna])
+    expect([await first, await second]).toEqual(['stopped', 'started'])
+    expect(engine.spoken).toEqual(['배'])
+  })
+
+  it('stops when the page is reloaded or closed', async () => {
+    const engine = installFakeSpeech()
+    await speakKorean('사과', () => {})
+    window.dispatchEvent(new Event('pagehide'))
+    expect(engine.speaking).toBe(false)
+  })
+
   it('gives up if no voices ever load', async () => {
     vi.useFakeTimers()
     installFakeSpeech([])
@@ -104,6 +129,21 @@ describe('speakKoreanLines', () => {
     engine.finish()
     expect(onEnd).toHaveBeenCalledTimes(1)
     expect(engine.cancel).toHaveBeenCalled()
+  })
+
+  it('tells a failed clip apart from a stopped one, and drops the lines after the failed one', async () => {
+    const engine = installFakeSpeech()
+    const stopped = vi.fn()
+    await speakKoreanLines([{ ko: '하나' }], stopped)
+    stopSpeaking()
+    expect(stopped).toHaveBeenCalledExactlyOnceWith('ended')
+
+    const failed = vi.fn()
+    await speakKoreanLines([{ ko: '하나' }, { ko: '둘' }], failed)
+    const cancels = engine.cancel.mock.calls.length
+    engine.fail()
+    expect(failed).toHaveBeenCalledExactlyOnceWith('failed')
+    expect(engine.cancel).toHaveBeenCalledTimes(cancels + 1)
   })
 
   it('reports a missing Korean voice without speaking', async () => {

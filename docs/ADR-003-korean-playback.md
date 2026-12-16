@@ -44,6 +44,8 @@ Rules carried over: playback only on request, one clip at a time, stop on Stop, 
 
 **Two voices (8 December 2026).** When the device has two or more Korean voices, dialogues use two of them: the woman gets a female-named voice (Yuna, Sora…) and the man a male-named one (Minsu, Jinho…), at normal pitch. The Web Speech API reports no gender, so names are the only clue; a second voice that isn't clearly male keeps the lower pitch. With one voice, the pitch trick remains. Novelty voices ("Grandma", "Grandpa") are used only if nothing else exists. Each item stores `audio: { source: 'device-speech', licence }`, so a later switch to recordings is a content change, not a redesign. Listening results are not saved in the pilot, so saved data stays at version 9.
 
+**Stopping and failing (16 December 2026).** Some browsers list their voices up to 1.5 seconds late. A clip still waiting for them is dropped if you stop it, start another or leave the screen, so nothing starts talking on the next page. Reloading or closing the page stops speech too. A stopped clip and a failed one both arrive as an "error" from the browser; only a real failure shows a message, and it never marks an answer. If a browser neither plays nor reports an error, Kongbu can't tell: the button stays on Stop, and you can press it and try again.
+
 ## Manual checks still to do
 
 Automated tests mock speech. On real devices, confirm a word and an example play in Korean, a second tap stops it, and leaving the page stops it:
@@ -51,6 +53,6 @@ Automated tests mock speech. On real devices, confirm a word and an example play
 1. Chrome on Mac.
 2. Safari on Mac.
 3. Safari on iPhone, and the Home Screen app, including in Airplane Mode.
-4. Listening (`/learn/16/listening`) on all three: a two-speaker item plays every line in order with two pitches, Stop and Next stop it, and with Korean voices removed the screen offers the script.
+4. Listening (`/learn/16/listening`) on all three: a two-speaker item plays every line in order with two pitches, Stop and Next stop it, and with Korean voices removed the screen offers the script. Also: Back and reload stop it, and it plays in Airplane Mode after one online visit.
 
 If an iPhone has no Korean voice: Settings → Accessibility → Spoken Content → Voices → Korean (menu names may differ by iOS version).

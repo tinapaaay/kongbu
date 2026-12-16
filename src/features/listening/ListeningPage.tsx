@@ -16,15 +16,18 @@ import styles from './ListeningPage.module.css'
 
 const MARKERS = ['①', '②', '③', '④']
 
-/** One answered item. `assisted` means the script was open before answering. */
+/** How an item was answered: by ear, with the script open, or without hearing or reading it. */
+type AnsweredBy = 'listening' | 'script' | 'neither'
+
 interface Result {
   correct: boolean
-  assisted: boolean
+  by: AnsweredBy
 }
 
 /**
  * Listening practice: hear an original Korean script, then answer. The script and answer stay hidden until you
- * answer, unless you choose to read the script (counted separately as assisted). Nothing here is saved yet.
+ * answer, unless you choose to read the script. Answers with the script, or without playing the sound, are counted
+ * separately from listening. Nothing here is saved yet.
  */
 export function ListeningPage() {
   const chapterNumber = parseChapterNumber(useParams().chapterNumber)
@@ -43,6 +46,7 @@ function ListeningSession({ chapterNumber, titleKo, items }: { chapterNumber: nu
   const [orders] = useState(() => new Map(items.map((i) => [i.id, shuffle(i.choices)])))
   const [picked, setPicked] = useState<ChoiceId | null>(null)
   const [scriptOpen, setScriptOpen] = useState(false)
+  const [heard, setHeard] = useState(false)
   const [results, setResults] = useState<Result[]>([])
   const [speed, setSpeed] = useListeningSpeed()
   const nextRef = useRef<HTMLButtonElement>(null)
@@ -54,7 +58,7 @@ function ListeningSession({ chapterNumber, titleKo, items }: { chapterNumber: nu
   function choose(id: ChoiceId) {
     if (!item || picked !== null) return
     setPicked(id)
-    setResults((r) => [...r, { correct: id === item.correctChoiceId, assisted: scriptOpen }])
+    setResults((r) => [...r, { correct: id === item.correctChoiceId, by: scriptOpen ? 'script' : heard ? 'listening' : 'neither' }])
   }
 
   function next() {
@@ -62,6 +66,7 @@ function ListeningSession({ chapterNumber, titleKo, items }: { chapterNumber: nu
     setIndex((i) => i + 1)
     setPicked(null)
     setScriptOpen(false)
+    setHeard(false)
   }
 
   useEffect(() => {
@@ -122,7 +127,7 @@ function ListeningSession({ chapterNumber, titleKo, items }: { chapterNumber: nu
 
               {/* Keyed by item, so moving on unmounts it, which stops any speech. */}
               <div className={styles.controls}>
-                <PlayButton key={item.id} lines={item.script} speed={speed} />
+                <PlayButton key={item.id} lines={item.script} speed={speed} onHeard={setHeard} />
                 <SpeedToggle speed={speed} onChange={setSpeed} />
               </div>
 
@@ -193,10 +198,11 @@ function ListeningSession({ chapterNumber, titleKo, items }: { chapterNumber: nu
   )
 }
 
-/** The end of a session: listening and assisted answers are reported apart, never added together. */
+/** The end of a session: answers by ear, with the script, and without playing the sound are reported apart, never added together. */
 function ListeningDone({ results, exitTo, again }: { results: Result[]; exitTo: string; again: string }) {
-  const heard = results.filter((r) => !r.assisted)
-  const read = results.filter((r) => r.assisted)
+  const heard = results.filter((r) => r.by === 'listening')
+  const read = results.filter((r) => r.by === 'script')
+  const neither = results.filter((r) => r.by === 'neither')
   const right = (rs: Result[]) => rs.filter((r) => r.correct).length
   return (
     <section className={drill.done} aria-labelledby="listening-done">
@@ -212,6 +218,12 @@ function ListeningDone({ results, exitTo, again }: { results: Result[]; exitTo: 
         <p>
           With the script: <span className={drill.num}>{right(read)}</span> of <span className={drill.num}>{read.length}</span> right. These
           are counted separately, because reading is not listening.
+        </p>
+      )}
+      {neither.length > 0 && (
+        <p>
+          Without hearing it: <span className={drill.num}>{right(neither)}</span> of <span className={drill.num}>{neither.length}</span> right.
+          These are counted separately, because the sound didn’t play before you answered.
         </p>
       )}
       <p className={drill.meta}>Listening practice isn’t saved yet. It doesn’t change your chapter progress or exam results.</p>
