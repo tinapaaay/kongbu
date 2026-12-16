@@ -2,7 +2,7 @@ import { render, screen } from '@testing-library/react'
 import userEvent from '@testing-library/user-event'
 import { act } from 'react'
 import { afterEach, describe, expect, it } from 'vitest'
-import { installFakeSpeech, removeFakeSpeech, samantha } from '../test/fakeSpeech'
+import { installFakeSpeech, removeFakeSpeech, samantha, yuna } from '../test/fakeSpeech'
 import { SpeakButton } from './SpeakButton'
 
 describe('SpeakButton', () => {
@@ -53,6 +53,16 @@ describe('SpeakButton', () => {
     await user.click(screen.getByRole('button', { name: 'Listen: 사과' }))
     unmount()
     expect(engine.speaking).toBe(false)
+  })
+
+  it('stays silent if it leaves the screen before the voices load', async () => {
+    const engine = installFakeSpeech([])
+    const user = userEvent.setup()
+    const { unmount } = render(<SpeakButton text="사과" />)
+    await user.click(screen.getByRole('button', { name: 'Listen: 사과' }))
+    unmount()
+    await act(async () => engine.loadVoices([yuna]))
+    expect(engine.speak).not.toHaveBeenCalled()
   })
 
   it('says so when the device has no Korean voice', async () => {

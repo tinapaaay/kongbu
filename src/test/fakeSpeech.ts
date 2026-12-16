@@ -12,7 +12,7 @@ class FakeUtterance {
   rate = 1
   pitch = 1
   onend: (() => void) | null = null
-  onerror: (() => void) | null = null
+  onerror: ((event: { error: string }) => void) | null = null
   text: string
   constructor(text: string) {
     this.text = text
@@ -38,7 +38,7 @@ export function installFakeSpeech(voices: Voice[] = [yuna]) {
     cancel: vi.fn(() => {
       const was = current
       current = null
-      was?.onerror?.()
+      was?.onerror?.({ error: 'interrupted' })
     }),
     addEventListener: (_: string, fn: () => void) => listeners.add(fn),
     removeEventListener: (_: string, fn: () => void) => listeners.delete(fn),
@@ -50,6 +50,12 @@ export function installFakeSpeech(voices: Voice[] = [yuna]) {
       const was = current
       current = null
       was?.onend?.()
+    },
+    /** The device's voice fails partway, as when it can't make the sound. */
+    fail() {
+      const was = current
+      current = null
+      was?.onerror?.({ error: 'synthesis-failed' })
     },
     /** Voices arrive late, as in Chrome. */
     loadVoices(next: Voice[]) {

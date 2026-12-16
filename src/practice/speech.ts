@@ -3,7 +3,11 @@
   Only local Korean voices are used: no text leaves the device, and an English voice never reads Hangul.
 */
 
-export type SpeakOutcome = 'started' | 'unsupported' | 'no-voice'
+/** 'stopped' means it was stopped, or replaced by another clip, before it could start. */
+export type SpeakOutcome = 'started' | 'stopped' | 'unsupported' | 'no-voice'
+
+/** Goes up with every new clip and every stop, so a clip still waiting for voices knows it is no longer wanted. */
+let request = 0
 
 function synth(): SpeechSynthesis | null {
   if (typeof window === 'undefined' || !('speechSynthesis' in window) || typeof SpeechSynthesisUtterance === 'undefined') return null
@@ -41,9 +45,12 @@ function voicesSoon(s: SpeechSynthesis): Promise<SpeechSynthesisVoice[]> {
 export async function speakKorean(text: string, onEnd: () => void): Promise<SpeakOutcome> {
   const s = synth()
   if (!s) return 'unsupported'
+  const mine = ++request
   const voice = koreanVoice(await voicesSoon(s))
+  if (mine !== request) return 'stopped'
   if (!voice) return 'no-voice'
   s.cancel()
+  stopWhenPageCloses()
   const utterance = new SpeechSynthesisUtterance(text)
   utterance.voice = voice
   utterance.lang = voice.lang
@@ -53,6 +60,14 @@ export async function speakKorean(text: string, onEnd: () => void): Promise<Spea
   s.speak(utterance)
   return 'started'
 }
+
+/** Reloading or closing the page doesn't always stop speech by itself. Adding the same listener twice does nothing. */
+function stopWhenPageCloses() {
+  window.addEventListener('pagehide', stopSpeaking)
+}
+
+/** How a clip finished: read to the end or stopped, or the device's voice failed. */
+export type ClipEnd = 'ended' | 'failed'
 
 /** One line to say. A speaker is only given in dialogues. */
 export interface SpokenLine {
@@ -100,19 +115,22 @@ export function castVoices(voices: SpeechSynthesisVoice[]): { man: { voice: Spee
 /**
  * Says several Korean lines in order, as one clip (listening practice). Stops anything already speaking first.
  * All lines are queued inside the tap, which iPhone requires. `onEnd` runs once: after the last line,
- * or as soon as the clip is stopped or fails.
+ * or as soon as the clip is stopped ('ended') or the device can't read it ('failed').
  */
-export async function speakKoreanLines(lines: SpokenLine[], onEnd: () => void, speed: ListeningSpeed = 'normal'): Promise<SpeakOutcome> {
+export async function speakKoreanLines(lines: SpokenLine[], onEnd: (how: ClipEnd) => void, speed: ListeningSpeed = 'normal'): Promise<SpeakOutcome> {
   const s = synth()
   if (!s) return 'unsupported'
+  const mine = ++request
   const cast = castVoices(await voicesSoon(s))
+  if (mine !== request) return 'stopped'
   if (!cast) return 'no-voice'
   s.cancel()
+  stopWhenPageCloses()
   let ended = false
-  const end = () => {
+  const end = (how: ClipEnd) => {
     if (ended) return
     ended = true
-    onEnd()
+    onEnd(how)
   }
   lines.forEach((line, i) => {
     const role = line.speaker ? cast[line.speaker] : { voice: cast.narrator, pitch: 1 }
@@ -121,14 +139,21 @@ export async function speakKoreanLines(lines: SpokenLine[], onEnd: () => void, s
     utterance.lang = role.voice.lang
     utterance.rate = SPEECH_RATE[speed]
     utterance.pitch = role.pitch
-    utterance.onerror = end
-    if (i === lines.length - 1) utterance.onend = end
+    utterance.onerror = (event) => {
+      // Stopping a clip also arrives as an "error"; only the other codes mean the device failed.
+      const failed = !ended && event.error !== 'canceled' && event.error !== 'interrupted'
+      end(failed ? 'failed' : 'ended')
+      // Don't read the rest of a dialogue with a line missing.
+      if (failed && mine === request) s.cancel()
+    }
+    if (i === lines.length - 1) utterance.onend = () => end('ended')
     s.speak(utterance)
   })
   return 'started'
 }
 
-/** Stops any speech now. */
+/** Stops any speech now, including a clip still waiting for voices. */
 export function stopSpeaking() {
+  request++
   synth()?.cancel()
 }

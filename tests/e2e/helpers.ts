@@ -46,3 +46,36 @@ export async function takeQuickExam(page: Page) {
   await expect(currentQuestion(page)).toBeVisible()
   await submitQuiz(page)
 }
+
+/**
+ * Replaces the browser's speech with a silent stand-in, because test browsers have no Korean voice. Call it before
+ * opening a page. `spoken` lists the lines asked for; a clip keeps "playing" until something stops it.
+ */
+export async function fakeKoreanVoice(page: Page) {
+  await page.addInitScript(() => {
+    const state = { spoken: [] as string[], speaking: false }
+    class Utterance {
+      text: string
+      constructor(text: string) {
+        this.text = text
+      }
+    }
+    const voice = { name: 'Yuna', lang: 'ko-KR', localService: true, default: true, voiceURI: 'yuna' }
+    const engine = {
+      getVoices: () => [voice],
+      speak(utterance: Utterance) {
+        state.spoken.push(utterance.text)
+        state.speaking = true
+      },
+      cancel() {
+        state.speaking = false
+      },
+      addEventListener() {},
+      removeEventListener() {},
+    }
+    Object.defineProperty(window, 'SpeechSynthesisUtterance', { value: Utterance, configurable: true })
+    Object.defineProperty(window, 'speechSynthesis', { value: engine, configurable: true })
+    Object.defineProperty(window, 'fakeSpeech', { value: state })
+  })
+  return () => page.evaluate(() => (window as unknown as { fakeSpeech: { spoken: string[]; speaking: boolean } }).fakeSpeech)
+}
