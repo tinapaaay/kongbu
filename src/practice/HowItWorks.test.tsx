@@ -14,7 +14,7 @@ describe('How it works', () => {
   it('explains the screen the first time, with steps in order and the keys', async () => {
     await openFlashcards()
     const guide = screen.getByRole('region', { name: 'How flashcards work' })
-    expect(within(guide).getAllByRole('listitem')).toHaveLength(3)
+    expect(within(guide).getAllByRole('listitem')).toHaveLength(4)
     expect(within(guide).getByText('Space')).toBeInTheDocument()
     // The old always-on "Keys:" line is gone.
     expect(screen.queryByText(/^Keys:/)).not.toBeInTheDocument()
