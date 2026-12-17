@@ -33,3 +33,9 @@ The other 16 (q002–q006, q008–q016, q022, q024) were checked and passed unch
 ## Validation
 
 `npm test` checks four different choices, valid concept IDs and keys, and explanations that never mention option numbers. These checks protect the data. They cannot prove the Korean is correct, which is why a teacher check (`approved`) stays open.
+
+## Form drills (added 30 November 2026)
+
+Chapter 12 also has original form drills in `src/content/chapter-12/drills.ts`, all marked `ai-reviewed`: 10 for -아서/어서 (reason). Each gives a dictionary form and an ending and asks for the right form. The wrong forms are mistakes learners really make: the wrong vowel (늦아서), a past form before -아서 (늦었어서, a common learner error), ㅡ not dropped (바쁘어서), and the old spelling 가까와서. Forms that are also correct are never used as wrong answers. (으)로 for "by" and 에서/까지 are particles that only attach to a noun, so they have no drills; their questions and "Practice this grammar" cover them.
+
+**Point worth a teacher's check.** Uncontracted forms like 마시어서 and 막히어서 are grammatical but rare, so none appears as a choice.

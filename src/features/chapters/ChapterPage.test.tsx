@@ -1,7 +1,7 @@
-import { screen, within } from '@testing-library/react'
+import { cleanup, screen, within } from '@testing-library/react'
 import userEvent from '@testing-library/user-event'
 import { describe, expect, it, vi } from 'vitest'
-import { chapters, getQuestionsForChapter, studyAnchorId } from '../../content/allContent'
+import { chapters, getLesson, getQuestionsForChapter, studyAnchorId } from '../../content/allContent'
 import { MemoryStorage } from '../../data/storage'
 import { makeSession } from '../../domain/testFixtures'
 import { renderApp } from '../../test/renderApp'
@@ -33,14 +33,17 @@ describe('Chapter 11 page', () => {
       '문법 Grammar2',
       '문법 Grammar3',
       '문화와 정보 Culture & Information',
+      '단어 연습 Word practice',
+      '형태 연습 Form drills',
+      '듣기 Listening',
       '연습 시험 Practice exam',
     ])
   })
 
-  it('lists vocabulary with English glosses', async () => {
+  it('lists vocabulary with the book’s English meanings', async () => {
     await renderChapter()
     expect(screen.getByText('빨래를 걷다')).toBeInTheDocument()
-    expect(screen.getByText('to bring dry clothes back in')).toBeInTheDocument()
+    expect(screen.getByText('to take down the laundry')).toBeInTheDocument()
   })
 
   it('highlights the target grammar inside examples', async () => {
@@ -113,6 +116,140 @@ describe('Starting the practice exam', () => {
     const card = screen.getByRole('region', { name: /Practice exam/ })
     expect(within(card).getByText('7/10')).toBeInTheDocument()
     expect(within(card).getByRole('button', { name: 'Take another practice exam' })).toBeInTheDocument()
+  })
+})
+
+describe('Practicing one grammar point', () => {
+  const grammarBox = () => screen.getByRole('region', { name: '문법 Grammar2' })
+
+  it('every grammar box offers a short quiz on just that grammar', async () => {
+    await renderChapter()
+    const boxes = [1, 2, 3].map((n) => screen.getByRole('region', { name: `문법 Grammar${n}` }))
+    for (const box of boxes) {
+      expect(within(box).getByRole('button', { name: /^Practice this grammar/ })).toBeInTheDocument()
+      expect(within(box).getByText(/questions on just this grammar/)).toBeInTheDocument()
+    }
+  })
+
+  it('starts a concept review for that grammar', async () => {
+    const storage = await renderChapter()
+    const conceptId = getLesson('ch11')!.grammar[1].conceptId
+    await userEvent.click(within(grammarBox()).getByRole('button', { name: /^Practice this grammar/ }))
+    await screen.findByRole('heading', { level: 1 })
+    const quiz = readSaved(storage).practiceSession
+    expect(quiz).toMatchObject({ type: 'concept-review', chapterId: 'ch11', conceptId })
+    expect(quiz?.questionIds.length).toBeGreaterThan(0)
+    expect(quiz?.questionIds.length).toBeLessThanOrEqual(5)
+  })
+
+  it('keeps grammar practice open while a practice exam is unfinished, and leaves the exam untouched', async () => {
+    const storage = await renderChapter()
+    await userEvent.click(screen.getAllByRole('button', { name: 'Start practice exam' })[0])
+    await screen.findByRole('heading', { level: 1, name: 'Practice exam' })
+    const exam = readSaved(storage).activeSession
+    cleanup()
+    renderApp('/learn/11', { storage })
+    await userEvent.click(within(await screen.findByRole('region', { name: '문법 Grammar2' })).getByRole('button', { name: /^Practice this grammar/ }))
+    await screen.findByRole('heading', { level: 1 })
+    const saved = readSaved(storage)
+    expect(saved.practiceSession?.type).toBe('concept-review')
+    expect(saved.activeSession).toEqual(exam)
+  })
+
+  it('points to unfinished practice instead of starting another, but keeps form drills', async () => {
+    const storage = await renderChapter()
+    await userEvent.click(within(grammarBox()).getByRole('button', { name: /^Practice this grammar/ }))
+    await screen.findByRole('heading', { level: 1 })
+    cleanup()
+    renderApp('/learn/11', { storage })
+    const box = await screen.findByRole('region', { name: '문법 Grammar2' })
+    expect(within(box).queryByRole('button', { name: /^Practice this grammar/ })).not.toBeInTheDocument()
+    expect(within(box).getByRole('link', { name: 'Drill the forms' })).toBeInTheDocument()
+    expect(within(box).getByRole('link', { name: 'Resume it' })).toHaveAttribute('href', `/quiz/${readSaved(storage).practiceSession?.id}`)
+  })
+
+  it('with a Chapter 11 exam unfinished, Chapter 18 still offers drills, grammar quizzes and Study with tutor (issue #16)', async () => {
+    const storage = await renderChapter()
+    await userEvent.click(screen.getAllByRole('button', { name: 'Start practice exam' })[0])
+    await screen.findByRole('heading', { level: 1, name: 'Practice exam' })
+    const exam = readSaved(storage).activeSession
+    cleanup()
+    renderApp('/learn/18', { storage })
+    const box = await screen.findByRole('region', { name: '문법 Grammar1' })
+    expect(within(box).getByRole('link', { name: 'Drill the forms' })).toHaveAttribute('href', expect.stringContaining('/learn/18/drills'))
+    expect(within(box).getByRole('button', { name: /^Practice this grammar/ })).toBeInTheDocument()
+    const card = screen.getByRole('region', { name: /Practice exam/ })
+    expect(card).toHaveTextContent('Finish your Chapter 11 exam, or Discard it to start this chapter’s.')
+    await userEvent.click(within(card).getByRole('button', { name: 'Study with tutor' }))
+    await screen.findByRole('button', { name: 'Check answer' })
+    const saved = readSaved(storage)
+    expect(saved.practiceSession).toMatchObject({ type: 'guided-study', chapterId: 'ch18' })
+    expect(saved.activeSession).toEqual(exam)
+  })
+})
+
+describe('Exam and study buttons (always in place, always naming their kind)', () => {
+  it('with a Chapter 12 exam and Chapter 11 study unfinished, Chapter 11 says which is which', async () => {
+    const storage = await renderChapter()
+    await userEvent.click(screen.getAllByRole('button', { name: 'Study with tutor' })[0])
+    await screen.findByRole('button', { name: 'Check answer' })
+    cleanup()
+    renderApp('/learn/12', { storage })
+    await userEvent.click((await screen.findAllByRole('button', { name: 'Start practice exam' }))[0])
+    await screen.findByRole('heading', { level: 1, name: 'Practice exam' })
+    const exam = readSaved(storage).activeSession!
+    cleanup()
+
+    renderApp('/learn/11', { storage })
+    const card = await screen.findByRole('region', { name: /Practice exam/ })
+    const examButton = within(card).getByRole('button', { name: 'Resume Chapter 12 exam (0/10 answered)' })
+    expect(within(card).getByRole('button', { name: 'Resume study with tutor (0/10 checked)' })).toBeInTheDocument()
+    expect(card).toHaveTextContent('One practice exam is kept at a time.')
+    // The banner shows the same two buttons, in the same order.
+    expect(screen.getAllByRole('button', { name: /^Resume / }).map((b) => b.textContent)).toEqual([
+      'Resume Chapter 12 exam (0/10 answered)',
+      'Resume study with tutor (0/10 checked)',
+      'Resume Chapter 12 exam (0/10 answered)',
+      'Resume study with tutor (0/10 checked)',
+    ])
+    await userEvent.click(examButton)
+    expect(await screen.findByRole('heading', { level: 1, name: 'Practice exam' })).toBeInTheDocument()
+    expect(readSaved(storage).activeSession).toEqual(exam)
+  })
+
+  it('names a grammar quiz that is holding the study slot', async () => {
+    const storage = await renderChapter()
+    await userEvent.click(within(screen.getByRole('region', { name: '문법 Grammar2' })).getByRole('button', { name: /^Practice this grammar/ }))
+    await screen.findByRole('heading', { level: 1 })
+    cleanup()
+    renderApp('/learn/11', { storage })
+    const card = await screen.findByRole('region', { name: /Practice exam/ })
+    expect(within(card).getByRole('button', { name: /^Resume grammar quiz \(0\/\d+ answered\)$/ })).toBeInTheDocument()
+    expect(card).toHaveTextContent('Finish your grammar quiz first')
+  })
+
+  it('can discard an unfinished exam from another chapter, after asking, and start this chapter’s', async () => {
+    const storage = await renderChapter()
+    await userEvent.click(screen.getAllByRole('button', { name: 'Start practice exam' })[0])
+    await screen.findByRole('heading', { level: 1, name: 'Practice exam' })
+    cleanup()
+    renderApp('/learn/18', { storage })
+    const card = await screen.findByRole('region', { name: /Practice exam/ })
+    expect(within(card).getByRole('button', { name: /Resume Chapter 11 exam/ })).toBeInTheDocument()
+
+    await userEvent.click(within(card).getByRole('button', { name: 'Discard it' }))
+    const dialog = await screen.findByRole('dialog', { name: 'Discard this quiz?' })
+    expect(dialog).toHaveTextContent('Chapter 11 · Practice exam')
+    await userEvent.click(within(dialog).getByRole('button', { name: 'Keep it' }))
+    expect(readSaved(storage).activeSession).not.toBeNull()
+
+    await userEvent.click(within(card).getByRole('button', { name: 'Discard it' }))
+    await userEvent.click(within(await screen.findByRole('dialog')).getByRole('button', { name: 'Discard quiz' }))
+    expect(await within(card).findByRole('button', { name: 'Start practice exam' })).toBeInTheDocument()
+    const saved = readSaved(storage)
+    expect(saved.activeSession).toBeNull()
+    expect(saved.sessions).toHaveLength(0)
+    expect(saved.attempts).toHaveLength(0)
   })
 })
 

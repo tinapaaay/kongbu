@@ -32,7 +32,7 @@ test('a chapter that could not be downloaded explains itself and can be retried'
   await expectHeading(page, '집안일')
 })
 
-test('the app never contacts another website', async ({ page }) => {
+test('ordinary study never contacts another website', async ({ page }) => {
   const outside: string[] = []
   page.on('request', (request) => {
     const url = new URL(request.url())

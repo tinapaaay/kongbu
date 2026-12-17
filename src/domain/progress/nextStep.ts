@@ -1,5 +1,5 @@
 import type { Chapter } from '../../content/schemas'
-import type { ActiveSession, LearnerData } from '../learnerData'
+import { unfinishedSessions, type ActiveSession, type LearnerData } from '../learnerData'
 import { chapterProgress, type ChapterProgress } from './chapterProgress'
 import { weakConcepts, type ConceptStats } from './mistakes'
 
@@ -7,7 +7,15 @@ import { weakConcepts, type ConceptStats } from './mistakes'
 export const BASELINE_CHAPTER_NUMBER = 11
 
 export type NextStep =
-  | { kind: 'resume-quiz'; session: ActiveSession; chapter: Chapter; answered: number; total: number }
+  | {
+      kind: 'resume-quiz'
+      session: ActiveSession
+      chapter: Chapter
+      answered: number
+      total: number
+      /** The other unfinished quiz, if both an exam and practice are waiting. */
+      alsoUnfinished?: { session: ActiveSession; chapter: Chapter }
+    }
   | { kind: 'review-mistakes'; concept: ConceptStats; openConcepts: number }
   | { kind: 'start-chapter'; chapter: Chapter; progress: ChapterProgress }
   | { kind: 'practice-chapter'; chapter: Chapter; progress: ChapterProgress }
@@ -31,7 +39,7 @@ export function currentChapter(data: LearnerData, chapters: Chapter[]): Chapter 
 
 /**
  * One recommended next action, in priority order:
- *   1. Finish an unfinished quiz.
+ *   1. Finish an unfinished quiz (the exam first, then practice).
  *   2. Review open mistakes.
  *   3. Work on the current chapter: open it, practice it, or move on once mastered.
  */
@@ -40,17 +48,18 @@ export function nextStep(
   chapters: Chapter[],
   conceptIdsFor: (chapterId: string) => string[],
 ): NextStep {
-  const active = data.activeSession
-  if (active) {
-    const chapter = chapters.find((c) => c.id === active.chapterId)
-    if (chapter) {
-      return {
-        kind: 'resume-quiz',
-        session: active,
-        chapter,
-        answered: Object.keys(active.answers).length,
-        total: active.questionIds.length,
-      }
+  const waiting = unfinishedSessions(data)
+    .map((session) => ({ session, chapter: chapters.find((c) => c.id === session.chapterId) }))
+    .filter((w): w is { session: ActiveSession; chapter: Chapter } => w.chapter !== undefined)
+  if (waiting.length > 0) {
+    const [{ session, chapter }, other] = waiting
+    return {
+      kind: 'resume-quiz',
+      session,
+      chapter,
+      answered: Object.keys(session.answers).length,
+      total: session.questionIds.length,
+      ...(other ? { alsoUnfinished: other } : {}),
     }
   }
 

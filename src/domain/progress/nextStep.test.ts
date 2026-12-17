@@ -29,7 +29,7 @@ describe('nextStep', () => {
 
   it('puts an unfinished quiz first', () => {
     const withMistake = data({
-      activeSession: active,
+      activeSession: { ...active, type: 'chapter-practice' },
       attempts: [makeAttempt({ questionId: 'ch11-q004', isCorrect: false })],
     })
     expect(nextStep(withMistake, chapters, conceptIdsForChapter)).toMatchObject({ kind: 'resume-quiz', answered: 1, total: 3 })

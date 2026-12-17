@@ -1,24 +1,14 @@
 import { useId, useState, type FormEvent } from 'react'
-import { Link } from 'react-router'
 import { useCloud } from './cloudContext'
 import buttons from '../components/buttons.module.css'
 import styles from '../features/settings/SettingsPage.module.css'
-
-export function SyncIndicator() {
-  const { configured, email, status } = useCloud()
-  if (!configured) return null
-  const label = !email ? 'Saved on this device' : status.state === 'synced' ? 'Progress synced'
-    : status.state === 'syncing' ? `Syncing · ${status.pending} records waiting`
-      : status.state === 'offline' ? `Offline · ${status.pending} records waiting`
-        : 'Sync needs attention'
-  return <p role="status" className={styles.meta}>{label}. <Link to="/settings">Sync settings</Link></p>
-}
 
 /** What is saved in this browser, so the forget step can say exactly what will be removed. */
 export interface DeviceProgress {
   /** Quizzes, answers, and chapter visits saved here. */
   records: number
   /** Of those, how many no account has received yet. Forgetting loses them for good. */
+  localOnly?: number
   unsynced: number
 }
 
@@ -61,7 +51,7 @@ export function SyncSettings({ progress = { records: 0, unsynced: 0 } }: { progr
     {!cloud.configured ? <p className={styles.meta}>Cloud sync is not set up yet. Your progress is saved in this browser. Use a backup to move it to another device.</p>
       : cloud.email ? <>
         <p className={styles.meta}>Signed in as {cloud.email}</p>
-        <p role="status" className={styles.meta}>{cloud.status.state === 'synced' ? 'All progress synced.'
+        <p role="status" className={styles.meta}>{cloud.status.state === 'synced' ? 'Chapter quizzes, answers, and visits synced.'
           : cloud.status.message ?? `${cloud.status.pending} records waiting to sync.`}</p>
         <div className={styles.row}>
           <button className={buttons.primary} disabled={busy || cloud.status.state === 'syncing'} onClick={() => void run(cloud.sync, '')}>Sync now</button>
@@ -78,7 +68,7 @@ export function SyncSettings({ progress = { records: 0, unsynced: 0 } }: { progr
           <button type="button" className={buttons.secondary} disabled={busy} onClick={() => { setSentTo(null); setMessage(''); setError('') }}>Use a different email</button>
         </div>
       </form> : <form onSubmit={sendCode} className={styles.field}>
-        <p className={styles.meta}>Sign in to add this browser’s progress to your account and receive progress from your other devices. Unfinished quizzes stay on each device.</p>
+        <p className={styles.meta}>Sign in to sync completed chapter quizzes, answers, and chapter visits. Unfinished quizzes, mock results, flashcard and drill reviews, AI chats, and saved corrections stay on this device. Use a backup to move those.</p>
         <label htmlFor={`${id}-email`} className={styles.label}>Email address</label>
         <input id={`${id}-email`} className={styles.email} type="email" autoComplete="email" required value={email} onChange={(event) => setEmail(event.target.value)} />
         <button type="submit" className={buttons.primary} disabled={busy}>{busy ? 'Sending…' : 'Email me a sign-in code'}</button>
@@ -87,12 +77,15 @@ export function SyncSettings({ progress = { records: 0, unsynced: 0 } }: { progr
       <div className={styles.confirm}>
         <p className={styles.strong}>Forget all progress on this device?</p>
         <p className={styles.meta}>
-          This removes {progress.records} saved {progress.records === 1 ? 'record' : 'records'} (quizzes, answers, and chapter visits) from this browser.
+          This removes {progress.records} saved {progress.records === 1 ? 'record' : 'records'} (quizzes, answers, visits, and other study data) from this browser.
           Progress already synced stays in your account and comes back when you sign in again.
         </p>
         {progress.unsynced > 0 && <p className={styles.reminder}>
           {progress.unsynced} {progress.unsynced === 1 ? 'record hasn’t' : 'records haven’t'} synced yet and will be lost.
           Sign in and sync first, or download a backup.
+        </p>}
+        {(progress.localOnly ?? 0) > 0 && <p className={styles.reminder}>
+          {progress.localOnly} study records are stored only on this device. Download a backup before forgetting them.
         </p>}
         <div className={styles.row}>
           <button type="button" className={buttons.secondary} onClick={() => setConfirmingForget(false)}>Cancel</button>

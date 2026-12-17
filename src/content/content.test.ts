@@ -7,6 +7,9 @@ import {
   getLesson,
   hasContent,
   getQuestionsForChapter,
+  drills,
+  listening,
+  roleplays,
   lessons,
   questions,
   type Question,
@@ -16,7 +19,7 @@ import { validateContent, type ContentBundle } from './validate'
 /** A chapter with no content yet, for "nothing here" checks. Found, not hard-coded, so adding chapters never breaks these tests. */
 const EMPTY = chapters.find((c) => c.contentStatus === 'planned')!
 
-const real: ContentBundle = { chapters, concepts, questions, lessons }
+const real: ContentBundle = { chapters, concepts, questions, lessons, drills, roleplays, listening }
 
 /** A deep copy, so a test can break one thing without touching the real content. */
 function copy(): ContentBundle {
@@ -146,6 +149,63 @@ describe('validation catches broken content', () => {
     const bundle = copy()
     bundle.chapters.splice(10, 1)
     expect(validateContent(bundle).join('\n')).toMatch(/expected 60 chapters/)
+  })
+
+  it('gives every chapter with a lesson an AI role-play on its own grammar', () => {
+    const bundle = copy()
+    bundle.roleplays = bundle.roleplays!.filter((r) => r.chapterId !== 'ch18')
+    bundle.roleplays[0] = { ...bundle.roleplays[0], focus: '-지만' }
+    const errors = validateContent(bundle)
+    expect(errors).toContain('chapter ch18 has a lesson but no AI role-play preset')
+    expect(errors).toContain(`role-play "${bundle.roleplays[0].id}" focus "-지만" is not one of this chapter's grammar patterns`)
+  })
+
+  it('rejects a drill whose answer is also listed as a wrong form', () => {
+    const bundle = copy()
+    const drill = bundle.drills![0]
+    drill.wrong[0] = drill.answer
+    expect(validateContent(bundle)).toContain(`drill "${drill.id}" has two identical forms`)
+  })
+
+  it('rejects typed forms that are untidy, not Hangul, repeated, or also listed as wrong', () => {
+    const bundle = structuredClone(real)
+    const drill = bundle.drills!.find((d) => d.typed)!
+    drill.typed = { also: [`${drill.answer} `, 'abc', drill.answer, drill.wrong[0]] }
+    const errors = validateContent(bundle)
+    const where = `drill "${drill.id}"`
+    expect(errors).toContain(`${where} lists the same typed form twice`)
+    expect(errors).toContain(`${where} typed form "${drill.answer} " has extra spaces or isn't NFC`)
+    expect(errors).toContain(`${where} typed form "abc" must be Hangul syllables and spaces only`)
+    expect(errors).toContain(`${where} accepts "${drill.wrong[0]}" but also lists it as wrong`)
+  })
+
+  it('rejects a drill on a vocabulary concept, and a grammar point with too few drills', () => {
+    const bundle = copy()
+    bundle.drills = bundle.drills!.slice(0, 1).map((d) => ({ ...d, conceptId: 'vocabulary.laundry' }))
+    const errors = validateContent(bundle)
+    expect(errors).toContain(`drill "${bundle.drills[0].id}" must practice a grammar concept, not "vocabulary.laundry"`)
+    expect(errors).toContain('concept "vocabulary.laundry" has only 1 drills (needs 8)')
+  })
+
+  it('checks listening items: real concept, four different choices, and a prompt that never shows Korean', () => {
+    const bundle = copy()
+    const item = bundle.listening![0]
+    item.choices[1].text = item.choices[0].text
+    item.promptEn = `Listen. What is ${item.script[0].ko.slice(0, 2)}?`
+    item.conceptId = 'grammar.not-real'
+    const errors = validateContent(bundle).join('\n')
+    expect(errors).toMatch(new RegExp(`listening item "${item.id}" has two identical choices`))
+    expect(errors).toMatch(/prompt contains Korean/)
+    expect(errors).toMatch(/unknown concept "grammar.not-real"/)
+  })
+
+  it('records where every listening item’s sound comes from, and starts them as original drafts or better', () => {
+    expect(listening.length).toBeGreaterThan(0)
+    for (const item of listening) {
+      expect(item.audio.source).toBe('device-speech')
+      expect(item.audio.licence).toMatch(/No recording/)
+      expect(item.source).toBe('original')
+    }
   })
 
   it('rejects a highlight that is not in its example sentence', () => {

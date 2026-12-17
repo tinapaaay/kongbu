@@ -36,3 +36,9 @@ This review does not certify originality against every published textbook or exa
 ## Validation
 
 `npm test` checks four different choices, valid concept IDs and keys, at least two questions per concept, and explanations that never mention option numbers. These checks protect the data. They cannot prove the Korean is correct.
+
+## Form drills (added 30 November 2026)
+
+Chapter 13 also has original form drills in `src/content/chapter-13/drills.ts`, all marked `ai-reviewed`: 10 for -(으)ㄹ 거예요 and 10 for 못. Each gives a dictionary form and an ending and asks for the right form. The wrong forms are mistakes learners really make: 거에요 and 꺼예요 for 거예요, a missing or extra 을 (먹 거예요, 쉬을 거예요), ㄷ irregulars (걷을, 듣을), 못 in the wrong place (못 공부해요), and the long form -지 못하다 with the past on the wrong verb (일어났지 못했어요). Forms that are also correct are never used as wrong answers.
+
+**Point worth a teacher's check.** 못 가요 is written with a space; the drills never offer 못가요, since the spacing rule is easy to argue about in casual writing.

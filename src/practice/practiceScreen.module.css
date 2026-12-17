@@ -1,0 +1,360 @@
+/* Shared by form drills and listening (DESIGN.md "Form drills", "Listening"): the quiz's distraction-free frame and its answer-choice rows, with feedback right away. */
+.bar {
+  position: sticky;
+  top: 0;
+  z-index: 3;
+  display: flex;
+  align-items: center;
+  gap: var(--spacing-md);
+  min-height: 64px;
+  padding: 0 var(--spacing-margin);
+  background: var(--color-surface);
+  border-bottom: 1px solid var(--color-border);
+}
+
+.exit {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--spacing-sm);
+  min-height: var(--spacing-touch-target);
+  padding: 0 var(--spacing-sm);
+  border-radius: var(--rounded-md);
+  color: var(--color-secondary);
+  font: 700 16px/1.5 var(--font-ko);
+  text-decoration: none;
+}
+
+@media (hover: hover) {
+  .exit:hover {
+    background: var(--color-neutral);
+    color: var(--color-on-surface);
+  }
+}
+
+.barTitle {
+  font-weight: 700;
+}
+
+.barSub {
+  color: var(--color-secondary);
+  font-weight: 400;
+}
+
+.main {
+  max-width: 640px;
+  margin: 0 auto;
+  padding: var(--spacing-lg) var(--spacing-margin) var(--spacing-xxl);
+}
+
+.num {
+  font-family: var(--font-label);
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+}
+
+.meta {
+  margin-bottom: var(--spacing-md);
+  color: var(--color-secondary);
+  font-size: 14px;
+  line-height: 1.5;
+}
+
+.drill {
+  /* A fieldset grows to fit its widest content unless told it may shrink; this keeps it inside a phone screen. */
+  min-width: 0;
+  margin: 0;
+  padding: var(--spacing-lg);
+  background: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: var(--rounded-md);
+}
+
+.prompt {
+  float: left;
+  width: 100%;
+  padding: 0;
+  font-size: 26px;
+  font-weight: 700;
+  line-height: 1.3;
+}
+
+.base {
+  color: var(--color-on-surface);
+}
+
+.plus {
+  color: var(--color-secondary);
+  font-weight: 400;
+}
+
+/* The ending is the grammar being practiced, so it gets the Example color, like a highlighted example. */
+.ending {
+  color: var(--color-example);
+}
+
+.ask {
+  clear: both;
+  margin: var(--spacing-sm) 0 var(--spacing-md);
+  color: var(--color-secondary);
+  font-size: 14px;
+  line-height: 1.5;
+}
+
+.choices {
+  display: grid;
+  gap: var(--spacing-sm);
+}
+
+.open,
+.correct,
+.incorrect,
+.other {
+  display: flex;
+  align-items: center;
+  gap: var(--spacing-md);
+  width: 100%;
+  min-height: 56px;
+  padding: 0 var(--spacing-md);
+  border-radius: var(--rounded-md);
+  font: 400 18px/1.7 var(--font-ko);
+  text-align: left;
+  color: var(--color-on-surface);
+  background: var(--color-surface);
+  border: 1px solid var(--color-outline);
+}
+
+.open {
+  cursor: pointer;
+}
+
+@media (hover: hover) {
+  .open:hover {
+    background: var(--color-primary-subtle);
+  }
+}
+
+.correct {
+  background: var(--color-success-subtle);
+  color: var(--color-success);
+  border: 2px solid var(--color-success);
+}
+
+.incorrect {
+  background: var(--color-error-subtle);
+  color: var(--color-error);
+  border: 2px solid var(--color-error);
+}
+
+.other {
+  color: var(--color-secondary);
+}
+
+.marker {
+  font-family: var(--font-label);
+  font-weight: 700;
+}
+
+.form {
+  flex: 1;
+}
+
+.tag {
+  font-size: 14px;
+  font-weight: 700;
+  line-height: 1.5;
+}
+
+.feedback {
+  display: grid;
+  gap: var(--spacing-sm);
+  margin-top: var(--spacing-md);
+  padding: var(--spacing-md) var(--spacing-lg);
+  background: var(--color-neutral);
+  border: 1px solid var(--color-border);
+  border-radius: var(--rounded-lg);
+}
+
+.result {
+  font-weight: 700;
+}
+
+/* The right form and its English: Korean in bold, the translation in Gloss maroon, as everywhere in the app. */
+.meaning {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 0 var(--spacing-sm);
+}
+
+.meaningKo {
+  font-size: 18px;
+  font-weight: 700;
+  line-height: 1.7;
+}
+
+.meaningEn {
+  color: var(--color-gloss);
+}
+
+.controls {
+  display: flex;
+  justify-content: flex-end;
+  gap: var(--spacing-sm);
+  margin-top: var(--spacing-lg);
+}
+
+.controls > button,
+.controls > a {
+  min-width: 160px;
+}
+
+
+.done {
+  display: grid;
+  gap: var(--spacing-md);
+  padding: var(--spacing-xl);
+  background: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: var(--rounded-md);
+  text-align: center;
+}
+
+.done .controls {
+  justify-content: center;
+}
+
+.doneTitle {
+  font-size: 26px;
+  font-weight: 700;
+  line-height: 1.3;
+}
+
+.visuallyHidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+}
+
+@media (max-width: 767px) {
+  .bar {
+    padding: 0 var(--spacing-margin-mobile);
+  }
+
+  .barSub {
+    display: none;
+  }
+
+  .main {
+    padding: var(--spacing-md) var(--spacing-margin-mobile) var(--spacing-xl);
+  }
+
+  .drill,
+  .done {
+    padding: var(--spacing-md);
+  }
+
+
+  .controls > button,
+  .controls > a {
+    flex: 1;
+    min-width: 0;
+  }
+}
+
+/* DESIGN.md label-draft, the same pill as in the quiz. */
+.draft {
+  display: inline-block;
+  margin: 0 0 var(--spacing-md);
+  padding: 2px 10px;
+  border: 1px solid var(--color-outline);
+  border-radius: var(--rounded-full);
+  background: var(--color-surface);
+  color: var(--color-secondary);
+  font-size: 14px;
+  line-height: 1.5;
+}
+
+/* "N forms left" and the Choose/Type switch share a row; on a narrow phone the switch wraps below. */
+.metaRow {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--spacing-sm) var(--spacing-md);
+  margin-bottom: var(--spacing-md);
+}
+
+.metaRow .meta {
+  margin-bottom: 0;
+}
+
+/* DESIGN.md "Typed answer": one Korean text box shaped like an answer-choice row, with Check beside it. */
+.typed {
+  /* The prompt above is floated; clearing it puts the form on its own full-width line. */
+  clear: both;
+  padding-top: var(--spacing-sm);
+  display: grid;
+  /* minmax(0, 1fr): the column may shrink below its content's natural width, so it always fits the drill box. */
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--spacing-xs);
+}
+
+.typedLabel {
+  font-size: 14px;
+  font-weight: 700;
+  line-height: 1.5;
+}
+
+.typedRow {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--spacing-sm);
+}
+
+.input,
+.inputRight,
+.inputWrong {
+  /* Safari gives a text box a built-in width; without width 0 it can push the drill box wider than a phone. */
+  flex: 1 1 220px;
+  width: 0;
+  min-width: 0;
+  min-height: 56px;
+  padding: 0 var(--spacing-md);
+  border: 1px solid var(--color-outline);
+  border-radius: var(--rounded-md);
+  background: var(--color-surface);
+  color: var(--color-on-surface);
+  font: 400 18px/1.7 var(--font-ko);
+}
+
+/* After checking, the box keeps what was typed and takes the result's colors, like a chosen answer row. */
+.inputRight {
+  border: 2px solid var(--color-success);
+  background: var(--color-success-subtle);
+  color: var(--color-success);
+}
+
+.inputWrong {
+  border: 2px solid var(--color-error);
+  background: var(--color-error-subtle);
+  color: var(--color-error);
+}
+
+.typedRow > button {
+  min-height: 56px;
+}
+
+/* What was typed, repeated in the feedback in Error so it can be compared with the right form below it. */
+.typedWrong {
+  color: var(--color-error);
+  font-weight: 700;
+}
+
+/* The lesson link after a drill, in the app's link color. */
+.feedback a {
+  color: var(--color-primary-strong);
+  font-weight: 700;
+}

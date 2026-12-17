@@ -38,3 +38,8 @@
 .actions > * {
   flex: 1;
 }
+
+/* Three choices don't fit side by side without breaking labels, so they stack full width. */
+.stacked {
+  flex-direction: column;
+}

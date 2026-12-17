@@ -76,3 +76,9 @@ it('does not offer to forget an empty device', () => {
   show({}, { records: 0, unsynced: 0 })
   expect(screen.queryByRole('button', { name: /Forget/ })).not.toBeInTheDocument()
 })
+
+it('warns that local-only study data needs a backup before forgetting it', async () => {
+  show({}, { records: 2, unsynced: 0, localOnly: 2 })
+  await userEvent.click(screen.getByRole('button', { name: 'Forget this device’s progress' }))
+  expect(screen.getByText(/2 study records are stored only on this device/)).toBeInTheDocument()
+})

@@ -11,6 +11,11 @@ import { ChapterBanner } from './ChapterBanner'
 import { LessonContent } from './LessonContent'
 import { PracticeExamCard } from './PracticeExamCard'
 import { StartPracticeButton } from './StartPracticeButton'
+import { FormDrillCard } from './FormDrillCard'
+import { ListeningCard } from './ListeningCard'
+import { WordPracticeCard } from './WordPracticeCard'
+import styles from './ChapterPage.module.css'
+import buttons from '../../components/buttons.module.css'
 
 export function ChapterPage() {
   const chapterNumber = parseChapterNumber(useParams().chapterNumber)
@@ -23,7 +28,7 @@ export function ChapterPage() {
 
   const chapter = chapterNumber === null ? undefined : getChapterByNumber(chapterNumber)
   // Downloads this chapter's lesson the first time; shows "Loading…" meanwhile.
-  const { lesson } = useChapterContent(chapter?.id ?? '')
+  const { lesson, drills = [], listening = [] } = useChapterContent(chapter?.id ?? '')
   if (!chapter) return <NotFoundPage />
 
   const progress = chapterProgress(chapter.id, data, conceptIdsForChapter(chapter.id))
@@ -34,11 +39,22 @@ export function ChapterPage() {
         chapter={chapter}
         lesson={lesson}
         status={progress.status}
-        action={lesson && <StartPracticeButton chapterId={chapter.id} progress={progress} variant="secondary" />}
+        action={lesson && <>
+          {/* The practice exam is the chapter's main action, so it comes first. */}
+          <StartPracticeButton chapterId={chapter.id} progress={progress} variant="secondary" />
+          <StartPracticeButton chapterId={chapter.id} progress={progress} variant="secondary" mode="guided-study" />
+          <Link className={buttons.secondary} to={`/learn/${chapter.number}/tutor`}>AI grammar &amp; role-play</Link>
+        </>}
       />
       {lesson ? (
         <>
           <LessonContent lesson={lesson} />
+          {/* DESIGN.md "Practice area": quiet study tiles, then the practice exam as the main action. */}
+          <div className={styles.studyRow}>
+            <WordPracticeCard chapterNumber={chapter.number} lesson={lesson} />
+            <FormDrillCard chapterNumber={chapter.number} drills={drills} />
+            <ListeningCard chapterNumber={chapter.number} items={listening} />
+          </div>
           <PracticeExamCard chapterId={chapter.id} progress={progress} />
         </>
       ) : (

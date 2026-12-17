@@ -2,8 +2,8 @@ import type { Lesson } from '../schemas'
 
 /**
  * Chapter 13 · 주말 활동 (Weekend Activities) · Book 1, pages 170–179.
- * The Korean word lists follow the textbook so the app matches what you study (cited by page).
- * Objectives, English glosses, explanations, and example sentences are original, not copied from the book.
+ * The word lists follow the textbook, Korean and English, so flashcards match what you study (cited by page).
+ * Objectives, explanations, and example sentences are original, not copied from the book.
  */
 export const chapter13Lesson: Lesson = {
   chapterId: 'ch13',
@@ -20,17 +20,17 @@ export const chapter13Lesson: Lesson = {
       textbookRef: { volume: 1, page: 171 },
       items: [
         { ko: '축구하다', en: 'to play soccer' },
-        { ko: '헬스를 하다', en: 'to work out at a gym' },
-        { ko: '탁구를 치다', en: 'to play table tennis (games hit with a racket or bat use 치다)' },
-        { ko: '교회/절/사원에 가다', en: 'to go to a church / a Buddhist temple / a mosque' },
+        { ko: '헬스를 하다', en: 'to work out' },
+        { ko: '탁구를 치다', en: 'to play table tennis' },
+        { ko: '교회/절/사원에 가다', en: 'to go to church/temple/mosque' },
         { ko: '기도를 하다', en: 'to pray' },
-        { ko: '예불을 드리다', en: 'to take part in a Buddhist service' },
-        { ko: '고향 사람을 만나다', en: 'to get together with people from your home country' },
-        { ko: '고향 음식을 먹다', en: 'to eat food from home' },
-        { ko: '친구 집을 방문하다', en: 'to visit a friend at home' },
-        { ko: '낮잠을 자다', en: 'to sleep during the day' },
-        { ko: '피시방에서 게임을 하다', en: 'to play computer games at a PC room' },
-        { ko: '노래방에서 노래를 부르다', en: 'to sing at a karaoke room' },
+        { ko: '예불을 드리다', en: 'to attend a Buddhist service' },
+        { ko: '고향 사람을 만나다', en: 'to meet hometown people' },
+        { ko: '고향 음식을 먹다', en: 'to eat hometown food' },
+        { ko: '친구 집을 방문하다', en: 'to visit a friend\'s house' },
+        { ko: '낮잠을 자다', en: 'to take a nap' },
+        { ko: '피시방에서 게임을 하다', en: 'to play games at a PC room' },
+        { ko: '노래방에서 노래를 부르다', en: 'to sing (a song) at a karaoke room' },
       ],
     },
     {
@@ -39,14 +39,14 @@ export const chapter13Lesson: Lesson = {
       conceptId: 'vocabulary.weekend-places',
       textbookRef: { volume: 1, page: 171 },
       items: [
-        { ko: '운동장', en: 'an outdoor sports field' },
-        { ko: '헬스장', en: 'a gym with exercise machines' },
-        { ko: '탁구장', en: 'a hall with table-tennis tables' },
-        { ko: '피시방', en: 'a PC room, where you pay by the hour to use a computer' },
-        { ko: '노래방', en: 'a karaoke room, rented by the hour' },
-        { ko: '교회', en: 'a (Protestant) church' },
-        { ko: '절', en: 'a Buddhist temple' },
-        { ko: '사원', en: 'a house of worship; in this chapter, a mosque' },
+        { ko: '운동장', en: 'sports field' },
+        { ko: '헬스장', en: 'gym' },
+        { ko: '탁구장', en: 'table tennis hall' },
+        { ko: '피시방', en: 'PC room' },
+        { ko: '노래방', en: 'karaoke room' },
+        { ko: '교회', en: 'church' },
+        { ko: '절', en: 'temple' },
+        { ko: '사원', en: 'mosque' },
       ],
     },
     {
@@ -55,17 +55,17 @@ export const chapter13Lesson: Lesson = {
       conceptId: 'vocabulary.feelings-moods',
       textbookRef: { volume: 1, page: 174 },
       items: [
-        { ko: '시간이 있다 / 없다', en: 'to be free / to have no free time' },
-        { ko: '일이 많다 / 적다', en: 'to have lots of / not much work' },
-        { ko: '약속이 있다 / 없다', en: 'to have plans with someone / to have no plans' },
-        { ko: '바쁘다 ↔ 한가하다', en: 'to be busy ↔ to have nothing you must do' },
-        { ko: '기분이 좋다', en: 'to be in a good mood' },
-        { ko: '기쁘다', en: 'to feel glad (바쁘다, 기쁘다, 슬프다 drop ㅡ: 바빠요, 기뻐요, 슬퍼요)' },
-        { ko: '슬프다', en: 'to feel sad, close to tears' },
-        { ko: '피곤하다', en: 'to be worn out' },
-        { ko: '즐겁다', en: 'to be fun, to have a good time (즐거워요)' },
-        { ko: '재미없다', en: 'to be dull, not fun' },
-        { ko: '심심하다', en: 'to be bored because there is nothing to do' },
+        { ko: '시간이 있다 / 없다', en: 'to have time / to not have time' },
+        { ko: '일이 많다 / 적다', en: 'to have a lot of work / to have little work' },
+        { ko: '약속이 있다 / 없다', en: 'to have an appointment / to not have an appointment' },
+        { ko: '바쁘다 ↔ 한가하다', en: 'to be busy ↔ to not be busy' },
+        { ko: '기분이 좋다', en: 'to feel good' },
+        { ko: '기쁘다', en: 'to be happy' },
+        { ko: '슬프다', en: 'to be sad' },
+        { ko: '피곤하다', en: 'to be tired' },
+        { ko: '즐겁다', en: 'to be enjoyable' },
+        { ko: '재미없다', en: 'to be uninteresting' },
+        { ko: '심심하다', en: 'to be bored' },
       ],
     },
   ],

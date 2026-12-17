@@ -1,3 +1,4 @@
+import { BACKUP_SNOOZE_DAYS } from '../domain/backupReminder'
 import { useCallback, useEffect, useMemo, useState, type ReactNode } from 'react'
 import type { LearnerData } from '../domain/learnerData'
 import { backupFileName, createBackup } from './backup'
@@ -62,12 +63,46 @@ export function LearnerDataProvider({ repository, now = systemNow, children }: L
         await run(() => repository.recordChapterVisit(chapterId, now()))
       },
       saveActiveSession: async (session: Parameters<LearnerRepository['saveActiveSession']>[0]) => {
-        await run(() => repository.saveActiveSession(session))
+        return run(() => repository.saveActiveSession(session))
+      },
+      discardSession: async (sessionId: string) => {
+        await run(() => repository.discardSession(sessionId))
       },
       submitSession: async (...args: Parameters<LearnerRepository['submitSession']>) => {
         await run(() => repository.submitSession(...args))
         // Now there is progress worth keeping, ask the browser not to clear it. Fine if it says no.
         void requestPersistentStorage()
+      },
+      saveMockSession: async (session: Parameters<LearnerRepository['saveMockSession']>[0]) => {
+        return run(() => repository.saveMockSession(session))
+      },
+      discardMockSession: async (sessionId: string) => {
+        await run(() => repository.discardMockSession(sessionId))
+      },
+      submitMock: async (...args: Parameters<LearnerRepository['submitMock']>) => {
+        await run(() => repository.submitMock(...args))
+        void requestPersistentStorage()
+      },
+      recordWordReview: async (review: Parameters<LearnerRepository['recordWordReview']>[0]) => {
+        await run(() => repository.recordWordReview(review))
+        void requestPersistentStorage()
+      },
+      recordDrillReview: async (review: Parameters<LearnerRepository['recordDrillReview']>[0]) => {
+        await run(() => repository.recordDrillReview(review))
+        void requestPersistentStorage()
+      },
+      saveTutorSession: async (session: Parameters<LearnerRepository['saveTutorSession']>[0]) => {
+        await run(() => repository.saveTutorSession(session))
+      },
+      saveCorrection: async (item: Parameters<LearnerRepository['saveCorrection']>[0]) => {
+        await run(() => repository.saveCorrection(item))
+        void requestPersistentStorage()
+      },
+      editSavedCorrection: async (id: string, wording: { corrected: string; explanationEn: string }) => {
+        await run(() => repository.editSavedCorrection(id, wording, now()))
+      },
+      removeSavedCorrection: async (id: string) => {
+        await run(() => repository.removeSavedCorrection(id))
       },
       exportBackup: async () => {
         const at = now()
@@ -82,6 +117,14 @@ export function LearnerDataProvider({ repository, now = systemNow, children }: L
         })
         if (saved) setLoadProblem(null)
         return saved
+      },
+      snoozeBackupReminder: async () => {
+        const until = new Date(now().getTime() + BACKUP_SNOOZE_DAYS * 86_400_000)
+        await run(() => repository.snoozeBackupReminder(until))
+      },
+      replaceAll: async (next: LearnerData) => {
+        await run(() => repository.replaceAll(next))
+        setLoadProblem(null)
       },
     }),
     [repository, now, run],

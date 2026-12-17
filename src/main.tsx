@@ -1,8 +1,4 @@
 import { StrictMode } from 'react'
-import { createClient } from '@supabase/supabase-js'
-import { CloudProvider } from './sync/CloudProvider'
-import { createSyncRepository } from './sync/syncRepository'
-import { createSupabaseTransport } from './sync/supabaseTransport'
 import { createRoot } from 'react-dom/client'
 import { BrowserRouter } from 'react-router'
 
@@ -23,20 +19,21 @@ const storage = getBrowserStorage()
 const local = createLocalStorageRepository(storage)
 const url = import.meta.env.VITE_SUPABASE_URL
 const key = import.meta.env.VITE_SUPABASE_ANON_KEY
-const client = url && key ? createClient(url, key) : null
-const controller = client ? createSyncRepository(local, createSupabaseTransport(client), storage) : null
-const repository = controller?.repository ?? local
-const app = (
-  <LearnerDataProvider repository={repository}>
-    <ServiceWorkerUpdates />
-    <AppRoutes />
-  </LearnerDataProvider>
-)
-
-createRoot(document.getElementById('root')!).render(
-  <StrictMode>
-    <BrowserRouter basename={import.meta.env.BASE_URL.replace(/\/+$/, '') || '/'}>
-      {client && controller ? <CloudProvider client={client} controller={controller}>{app}</CloudProvider> : app}
-    </BrowserRouter>
-  </StrictMode>,
-)
+async function start() {
+  const cloud = url && key ? await import('./sync/bootstrap') : null
+  const configured = cloud?.configureCloud(url, key, local, storage)
+  const app = (
+    <LearnerDataProvider repository={configured?.repository ?? local}>
+      <ServiceWorkerUpdates />
+      <AppRoutes />
+    </LearnerDataProvider>
+  )
+  createRoot(document.getElementById('root')!).render(
+    <StrictMode>
+      <BrowserRouter basename={import.meta.env.BASE_URL.replace(/\/+$/, '') || '/'}>
+        {configured ? configured.wrap(app) : app}
+      </BrowserRouter>
+    </StrictMode>,
+  )
+}
+void start()

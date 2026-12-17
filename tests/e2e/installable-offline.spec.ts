@@ -1,4 +1,5 @@
 import { expect, test } from '@playwright/test'
+import { expectHeading, fakeKoreanVoice } from './helpers.ts'
 
 /**
  * Issue #10: after one visit, Kongbu opens with no internet, on any page, including a chapter you
@@ -30,4 +31,22 @@ test('after one visit, the app and every chapter open offline, even after a relo
   await expect(page.getByText('0 of 10 answered')).toBeVisible()
   await page.goto('/mistakes')
   await expect(page.getByRole('heading', { level: 1 })).toBeVisible()
+})
+
+test('listening works offline in a chapter never opened before', async ({ page, context, browserName }) => {
+  test.skip(browserName !== 'chromium', 'Service workers in Playwright are reliable only in Chromium')
+  const speech = await fakeKoreanVoice(page)
+  await page.goto('/')
+  await expect(page.getByRole('status').filter({ hasText: 'Kongbu now works offline on this device.' })).toBeVisible()
+
+  await context.setOffline(true)
+  await page.goto('/learn/16/listening')
+  await expectHeading(page, 'Listening')
+  await page.getByRole('button', { name: 'Play' }).click()
+  await expect(page.getByRole('button', { name: 'Stop' })).toBeVisible()
+  const { spoken } = await speech()
+
+  // Answering offline shows the same lines that were read aloud.
+  await page.locator('fieldset').getByRole('button', { name: /[가-힣]/ }).first().click()
+  await expect(page.getByText(spoken[0])).toBeVisible()
 })

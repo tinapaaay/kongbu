@@ -1,13 +1,14 @@
-import { useEffect, useId, useState, type ChangeEvent } from 'react'
+import { lazy, Suspense, useEffect, useId, useState, type ChangeEvent } from 'react'
 import buttons from '../../components/buttons.module.css'
 import { PageHeader } from '../../components/PageHeader'
-import { daysBetween, formatDate } from '../../components/formatDate'
+import { formatDate } from '../../components/formatDate'
 import { MAX_BACKUP_BYTES, parseBackup, type BackupSummary } from '../../data/backup'
 import { downloadTextFile } from '../../data/download'
 import { useLearnerData } from '../../data/learnerDataContext'
 import { isAppleMobileBrowserTab, isStoragePersisted } from '../../data/storageSafety'
+import { formatBytes, savedSizeBytes, STORAGE_BUDGET_BYTES, storageLevel } from '../../data/storageSize'
+import { backupReminder, backupReminderText } from '../../domain/backupReminder'
 import type { LearnerData } from '../../domain/learnerData'
-import { SyncSettings } from '../../sync/SyncSettings'
 import styles from './SettingsPage.module.css'
 
 type RestoreState =
@@ -16,14 +17,14 @@ type RestoreState =
   | { step: 'confirm'; fileName: string; data: LearnerData; summary: BackupSummary }
   | { step: 'done'; summary: BackupSummary }
 
-const BACKUP_REMINDER_DAYS = 7
-
 interface SettingsPageProps {
   /** Replaced in tests so no real file download happens. */
   download?: (fileName: string, text: string) => void
   /** The current time. Tests pass a fixed clock so "N days ago" doesn't depend on the day they run. */
   now?: () => Date
 }
+
+const SyncSettings = lazy(() => import('../../sync/SyncSettings').then((module) => ({ default: module.SyncSettings })))
 
 const systemNow = () => new Date()
 
@@ -46,18 +47,11 @@ export function SettingsPage({ download = downloadTextFile, now = systemNow }: S
   // Read the clock once when the page opens, not on every render.
   const [openedAt] = useState(now)
 
-  const records = [...data.sessions, ...data.attempts, ...data.visitRecords]
-  const deviceProgress = { records: records.length, unsynced: records.filter((record) => !record.serverReceivedAt).length }
-  const hasProgress = data.attempts.length > 0 || Object.keys(data.chapterVisits).length > 0
-  const daysSinceBackup = data.lastBackupAt === null ? null : daysBetween(data.lastBackupAt, openedAt)
-  // Say exactly what is true: "never" and "8 days ago" are different situations.
-  const backupReminder = !hasProgress
-    ? null
-    : daysSinceBackup === null
-      ? "You haven't downloaded a backup yet. Download one to keep your progress safe."
-      : daysSinceBackup >= BACKUP_REMINDER_DAYS
-        ? `Your last backup was ${daysSinceBackup} days ago. Download a new one.`
-        : null
+  // The same rule as the Dashboard's reminder; Settings shows it even while the Dashboard's is snoozed.
+  const reminder = backupReminder(data, openedAt)
+  const syncRecords = [...data.sessions, ...data.attempts, ...data.visitRecords]
+  const localOnly = data.wordReviews.length + data.drillReviews.length + data.tutorSessions.length + data.savedCorrections.length + data.mockResults.length + Object.keys(data.wordSummaries).length + Object.keys(data.drillSummaries).length + [data.activeSession, data.practiceSession, data.mockSession].filter(Boolean).length
+  const deviceProgress = { records: syncRecords.length + localOnly, unsynced: syncRecords.filter((r) => !r.serverReceivedAt).length, localOnly }
 
   async function handleDownload() {
     const { fileName, text } = await exportBackup()
@@ -86,27 +80,20 @@ export function SettingsPage({ download = downloadTextFile, now = systemNow }: S
 
   async function confirmRestore() {
     if (restore.step !== 'confirm') return
-    // Receipts belong to the account they came from. Imported records must be acknowledged
-    // by this account's server too; existing local receipts are preserved by the merge.
-    const withoutReceipt = <T extends { serverReceivedAt?: string },>({ serverReceivedAt: _receipt, ...record }: T) => record
-    const saved = await mergeRecords({ ...restore.data,
-      sessions: restore.data.sessions.map(withoutReceipt),
-      attempts: restore.data.attempts.map(withoutReceipt),
-      visitRecords: restore.data.visitRecords.map(withoutReceipt),
-    })
-    setRestore(saved ? { step: 'done', summary: restore.summary }
-      : { step: 'error', message: 'The imported progress could not be saved. Check the storage warning and download a backup before leaving.' })
+    if (!await mergeRecords(restore.data)) return
+    setRestore({ step: 'done', summary: restore.summary })
   }
 
   return (
     <>
       <PageHeader title="Settings" />
+      <Suspense fallback={null}><SyncSettings progress={deviceProgress} /></Suspense>
 
       <div className={styles.explainer}>
-        <p className={styles.strong}>Your progress is saved on this device first.</p>
+        <p className={styles.strong}>Your progress is saved on this device first, with optional account sync.</p>
         <p>
-          Sign in below to sync between devices when cloud sync is available. Quizzes keep working offline.
-          Download backups as another way to keep your progress safe.
+          Chrome and Safari keep separate copies, and Safari may delete a site's data after about 7 days without a
+          visit. Download a backup to keep your progress safe or to move it to another browser.
         </p>
         {appleBrowserTab ? (
           <p>
@@ -117,23 +104,23 @@ export function SettingsPage({ download = downloadTextFile, now = systemNow }: S
         ) : (
           persisted && <p>This browser has agreed to keep your progress and won't clear it to free up space.</p>
         )}
+        <StorageUse bytes={savedSizeBytes(data)} />
       </div>
 
       <div className={styles.grid}>
-        <SyncSettings progress={deviceProgress} />
         <section className={styles.panel} aria-labelledby="backup-heading">
           <h2 id="backup-heading" className={styles.panelTitle}>
             Download backup
           </h2>
           <p className={styles.meta}>
-            Saves every quiz, answer, and chapter visit as one file. This browser has{' '}
+            Saves every quiz, answer, flashcard and drill review, chapter visit, AI tutor conversation, and saved correction as one file. The file can contain what you wrote to the tutor, so keep it private. This browser has{' '}
             <strong>{count(data.sessions.length, 'quiz', 'quizzes')}</strong> and{' '}
             <strong>{count(data.attempts.length, 'answer', 'answers')}</strong> saved.
           </p>
           <p className={styles.meta}>
             Last backup: {data.lastBackupAt ? formatDate(data.lastBackupAt) : 'never'}
           </p>
-          {backupReminder && <p className={styles.reminder}>{backupReminder}</p>}
+          {reminder && <p className={styles.reminder}>{backupReminderText(reminder)}</p>}
           <button type="button" className={buttons.primary} onClick={handleDownload}>
             Download backup
           </button>
@@ -148,7 +135,7 @@ export function SettingsPage({ download = downloadTextFile, now = systemNow }: S
           <h2 id="restore-heading" className={styles.panelTitle}>
             Restore from backup
           </h2>
-          <p className={styles.meta}>Adds missing quizzes, answers, and chapter visits. Your current progress is kept.</p>
+          <p className={styles.meta}>Adds missing records from the backup. Existing records and unfinished work on this device are kept.</p>
 
           {restore.step === 'confirm' ? (
             <div className={styles.confirm}>
@@ -157,10 +144,12 @@ export function SettingsPage({ download = downloadTextFile, now = systemNow }: S
                 {restore.fileName} was made {restore.summary.exportedAt ? formatDate(restore.summary.exportedAt) : 'on an unknown date'}{' '}
                 and contains {count(restore.summary.quizzes, 'quiz', 'quizzes')},{' '}
                 {count(restore.summary.answers, 'answer', 'answers')}, and{' '}
-                {count(restore.summary.chaptersVisited, 'visited chapter', 'visited chapters')}.
+                {count(restore.summary.chaptersVisited, 'visited chapter', 'visited chapters')}
+                {restore.summary.savedCorrections > 0 && `, plus ${count(restore.summary.savedCorrections, 'saved AI correction', 'saved AI corrections')}`}.
               </p>
               <p className={styles.meta}>
-                This browser's current {count(data.attempts.length, 'answer', 'answers')} will be kept. Duplicate records are added only once.
+                This browser's current {count(data.attempts.length, 'answer', 'answers')}
+                {data.savedCorrections.length > 0 && ` and ${count(data.savedCorrections.length, 'saved AI correction', 'saved AI corrections')}`} will be kept. Missing records from the backup are added once.
               </p>
               <div className={styles.row}>
                 <button type="button" className={buttons.secondary} onClick={() => setRestore({ step: 'idle' })}>
@@ -221,4 +210,22 @@ export function SettingsPage({ download = downloadTextFile, now = systemNow }: S
 
 function count(n: number, one: string, many: string): string {
   return `${n} ${n === 1 ? one : many}`
+}
+
+/** DESIGN.md "Storage use": how much of the browser's room progress takes, with a warning in time to act. */
+function StorageUse({ bytes }: { bytes: number }) {
+  const level = storageLevel(bytes)
+  const used = (
+    <>
+      Saved progress uses <span className={styles.num}>{formatBytes(bytes)}</span> of the about{' '}
+      <span className={styles.num}>{formatBytes(STORAGE_BUDGET_BYTES)}</span> this browser allows.
+    </>
+  )
+  if (level === 'ok') return <p className={styles.storageUse}>{used}</p>
+  return (
+    <p className={styles.storageWarning} role={level === 'nearly-full' ? 'alert' : undefined}>
+      <strong>{level === 'nearly-full' ? 'Storage is nearly full.' : 'Storage is filling up.'}</strong> {used} Download a
+      backup now, so nothing is lost if new answers can&apos;t be saved.
+    </p>
+  )
 }

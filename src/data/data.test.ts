@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest'
-import { emptyLearnerData, learnerDataSchema, type LearnerData } from '../domain/learnerData'
+import { activeSessionSchema, emptyLearnerData, learnerDataSchema, type LearnerData } from '../domain/learnerData'
 import { makeAttempt, makeSession } from '../domain/testFixtures'
 import { backupFileName, createBackup, parseBackup } from './backup'
 import { SaveError } from './LearnerRepository'
@@ -62,7 +62,7 @@ describe('localStorage repository: loading', () => {
 
   it('refuses to overwrite data saved by a newer version', async () => {
     const storage = new MemoryStorage()
-    const newer = JSON.stringify({ schemaVersion: 4, everything: 'new' })
+    const newer = JSON.stringify({ schemaVersion: 13, everything: 'new' })
     storage.setItem(STORAGE_KEY, newer)
     const repository = createLocalStorageRepository(storage)
 
@@ -132,6 +132,66 @@ describe('localStorage repository: saving', () => {
     expect(data.activeSession).toBeNull()
   })
 
+  it('keeps an unfinished exam and unfinished practice in separate slots, and never lets one replace another', async () => {
+    const repository = await ready()
+    const quiz = (id: string, type: 'chapter-practice' | 'guided-study' | 'concept-review', chapterId = 'ch11') => ({
+      id,
+      type,
+      chapterId,
+      startedAt: NOW.toISOString(),
+      questionIds: [`${chapterId}-q001`],
+      choiceOrder: { [`${chapterId}-q001`]: ['a', 'b', 'c', 'd'] as ('a' | 'b' | 'c' | 'd')[] },
+      answers: {},
+      durationsMs: {},
+      currentIndex: 0,
+    })
+    const exam = { ...quiz('exam-1', 'chapter-practice'), answers: { 'ch11-q001': 'c' as const }, durationsMs: { 'ch11-q001': 900 } }
+    await repository.saveActiveSession(exam)
+    let data = await repository.saveActiveSession(quiz('study-1', 'guided-study', 'ch18'))
+    expect(data.activeSession).toEqual(exam)
+    expect(data.practiceSession?.id).toBe('study-1')
+    // A second practice quiz (or a delayed save of another exam) is refused, not swapped in.
+    data = await repository.saveActiveSession(quiz('review-1', 'concept-review', 'ch18'))
+    expect(data.practiceSession?.id).toBe('study-1')
+    data = await repository.saveActiveSession(quiz('exam-2', 'chapter-practice', 'ch18'))
+    expect(data.activeSession).toEqual(exam)
+    // Submitting practice clears only its own slot; the exam is still exactly as it was.
+    data = await repository.submitSession(makeSession({ id: 'study-1', type: 'guided-study', chapterId: 'ch18', correctCount: 0, totalCount: 1 }), [])
+    expect(data.practiceSession).toBeNull()
+    expect(data.activeSession).toEqual(exam)
+  })
+
+  it('discards an unfinished quiz from its own slot only, and a late save of it never brings it back', async () => {
+    const repository = await ready()
+    const quiz = (id: string, type: 'chapter-practice' | 'guided-study', chapterId: string) => ({
+      id,
+      type,
+      chapterId,
+      startedAt: NOW.toISOString(),
+      questionIds: [`${chapterId}-q001`],
+      choiceOrder: { [`${chapterId}-q001`]: ['a', 'b', 'c', 'd'] as ('a' | 'b' | 'c' | 'd')[] },
+      answers: {},
+      durationsMs: {},
+      currentIndex: 0,
+    })
+    const exam = quiz('exam-1', 'chapter-practice', 'ch11')
+    await repository.saveActiveSession(exam)
+    await repository.saveActiveSession(quiz('study-1', 'guided-study', 'ch18'))
+
+    let data = await repository.discardSession('exam-1')
+    expect(data.activeSession).toBeNull()
+    expect(data.practiceSession?.id).toBe('study-1')
+    expect(data.sessions).toHaveLength(0)
+    expect(data.attempts).toHaveLength(0)
+
+    // The quiz screen saves after every answer; one still on its way must not undo the discard.
+    data = await repository.saveActiveSession({ ...exam, answers: { 'ch11-q001': 'b' } })
+    expect(data.activeSession).toBeNull()
+    // The slot is free for a new exam.
+    data = await repository.saveActiveSession(quiz('exam-2', 'chapter-practice', 'ch12'))
+    expect(data.activeSession?.id).toBe('exam-2')
+  })
+
   it('records a quiz only once, even if submitted twice', async () => {
     const repository = await ready()
     const session = makeSession({ id: 'quiz-1', correctCount: 1, totalCount: 1 })
@@ -151,15 +211,71 @@ describe('localStorage repository: saving', () => {
     expect(error.data.chapterVisits.ch11).toBeDefined()
   })
 
-  it('merges checked records', async () => {
+  it('replaces everything with checked data', async () => {
     const repository = await ready()
-    const data = await repository.mergeRecords(sampleData())
+    const data = await repository.replaceAll(sampleData())
     expect(data.attempts).toHaveLength(1)
   })
 
-  it('refuses to merge invalid data', async () => {
+  it('keeps a mock test in its own slot: it never replaces a chapter quiz, another mock test, or comes back once finished', async () => {
     const repository = await ready()
-    await expect(repository.mergeRecords({ ...sampleData(), attempts: [{}] } as unknown as LearnerData)).rejects.toThrow()
+    const mock = (id: string) => ({
+      id,
+      chapterIds: ['ch9', 'ch10'] as `ch${number}`[],
+      startedAt: NOW.toISOString(),
+      deadline: new Date(NOW.getTime() + 25 * 60_000).toISOString(),
+      questionIds: ['ch9-q001', 'ch10-q001'],
+      choiceOrder: { 'ch9-q001': ['a', 'b', 'c', 'd'], 'ch10-q001': ['d', 'c', 'b', 'a'] } as Record<string, ('a' | 'b' | 'c' | 'd')[]>,
+      answers: {},
+      durationsMs: {},
+      currentIndex: 0,
+    })
+    const exam = activeSessionSchema.parse({ ...makeSession({ id: 'exam-1', correctCount: 0, totalCount: 1 }), answers: {}, durationsMs: {}, currentIndex: 0 })
+    await repository.saveActiveSession(exam)
+
+    let data = await repository.saveMockSession(mock('mock-1'))
+    expect(data.mockSession?.id).toBe('mock-1')
+    expect(data.activeSession?.id).toBe('exam-1')
+    // Another tab's mock test can't take the slot while this one is unfinished.
+    data = await repository.saveMockSession(mock('mock-2'))
+    expect(data.mockSession?.id).toBe('mock-1')
+
+    const result = {
+      ...mock('mock-1'),
+      submittedAt: NOW.toISOString(),
+      timedOut: true,
+      correctCount: 1,
+      totalCount: 2,
+    }
+    const { answers: _a, durationsMs: _d, currentIndex: _c, ...finished } = result
+    const attempts = [
+      makeAttempt({ sessionId: 'mock-1', questionId: 'ch9-q001', chapterId: 'ch9', conceptId: 'vocabulary.korean-dishes', isCorrect: true }),
+      makeAttempt({ sessionId: 'mock-1', questionId: 'ch10-q001', chapterId: 'ch10', conceptId: 'vocabulary.item-descriptions', isCorrect: false }),
+    ]
+    // The clock and the Submit button can both fire: it is recorded once.
+    await repository.submitMock(finished, attempts)
+    data = await repository.submitMock(finished, attempts)
+    expect(data.mockResults).toHaveLength(1)
+    expect(data.attempts).toHaveLength(2)
+    expect(data.mockSession).toBeNull()
+    expect(data.activeSession?.id).toBe('exam-1')
+    expect(data.sessions).toHaveLength(0)
+    // A save still on its way from the test screen must not bring the finished test back.
+    data = await repository.saveMockSession({ ...mock('mock-1'), answers: { 'ch9-q001': 'a' } })
+    expect(data.mockSession).toBeNull()
+    expect(learnerDataSchema.safeParse(data).success).toBe(true)
+
+    // Discarding works the same way: a late save can't undo it.
+    await repository.saveMockSession(mock('mock-3'))
+    data = await repository.discardMockSession('mock-3')
+    expect(data.mockSession).toBeNull()
+    data = await repository.saveMockSession({ ...mock('mock-3'), currentIndex: 1 })
+    expect(data.mockSession).toBeNull()
+  })
+
+  it('refuses to replace with invalid data', async () => {
+    const repository = await ready()
+    await expect(repository.replaceAll({ ...sampleData(), attempts: [{}] } as unknown as LearnerData)).rejects.toThrow()
   })
 })
 
@@ -227,7 +343,7 @@ describe('backups', () => {
     expect(result).toEqual({
       ok: true,
       data: original,
-      summary: { exportedAt: NOW.toISOString(), quizzes: 1, answers: 1, chaptersVisited: 1, hasUnfinishedQuiz: false },
+      summary: { exportedAt: NOW.toISOString(), quizzes: 1, answers: 1, chaptersVisited: 1, hasUnfinishedQuiz: false, savedCorrections: 0 },
     })
   })
 
@@ -239,7 +355,7 @@ describe('backups', () => {
     ['plain text', 'hello', /couldn't be read/],
     ['another JSON file', JSON.stringify({ name: 'shopping list' }), /isn't a Kongbu backup/],
     ['damaged data', JSON.stringify({ app: 'kongbu', kind: 'backup', data: { schemaVersion: 1, attempts: 5 } }), /damaged/],
-    ['a newer version', JSON.stringify({ app: 'kongbu', kind: 'backup', data: { schemaVersion: 9 } }), /newer version/],
+    ['a newer version', JSON.stringify({ app: 'kongbu', kind: 'backup', data: { schemaVersion: 13 } }), /newer version/],
   ])('rejects %s with a clear message', (_label, text, message) => {
     const result = parseBackup(text)
     expect(result.ok).toBe(false)
@@ -248,8 +364,130 @@ describe('backups', () => {
 })
 
 describe('migrations', () => {
+  it('version 11 → 12 preserves all study data and creates stable visit IDs', () => {
+    const { visitRecords: _unused, ...old } = { ...emptyLearnerData(), schemaVersion: 11, chapterVisits: { ch11: { firstAt: NOW.toISOString(), lastAt: NOW.toISOString() } }, attempts: [makeAttempt({ questionId: 'ch11-q001', isCorrect: true })] }
+    const result = migrate(old)
+    const data = learnerDataSchema.parse(result.ok && result.data)
+    expect(data).toEqual({ ...old, schemaVersion: 12, visitRecords: [{ id: `legacy-visit:ch11:${NOW.toISOString()}:${NOW.toISOString()}`, chapterId: 'ch11', ...old.chapterVisits.ch11 }] })
+    expect(migrate(old)).toEqual(result)
+  })
+
   it('accepts the current version unchanged', () => {
-    expect(migrate({ schemaVersion: 3, a: 1 })).toEqual({ ok: true, data: { schemaVersion: 3, a: 1 } })
+    expect(migrate({ schemaVersion: 12, a: 1 })).toEqual({ ok: true, data: { schemaVersion: 12, a: 1 } })
+  })
+
+  it('version 2 → 11 keeps all progress and starts with no flashcard or drill reviews', () => {
+    const saved = { ...emptyLearnerData(), schemaVersion: 2, attempts: [makeAttempt({ questionId: 'ch11-q004', isCorrect: true })] }
+    // Version 2 data had neither field at all.
+    const v2 = Object.fromEntries(Object.entries(saved).filter(([key]) => !['wordReviews', 'drillReviews', 'wordSummaries', 'drillSummaries'].includes(key)))
+    const result = migrate(v2)
+    expect(result.ok).toBe(true)
+    const data = learnerDataSchema.parse(result.ok && result.data)
+    expect(data.schemaVersion).toBe(12)
+    expect(data.attempts).toHaveLength(1)
+    expect(data.wordReviews).toEqual([])
+    expect(data.drillReviews).toEqual([])
+    expect(data.wordSummaries).toEqual({})
+    expect(data.drillSummaries).toEqual({})
+  })
+
+  it('version 3 → 4 keeps flashcard reviews', () => {
+    const review = { id: 'r1', cardId: 'ch11:개다', chapterId: 'ch11', result: 'got-it', reviewedAt: '2026-11-30T03:00:00.000Z' }
+    const saved = { ...emptyLearnerData(), schemaVersion: 3, wordReviews: [review] }
+    const v3 = Object.fromEntries(Object.entries(saved).filter(([key]) => !['drillReviews', 'wordSummaries', 'drillSummaries'].includes(key)))
+    const data = learnerDataSchema.parse((migrate(v3) as { data: unknown }).data)
+    expect(data.wordReviews).toEqual([review])
+    expect(data.drillReviews).toEqual([])
+  })
+
+  it('version 5 → 6 (guided study) keeps an unfinished quiz exactly as it was', () => {
+    const activeSession = activeSessionSchema.parse({
+      ...makeSession({ id: 'unfinished', correctCount: 0, totalCount: 1 }),
+      answers: { 'ch11-q001': 'b' },
+      durationsMs: {},
+      currentIndex: 0,
+    })
+    const old = { ...sampleData(), schemaVersion: 5, activeSession }
+    const result = migrate(old)
+    expect(result).toEqual({ ok: true, data: { ...old, schemaVersion: 12, tutorSessions: [] } })
+    expect(learnerDataSchema.parse(result.ok && result.data).activeSession).toEqual(activeSession)
+  })
+
+  it('version 7 → 11 moves unfinished guided study to the practice slot, unchanged, and keeps an exam in place', () => {
+    const base = activeSessionSchema.parse({
+      ...makeSession({ id: 'unfinished', correctCount: 0, totalCount: 1 }),
+      answers: { 'ch11-q001': 'b' },
+      checkedQuestionIds: ['ch11-q001'],
+      durationsMs: { 'ch11-q001': 4200 },
+      currentIndex: 0,
+    })
+    const { practiceSession: _none, ...v7 } = { ...sampleData(), schemaVersion: 7 }
+    const study = { ...base, type: 'guided-study' as const }
+    const moved = migrate({ ...v7, activeSession: study })
+    expect(moved).toEqual({ ok: true, data: { ...v7, schemaVersion: 12, activeSession: null, practiceSession: study } })
+    expect(learnerDataSchema.parse(moved.ok && moved.data).practiceSession).toEqual(study)
+
+    const exam = { ...base, type: 'chapter-practice' as const }
+    const kept = migrate({ ...v7, activeSession: exam })
+    expect(kept).toEqual({ ok: true, data: { ...v7, schemaVersion: 12, activeSession: exam, practiceSession: null } })
+    expect(learnerDataSchema.safeParse(kept.ok && kept.data).success).toBe(true)
+  })
+
+  it('version 8 → 9 keeps AI conversations as they are, without inventing reply dates', () => {
+    const reply = { replyKo: '네', explanationEn: null, correction: null }
+    const tutor = { id: 'ai-1', chapterId: 'ch11', startedAt: NOW.toISOString(), settings: { mode: 'grammar', focus: '', agentRole: '동료', learnerGoal: '연습' }, turns: [{ user: null, reply }, { user: '안녕', reply }] }
+    const v8 = { ...emptyLearnerData(), schemaVersion: 8, tutorSessions: [tutor] }
+    const result = migrate(v8)
+    expect(result).toEqual({ ok: true, data: { ...v8, schemaVersion: 12 } })
+    expect(learnerDataSchema.parse(result.ok && result.data).tutorSessions[0].turns[1]).not.toHaveProperty('at')
+  })
+
+  it('version 9 → 10 keeps every quiz, answer and unfinished exam, and starts with no mock tests', () => {
+    const exam = activeSessionSchema.parse({
+      ...makeSession({ id: 'unfinished', correctCount: 0, totalCount: 1 }),
+      answers: { 'ch11-q001': 'b' },
+      durationsMs: {},
+      currentIndex: 0,
+    })
+    const { mockSession: _s, mockResults: _r, ...v9 } = { ...sampleData(), schemaVersion: 9, activeSession: exam }
+    const result = migrate(v9)
+    expect(result).toEqual({ ok: true, data: { ...v9, schemaVersion: 12, mockSession: null, mockResults: [] } })
+    const data = learnerDataSchema.parse(result.ok && result.data)
+    expect(data.activeSession).toEqual(exam)
+    expect(data.attempts).toEqual(v9.attempts)
+    expect(data.sessions).toEqual(v9.sessions)
+  })
+
+  it('version 10 → 11 keeps every answer and AI conversation, and saves no corrections by itself', () => {
+    const correction = { original: '회사 가까워요', corrected: '회사에서 가까워요.', explanationEn: 'Use 에서.', conceptId: 'other', pattern: 'Location particle' }
+    const tutor = {
+      id: 'ai-1', chapterId: 'ch16', startedAt: NOW.toISOString(),
+      settings: { mode: 'roleplay', focus: '', agentRole: '직원', learnerGoal: '원룸 찾기' },
+      turns: [{ user: null, reply: { replyKo: '네', explanationEn: null, correction: null } }, { user: '회사 가까워요', reply: { replyKo: '네', explanationEn: null, correction } }],
+    }
+    const { savedCorrections: _none, ...v10 } = { ...sampleData(), schemaVersion: 10, tutorSessions: [tutor] }
+    const result = migrate(v10)
+    expect(result).toEqual({ ok: true, data: { ...v10, schemaVersion: 12, savedCorrections: [] } })
+    expect(learnerDataSchema.parse(result.ok && result.data).tutorSessions).toEqual([tutor])
+
+    const restored = parseBackup(JSON.stringify({ app: 'kongbu', kind: 'backup', exportedAt: NOW.toISOString(), data: v10 }))
+    expect(restored).toMatchObject({ ok: true, data: { savedCorrections: [], attempts: v10.attempts }, summary: { savedCorrections: 0 } })
+  })
+
+  it('a version 7 backup with an unfinished concept review still restores, into the practice slot', () => {
+    const review = activeSessionSchema.parse({
+      ...makeSession({ id: 'review-1', correctCount: 0, totalCount: 1 }),
+      type: 'concept-review',
+      conceptId: 'grammar.eul-geyo',
+      answers: {},
+      durationsMs: {},
+      currentIndex: 0,
+    })
+    const { practiceSession: _none, ...v7 } = { ...emptyLearnerData(), schemaVersion: 7, activeSession: review }
+    const parsed = parseBackup(JSON.stringify({ app: 'kongbu', kind: 'backup', exportedAt: NOW.toISOString(), data: v7 }))
+    expect(parsed).toMatchObject({ ok: true, summary: { hasUnfinishedQuiz: true } })
+    expect(parsed.ok && parsed.data.practiceSession).toEqual(review)
+    expect(parsed.ok && parsed.data.activeSession).toBeNull()
   })
 
   it('version 1 → 2 moves old "household chores" answers to laundry, cleaning, or cooking', () => {
@@ -266,7 +504,7 @@ describe('migrations', () => {
     const result = migrate(v1)
     expect(result.ok).toBe(true)
     const data = learnerDataSchema.parse(result.ok && result.data)
-    expect(data.schemaVersion).toBe(3)
+    expect(data.schemaVersion).toBe(12)
     expect(data.attempts.map((a) => a.conceptId)).toEqual([
       'vocabulary.cleaning',
       'vocabulary.laundry',
@@ -290,6 +528,6 @@ describe('migrations', () => {
   it('rejects non-objects and unknown versions', () => {
     expect(migrate([])).toMatchObject({ ok: false, reason: 'not-an-object' })
     expect(migrate({ schemaVersion: 0 })).toMatchObject({ ok: false, reason: 'missing-version' })
-    expect(migrate({ schemaVersion: 4 })).toMatchObject({ ok: false, reason: 'newer-version' })
+    expect(migrate({ schemaVersion: 13 })).toMatchObject({ ok: false, reason: 'newer-version' })
   })
 })

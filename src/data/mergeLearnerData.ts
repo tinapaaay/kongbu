@@ -24,9 +24,30 @@ export function mergeLearnerData(local: LearnerData, incoming: LearnerData): Lea
     } : visit
   }
   const active = local.activeSession ?? incoming.activeSession
+  const practice = local.practiceSession ?? incoming.practiceSession
+  const mockResults = union(local.mockResults, incoming.mockResults)
+  const mock = local.mockSession ?? incoming.mockSession
+  // Summaries are lossy snapshots, not additive counters. Keep the newer snapshot.
+  const summaries = (a: LearnerData['wordSummaries'], b: LearnerData['wordSummaries']) => {
+    const merged = { ...a }
+    for (const [id, item] of Object.entries(b)) {
+      if (!merged[id] || item.lastReviewedAt > merged[id].lastReviewedAt) merged[id] = item
+    }
+    return merged
+  }
   return {
     ...local,
     chapterVisits,
+    practiceSession: practice && !sessions.some((s) => s.id === practice.id) ? practice : null,
+    mockSession: mock && !mockResults.some((s) => s.id === mock.id) ? mock : null,
+    mockResults,
+    wordReviews: union(local.wordReviews, incoming.wordReviews),
+    drillReviews: union(local.drillReviews, incoming.drillReviews),
+    wordSummaries: summaries(local.wordSummaries, incoming.wordSummaries),
+    drillSummaries: summaries(local.drillSummaries, incoming.drillSummaries),
+    // These editable records are device-local. An existing local copy wins on backup import.
+    tutorSessions: union(local.tutorSessions, incoming.tutorSessions),
+    savedCorrections: union(local.savedCorrections, incoming.savedCorrections),
     visitRecords: union(local.visitRecords, incoming.visitRecords),
     sessions,
     attempts: union(local.attempts, incoming.attempts),

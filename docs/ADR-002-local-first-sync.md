@@ -71,7 +71,7 @@ Option B costs a little more than Option A but keeps a hard PRD requirement (off
   - Sign-in is needed. The PRD deferred it until the MVP was verified, which is now done. Sign-in uses a code typed into the app rather than an emailed link: on iPhone, a link opens Safari, whose storage is separate from the Home Screen app's, so the wrong app would be signed in.
   - Every table needs row-level security, so each learner can read and write only their own rows. Only the public anon key is ever used in the browser; the service role key never is (`npm run check:secrets` already fails a build that contains it).
   - Sync status needs a visible place on screen.
-- **Changes the data model** (saved data version 3, with a migration):
+- **Changes the data model** (saved data version 12, with a migration):
   - One unfinished quiz per device instead of one in total.
   - "Later" is decided by the time the server received each record, not the device's clock.
   - Restore and import add the records that are missing instead of replacing everything.
@@ -90,7 +90,7 @@ Option B costs a little more than Option A but keeps a hard PRD requirement (off
 1. [ ] Sign-in with Supabase, and row-level security on every table.
 2. [ ] Tables for attempts, quizzes, and chapter visits, keyed by the IDs the app already creates.
 3. [ ] A sync queue in the repository, and a sync indicator on screen.
-4. [ ] One unfinished quiz per device (saved data version 3, with a migration).
+4. [ ] One unfinished quiz per device (saved data version 12, with a migration).
 5. [ ] Restore and import add missing records instead of replacing.
 6. [ ] Browser tests: two devices, offline then reconnect, and the same record sent twice.
 
@@ -125,3 +125,7 @@ Review follow-ups (2026-11-21, PR #12):
   cost no longer grows with every sync.
 - **Forget this device.** After sign-out, Settings can delete the browser's progress and its
   account link, so a shared computer can be handed to the next learner.
+
+## December 2026 integration
+
+The implementation now upgrades version 11 to 12, preserving all earlier migrations. Exam, practice and mock-test slots stay local. Cloud scope remains completed chapter quizzes, attempts and visits. Mock results, flashcard/drill history, AI conversations and saved corrections remain local and can be moved by explicit backup import. Import adds missing IDs and keeps existing local copies of editable records; summary snapshots use the newer review timestamp. Optional cloud code loads separately to preserve the main download budget. Hosted validation is still pending.

@@ -39,3 +39,9 @@ This review does not certify originality against every published textbook or exa
 ## Validation
 
 `npm test` checks four different choices, valid concept IDs and keys, at least two questions per concept, and explanations that never mention option numbers. These checks protect the data. They cannot prove the Korean is correct.
+
+## Form drills (added 30 November 2026)
+
+Chapter 14 also has original form drills in `src/content/chapter-14/drills.ts`, all marked `ai-reviewed`: 10 for -(으)세요. Each gives a dictionary form and an ending and asks for the right form. The wrong forms are mistakes learners really make: a missing or extra 으 (앉세요, 오으세요), ㄹ that should drop (열으세요, 만들세요), ㄷ irregulars (걷으세요, 듣으세요), and 드세요, which is a real word (the polite form of 먹다) but not the form of 듣다. Forms that are also correct are never used as wrong answers. (으)로 for direction is a particle and has no drills.
+
+**Point worth a teacher's check.** 들다 (to hold) also gives 드세요; the drill asks about 듣다, so 드세요 stays wrong there.

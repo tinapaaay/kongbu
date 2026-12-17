@@ -138,8 +138,93 @@ export type VocabularyGroup = z.infer<typeof vocabularyGroupSchema>
 export type GrammarPoint = z.infer<typeof grammarPointSchema>
 export type Lesson = z.infer<typeof lessonSchema>
 
+/* ---------- Form drills (quick conjugation practice for one grammar point) ---------- */
+
+export const drillSchema = z.object({
+  id: z.string().regex(/^ch\d+-d\d{3}$/, 'Drill ids look like "ch11-d001"'),
+  chapterId: chapterIdSchema,
+  /** The grammar concept this drill practices. */
+  conceptId: z.string(),
+  /** The word to change, in dictionary form, e.g. "닦다". */
+  base: z.string().min(1),
+  /** The ending to add, as the lesson writes it, e.g. "-아야/어야 되다". */
+  ending: z.string().min(1),
+  /** The correct form, e.g. "닦아야 돼요". */
+  answer: z.string().min(1),
+  /** What the correct form means in English, e.g. "have to wipe". Shown after answering. */
+  meaning: z.string().min(1),
+  /** Three wrong forms, each a mistake learners really make. Shown in a shuffled order with the answer. */
+  wrong: z.array(z.string().min(1)).length(3, 'Every drill needs exactly three wrong forms'),
+  /** Shown right after answering: the rule in one or two sentences. */
+  explanation: z.string().min(10),
+  /**
+   * Present only on drills that can be answered by typing (issue #23). `also` lists every other spelling that is
+   * also right, such as the full 닦아야 되어요 beside 닦아야 돼요. An empty list is a decision too: only the answer
+   * counts. Nothing is guessed, so a drill is typeable only once someone has thought about its alternatives.
+   */
+  typed: z.object({ also: z.array(z.string().min(1)) }).optional(),
+  source: z.literal('original'),
+  reviewStatus: z.enum(['draft', 'ai-reviewed', 'approved']),
+})
+export type Drill = z.infer<typeof drillSchema>
+
+/* ---------- Listening practice (hear original Korean, then answer) ---------- */
+
+/** One spoken line. A speaker is only given for dialogues, so the device can tell two voices apart. */
+export const listeningLineSchema = z.object({
+  speaker: z.enum(['man', 'woman']).optional(),
+  ko: z.string().min(1),
+})
+export type ListeningLine = z.infer<typeof listeningLineSchema>
+
+export const listeningItemSchema = z.object({
+  id: z.string().regex(/^ch\d+-l\d{3}$/, 'Listening ids look like "ch16-l001"'),
+  chapterId: chapterIdSchema,
+  /** The one concept this item practises. */
+  conceptId: z.string(),
+  /** What to listen for, shown before playing. Never contains the script or the answer. */
+  promptEn: z.string().min(5).max(160),
+  /** The original script, read aloud. Hidden until you answer or choose to read it. */
+  script: z.array(listeningLineSchema).min(1).max(6),
+  /** The script in English, shown with it after answering. */
+  scriptEn: z.string().min(3),
+  choices: z.array(choiceSchema).length(4, 'A listening item needs exactly four choices'),
+  correctChoiceId: choiceIdSchema,
+  explanation: z.string().min(10),
+  /** Where the sound comes from, and its licence. */
+  audio: z.object({ source: z.literal('device-speech'), licence: z.string().min(10) }),
+  source: z.literal('original'),
+  reviewStatus: z.enum(['draft', 'ai-reviewed', 'approved']),
+})
+export type ListeningItem = z.infer<typeof listeningItemSchema>
+
 /** One chapter's study material, loaded on demand. Chapters without content have no lesson and no questions. */
+/**
+ * A ready-made AI role-play for one chapter. Choosing it fills the tutor's existing settings
+ * (role, goal, grammar focus); it is never saved itself, so its id only needs to be unique and stable.
+ */
+export const roleplayPresetSchema = z.object({
+  id: z.string().regex(/^ch\d+-r\d{2}$/, 'Role-play ids look like "ch18-r01"'),
+  chapterId: chapterIdSchema,
+  /** A short name for the list, in English. */
+  titleEn: z.string().min(3).max(60),
+  /** The situation, shown before Start so you know what you are agreeing to practice. */
+  situationEn: z.string().min(20).max(300),
+  /** Same limits as the tutor's settings, so a preset always fits. */
+  agentRole: z.string().min(1).max(200),
+  learnerGoal: z.string().min(1).max(300),
+  /** One of this chapter's grammar patterns, exactly as the lesson writes it. */
+  focus: z.string().min(1).max(120),
+})
+export type RoleplayPreset = z.infer<typeof roleplayPresetSchema>
+
 export interface ChapterContent {
   lesson?: Lesson
   questions: Question[]
+  /** Form drills, for chapters that have them. */
+  drills?: Drill[]
+  /** Ready-made AI role-plays. Every chapter with a lesson needs at least one. */
+  roleplays?: RoleplayPreset[]
+  /** Listening practice, for chapters that have it. */
+  listening?: ListeningItem[]
 }

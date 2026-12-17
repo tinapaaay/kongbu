@@ -184,3 +184,26 @@ describe('durable sync queue', () => {
     expect(d.getStatus().pending).toBe(0)
   })
 })
+
+it('keeps modern unfinished practice and study reviews local during a cloud exchange', async () => {
+  const cloud = server()
+  const d = device(cloud)
+  await d.repository.load()
+  const study = { ...active('study-local'), type: 'guided-study' as const }
+  await d.repository.saveActiveSession(study)
+  await d.repository.recordWordReview({ id: 'word-local', chapterId: 'ch11', cardId: 'ch11:개다', result: 'got-it', reviewedAt: new Date().toISOString() })
+  await d.repository.recordDrillReview({ id: 'drill-local', chapterId: 'ch11', conceptId: 'grammar.eul-geyo', drillId: 'ch11-d001', chosen: '할게요', correct: true, reviewedAt: new Date().toISOString() })
+  d.setUser('learner')
+  await d.sync()
+  const pending = cloud.exchange.mock.calls[0][1]
+  expect(pending.practiceSession).toBeNull()
+  expect(pending.mockSession).toBeNull()
+  expect(pending.wordReviews).toEqual([])
+  expect(pending.drillReviews).toEqual([])
+  expect(pending.tutorSessions).toEqual([])
+  expect(pending.savedCorrections).toEqual([])
+  const { data } = await d.repository.load()
+  expect(data.practiceSession?.id).toBe('study-local')
+  expect(data.wordReviews).toHaveLength(1)
+  expect(data.drillReviews).toHaveLength(1)
+})

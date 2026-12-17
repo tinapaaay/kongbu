@@ -9,7 +9,10 @@ const EUL = 'grammar.eul-geyo'
 const WASTE = 'vocabulary.waste-disposal'
 const CLEANING = 'vocabulary.cleaning'
 
-const daysAgo = (n: number) => new Date(Date.now() - n * 86_400_000).toISOString()
+// The clock is read once, so answers from the same quiz share one exact time. Reading it per answer let the
+// milliseconds differ now and then, which made the order of same-quiz mistakes (and this test) flaky.
+const NOW = Date.now()
+const daysAgo = (n: number) => new Date(NOW - n * 86_400_000).toISOString()
 
 /**
  * -(으)ㄹ게요: missed twice, both still open.
@@ -94,7 +97,7 @@ describe('Mistake Review: list', () => {
     await user.click(within(screen.getByRole('region', { name: '-(으)ㄹ게요' })).getByRole('button', { name: /^Practice this concept/ }))
 
     expect(await screen.findByRole('heading', { level: 1, name: "Review: I'll (promise or offer)" })).toBeInTheDocument()
-    const quiz = readSaved(storage).activeSession!
+    const quiz = readSaved(storage).practiceSession!
     expect(quiz).toMatchObject({ type: 'concept-review', conceptId: EUL })
     expect(quiz.questionIds).toEqual(expect.arrayContaining(['ch11-q004', 'ch11-q006']))
     expect(quiz.questionIds.length).toBeLessThanOrEqual(5)

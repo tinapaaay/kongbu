@@ -42,8 +42,17 @@ kongbu-backup*.json
 test-results/
 playwright-report/
 
-# Local cloud configuration
+# Teacher review sheets made by `npm run export:review` (copies of src/content; share, never commit)
+exports/
+
+# Server credentials stay private; only the empty setup example is committed.
 .env
 .env.*
+!.env.tutor.example
+
+# Cloudflare local state and local secret files
+.wrangler/
+.dev.vars*
+
 !.env.example
 .impeccable/review/

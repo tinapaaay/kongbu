@@ -2,6 +2,8 @@ import { useEffect } from 'react'
 import { useLocation } from 'react-router'
 import { studyAnchorId, type GrammarPoint, type Lesson } from '../../content'
 import { SectionHeader } from '../../components/SectionHeader'
+import { SpeakButton } from '../../practice/SpeakButton'
+import { GrammarPractice } from './GrammarPractice'
 import styles from './LessonContent.module.css'
 
 /** The lesson body, in textbook order: vocabulary, grammar, and culture. */
@@ -21,6 +23,7 @@ export function LessonContent({ lesson }: { lesson: Lesson }) {
     { id: 'vocabulary', label: 'Vocabulary' },
     ...lesson.grammar.map((g, i) => ({ id: `grammar-${i + 1}`, label: g.pattern })),
     { id: 'culture', label: 'Culture' },
+    { id: 'words', label: 'Word practice' },
     { id: 'practice', label: 'Practice exam' },
   ]
 
@@ -52,7 +55,10 @@ export function LessonContent({ lesson }: { lesson: Lesson }) {
               <dl className={styles.vocabList}>
                 {group.items.map((item) => (
                   <div key={item.ko} className={styles.vocabItem}>
-                    <dt lang="ko">{item.ko}</dt>
+                    <dt>
+                      <span lang="ko">{item.ko}</span>
+                      <SpeakButton text={item.ko} />
+                    </dt>
                     <dd className={styles.gloss}>{item.en}</dd>
                   </div>
                 ))}
@@ -64,7 +70,7 @@ export function LessonContent({ lesson }: { lesson: Lesson }) {
       </section>
 
       {lesson.grammar.map((point, i) => (
-        <GrammarSection key={point.conceptId} point={point} number={i + 1} />
+        <GrammarSection key={point.conceptId} point={point} number={i + 1} chapterId={lesson.chapterId} />
       ))}
 
       <section className={styles.section} aria-labelledby="culture" id={studyAnchorId(lesson.culture.conceptId)} tabIndex={-1}>
@@ -86,7 +92,7 @@ export function LessonContent({ lesson }: { lesson: Lesson }) {
   )
 }
 
-function GrammarSection({ point, number }: { point: GrammarPoint; number: number }) {
+function GrammarSection({ point, number, chapterId }: { point: GrammarPoint; number: number; chapterId: string }) {
   const id = `grammar-${number}`
   return (
     <section className={styles.section} aria-labelledby={id} id={studyAnchorId(point.conceptId)} tabIndex={-1}>
@@ -99,23 +105,37 @@ function GrammarSection({ point, number }: { point: GrammarPoint; number: number
           <p className={styles.meaning}>{point.meaningEn}</p>
           <p className={styles.explanation}>{point.explanationEn}</p>
 
-          <table className={styles.rules}>
+          {/*
+            On phones each row becomes a block (condition on top, then form and example), so nothing is hidden.
+            Changing a table's display drops its meaning in some browsers, so the roles are spelled out.
+          */}
+          <table className={styles.rules} role="table">
             <caption className={styles.visuallyHidden}>How to form {point.pattern}</caption>
-            <thead>
-              <tr>
-                <th scope="col">When</th>
-                <th scope="col">Form</th>
-                <th scope="col">Example</th>
+            <thead className={styles.rulesHead} role="rowgroup">
+              <tr role="row">
+                <th scope="col" role="columnheader">
+                  When
+                </th>
+                <th scope="col" role="columnheader">
+                  Form
+                </th>
+                <th scope="col" role="columnheader">
+                  Example
+                </th>
               </tr>
             </thead>
-            <tbody>
+            <tbody role="rowgroup">
               {point.rules.map((rule) => (
-                <tr key={rule.when}>
-                  <td>{rule.when}</td>
-                  <td className={styles.form} lang="ko">
+                <tr key={`${rule.when} ${rule.form} ${rule.example}`} role="row">
+                  <th scope="row" role="rowheader" className={styles.when}>
+                    {rule.when}
+                  </th>
+                  <td className={styles.form} lang="ko" role="cell">
                     {rule.form}
                   </td>
-                  <td lang="ko">{rule.example}</td>
+                  <td className={styles.example} lang="ko" role="cell">
+                    {rule.example}
+                  </td>
                 </tr>
               ))}
             </tbody>
@@ -127,11 +147,12 @@ function GrammarSection({ point, number }: { point: GrammarPoint; number: number
             </span>
             <ul>
               {point.examples.map((example) => (
-                <li key={example.ko}>
+                <li key={example.ko} className={styles.exampleItem}>
                   <span lang="ko">
                     <Highlighted text={example.ko} highlight={example.highlight} />
                   </span>
                   <span className={styles.gloss}>{example.en}</span>
+                  <SpeakButton text={example.ko} className={styles.exampleListen} />
                 </li>
               ))}
             </ul>
@@ -147,6 +168,7 @@ function GrammarSection({ point, number }: { point: GrammarPoint; number: number
           </aside>
         )}
       </div>
+      <GrammarPractice chapterId={chapterId} conceptId={point.conceptId} />
       <p className={styles.source}>
         Book {point.textbookRef.volume}, p.{point.textbookRef.page}
       </p>

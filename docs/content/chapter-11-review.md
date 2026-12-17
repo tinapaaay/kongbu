@@ -49,3 +49,19 @@ Keys below are stable data IDs, not displayed option numbers: the quiz shuffles 
 ## Validation
 
 Content validation checks four distinct choices, valid concepts and keys, and explanations independent of shuffled option numbers. Quiz tests cover AI-reviewed items showing their review label and preserving all three review statuses, and deterministic scoring. These checks protect rendering and data integrity; they cannot prove linguistic correctness. Run `npm run verify` for the complete repository gate; execution results are recorded in the pull request.
+
+## Form drills (added 30 November 2026)
+
+Chapter 11 also has 35 original form drills in `src/content/chapter-11/drills.ts`, all marked `ai-reviewed`:
+
+- 13 for -아야/어야 되다
+- 12 for -(으)ㄹ게요
+- 10 for the ㅅ irregular, including regular ㅅ verbs (씻다, 벗다, 웃다) and 짓고, where the ㅅ stays
+
+Each drill gives a dictionary form and an ending, and asks for the right form. The three wrong forms are mistakes learners really make: the wrong vowel (닦어야), a missing or extra 으 (닦게요, 만들을게요), 되요 for 돼요, 께요 for 게요, and a dropped or kept ㅅ (짓어요, 씨어요).
+
+**Reviewed for one right answer.** Forms that are also correct are never used as wrong answers. For example, 개어야 (the long form of 개야) and 하여야 (the formal form of 해야) were left out. 살게요 for 사다 is the answer even though 살다 gives the same form, and the explanation says so.
+
+**Words.** Drills use only verbs from this chapter's word lists or from earlier chapters (먹다, 마시다, 오다, 가다, 읽다, 배우다).
+
+**Points worth a teacher's check.** 버리어야, 마시어야, and 배우어야 (forms that aren't contracted) are grammatical but rare, so none appears as a choice.

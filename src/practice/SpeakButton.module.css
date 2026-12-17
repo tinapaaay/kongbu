@@ -1,0 +1,44 @@
+/* DESIGN.md "Listen button": a quiet round icon button, full touch-target size, Primary Strong icon. */
+.wrap {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--spacing-xs);
+  max-width: 12rem;
+  vertical-align: middle;
+}
+
+.button,
+.playing {
+  display: inline-grid;
+  place-items: center;
+  flex: none;
+  width: var(--spacing-touch-target);
+  height: var(--spacing-touch-target);
+  margin: calc((var(--spacing-touch-target) - 28px) / -2) 0;
+  padding: 0;
+  border: 0;
+  border-radius: var(--rounded-full);
+  background: transparent;
+  color: var(--color-primary-strong);
+  cursor: pointer;
+}
+
+.button:hover {
+  background: var(--color-primary-subtle);
+}
+
+.playing {
+  background: var(--color-primary-subtle);
+}
+
+.button:focus-visible,
+.playing:focus-visible {
+  outline: 3px solid var(--color-primary-strong);
+  outline-offset: 2px;
+}
+
+.problem {
+  color: var(--color-secondary);
+  font-size: 14px;
+  line-height: 1.5;
+}

@@ -1,8 +1,19 @@
 // Fails if a chapter's questions ended up in the main app file instead of their own on-demand file.
 // Every chapter in the main file would make every visit download all of them (issue #3).
+// Also keeps the downloads within a size budget (issue #27), so the first load on a phone stays quick.
 // Run after `npm run build`.
 import { readdir, readFile } from 'node:fs/promises'
 import { join } from 'node:path'
+import { gzipSync } from 'node:zlib'
+
+/**
+ * Compressed (gzip) size limits, which is roughly what a phone downloads. The main file was 148 KB (by this check) on 5 December 2026,
+ * so this catches growth, not today's size. Raise it only on purpose, after checking what grew (see README "Download size").
+ */
+const MAIN_BUDGET_KB = 165
+/** Each chapter's own file. The largest was about 8 KB. */
+const CHAPTER_BUDGET_KB = 15
+const kb = (text) => gzipSync(text).length / 1024
 
 const html = await readFile('dist/index.html', 'utf8')
 // The address may start with a base path (GitHub Pages serves from /kongbu/), so keep only assets/...
@@ -35,6 +46,22 @@ for (const dir of chapterDirs) {
   const own = others.find((o) => o.text.includes(marker))
   if (!own) problems.push(`${dir}: its questions are not in any separate file`)
   else console.log(`${dir} loads on demand from assets/${own.f}`)
+}
+
+const mainKb = kb(main)
+if (mainKb > MAIN_BUDGET_KB) {
+  problems.push(
+    `The main file is ${mainKb.toFixed(1)} KB compressed, over the ${MAIN_BUDGET_KB} KB budget. ` +
+      'Find what grew (README "Download size"): load the new code with its screen or chapter instead, ' +
+      'or raise MAIN_BUDGET_KB in scripts/check-content-split.mjs on purpose.',
+  )
+} else console.log(`Main file: ${mainKb.toFixed(1)} KB compressed (budget ${MAIN_BUDGET_KB} KB)`)
+
+for (const { f, text } of others.filter((o) => /^chapter-\d+-/.test(o.f))) {
+  const size = kb(text)
+  if (size > CHAPTER_BUDGET_KB) {
+    problems.push(`${f} is ${size.toFixed(1)} KB compressed, over the ${CHAPTER_BUDGET_KB} KB budget per chapter.`)
+  }
 }
 
 if (problems.length > 0) {

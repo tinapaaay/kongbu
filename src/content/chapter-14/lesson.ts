@@ -2,8 +2,8 @@ import type { Lesson } from '../schemas'
 
 /**
  * Chapter 14 · 길 찾기 (Getting Directions) · Book 1, pages 180–189.
- * The Korean word lists follow the textbook so the app matches what you study (cited by page).
- * Objectives, English glosses, explanations, and example sentences are original, not copied from the book.
+ * The word lists follow the textbook, Korean and English, so flashcards match what you study (cited by page).
+ * Objectives, explanations, and example sentences are original, not copied from the book.
  */
 export const chapter14Lesson: Lesson = {
   chapterId: 'ch14',
@@ -19,17 +19,17 @@ export const chapter14Lesson: Lesson = {
       conceptId: 'vocabulary.location-directions',
       textbookRef: { volume: 1, page: 181 },
       items: [
-        { ko: '위', en: 'on top of, above' },
-        { ko: '아래 / 밑', en: 'under, below (밑 is right underneath)' },
+        { ko: '위', en: 'on' },
+        { ko: '아래 / 밑', en: 'under / beneath' },
         { ko: '앞 / 뒤', en: 'in front of / behind' },
         { ko: '안 / 밖', en: 'inside / outside' },
-        { ko: '옆', en: 'beside, next to' },
-        { ko: '사이', en: 'between (은행하고 약국 사이)' },
-        { ko: '왼쪽 / 오른쪽', en: 'the left side / the right side' },
-        { ko: '건너편 / 맞은편', en: 'on the other side, facing (across the street or room)' },
-        { ko: '이쪽 / 그쪽 / 저쪽', en: 'this way / that way (near you) / that way over there' },
-        { ko: '어느 쪽', en: 'which way?' },
-        { ko: '층', en: 'a floor of a building (3층: the third floor)' },
+        { ko: '옆', en: 'next to' },
+        { ko: '사이', en: 'between' },
+        { ko: '왼쪽 / 오른쪽', en: 'left hand side / right hand side' },
+        { ko: '건너편 / 맞은편', en: 'across from / opposite' },
+        { ko: '이쪽 / 그쪽 / 저쪽', en: 'this way / over there / that way' },
+        { ko: '어느 쪽', en: 'which way' },
+        { ko: '층', en: 'floor' },
       ],
     },
     {
@@ -38,11 +38,11 @@ export const chapter14Lesson: Lesson = {
       conceptId: 'vocabulary.movement-verbs',
       textbookRef: { volume: 1, page: 184 },
       items: [
-        { ko: '올라가다 / 올라오다', en: 'to go up / come up (오다 means toward the speaker)' },
-        { ko: '내려가다 / 내려오다', en: 'to go down / come down' },
-        { ko: '들어가다 / 들어오다', en: 'to go in / come in' },
-        { ko: '나가다 / 나오다', en: 'to go out / come out' },
-        { ko: '건너가다', en: 'to go across (a road or a bridge)' },
+        { ko: '올라가다 / 올라오다', en: 'to go up / to come up' },
+        { ko: '내려가다 / 내려오다', en: 'to go down / to come down' },
+        { ko: '들어가다 / 들어오다', en: 'to go in / to come in' },
+        { ko: '나가다 / 나오다', en: 'to go out / to come out' },
+        { ko: '건너가다', en: 'to cross (the street)' },
       ],
     },
     {
@@ -51,13 +51,13 @@ export const chapter14Lesson: Lesson = {
       conceptId: 'vocabulary.streets',
       textbookRef: { volume: 1, page: 184 },
       items: [
-        { ko: '횡단보도', en: 'a zebra crossing painted on the road' },
-        { ko: '육교', en: 'a footbridge over the road' },
-        { ko: '사거리', en: 'a crossroads where four roads meet' },
-        { ko: '근처', en: 'the area close by (회사 근처: near the company)' },
-        { ko: '옥상', en: 'the flat roof on top of a building' },
-        { ko: '지하', en: 'below ground (지하 1층: the first basement floor, B1)' },
-        { ko: '마트', en: 'a large supermarket' },
+        { ko: '횡단보도', en: 'crosswalk' },
+        { ko: '육교', en: 'overpass' },
+        { ko: '사거리', en: 'intersection' },
+        { ko: '근처', en: 'nearby' },
+        { ko: '옥상', en: 'rooftop' },
+        { ko: '지하', en: 'underground' },
+        { ko: '마트', en: 'mart' },
       ],
     },
   ],

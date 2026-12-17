@@ -1,8 +1,8 @@
 /**
- * Saved data carries a schemaVersion. When the format changes in a later phase,
- * add a step here that upgrades version N to N + 1, so old saved progress keeps working.
+ * Saved data carries a schemaVersion. When the format changes, add a step here that upgrades version N to N + 1,
+ * so old saved progress keeps working. When a change needs a new version, and the checklist: docs/ADR-004-saved-data-versions.md.
  */
-export const CURRENT_SCHEMA_VERSION = 3
+export const CURRENT_SCHEMA_VERSION = 12
 
 type Migration = (data: Record<string, unknown>) => Record<string, unknown>
 
@@ -35,18 +35,72 @@ function splitHouseholdChores(data: Record<string, unknown>): Record<string, unk
   }
 }
 
+/**
+ * Version 2 → 3: flashcard reviews arrived. Older progress simply has none yet.
+ * The version goes up (instead of quietly adding an optional field) so an older copy of the app,
+ * still open in another tab, refuses to save over data it doesn't understand and can't erase reviews.
+ */
+function addWordReviews(data: Record<string, unknown>): Record<string, unknown> {
+  return Array.isArray(data.wordReviews) ? data : { ...data, wordReviews: [] }
+}
+
+/** Version 3 → 4: form drills arrived. Older progress has no drill answers yet. Same reason for a new version as above. */
+function addDrillReviews(data: Record<string, unknown>): Record<string, unknown> {
+  return Array.isArray(data.drillReviews) ? data : { ...data, drillReviews: [] }
+}
+
+/**
+ * Version 4 → 5: old reviews can be folded into summaries, so saved progress stops growing without limit.
+ * Upgrading only adds the empty summaries; the folding itself happens on the next save.
+ */
+function addReviewSummaries(data: Record<string, unknown>): Record<string, unknown> {
+  return {
+    ...data,
+    wordSummaries: data.wordSummaries ?? {},
+    drillSummaries: data.drillSummaries ?? {},
+  }
+}
+
+/**
+ * Version 7 → 8: an unfinished exam and unfinished practice get separate slots, so practicing never
+ * blocks or replaces a saved exam. A saved guided study or concept review moves, unchanged, to the
+ * new practice slot; a practice exam stays where it is.
+ */
+function splitSessionSlots(data: Record<string, unknown>): Record<string, unknown> {
+  const active = data.activeSession
+  const isPractice =
+    typeof active === 'object' && active !== null && (active as Record<string, unknown>).type !== 'chapter-practice'
+  return isPractice
+    ? { ...data, activeSession: null, practiceSession: active }
+    : { ...data, practiceSession: data.practiceSession ?? null }
+}
+
 /** Upgrades keyed by the version they upgrade FROM. */
 const migrations: Record<number, Migration> = {
+  // Version 11 → 12: durable visit IDs and receipts protect the sync queue from older tabs.
+  11: (data) => ({ ...data, visitRecords: data.visitRecords ?? Object.entries((data.chapterVisits ?? {}) as Record<string, { firstAt: string; lastAt: string }>).map(([chapterId, visit]) => visit && typeof visit === 'object' ? { id: `legacy-visit:${chapterId}:${visit.firstAt}:${visit.lastAt}`, chapterId, ...visit } : visit) }),
   1: splitHouseholdChores,
-  2: (data) => ({
-    ...data,
-    // Stable IDs mean importing the same old backup twice cannot duplicate visits.
-    visitRecords: Object.entries((data.chapterVisits ?? {}) as Record<string, { firstAt: string; lastAt: string }>).map(
-      ([chapterId, visit]) => (visit && typeof visit === 'object'
-        ? { id: `legacy-visit:${chapterId}:${visit.firstAt}:${visit.lastAt}`, chapterId, ...visit }
-        : visit),
-    ),
-  }),
+  2: addWordReviews,
+  3: addDrillReviews,
+  4: addReviewSummaries,
+  // Version 5 → 6 adds guided-study sessions ("Study with tutor"). Saved data needs no changes:
+  // the version goes up only so an older app tab, which doesn't know guided study, refuses to save over it.
+  5: (data) => data,
+  // Version 6 → 7 adds AI tutor conversations; preserve all existing progress.
+  6: (data) => ({ ...data, tutorSessions: [] }),
+  7: splitSessionSlots,
+  // Version 8 → 9: AI tutor replies save when they were sent (turn.at), so the Dashboard can count them as
+  // study. Older replies are left without a date rather than guessed. The version goes up so an older app
+  // tab, which would drop the new field when it saves a conversation, refuses to save over it.
+  8: (data) => data,
+  // Version 9 → 10: timed mock tests (issue #24) get their own slot and results list. Older progress has none.
+  // The version goes up because an older app tab would drop both when it saves, losing a test in progress and
+  // its results; the higher version makes that tab read-only instead.
+  9: (data) => ({ ...data, mockSession: data.mockSession ?? null, mockResults: Array.isArray(data.mockResults) ? data.mockResults : [] }),
+  // Version 10 → 11: AI corrections saved for practice (issue #22). Nothing is saved from older conversations: saving is
+  // the learner's choice. The version goes up because an older app tab would drop the list, with the learner's own edits,
+  // when it saves; the higher version makes that tab read-only instead.
+  10: (data) => ({ ...data, savedCorrections: Array.isArray(data.savedCorrections) ? data.savedCorrections : [] }),
 }
 
 export type MigrationResult =

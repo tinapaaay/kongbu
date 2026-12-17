@@ -1,32 +1,47 @@
 import buttons from '../../components/buttons.module.css'
+import { getChapter } from '../../content'
+import type { ActiveSession } from '../../domain/learnerData'
 import type { ChapterProgress } from '../../domain/progress/chapterProgress'
 import { useStartPractice } from '../../practice/useStartPractice'
 
 interface StartPracticeButtonProps {
   chapterId: string
   progress: ChapterProgress
+  mode?: 'chapter-practice' | 'guided-study'
   /** primary on light backgrounds; secondary (white) on the blue chapter banner. */
   variant?: 'primary' | 'secondary'
 }
 
-/**
- * Starts, resumes, or retakes the chapter's practice exam. Used at the top of the chapter
- * (so the main action is visible without scrolling) and again in the card at the end.
- * Shows nothing while a quiz in another chapter is unfinished; the card at the end explains why.
- */
-export function StartPracticeButton({ chapterId, progress, variant = 'primary' }: StartPracticeButtonProps) {
-  const { start, starting, resumable, otherActive } = useStartPractice(chapterId)
-  if (otherActive) return null
+const answered = (s: ActiveSession) => `${Object.keys(s.answers).length}/${s.questionIds.length} answered`
+const checked = (s: ActiveSession) => `${s.checkedQuestionIds?.length ?? 0}/${s.questionIds.length} checked`
 
-  const label = resumable
-    ? `Resume practice exam (${Object.keys(resumable.answers).length}/${resumable.questionIds.length} answered)`
-    : progress.sessionsCompleted > 0
-      ? 'Take another practice exam'
-      : 'Start practice exam'
+/**
+ * The chapter's practice exam button, or its Study with tutor button. Used at the top of the chapter
+ * (so the main action is visible without scrolling) and again in the card at the end.
+ * Each button always stays in its place and always names its own kind (exam or study with tutor).
+ * If a quiz of its kind is unfinished somewhere else, it says so and opens that one, since only one
+ * of each kind is kept at a time. An exam and a study session are saved separately.
+ */
+export function StartPracticeButton({ chapterId, progress, variant = 'primary', mode = 'chapter-practice' }: StartPracticeButtonProps) {
+  const { start, starting, resumable, otherActive } = useStartPractice(chapterId, mode)
+  const label = mode === 'guided-study' ? studyLabel(resumable, otherActive) : examLabel(progress, resumable, otherActive)
 
   return (
     <button type="button" className={buttons[variant]} onClick={start} disabled={starting}>
       {label}
     </button>
   )
+}
+
+function examLabel(progress: ChapterProgress, here: ActiveSession | null, elsewhere: ActiveSession | null) {
+  if (here) return `Resume practice exam (${answered(here)})`
+  if (elsewhere) return `Resume Chapter ${getChapter(elsewhere.chapterId)?.number} exam (${answered(elsewhere)})`
+  return progress.latestScore ? 'Take another practice exam' : 'Start practice exam'
+}
+
+function studyLabel(here: ActiveSession | null, elsewhere: ActiveSession | null) {
+  if (here) return `Resume study with tutor (${checked(here)})`
+  if (elsewhere?.type === 'guided-study') return `Resume Chapter ${getChapter(elsewhere.chapterId)?.number} study with tutor (${checked(elsewhere)})`
+  if (elsewhere) return `Resume grammar quiz (${answered(elsewhere)})`
+  return 'Study with tutor'
 }

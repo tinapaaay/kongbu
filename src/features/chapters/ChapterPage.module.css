@@ -1,0 +1,7 @@
+/* DESIGN.md "Practice area": study tiles side by side (one column on phones); Word practice fills the row alone. */
+.studyRow {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: var(--spacing-md);
+  margin-top: var(--spacing-xl);
+}

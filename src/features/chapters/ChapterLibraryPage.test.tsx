@@ -33,19 +33,22 @@ describe('Chapter Library', () => {
     expect(screen.getByRole('link', { name: '집안일' })).toHaveAttribute('href', '/learn/11')
     expect(screen.getByRole('link', { name: '대중교통' })).toHaveAttribute('href', '/learn/12')
     expect(screen.getByRole('link', { name: '주말 활동' })).toHaveAttribute('href', '/learn/13')
-    expect(screen.queryByRole('link', { name: '생활용품' })).not.toBeInTheDocument()
-    expect(screen.getByText('생활용품')).toBeInTheDocument()
+    expect(screen.getByRole('link', { name: '생활용품' })).toHaveAttribute('href', '/learn/2')
+    expect(screen.getByRole('link', { name: '동작과 사물' })).toHaveAttribute('href', '/learn/4')
+    expect(screen.getByRole('link', { name: '날짜와 요일' })).toHaveAttribute('href', '/learn/5')
+    expect(screen.getByRole('link', { name: '하루 일과' })).toHaveAttribute('href', '/learn/6')
+    expect(screen.getByRole('link', { name: '계절과 날씨' })).toHaveAttribute('href', '/learn/7')
+    expect(screen.getByRole('link', { name: '가족과 친구' })).toHaveAttribute('href', '/learn/8')
+    expect(screen.getByRole('link', { name: '음식 주문' })).toHaveAttribute('href', '/learn/9')
+    expect(screen.getByRole('link', { name: '물건 구입' })).toHaveAttribute('href', '/learn/10')
+    expect(screen.queryByRole('link', { name: '요리' })).not.toBeInTheDocument()
+    expect(screen.getByText('요리')).toBeInTheDocument()
   })
 
-  it('lists the chapters you can study first, on both book tabs', async () => {
-    for (const path of ['/learn', '/learn?book=2']) {
-      await renderAt(path)
-      const ready = screen.getByRole('region', { name: 'Available now' })
-      expect(within(ready).getByRole('link', { name: /1 자기소개 Self Introduction · Book 1/ })).toHaveAttribute('href', '/learn/1')
-      expect(within(ready).getByRole('link', { name: /11 집안일 Household Chores · Book 1/ })).toHaveAttribute('href', '/learn/11')
-      expect(within(ready).getByRole('link', { name: /12 대중교통 Public Transportation · Book 1/ })).toHaveAttribute('href', '/learn/12')
-      document.body.innerHTML = ''
-    }
+  it('has no separate "Available now" list: the table already links every chapter with content', async () => {
+    await renderAt('/learn')
+    expect(screen.queryByRole('region', { name: 'Available now' })).not.toBeInTheDocument()
+    expect(screen.getByRole('link', { name: '자기소개' })).toHaveAttribute('href', '/learn/1')
   })
 
   it('shows every chapter as not started for a new learner', async () => {

@@ -2,12 +2,18 @@ import type { z } from 'zod'
 import {
   chapterSchema,
   conceptSchema,
+  drillSchema,
   lessonSchema,
+  listeningItemSchema,
   questionSchema,
+  roleplayPresetSchema,
   type Chapter,
   type Concept,
+  type Drill,
   type Lesson,
+  type ListeningItem,
   type Question,
+  type RoleplayPreset,
 } from './schemas'
 
 export interface ContentBundle {
@@ -15,7 +21,16 @@ export interface ContentBundle {
   concepts: Concept[]
   questions: Question[]
   lessons: Lesson[]
+  /** Form drills. Optional: most chapters don't have them yet. */
+  drills?: Drill[]
+  /** Ready-made AI role-plays. When given, every chapter with a lesson must have at least one. */
+  roleplays?: RoleplayPreset[]
+  /** Listening practice. Optional: only some chapters have it. */
+  listening?: ListeningItem[]
 }
+
+/** A grammar point with drills needs at least this many, so a session isn't the same three forms. */
+export const MIN_DRILLS_PER_CONCEPT = 8
 
 /** Every available chapter needs at least this many questions to build a 10-question quiz. */
 export const MIN_QUESTIONS_PER_AVAILABLE_CHAPTER = 10
@@ -27,7 +42,7 @@ const CIRCLED_NUMBERS = /[①②③④]/
  * Schemas check each item's shape. This function also checks how items relate:
  * references point to real things, ids are unique, and answer keys make sense.
  */
-export function validateContent({ chapters, concepts, questions, lessons }: ContentBundle): string[] {
+export function validateContent({ chapters, concepts, questions, lessons, drills = [], roleplays, listening = [] }: ContentBundle): string[] {
   const errors: string[] = []
 
   // 1. Shape of each item.
@@ -35,6 +50,9 @@ export function validateContent({ chapters, concepts, questions, lessons }: Cont
   checkShapes(errors, 'concept', concepts, conceptSchema, (c) => c.id)
   checkShapes(errors, 'question', questions, questionSchema, (q) => q.id)
   checkShapes(errors, 'lesson', lessons, lessonSchema, (l) => l.chapterId)
+  checkShapes(errors, 'drill', drills, drillSchema, (d) => d.id)
+  checkShapes(errors, 'role-play', roleplays ?? [], roleplayPresetSchema, (r) => r.id)
+  checkShapes(errors, 'listening item', listening, listeningItemSchema, (l) => l.id)
 
   // 2. Chapters: exactly 1–60 in order, ids match numbers, books match numbers.
   chapters.forEach((chapter, index) => {
@@ -114,6 +132,72 @@ export function validateContent({ chapters, concepts, questions, lessons }: Cont
         }
       }
     }
+  }
+
+  // 5b. Form drills.
+  findDuplicates(drills.map((d) => d.id)).forEach((id) => errors.push(`duplicate drill id "${id}"`))
+  for (const drill of drills) {
+    const where = `drill "${drill.id}"`
+    if (!drill.id.startsWith(`${drill.chapterId}-`)) errors.push(`${where} id does not start with "${drill.chapterId}-"`)
+    const concept = conceptById.get(drill.conceptId)
+    if (!concept) errors.push(`${where} uses unknown concept "${drill.conceptId}"`)
+    else {
+      if (concept.kind !== 'grammar') errors.push(`${where} must practice a grammar concept, not "${concept.id}"`)
+      if (concept.chapterId !== drill.chapterId) errors.push(`${where} uses concept "${concept.id}" from another chapter`)
+    }
+    const forms = [drill.answer, ...drill.wrong].map((f) => f.trim())
+    if (new Set(forms).size !== forms.length) errors.push(`${where} has two identical forms`)
+    if (CIRCLED_NUMBERS.test(drill.explanation)) errors.push(`${where} explanation mentions ①–④`)
+    if (drill.typed) {
+      const right = [drill.answer, ...drill.typed.also]
+      if (new Set(right).size !== right.length) errors.push(`${where} lists the same typed form twice`)
+      for (const form of right) {
+        // Typed answers are compared exactly after tidying, so the forms themselves must already be tidy.
+        if (form !== form.normalize('NFC').trim().replace(/\s+/g, ' ')) errors.push(`${where} typed form "${form}" has extra spaces or isn't NFC`)
+        if (!/^[가-힣 ]+$/.test(form)) errors.push(`${where} typed form "${form}" must be Hangul syllables and spaces only`)
+        if (drill.wrong.includes(form)) errors.push(`${where} accepts "${form}" but also lists it as wrong`)
+      }
+    }
+  }
+  const drillsPerConcept = new Map<string, number>()
+  for (const drill of drills) drillsPerConcept.set(drill.conceptId, (drillsPerConcept.get(drill.conceptId) ?? 0) + 1)
+  for (const [conceptId, count] of drillsPerConcept) {
+    if (count < MIN_DRILLS_PER_CONCEPT) errors.push(`concept "${conceptId}" has only ${count} drills (needs ${MIN_DRILLS_PER_CONCEPT})`)
+  }
+
+  // 5c. AI role-play presets: in their own chapter, focused on that chapter's own grammar.
+  if (roleplays) {
+    findDuplicates(roleplays.map((r) => r.id)).forEach((id) => errors.push(`duplicate role-play id "${id}"`))
+    for (const preset of roleplays) {
+      const where = `role-play "${preset.id}"`
+      if (!preset.id.startsWith(`${preset.chapterId}-`)) errors.push(`${where} id does not start with "${preset.chapterId}-"`)
+      const lesson = lessons.find((l) => l.chapterId === preset.chapterId)
+      if (!lesson) errors.push(`${where} belongs to a chapter without a lesson`)
+      else if (!lesson.grammar.some((g) => g.pattern === preset.focus)) {
+        errors.push(`${where} focus "${preset.focus}" is not one of this chapter's grammar patterns`)
+      }
+    }
+    for (const lesson of lessons) {
+      if (!roleplays.some((r) => r.chapterId === lesson.chapterId)) {
+        errors.push(`chapter ${lesson.chapterId} has a lesson but no AI role-play preset`)
+      }
+    }
+  }
+
+  // 5d. Listening items: same rules as questions, and the prompt must not give away the script.
+  findDuplicates(listening.map((l) => l.id)).forEach((id) => errors.push(`duplicate listening id "${id}"`))
+  for (const item of listening) {
+    const where = `listening item "${item.id}"`
+    if (!item.id.startsWith(`${item.chapterId}-`)) errors.push(`${where} id does not start with "${item.chapterId}-"`)
+    const concept = conceptById.get(item.conceptId)
+    if (!concept) errors.push(`${where} uses unknown concept "${item.conceptId}"`)
+    else if (concept.chapterId !== item.chapterId) errors.push(`${where} uses concept "${concept.id}" from another chapter`)
+    const choiceIds = item.choices.map((c) => c.id).sort().join('')
+    if (choiceIds !== 'abcd') errors.push(`${where} must use choice ids a, b, c, d once each`)
+    const texts = item.choices.map((c) => c.text.trim())
+    if (new Set(texts).size !== texts.length) errors.push(`${where} has two identical choices`)
+    if (/[가-힣]/.test(item.promptEn)) errors.push(`${where} prompt contains Korean, which could give the script away`)
+    if (CIRCLED_NUMBERS.test(item.explanation)) errors.push(`${where} explanation mentions ①–④`)
   }
 
   // 6. Available chapters must be complete; planned chapters must be empty.

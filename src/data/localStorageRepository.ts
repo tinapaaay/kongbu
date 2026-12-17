@@ -1,6 +1,9 @@
-import { emptyLearnerData, learnerDataSchema, type LearnerData } from '../domain/learnerData'
-import { SaveError, type LearnerRepository, type LoadResult } from './LearnerRepository'
 import { mergeLearnerData } from './mergeLearnerData'
+import { savedCorrectionSchema, withEdit } from '../domain/savedCorrections'
+import { tutorSessionSchema } from '../domain/tutor'
+import { emptyLearnerData, learnerDataSchema, slotFor, type LearnerData } from '../domain/learnerData'
+import { compactReviews } from '../domain/words/compaction'
+import { SaveError, type LearnerRepository, type LoadResult } from './LearnerRepository'
 import { migrate } from './migrations'
 import { MemoryStorage, type StorageLike } from './storage'
 
@@ -42,6 +45,11 @@ export function createLocalStorageRepository(
   let current: LearnerData = emptyLearnerData()
   /** True when saved data is from a newer app version and must not be overwritten. */
   let readOnly = false
+  /**
+   * Quizzes discarded in this tab. The quiz screen saves after every change, so a save can still be on its
+   * way after Discard; this keeps it from bringing the quiz back. Kept in memory only, so saved data is unchanged.
+   */
+  const discarded = new Set<string>()
 
   /**
    * The newest saved copy, which another tab may have changed since this tab loaded.
@@ -148,8 +156,26 @@ export function createLocalStorageRepository(
     async saveActiveSession(session) {
       const current = latest()
       // A late save must never bring back a quiz that was already submitted, here or in another tab.
-      if (session && current.sessions.some((s) => s.id === session.id)) return current
-      return write({ ...current, activeSession: session })
+      if (current.sessions.some((s) => s.id === session.id)) return current
+      if (discarded.has(session.id)) return current
+      const slot = slotFor(session.type)
+      // A different unfinished quiz already in this slot is never replaced (another tab may have started it).
+      const holding = current[slot]
+      if (holding && holding.id !== session.id) return current
+      return write({ ...current, [slot]: session } as LearnerData)
+    },
+
+    async discardSession(sessionId) {
+      discarded.add(sessionId)
+      const current = latest()
+      const inExam = current.activeSession?.id === sessionId
+      const inPractice = current.practiceSession?.id === sessionId
+      if (!inExam && !inPractice) return current
+      return write({
+        ...current,
+        activeSession: inExam ? null : current.activeSession,
+        practiceSession: inPractice ? null : current.practiceSession,
+      })
     },
 
     async submitSession(session, attempts) {
@@ -161,12 +187,90 @@ export function createLocalStorageRepository(
         sessions: [...current.sessions, session],
         attempts: [...current.attempts, ...attempts],
         activeSession: current.activeSession?.id === session.id ? null : current.activeSession,
+        practiceSession: current.practiceSession?.id === session.id ? null : current.practiceSession,
       })
+    },
+
+    async saveMockSession(session) {
+      const current = latest()
+      if (current.mockResults.some((r) => r.id === session.id)) return current
+      if (discarded.has(session.id)) return current
+      if (current.mockSession && current.mockSession.id !== session.id) return current
+      return write({ ...current, mockSession: session })
+    },
+
+    async discardMockSession(sessionId) {
+      discarded.add(sessionId)
+      const current = latest()
+      if (current.mockSession?.id !== sessionId) return current
+      return write({ ...current, mockSession: null })
+    },
+
+    async submitMock(result, attempts) {
+      const current = latest()
+      // Idempotent: the clock and the Submit button can fire together, or two tabs can both submit.
+      if (current.mockResults.some((r) => r.id === result.id)) return current
+      return write({
+        ...current,
+        mockResults: [...current.mockResults, result],
+        attempts: [...current.attempts, ...attempts],
+        mockSession: current.mockSession?.id === result.id ? null : current.mockSession,
+      })
+    },
+
+    async recordWordReview(review) {
+      const current = latest()
+      // Idempotent, like submitSession: a double tap or a retry is recorded once.
+      if (current.wordReviews.some((r) => r.id === review.id)) return current
+      // Each new answer also folds any answers older than two months into summaries (domain/words/compaction.ts).
+      return write(compactReviews({ ...current, wordReviews: [...current.wordReviews, review] }, new Date(review.reviewedAt)))
+    },
+
+    async recordDrillReview(review) {
+      const current = latest()
+      if (current.drillReviews.some((r) => r.id === review.id)) return current
+      return write(compactReviews({ ...current, drillReviews: [...current.drillReviews, review] }, new Date(review.reviewedAt)))
+    },
+
+    async saveTutorSession(session) {
+      const checked = tutorSessionSchema.parse(session)
+      const current = latest()
+      const previous = current.tutorSessions.find((s) => s.id === checked.id)
+      // A delayed save from an older tab must not replace a longer conversation.
+      if (previous && previous.turns.length >= checked.turns.length) return current
+      return write({ ...current, tutorSessions: [...current.tutorSessions.filter((s) => s.id !== checked.id), checked] })
+    },
+
+    async saveCorrection(item) {
+      const checked = savedCorrectionSchema.parse(item)
+      const current = latest()
+      if (current.savedCorrections.some((c) => c.id === checked.id)) return current
+      return write({ ...current, savedCorrections: [...current.savedCorrections, checked] })
+    },
+
+    async editSavedCorrection(id, wording, now) {
+      const current = latest()
+      // Removed in another tab while this one was editing: a late edit must not bring it back.
+      const item = current.savedCorrections.find((c) => c.id === id)
+      if (!item) return current
+      const edited = savedCorrectionSchema.parse(withEdit(item, wording, now))
+      return write({ ...current, savedCorrections: current.savedCorrections.map((c) => (c.id === id ? edited : c)) })
+    },
+
+    async removeSavedCorrection(id) {
+      const current = latest()
+      if (!current.savedCorrections.some((c) => c.id === id)) return current
+      return write({ ...current, savedCorrections: current.savedCorrections.filter((c) => c.id !== id) })
     },
 
     async markBackedUp(now) {
       const current = latest()
       return write({ ...current, lastBackupAt: now.toISOString() })
+    },
+
+    async snoozeBackupReminder(until) {
+      const current = latest()
+      return write({ ...current, backupReminderSnoozedUntil: until.toISOString() })
     },
 
     async forgetAll() {
@@ -178,9 +282,14 @@ export function createLocalStorageRepository(
       const checked = learnerDataSchema.parse(data)
       const current = latest()
       const merged = mergeLearnerData(current, checked)
-      // A no-op pull must not fire a storage event and cause two tabs to sync forever.
       if (JSON.stringify(merged) === JSON.stringify(current)) return current
       return write(merged)
+    },
+
+    async replaceAll(data) {
+      const checked = learnerDataSchema.parse(data)
+      readOnly = false
+      return write(checked)
     },
   }
 

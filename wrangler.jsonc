@@ -1,0 +1,19 @@
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "kongbu-tutor",
+  "main": "worker/index.mjs",
+  "compatibility_date": "2026-11-30",
+  "workers_dev": true,
+  "preview_urls": false,
+  "minify": true,
+  "observability": { "enabled": false },
+  "vars": {
+    "ALLOWED_ORIGIN": "https://tinapaaay.github.io",
+    "GEMINI_MODEL": "gemini-3.5-flash-lite",
+    "GEMINI_FREE_TIER_CONFIRMED": "true"
+  },
+  "durable_objects": {
+    "bindings": [{ "name": "TUTOR_LIMITS", "class_name": "TutorBudget" }]
+  },
+  "migrations": [{ "tag": "v1", "new_sqlite_classes": ["TutorBudget"] }]
+}

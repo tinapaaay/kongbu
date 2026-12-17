@@ -45,8 +45,8 @@ export function ResultsPage() {
   const inThisQuiz = new Set(attempts.map((a) => a.conceptId))
   const focus = weakConcepts(data.attempts, session.chapterId).find((c) => inThisQuiz.has(c.conceptId))
   const focusConcept = focus ? getConcept(focus.conceptId) : undefined
-  // A concept review can't start while another quiz is unfinished, so then Review mistakes leads instead.
-  const canPractice = !!focus && !!focusConcept && !data.activeSession
+  // A concept review can't start while other practice is unfinished, so then Review mistakes leads instead.
+  const canPractice = !!focus && !!focusConcept && !data.practiceSession
 
   return (
     <>
@@ -68,7 +68,9 @@ export function ResultsPage() {
           <p className={styles.statusLine}>
             <span lang="ko">{chapter?.titleKo}</span> <StatusBadge status={progress.status} />
           </p>
-          <MasteryChecklist progress={progress} />
+          {session.type === 'guided-study' ? (
+            <p className={styles.meta}>Study complete. This is your first-answer practice score, not an exam score. Take a practice exam to assess chapter mastery.</p>
+          ) : <MasteryChecklist progress={progress} />}
           <div className={styles.actions}>
             {canPractice && focus && focusConcept && (
               <PracticeConceptButton

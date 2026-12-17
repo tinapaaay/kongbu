@@ -2,13 +2,13 @@ import type { Lesson } from '../schemas'
 
 /**
  * Chapter 12 · 대중교통 (Public Transportation) · Book 1, pages 160–169.
- * The Korean word lists follow the textbook so the app matches what you study (cited by page).
- * Objectives, English glosses, explanations, and example sentences are original, not copied from the book.
+ * The word lists follow the textbook, Korean and English, so flashcards match what you study (cited by page).
+ * Objectives, explanations, and example sentences are original, not copied from the book.
  */
 export const chapter12Lesson: Lesson = {
   chapterId: 'ch12',
-  // Objectives and English glosses are written for Kongbu in our own words. The Korean words are the
-  // chapter's vocabulary (cited by page) so the app matches what you study, regrouped with things before actions.
+  // Objectives are written for Kongbu in our own words. Each word and its English meaning follow the
+  // chapter's vocabulary boxes (cited by page) so the app matches what you study, regrouped with things before actions.
   objectives: [
     { ko: '어디에 어떻게 가는지 묻고 답할 수 있다.', en: 'Ask and answer how to get somewhere.' },
     { ko: '어떤 일을 한 이유를 말할 수 있다.', en: 'Give the reason why you did something.' },
@@ -21,19 +21,19 @@ export const chapter12Lesson: Lesson = {
       conceptId: 'vocabulary.transportation',
       textbookRef: { volume: 1, page: 161 },
       items: [
-        { ko: '마을버스', en: 'a small bus that loops around one neighborhood' },
-        { ko: '시내버스', en: 'an ordinary bus inside a city' },
-        { ko: '시외버스 / 고속버스', en: 'a bus to a nearby town / a long-distance highway bus' },
-        { ko: '택시', en: 'a cab' },
-        { ko: '기차', en: 'a train between cities' },
-        { ko: 'KTX (고속 열차)', en: 'Korea’s bullet train' },
-        { ko: '지하철', en: 'the metro (underground railway)' },
-        { ko: '비행기', en: 'a plane' },
-        { ko: '배', en: 'a boat or ferry' },
-        { ko: '자전거', en: 'a bike (pedal bicycle)' },
-        { ko: '오토바이', en: 'a motorbike or scooter' },
-        { ko: '트럭', en: 'a vehicle for carrying goods' },
-        { ko: '타다', en: 'to get on and travel in (a bus, train, bike…)' },
+        { ko: '마을버스', en: 'local bus' },
+        { ko: '시내버스', en: 'city bus' },
+        { ko: '시외버스 / 고속버스', en: 'intercity bus / express bus' },
+        { ko: '택시', en: 'taxi' },
+        { ko: '기차', en: 'train' },
+        { ko: 'KTX (고속 열차)', en: 'Highspeed train (Korea Train Express)' },
+        { ko: '지하철', en: 'subway' },
+        { ko: '비행기', en: 'airplane' },
+        { ko: '배', en: 'ship' },
+        { ko: '자전거', en: 'bicycle' },
+        { ko: '오토바이', en: 'motorcycle' },
+        { ko: '트럭', en: 'truck' },
+        { ko: '타다', en: 'to ride' },
       ],
     },
     {
@@ -42,11 +42,11 @@ export const chapter12Lesson: Lesson = {
       conceptId: 'vocabulary.stations',
       textbookRef: { volume: 1, page: 161 },
       items: [
-        { ko: '버스 정류장', en: 'the place on the street where a bus stops' },
-        { ko: '버스 터미널', en: 'the depot where long-distance buses leave from' },
-        { ko: '기차역', en: 'where you catch a train' },
-        { ko: '지하철역', en: 'where you catch the metro' },
-        { ko: '공항', en: 'where planes take off and land' },
+        { ko: '버스 정류장', en: 'bus stop' },
+        { ko: '버스 터미널', en: 'bus terminal' },
+        { ko: '기차역', en: 'train station' },
+        { ko: '지하철역', en: 'subway station' },
+        { ko: '공항', en: 'airport' },
       ],
     },
     {
@@ -55,12 +55,12 @@ export const chapter12Lesson: Lesson = {
       conceptId: 'vocabulary.getting-around',
       textbookRef: { volume: 1, page: 164 },
       items: [
-        { ko: '타고 가다 / 타고 오다', en: 'to go / come there on a bus, train, bike…' },
-        { ko: '걷다', en: 'to move on foot' },
-        { ko: '걸어가다 / 걸어오다', en: 'to go / come somewhere on foot' },
-        { ko: '내리다', en: 'to step off (a bus, train…)' },
-        { ko: '갈아타다 / 환승하다', en: 'to change to another bus or line (both mean the same)' },
-        { ko: '지나다', en: 'to go past a place' },
+        { ko: '타고 가다 / 타고 오다', en: 'to go by / to come by (mode of transportation)' },
+        { ko: '걷다', en: 'to walk' },
+        { ko: '걸어가다 / 걸어오다', en: 'to go on foot / to come on foot' },
+        { ko: '내리다', en: 'to get off' },
+        { ko: '갈아타다 / 환승하다', en: 'to transfer (bus/train/subway)' },
+        { ko: '지나다', en: 'to pass' },
       ],
     },
     {
@@ -69,16 +69,16 @@ export const chapter12Lesson: Lesson = {
       conceptId: 'vocabulary.travel-time',
       textbookRef: { volume: 1, page: 164 },
       items: [
-        { ko: '출근 시간 / 퇴근 시간', en: 'when the work day starts / ends' },
-        { ko: '출퇴근 시간', en: 'the busy hours when everyone travels to or from work' },
-        { ko: '차가 막히다', en: 'the roads are jammed' },
-        { ko: '가깝다 / 멀다', en: 'to be a short / long way away' },
-        { ko: '늦다', en: 'to arrive after the agreed time' },
-        { ko: '미안하다', en: 'to apologize; to feel bad about something' },
-        { ko: '어떻게', en: 'in what way? by what means?' },
-        { ko: '얼마나 걸리다', en: 'how long something takes' },
-        { ko: '쯤', en: 'roughly (after a number: 10분쯤)' },
-        { ko: '번', en: 'number (a bus route: 100번 버스)' },
+        { ko: '출근 시간 / 퇴근 시간', en: 'work start time / work end time' },
+        { ko: '출퇴근 시간', en: 'rush hour' },
+        { ko: '차가 막히다', en: 'to have a traffic jam' },
+        { ko: '가깝다 / 멀다', en: 'to be close / to be far' },
+        { ko: '늦다', en: 'to be late' },
+        { ko: '미안하다', en: 'to be sorry' },
+        { ko: '어떻게', en: 'how' },
+        { ko: '얼마나 걸리다', en: 'how much (time) + to take (time)' },
+        { ko: '쯤', en: 'about/approximately' },
+        { ko: '번', en: 'times' },
       ],
     },
   ],

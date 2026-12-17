@@ -12,6 +12,7 @@ import { conceptStats, listMistakes, type MistakeEntry } from '../../domain/prog
 import { PracticeConceptButton } from '../../practice/PracticeConceptButton'
 import { rangeStart, useMistakeFilters, type DateRange } from './useMistakeFilters'
 import styles from './MistakesPage.module.css'
+import { DiscardQuizButton } from '../../practice/DiscardQuizButton'
 
 export function MistakesPage() {
   const { data } = useLearnerData()
@@ -47,6 +48,12 @@ export function MistakesPage() {
   return (
     <>
       <PageHeader title="Mistakes" eyebrow="Review" />
+
+      {data.savedCorrections.length > 0 && (
+        <p className={styles.correctionsLink}>
+          <Link to="/practice/corrections">Practice saved AI corrections ({data.savedCorrections.length})</Link>
+        </p>
+      )}
 
       {allMistakes.length === 0 ? (
         <Notice>
@@ -117,11 +124,11 @@ export function MistakesPage() {
             )}
           </form>
 
-          {data.activeSession && (
+          {data.practiceSession && (
             <Notice>
               <p>
-                You have an unfinished quiz. <Link to={`/quiz/${data.activeSession.id}`}>Finish it</Link> to practice a
-                concept from here.
+                You have unfinished practice. <Link to={`/quiz/${data.practiceSession.id}`}>Finish it</Link> or{' '}
+                <DiscardQuizButton session={data.practiceSession} /> to practice a concept from here.
               </p>
             </Notice>
           )}
@@ -200,6 +207,8 @@ export function MistakesPage() {
 
 function MistakeItem({ entry }: { entry: MistakeEntry }) {
   const { attempt, status } = entry
+  const { data } = useLearnerData()
+  const fromMock = data.mockResults.some((r) => r.id === attempt.sessionId)
   const question = useQuestionsById([attempt.chapterId]).get(attempt.questionId)
   const textOf = (id: string | null) => (id ? (question?.choices.find((c) => c.id === id)?.text ?? id) : null)
   const picked = textOf(attempt.selectedChoiceId)
@@ -239,7 +248,11 @@ function MistakeItem({ entry }: { entry: MistakeEntry }) {
       <p className={styles.meta}>
         Missed {formatDate(attempt.answeredAt)}
         {entry.fixedAt && ` · fixed ${formatDate(entry.fixedAt)}`} ·{' '}
-        <Link to={`/quiz/${attempt.sessionId}/results`}>See that exam</Link>
+        {fromMock ? (
+          <Link to={`/mock/${attempt.sessionId}/results`}>See that mock test</Link>
+        ) : (
+          <Link to={`/quiz/${attempt.sessionId}/results`}>See that exam</Link>
+        )}
       </p>
     </article>
   )

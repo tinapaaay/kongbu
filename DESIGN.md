@@ -265,6 +265,16 @@ components:
     rounded: "{rounded.md}"
     padding: "{spacing.md}"
     height: "{spacing.touch-target}"
+  button-danger:
+    backgroundColor: "{colors.surface}"
+    textColor: "{colors.error}"
+    typography: "{typography.body-strong}"
+    rounded: "{rounded.md}"
+    padding: "{spacing.md}"
+    height: "{spacing.touch-target}"
+  button-danger-hover:
+    backgroundColor: "{colors.error-subtle}"
+    textColor: "{colors.error}"
   question-box:
     backgroundColor: "{colors.surface}"
     textColor: "{colors.on-surface}"
@@ -368,11 +378,11 @@ components:
     textColor: "{colors.secondary}"
     typography: "{typography.gloss}"
     padding: "{spacing.md}"
-  available-now:
-    backgroundColor: "{colors.primary-subtle}"
-    textColor: "{colors.primary-strong}"
-    typography: "{typography.tab-label}"
-    rounded: "{rounded.md}"
+  backup-reminder:
+    backgroundColor: "{colors.word-bank}"
+    textColor: "{colors.on-surface}"
+    typography: "{typography.body-strong}"
+    rounded: "{rounded.sm}"
     padding: "{spacing.md}"
   update-notice:
     backgroundColor: "{colors.primary-subtle}"
@@ -382,6 +392,156 @@ components:
   app-icon:
     backgroundColor: "{colors.primary}"
     textColor: "{colors.surface}"
+  flashcard:
+    backgroundColor: "{colors.surface}"
+    textColor: "{colors.on-surface}"
+    typography: "{typography.section-title}"
+    rounded: "{rounded.md}"
+    padding: "{spacing.xl}"
+  flashcard-answer:
+    backgroundColor: "{colors.surface}"
+    textColor: "{colors.gloss}"
+    typography: "{typography.heading-sm}"
+  listen-button:
+    backgroundColor: "{colors.surface}"
+    textColor: "{colors.primary-strong}"
+    rounded: "{rounded.full}"
+    size: "{spacing.touch-target}"
+  listen-button-playing:
+    backgroundColor: "{colors.primary-subtle}"
+    textColor: "{colors.primary-strong}"
+    rounded: "{rounded.full}"
+    size: "{spacing.touch-target}"
+  play-button:
+    backgroundColor: "{colors.primary-strong}"
+    textColor: "{colors.surface}"
+    typography: "{typography.body-strong}"
+    rounded: "{rounded.full}"
+    height: "{spacing.touch-target}"
+  play-button-playing:
+    backgroundColor: "{colors.primary-subtle}"
+    textColor: "{colors.primary-strong}"
+    typography: "{typography.body-strong}"
+    rounded: "{rounded.full}"
+    height: "{spacing.touch-target}"
+  speed-toggle:
+    backgroundColor: "{colors.surface}"
+    textColor: "{colors.secondary}"
+    typography: "{typography.tab-label}"
+    rounded: "{rounded.full}"
+    height: "{spacing.touch-target}"
+  speed-toggle-selected:
+    backgroundColor: "{colors.primary-subtle}"
+    textColor: "{colors.primary-strong}"
+    typography: "{typography.tab-label}"
+    rounded: "{rounded.full}"
+  listening-script:
+    backgroundColor: "{colors.surface}"
+    textColor: "{colors.on-surface}"
+    typography: "{typography.korean-md}"
+    rounded: "{rounded.md}"
+    padding: "{spacing.md}"
+  study-tile:
+    backgroundColor: "{colors.surface}"
+    textColor: "{colors.on-surface}"
+    typography: "{typography.body-md}"
+    rounded: "{rounded.md}"
+    padding: "{spacing.md}"
+  study-tile-title:
+    backgroundColor: "{colors.surface}"
+    textColor: "{colors.on-surface}"
+    typography: "{typography.heading-sm}"
+  progress-meter-learned:
+    backgroundColor: "{colors.success}"
+    rounded: "{rounded.full}"
+  progress-meter-practicing:
+    backgroundColor: "{colors.primary}"
+    rounded: "{rounded.full}"
+  progress-meter-track:
+    backgroundColor: "{colors.neutral}"
+    rounded: "{rounded.full}"
+  session-summary:
+    backgroundColor: "{colors.surface}"
+    textColor: "{colors.on-surface}"
+    typography: "{typography.body-md}"
+    rounded: "{rounded.md}"
+    padding: "{spacing.xl}"
+  session-summary-number:
+    backgroundColor: "{colors.surface}"
+    textColor: "{colors.primary-strong}"
+    typography: "{typography.score-number}"
+  how-it-works:
+    backgroundColor: "{colors.surface}"
+    textColor: "{colors.on-surface}"
+    typography: "{typography.body-md}"
+    rounded: "{rounded.lg}"
+    padding: "{spacing.lg}"
+  key-cap:
+    backgroundColor: "{colors.surface}"
+    textColor: "{colors.on-surface}"
+    typography: "{typography.number}"
+    rounded: "{rounded.sm}"
+    padding: "{spacing.xs}"
+  chat-bubble-tutor:
+    backgroundColor: "{colors.surface}"
+    textColor: "{colors.on-surface}"
+    typography: "{typography.korean-md}"
+    rounded: "{rounded.lg}"
+    padding: "{spacing.md}"
+  chat-bubble-learner:
+    backgroundColor: "{colors.primary-subtle}"
+    textColor: "{colors.on-surface}"
+    typography: "{typography.korean-md}"
+    rounded: "{rounded.lg}"
+    padding: "{spacing.md}"
+  chat-correction:
+    backgroundColor: "{colors.word-bank}"
+    textColor: "{colors.on-surface}"
+    typography: "{typography.body-md}"
+    rounded: "{rounded.md}"
+    padding: "{spacing.sm}"
+  chat-composer:
+    backgroundColor: "{colors.surface}"
+    textColor: "{colors.on-surface}"
+    typography: "{typography.korean-md}"
+    rounded: "{rounded.lg}"
+    padding: "{spacing.sm}"
+  learned-today:
+    backgroundColor: "{colors.success-subtle}"
+    textColor: "{colors.success}"
+    typography: "{typography.body-strong}"
+    rounded: "{rounded.sm}"
+    padding: "{spacing.sm}"
+  typed-answer:
+    backgroundColor: "{colors.surface}"
+    textColor: "{colors.on-surface}"
+    typography: "{typography.korean-md}"
+    rounded: "{rounded.md}"
+    padding: "{spacing.md}"
+  typed-answer-right:
+    backgroundColor: "{colors.success-subtle}"
+    textColor: "{colors.success}"
+    typography: "{typography.korean-md}"
+    rounded: "{rounded.md}"
+    padding: "{spacing.md}"
+  typed-answer-wrong:
+    backgroundColor: "{colors.error-subtle}"
+    textColor: "{colors.error}"
+    typography: "{typography.korean-md}"
+    rounded: "{rounded.md}"
+    padding: "{spacing.md}"
+  mock-timer:
+    backgroundColor: "{colors.surface}"
+    textColor: "{colors.on-surface}"
+    typography: "{typography.number-md}"
+    rounded: "{rounded.sm}"
+    padding: "{spacing.xs}"
+  mock-timer-low:
+    backgroundColor: "{colors.error-subtle}"
+    textColor: "{colors.error}"
+    typography: "{typography.number-md}"
+    rounded: "{rounded.sm}"
+    padding: "{spacing.xs}"
 ---
 
 # Kongbu
@@ -392,7 +552,7 @@ Kongbu (공부, "study") should feel like the **NEW EPS-TOPIK Standard Korean Te
 
 This was a deliberate choice to match the learner's material instead of inventing a separate style. Moving between the book and the app should feel continuous. When the app says **문법 GRAMMAR** on an orange tab, the learner should recognize it at once.
 
-The app copies the book's **colors, section system, and page structure**. It does not copy the book's photographs, illustrations, cartoon characters, cover, logos, or text. All lesson explanations and questions are original. Kongbu became public on GitHub Pages on 2026-11-20 and was reviewed for that on 2026-11-21: the footer on every page says it is unofficial and not affiliated with HRD Korea, the English glosses and objectives are written in our own words, and only the Korean word lists follow the book (cited by page). Any new chapter must follow the same rules.
+The app copies the book's **colors, section system, and page structure**. It does not copy the book's photographs, illustrations, cartoon characters, cover, logos, or text. All lesson explanations and questions are original. Kongbu became public on GitHub Pages on 2026-11-20 and was reviewed for that on 2026-11-21: the footer on every page says it is unofficial and not affiliated with HRD Korea, objectives, explanations, examples, and questions are written in our own words, and only the word lists follow the book (cited by page). On 2026-11-30 the word lists' English meanings were changed to the book's translations, because one-word dictionary meanings belong to no one and paraphrasing them ("for what reason?" for 왜) made studying harder. Any new chapter must follow the same rules.
 
 Where the printed book conflicts with screen accessibility, accessibility wins. The book uses white text on light orange, teal, and rose, and uses bright cyan text for examples. Those pairs are too faint on screens, so Kongbu keeps the exact book colors for fills and uses near-black text on them, or uses slightly darker versions of the colors for text.
 
@@ -420,7 +580,7 @@ These values were measured from rendered pages of Book 1, Chapter 11 (pages 150�
   - **Conversation (#64568A):** a slightly darkened version of the book's purple (#8070A3), so white text on it remains readable.
 - **Word Bank (#F9F4D2):** *Choice-box yellow.* The book's pale yellow band for word choices. Also used for Practiced status.
 - **Success (#19675F) and Success Subtle (#E1EFEA):** derived from the culture teal and the culture page's mint background. Used for correct answers and Mastered status.
-- **Error (#A3343A) and Error Subtle (#F6E6E5):** derived from the reading rose. Used for wrong answers and problems. Error must never be used for English glosses.
+- **Error (#A3343A) and Error Subtle (#F6E6E5):** derived from the reading rose. Used for wrong answers, problems, and destructive actions (Discard quiz, Remove a saved correction). Error must never be used for English glosses.
 
 Section colors only identify section type. They are not decoration and do not indicate success, failure, or action.
 
@@ -476,9 +636,15 @@ Boxes have a 1px Border rule. Answer choices and inputs use a 1px Outline rule. 
 
 **Vocabulary entries.** Korean term in bold, English gloss beneath it in maroon. Group related terms under colored headings that follow the book's category style. Word cards flow in columns at their natural height, so a long list never leaves empty boxes beside it.
 
-**Grammar entries.** Pattern title, short explanation, a conjugation table with gray rules, and examples where the target form is highlighted in Example color.
+**Listen button.** A round 44px icon button (speaker icon, Primary Strong, no border, so a list of words stays calm) beside each vocabulary word, each grammar example, and the flashcard's Korean. It reads the Korean aloud with the device's own Korean voice ([ADR-003](docs/ADR-003-korean-playback.md)). While playing it turns pale blue with a stop square, and its name changes from "Listen: 사과" to "Stop: 사과"; pressing it again stops. Only one clip plays at a time, and leaving the screen stops it. On a device with no Korean voice it says "No Korean voice on this device." in Secondary beside it. On flashcards it appears only once the Korean is on screen, so it never gives away the answer, and it never grades the card.
+
+**Grammar entries.** Pattern title, short explanation, a conjugation table with gray rules, and examples where the target form is highlighted in Example color. On phones (below 768px) the table never hides a column: each rule becomes a block with its condition on top in Secondary, then the form (bold) and example side by side. A long form wraps between words, never mid-word, and takes at most 55% of the row, so no form can make a phone page scroll sideways. The condition stays the row's header for screen readers.
+
+**Guided study.** “Study with tutor” is a secondary button after the practice-exam action, in the chapter banner and in the practice exam box (the exam stays first and primary). An unfinished practice exam never hides it: exams and practice are saved separately. Both buttons always stay in place and always name their kind, so the exam box never shows only a study button: "Resume practice exam (3/10 answered)" and "Resume study with tutor (2/10 checked)" here, or "Resume Chapter 12 exam (0/10 answered)" when one of that kind is unfinished in another chapter (only one of each is kept), with a quiet line in Secondary saying why and offering Discard it. A button that moves or disappears depending on state is harder to find than one whose label changes. The feedback heading matches form drills: “Right.” or “Not quite.” It follows the existing quiz layout and uses one main action at a time: Check answer, Next question, then Finish study. Feedback appears only after checking: the choices turn Success or Error with written labels (so the correct answer is marked once, on its choice, not repeated in the box), then a stored explanation and a lesson link. Checked answers are locked. The mode clearly states that no live AI is connected. Exam mode continues to reveal answers only after submission.
 
 **Quiz buttons.** One main button at a time. Next is primary while you work through the quiz; Submit becomes primary on the last question or once everything is answered. Question number buttons are 44px squares: white when unanswered, filled Primary with white numbers when answered, and outlined when current.
+
+**Leaving and discarding a quiz.** The exam and practice slots each keep one unfinished quiz, so leaving offers two ways out. Exit quiz asks "Leave this quiz?" with Keep going (secondary, focused first), Save and leave (primary, the safe main path), and Discard quiz, stacked full width because three labels don't fit side by side. Discard quiz uses the destructive button (so does Remove in Saved corrections): white with an Error border and Error text, Error Subtle on hover, never filled, so it never reads as the way forward. Discarding returns to the quiz's chapter. Wherever an unfinished quiz holds back a new one (the practice exam box, Grammar practice, Mistakes), the quiet line offers Discard it, a text button that asks first: "Discard this quiz?" names the chapter and quiz kind, since two quizzes can be unfinished, with Keep it or Discard quiz. A discarded quiz is not scored and adds no mistakes.
 
 **Mastery checklist.** Results lists the three mastery conditions with ✓ (Success) or ○ (Secondary) and a hidden "Done"/"Not yet" for screen readers, instead of a paragraph of rules.
 
@@ -494,15 +660,39 @@ Boxes have a 1px Border rule. Answer choices and inputs use a 1px Outline rule. 
 
 **Status labels.** Not Started, Visited, Practiced, and Mastered are rounded pills that always contain the status word. Scores show their sample, such as `8/10`.
 
-**Review labels.** "Draft question · not yet reviewed" and "Reviewed by AI · not teacher-checked" appear as quiet outlined pills for draft and AI-reviewed questions, respectively.
+**Review labels.** "Draft question · not yet reviewed" and "Reviewed by AI · not teacher-checked" appear as quiet outlined pills for draft and AI-reviewed questions, respectively. Form drills show "Draft form · not yet reviewed" the same way while they are drafts.
 
-**Available now.** A pale-blue box above the chapter table on Learn. Its caps label uses the tab-label style in Primary Strong, and it lists each chapter that has content as a link: number, underlined Korean title, then a plain English gloss. It appears on both book tabs, so a learner never has to scroll past chapters without content to find one.
+**Backup reminder.** Progress lives only in this browser, so when there is real study to lose (a quiz answer, a flashcard or drill review, or an AI reply) and no backup in 7 days, the Dashboard shows a word-bank yellow box under the next-step panel: "Back up your progress" in body-strong, one plain sentence saying exactly what is true ("never" or "10 days ago"), a secondary Download backup button and a quiet underlined "Remind me later" text button (it hides the box for 3 days). It is yellow and secondary, not blue and primary, so it never competes with the day's study. Settings shows the same sentence by the same rule, even while the Dashboard's is postponed. After either button, a short gray status line says what happened.
 
 **Confirm steps.** An action that adds to or removes saved progress (restoring a backup, forgetting this device's progress) never happens on the first tap. The first button opens a pale-blue confirm box in place: a bold question, a plain sentence saying exactly what changes (with counts), Cancel as a secondary button, and the action as the primary button. A risk such as records that haven't synced yet goes in a word-bank reminder inside the box. There is no red "danger" button: the counts and the reminder carry the warning, so the color system stays the book's.
 
 **Update notice.** A pale-blue strip above the navigation, in the page flow (not floating, no shadow), with a 1px Border rule below. "A new version of Kongbu is ready. Your progress is saved." with a primary Reload and a secondary Later. A new version never loads by itself, so a deploy can't interrupt a quiz. The first time the app is saved for offline use, the same strip says "Kongbu now works offline on this device." with OK.
 
 **App icon.** 공 in Surface on a Primary square, in Apple SD Gothic Neo Bold. The favicon and the 192/512px icons have the favicon's rounded corners (6 of 32). The maskable and Apple touch icons are full squares, because the phone cuts its own shape, and the maskable glyph stays inside the middle 80% so a circle crop never clips it. `scripts/make-icons.swift` draws them. The installed app's title bar and splash screen use Surface, to match the white navigation bar.
+
+**This week (Dashboard).** Seven day cells, Monday to Sunday: a studied day shows ✓ in the active style, any other day a "–". Each cell's hidden text says what was studied ("Tue: 3 flashcards, 2 form drills"). Below, the number of study days, then a two-column list of what was studied, each kind with its own count and label (quiz answers, flashcards, form drills, AI replies) in Secondary at 14px. Never merge kinds into one number: a flashcard is not a quiz answer. Chapter progress counts only chapters that have content, then one quiet line: "51 more coming later. See all 60 chapters".
+
+**Practice area.** A chapter ends with one practice area, in this order: two or three study tiles side by side (one column on phones), then the practice exam box. The exam keeps its 2px Reading border, exam-beige fill, and primary button, because it is the chapter's main action; the tiles are smaller and quieter, so nothing competes with it. Each study tile is a white box with a 6px left edge in its section color (Vocabulary for **단어 연습 Word practice**, Grammar for **형태 연습 Form drills**), a heading-sm Korean title with the English tab label, a description only where the title alone doesn't say it (Form drills gives an example), a progress meter, a line only for what the meter can't show ("8 words due today" or "All caught up. Next review tomorrow."), a quiet note that something counts as learned after it is right on 3 different days (shown only while nothing is learned yet, when that question comes up), and a secondary button that names the amount ("Study 10 words"). Say each thing once: the meter's legend carries the counts, so no sentence repeats them. Counts show what you have done, never only what is missing: "0 learned" on day one made a good session look like nothing happened. Only chapters with drills show the Form drills tile; Word practice then takes the full row. When words or forms are due, the Dashboard lists them by chapter in Due for review.
+
+**Grammar practice.** Each grammar box ends with a 1px Border rule, a secondary "Practice this grammar" button, and one quiet line: how many questions the quiz has. It starts the same short concept review that Mistakes offers. An unfinished exam doesn't affect it. While other practice (Study with tutor or a concept review) is unfinished, the button is hidden and the line says so and offers Resume it or Discard it, so there is never a button that only redirects. "Drill the forms" is always there: drills never touch an unfinished quiz.
+
+**Listening.** Original listening practice in the same frame as form drills ([ADR-003](docs/ADR-003-korean-playback.md)). The prompt says in English what to listen for and never shows Korean, so it can't give the script away. Below it, a **Play button**: a filled Primary Strong pill with a play triangle and the word "Play" (then "Play again"); while playing it turns pale blue with a stop square and reads "Stop". It is bigger and louder than the round Listen button because here the sound is the question, not a helper. Speech starts only when pressed, only one clip plays, and moving on or leaving stops it. Beside it sits a small **Speed toggle**, a two-part outlined pill (Slow, Normal) whose chosen half is filled pale blue with Primary Strong text; it is a pair of toggle buttons (`aria-pressed`), not a link. Changing speed stops a clip that is playing, and the choice is remembered on the device like the How it works guides, outside learner data. In a dialogue the man and the woman get two different Korean voices when the device has them, otherwise a lower and higher pitch. Choices are answer-choice rows marked ①–④, with results shown at once as in drills. The script (Korean lines, speaker as "Man:"/"Woman:" in Secondary, then the English in Gloss maroon) stays hidden until you answer. Before answering, a quiet underlined "Read the script instead" opens it for anyone who can't listen; those answers are reported apart ("With the script: 1 of 1 right"), never added to the listening score. Answers given without hearing the sound get their own line too ("Without hearing it: 1 of 1 right"). On a device with no Korean voice, or when the voice fails partway, a line in Secondary under the Play button says so, offers another try or the script, and nothing is answered for you. On the chapter page a third study tile, **듣기 Listening**, has a Primary left edge (listening is neither words nor grammar), no progress meter because nothing is saved yet, and a "Start listening" secondary button.
+
+**Form drills.** Quick conjugation practice in the same quiz frame. The prompt is the dictionary form, a quiet "+", and the ending in Example color, because the ending is the grammar being practiced (like a highlighted example). Four forms follow as answer-choice rows with ①–④. Unlike a practice exam, a drill shows its result the moment you choose: the right form turns Success with "Correct" or "Correct answer", a wrong choice turns Error with "Your answer", and an exam-beige box shows "Right." or "Not quite.", the right form with its English meaning in Gloss maroon (닦아야 돼요 have to wipe), then the rule, which doesn't repeat the form, with Next (primary). Every wrong form is a mistake learners really make; forms that are also correct are never offered as wrong. On the chapter page, drills appear as the Form drills study tile in the practice area, and each grammar box adds a secondary "Drill the forms" link. Only chapters with drills show them.
+
+**Typed answer.** Form drills can also be answered by typing (Chapter 11 first). The Choose / Type switch is the Speed toggle's two-part pill, on the right of the "forms left" line; it is remembered on the device. In Type mode the choices are replaced by one Korean text box shaped like an answer-choice row (white, 1px Outline, 10px radius, 56px tall, Korean at korean-md size) with its own label above, "Type the form in Korean", which is the only instruction, so nothing is said twice. Check (primary) sits beside it on wide screens and below it on phones, and stays off until something is typed. No placeholder, hint or label ever shows the answer. After Check the box keeps what was typed and turns Success or Error with a 2px border, like a chosen answer row. The feedback box starts with "Right." (or "Right. … is correct too; this is the usual form:" for a listed alternative), "Not quite." or "Not quite: the letters are right, but the spacing is different.", then "You wrote …" in Error bold when wrong, the right form with its meaning, the rule, and "Study this grammar in the lesson" in Primary Strong.
+
+**Progress meter.** A 12px beige track with a full radius, filled from the left by Learned (Success) and then Practicing (Primary), with a legend of three small dots and counts underneath (learned, practicing, not started). Color never stands alone: the legend states every count, and the track carries an image label for screen readers. Practicing shows progress from the first session, long before anything is learned.
+
+**Session summary.** The end of a flashcard or drill session puts achievement first and what's next second. A heading ("Done for today"), then the number practiced in the score-number size, then the progress meter growing from where the session began to where it ended: the app's one orchestrated animation (700ms, off when reduced motion is requested). Then a list of ✓ wins in Success: right the first time and, when it happens, "Learned today:" with the Korean in a Success Subtle strip, the best news a session can bring. Then the next review day and count in Secondary, with no extra tips, and two buttons: Back to the chapter (primary) and "Study N more" (secondary) when more are waiting. It reports only what happened; it never invents praise or streaks.
+
+**How it works.** Quiz, Study with tutor, flashcards, and form drills explain themselves once, the first time each is opened, instead of a "Keys:" line under every question. A white box with a 16px radius and a 1px Border rule sits at the top of the screen: a heading-sm title ("How flashcards work"), then numbered steps (they are a real sequence) in body text, each followed by its keys drawn as key caps (white, 1px Outline, 4px radius, Titillium numbers), and one secondary **Start** button (secondary, so the screen's own action stays the one primary button). Key caps are hidden on touch screens (`(pointer: coarse)`), where there is no keyboard. After Start it stays closed on this device; a quiet **How it works** text button at the top reopens it (then the button says Close). The "seen" note is a per-device convenience kept outside learner data and backups.
+
+**Flashcards.** Studying words uses the quiz's distraction-free frame: exam-beige page, no navigation, a white bar with Exit and the chapter. One card at a time: a large white rounded box with only the Korean word, in the section-title size (no group label, so nothing hints at the answer or distracts from it). "Show meaning" (primary) turns it over: the English appears below a 1px Border rule in Gloss maroon at heading-sm size, because it is a translation, as everywhere in the app. Then two buttons: Again (secondary) and Got it (primary). They say what they do in words, not colors, so Again is never red: missing a word is part of learning, not an error. A switch above the card chooses which side shows first (한국어 or English). Keys (explained once in How it works): Space or Enter shows the meaning, 1 is Again, 2 is Got it, at any speed (only taps get the 300 ms double-tap guard).
+
+**Storage use.** The Settings explainer ends with one quiet line in Secondary: "Saved progress uses 0.6 MB of the about 5.0 MB this browser allows." From 70% full it becomes a word-bank yellow strip that starts with a bold "Storage is filling up." (or "Storage is nearly full." from 90%, announced as an alert) and asks for a backup. Yellow, not Error red, because nothing has gone wrong yet.
+
+**Mock test.** A timed test across chapters, in the quiz's distraction-free frame. The setup page is one white box: chapter checkboxes in a grid (number in Titillium, then the Korean title), quiet Select all and Clear text buttons, a short list of rules in Secondary (it is practice, not an official exam; no pause; it doesn't change mastery), and one primary button that names the time and the count ("Start 25-minute test (3 chapters)"). While a test is unfinished the box shows only that test and a Resume button, never a second Start. In the test, the **Mock timer** sits at the right end of the quiz bar in the number-md level, plain on white. In the last five minutes it turns Error Subtle with Error digits, so the change shows at a glance and not only in the digits; a hidden live message says "Five minutes left." and "One minute left." for screen readers. Nothing is revealed before submitting: answer choices show only Selected, and question squares show only answered or not. Exit offers Save and leave (the clock keeps running) and Discard test, as for a quiz. Results reuse the quiz results layout: score, a line saying it is practice and doesn't change mastery, a By chapter table, then only the concepts that were missed.
 
 **Hover.** Hover colors apply only on devices with a mouse (`@media (hover: hover)`). On a phone, a tap would otherwise leave a button looking highlighted after the finger lifts.
 
@@ -517,6 +707,16 @@ Boxes have a 1px Border rule. Answer choices and inputs use a 1px Outline rule. 
 - **Do** use exam beige for mock exams so they feel distinct from lessons.
 - **Don't** add shadows, gradients, glass effects, or decorative patterns.
 - **Do** pair every status and answer color with a written label.
-- **Don't** reveal answer colors before submission.
+- **Don't** reveal answer colors before submission. (Form drills count each choice as its own submission, so they show the result at once.)
 - **Do** use original explanations, examples, and questions.
 - **Don't** reproduce textbook photos, illustrations, characters, logos, page scans, or exam questions.
+
+## AI tutor
+
+AI grammar and role-play extend the chapter lesson. During a session it reads as a chat, so who is speaking is clear from position, not labels. Tutor messages sit on the left in white bubbles with a 1px Border rule and a 16px radius (4px at the top-left corner, pointing to the speaker), Korean in korean-md (18px, regular weight, like every Korean passage: bold Hangul fills in the small spaces inside each syllable and tires the eye over a sentence), any English underneath in Gloss maroon as everywhere in the app; in role-play a small Secondary label above names the tutor's role (부동산 직원). Learner messages sit on the right in Primary Subtle bubbles (4px at the top-right corner), at most 85% wide. A correction belongs to the learner's own message, so it hangs under that bubble in a word-bank yellow strip: "Better:" then the corrected Korean in bold, then a one-line reason in Secondary. Corrections are suggestions, not scored quiz results, so never Error red. While the tutor is answering, a tutor bubble shows three Secondary dots (still when reduced motion is requested) and screen readers hear "The tutor is answering". The composer is one white rounded bar: a Korean text box that grows to four lines and a primary Send button; Enter sends, Shift+Enter adds a line, and Enter never sends while a Korean syllable is still being composed. A slim row above the chat shows the mode and eight progress pips (Primary when used) with "N of 8 replies". The keys are explained once in How it works, not under the box. The setup screen keeps the neutral panel; the intro and privacy notes appear only there. In role-play the setup adds a **Scenario** list (the chapter's ready-made scenarios, then “Write my own”); the chosen scenario's situation sits under it in a word-bank yellow strip, linked to the list as its description, and it fills the role, goal and grammar focus fields, which stay editable. Choosing never sends anything. Setup names both roles and discloses the chapter and conversation sent to Google Gemini before Start. One send action is enabled at a time, with waiting, offline, retry, empty, and completed states. After eight learner replies, replace the composer with a word-bank summary counting actual recorded corrections. Existing practice exams remain the chapter’s first action.
+
+Each correction, under its message and in the summary, offers a secondary **Save for practice**. Once saved, the button becomes plain Success text, "✓ Saved for practice", beside a link to the list. It stays focusable, so keyboard focus is never lost.
+
+**Saved corrections** (`/practice/corrections`). A normal page, linked from AI practice and Mistakes only when something is saved, so the navigation keeps four items. Each correction is a white content box: the outlined review pill "AI suggestion · not teacher-checked" (plus a second pill, "Edited by you"), "You wrote" with the original Korean in korean-md, then a text box and one secondary button, "Show the suggestion", or "Compare with the suggestion" once something is typed. Before that, nothing gives the repair away, including the explanation and the pattern name. Comparing shows the learner's try, labelled "not marked", above the suggestion in the same word-bank yellow strip as the chat. Never use Success or Error here: nobody has checked the answer. An edited version shows first, with "The AI suggested" beneath it. The foot of the box says where it came from and holds Remove, a destructive button that asks first. There is no primary button until Edit opens, because no card matters more than another.
+
+The hosted personal tutor shows a password field for a private tutor code, using the existing labeled-input tokens. Keep the code only in the current tab, separate from learner-data backups, and make it editable for retry. This is a personal access gate, without accounts or public registration. Disclose Cloudflare as the hosted backend and Google Gemini as the AI provider.

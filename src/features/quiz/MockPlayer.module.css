@@ -1,0 +1,22 @@
+/* The countdown sits at the far end of the quiz bar, in the number-md level: digits are Titillium everywhere,
+   and tabular figures keep "9:59" from jumping as the seconds change. */
+.timer {
+  margin-left: auto;
+  padding: var(--spacing-xs) var(--spacing-sm);
+  border-radius: var(--rounded-sm);
+  font-family: var(--font-label);
+  font-size: 28px;
+  font-weight: 900;
+  font-variant-numeric: tabular-nums;
+  line-height: 1;
+}
+
+/* Last five minutes: the error colours, so the change is visible at a glance, not only by reading the digits. */
+.timerLow {
+  background: var(--color-error-subtle);
+  color: var(--color-error);
+}
+
+.rules {
+  margin-bottom: var(--spacing-md);
+}

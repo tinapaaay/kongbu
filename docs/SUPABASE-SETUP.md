@@ -86,3 +86,7 @@ until the owner provisions a project. Keep issue #5 open until those checks pass
 API behavior follows the official [email code sign-in](https://supabase.com/docs/guides/auth/auth-email-passwordless), [verifyOtp](https://supabase.com/docs/reference/javascript/auth-verifyotp),
 [insert-on-conflict](https://supabase.com/docs/reference/javascript/upsert), and
 [row-level security](https://supabase.com/docs/guides/database/postgres/row-level-security) documentation.
+
+## Current saved-data coverage
+
+Version 11 upgrades to 12 without changing earlier migrations or the storage key. Only completed chapter quizzes, attempts and chapter visits sync. Exam, practice and mock-test slots, mock results, word/drill reviews and summaries, AI conversations and saved corrections remain local. Use backups to transfer them. Import preserves existing local copies by ID (including local edits) and adds missing records; it is not conflict resolution for independently edited conversations or corrections.
