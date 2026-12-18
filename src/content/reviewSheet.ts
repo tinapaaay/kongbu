@@ -1,7 +1,7 @@
 import type { Chapter, Concept, Question } from './schemas'
 
 /*
-  Turns one chapter's questions into a sheet a Korean teacher can check (issue #11):
+  Turns questions from one or more chapters into a sheet a Korean teacher can check (issue #11):
   a printable HTML page and a CSV for spreadsheets. `npm run export:review` writes them to exports/.
   Plain functions with no file access, so tests can call them directly.
 */
@@ -12,6 +12,27 @@ export interface ReviewSheetInput {
   concepts: Concept[]
   /** The date printed on the sheet, e.g. "2026-11-24". */
   generatedOn: string
+}
+
+// An array requests a combined sheet, even when only one chapter was selected.
+type Sheet = ReviewSheetInput | ReviewSheetInput[]
+
+export function selectReviewChapters(chapters: Chapter[], args: string[]): Chapter[] {
+  if (args.length === 1 && args[0] === '--all') return chapters
+  if (!args.length) throw new Error('Choose chapter numbers, a range such as 11-20, or --all.')
+  const selected = new Set<number>()
+  for (const arg of args) {
+    const match = /^(\d+)(?:-(\d+))?$/.exec(arg)
+    if (!match) throw new Error(`Invalid chapter selection: ${arg}`)
+    const start = Number(match[1])
+    const end = Number(match[2] ?? match[1])
+    const range = chapters.filter(({ number }) => number >= start && number <= end)
+    if (!range.length || range.length !== end - start + 1) {
+      throw new Error(`Invalid range or missing questions: ${arg}. Available chapters: ${chapters.map(c => c.number).join(', ')}`)
+    }
+    for (const chapter of range) selected.add(chapter.number)
+  }
+  return chapters.filter(c => selected.has(c.number))
 }
 
 /** What the teacher answers for every question. Shared by the HTML checklist and the CSV columns. */
@@ -59,8 +80,11 @@ function csvField(value: string | number): string {
  * One row per question, with empty columns for the teacher to fill in.
  * Starts with a byte order mark so Excel reads the Korean as UTF-8 instead of garbled characters.
  */
-export function reviewSheetCsv({ questions, concepts }: ReviewSheetInput): string {
+export function reviewSheetCsv(input: Sheet): string {
+  const combined = Array.isArray(input)
+  const sheets = combined ? input : [input]
   const header = [
+    ...(combined ? ['chapter'] : []),
     'id',
     'concept_ko',
     'concept_en',
@@ -79,26 +103,29 @@ export function reviewSheetCsv({ questions, concepts }: ReviewSheetInput): strin
     'notes',
     'approve',
   ]
-  const rows = questions.map((q) => {
-    const concept = conceptLabel(concepts, q.conceptId)
-    const answer = correctChoice(q)
-    return [
-      q.id,
-      concept.ko,
-      concept.en,
-      FORMAT_LABELS[q.format],
-      q.difficulty,
-      q.prompt,
-      q.context?.text ?? '',
-      ...q.choices.map((c) => c.text),
-      `${answer.id}: ${answer.text}`,
-      q.explanation,
-      q.reviewStatus,
-      ...TEACHER_CHECKS.map(() => ''),
-      '',
-      '',
-    ]
-  })
+  const rows = sheets.flatMap(({ chapter, questions, concepts }) =>
+    questions.map((q) => {
+      const concept = conceptLabel(concepts, q.conceptId)
+      const answer = correctChoice(q)
+      return [
+        ...(combined ? [chapter.number] : []),
+        q.id,
+        concept.ko,
+        concept.en,
+        FORMAT_LABELS[q.format],
+        q.difficulty,
+        q.prompt,
+        q.context?.text ?? '',
+        ...q.choices.map((c) => c.text),
+        `${answer.id}: ${answer.text}`,
+        q.explanation,
+        q.reviewStatus,
+        ...TEACHER_CHECKS.map(() => ''),
+        '',
+        '',
+      ]
+    }),
+  )
   return '﻿' + [header, ...rows].map((row) => row.map(csvField).join(',')).join('\r\n') + '\r\n'
 }
 
@@ -167,8 +194,21 @@ function questionBlock(q: Question, concepts: Concept[]): string {
  * A self-contained A4 page: no scripts, no external files, so it can be emailed or printed as is.
  * Colors and font sizes come from DESIGN.md tokens; fonts fall back to whatever Korean font the device has.
  */
-export function reviewSheetHtml(input: ReviewSheetInput): string {
-  const { chapter, questions, concepts, generatedOn } = input
+export function reviewSheetHtml(input: Sheet): string {
+  const combined = Array.isArray(input)
+  const sheets = combined ? input : [input]
+  const { chapter, generatedOn } = sheets[0]
+  const questions = sheets.flatMap(sheet => sheet.questions)
+  const heading = (c: Chapter) =>
+    `Chapter ${c.number} · <span lang="ko">${escapeHtml(c.titleKo)}</span> · ${escapeHtml(c.titleEn)}`
+  const contents = combined ? `<h2>Contents</h2><ul>${sheets.map(({ chapter, questions }) =>
+    `<li><a href="#chapter-${chapter.number}">${heading(chapter)}</a> · ${questions.length} questions</li>`,
+  ).join('')}</ul>` : ''
+  const sections = sheets.map(({ chapter, questions, concepts }) => {
+    const blocks = questions.map(q => questionBlock(q, concepts)).join('\n')
+    if (!combined) return blocks
+    return `<article id="chapter-${chapter.number}"><h2>${heading(chapter)}</h2>${blocks}</article>`
+  }).join('\n')
   const counts = questions.reduce<Record<string, number>>((acc, q) => {
     acc[q.reviewStatus] = (acc[q.reviewStatus] ?? 0) + 1
     return acc
@@ -177,12 +217,18 @@ export function reviewSheetHtml(input: ReviewSheetInput): string {
     .map(([status, n]) => `${n} <code>${status}</code>`)
     .join(', ')
 
+  const statusNote = [
+    counts.draft && 'Draft questions await review.',
+    counts['ai-reviewed'] && 'AI-reviewed questions have had an AI check and await teacher approval.',
+    counts.approved && 'Approved questions already have teacher approval.',
+  ].filter(Boolean).join(' ')
+
   return `<!doctype html>
 <html lang="en">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Chapter ${chapter.number} review sheet</title>
+<title>${combined ? 'Kongbu' : `Chapter ${chapter.number}`} review sheet</title>
 <style>
   /* Values from DESIGN.md. This is a print document, so it keeps to plain text, thin rules and white paper. */
   :root {
@@ -227,6 +273,9 @@ export function reviewSheetHtml(input: ReviewSheetInput): string {
   .intro ul { margin: var(--spacing-sm) 0; padding-left: var(--spacing-lg); }
   .signature { display: flex; gap: var(--spacing-lg); margin-top: var(--spacing-md); }
   .signature span { flex: 1; border-bottom: 1px solid var(--color-outline); padding-bottom: var(--spacing-lg); }
+  .intro a { color: var(--color-primary); }
+  article { break-before: page; }
+  article > h2 { break-after: avoid; margin-bottom: var(--spacing-sm); }
   .question {
     border: 1px solid var(--color-border);
     border-radius: var(--rounded-sm);
@@ -266,20 +315,22 @@ export function reviewSheetHtml(input: ReviewSheetInput): string {
 </head>
 <body>
   <header class="intro">
-    <h1>Chapter ${chapter.number} · <span lang="ko">${escapeHtml(chapter.titleKo)}</span></h1>
-    <p><strong>${escapeHtml(chapter.titleEn)}</strong> · Kongbu practice questions for teacher review · ${questions.length} questions (${countText}) · exported ${escapeHtml(generatedOn)}</p>
-    <p>These are original EPS-TOPIK-style practice questions written for the Kongbu study app, not textbook or real exam questions. AI has checked them; a teacher has not. For each question, please check:</p>
+    <h1>${combined ? 'Kongbu teacher review' : heading(chapter)}</h1>
+    <p>${questions.length} questions (${countText}) · exported ${escapeHtml(generatedOn)}</p>
+    <p>These are original EPS-TOPIK-style practice questions written for the Kongbu study app, not textbook or real exam questions. ${statusNote}</p>
+    ${contents}
+    <h2>What to check</h2>
     <ul>
       <li>The Korean is natural and correct, including spelling, spacing and particles.</li>
       <li>Exactly one choice is right, and the wrong ones are believable but clearly wrong.</li>
       <li>The explanation (in English) is accurate and easy to understand.</li>
-      <li>The level fits EPS-TOPIK Book 1, Chapter ${chapter.number}.</li>
+      <li>The level fits EPS-TOPIK Book 1 for the chapter shown.</li>
       <li>The question does not copy a textbook or real exam question you recognize.</li>
     </ul>
     <p>Choice letters a–d are labels only: the app shuffles the choices, so explanations never say ①–④.</p>
     <div class="signature"><span>Reviewer name:</span><span>Date:</span></div>
   </header>
-  <main>${questions.map((q) => questionBlock(q, concepts)).join('\n')}
+  <main>${sections}
   </main>
 </body>
 </html>

@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest'
-import { concepts, getChapter, getQuestionsForChapter, type Chapter, type Question } from './allContent'
-import { reviewSheetCsv, reviewSheetFileName, reviewSheetHtml, TEACHER_CHECKS, type ReviewSheetInput } from './reviewSheet'
+import { chapters, concepts, getChapter, getQuestionsForChapter, type Chapter, type Question } from './allContent'
+import { selectReviewChapters, reviewSheetCsv, reviewSheetFileName, reviewSheetHtml, TEACHER_CHECKS, type ReviewSheetInput } from './reviewSheet'
 
 const chapter = getChapter('ch11') as Chapter
 const questions = getQuestionsForChapter('ch11')
@@ -93,5 +93,46 @@ describe('teacher review sheet', () => {
     const tricky: Question = { ...questions[0], explanation: 'Say "yes", then\nleave — it is fine, really.' }
     const [, row] = parseCsv(reviewSheetCsv({ ...input, questions: [tricky] }).slice(1))
     expect(row).toContain('Say "yes", then\nleave — it is fine, really.')
+  })
+})
+
+describe('combined teacher review', () => {
+  const draft = { ...input, chapter: getChapter('ch20') as Chapter, questions: getQuestionsForChapter('ch20') }
+  const sheets = [input, draft]
+
+  it('selects ranges once in chapter order and rejects incomplete selections', () => {
+    expect(selectReviewChapters(chapters, ['20', '18-20', '11']).map(c => c.number)).toEqual([11, 18, 19, 20])
+    expect(selectReviewChapters(chapters, ['--all'])).toEqual(chapters)
+    for (const args of [[], ['11', 'oops'], ['20-18'], ['11-999'], ['--all', '11']]) {
+      expect(() => selectReviewChapters(chapters, args)).toThrow()
+    }
+  })
+
+  it('links to each chapter and describes only the statuses present', () => {
+    const html = reviewSheetHtml(sheets)
+    expect(html).toContain('break-before: page')
+    for (const sheet of sheets) {
+      expect(html).toContain(`href="#chapter-${sheet.chapter.number}"`)
+      expect(html).toContain(`<article id="chapter-${sheet.chapter.number}">`)
+      expect(html).toContain(`</a> · ${sheet.questions.length} questions`)
+      for (const q of sheet.questions) expect(html.split(`id="${q.id}"`)).toHaveLength(2)
+    }
+    expect(html).toContain('Draft questions await review')
+    expect(html).toContain('await teacher approval')
+    expect(reviewSheetHtml(draft)).not.toContain('AI check')
+    expect(reviewSheetHtml(input)).not.toContain('Draft questions')
+    const approved = reviewSheetHtml({ ...input, questions: [{ ...questions[0], reviewStatus: 'approved' }] })
+    expect(approved).toContain('already have teacher approval')
+    expect(approved).not.toContain('await')
+  })
+
+  it('adds only the chapter column and keeps one header across all questions', () => {
+    const [header, ...rows] = parseCsv(reviewSheetCsv(sheets).slice(1))
+    const expected = sheets.flatMap(sheet => {
+      const [singleHeader, ...singleRows] = parseCsv(reviewSheetCsv(sheet).slice(1))
+      expect(header).toEqual(['chapter', ...singleHeader])
+      return singleRows.map(row => [String(sheet.chapter.number), ...row])
+    })
+    expect(rows).toEqual(expected)
   })
 })
