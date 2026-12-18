@@ -11,7 +11,8 @@ import { HowItWorks } from '../../practice/HowItWorks'
 import drill from '../../practice/practiceScreen.module.css'
 import { stopSpeaking } from '../../practice/speech'
 import { PlayButton } from './PlayButton'
-import { SpeedToggle, useListeningSpeed } from './SpeedToggle'
+import { SpeedToggle } from './SpeedToggle'
+import { useListeningSpeed } from './useListeningSpeed'
 import styles from './ListeningPage.module.css'
 
 const MARKERS = ['①', '②', '③', '④']
