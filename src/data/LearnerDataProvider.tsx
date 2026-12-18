@@ -109,6 +109,15 @@ export function LearnerDataProvider({ repository, now = systemNow, children }: L
         const updated = await run(() => repository.markBackedUp(at))
         return { fileName: backupFileName(at), text: createBackup(updated, at) }
       },
+      mergeRecords: async (next: LearnerData) => {
+        let saved = true
+        await run(async () => {
+          try { return await repository.mergeRecords(next) }
+          catch (error) { saved = false; throw error }
+        })
+        if (saved) setLoadProblem(null)
+        return saved
+      },
       snoozeBackupReminder: async () => {
         const until = new Date(now().getTime() + BACKUP_SNOOZE_DAYS * 86_400_000)
         await run(() => repository.snoozeBackupReminder(until))

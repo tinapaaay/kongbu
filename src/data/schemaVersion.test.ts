@@ -6,7 +6,7 @@ import { CURRENT_SCHEMA_VERSION, migrate } from './migrations'
  * A tripwire for saved-data changes (docs/ADR-004-saved-data-versions.md).
  * If this fails after you changed the saved-data version, work through the ADR's checklist, then update KNOWN_VERSION.
  */
-const KNOWN_VERSION = 11
+const KNOWN_VERSION = 12
 
 const dataTests = import.meta.glob<string>('./data.test.ts', { query: '?raw', import: 'default', eager: true })['./data.test.ts']
 

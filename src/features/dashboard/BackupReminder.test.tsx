@@ -56,7 +56,7 @@ describe('Dashboard backup reminder (issue #25)', () => {
     const days = (new Date(saved.backupReminderSnoozedUntil!).getTime() - Date.now()) / 86_400_000
     expect(days).toBeGreaterThan(2.9)
     expect(days).toBeLessThanOrEqual(3)
-    expect(saved.schemaVersion).toBe(11)
+    expect(saved.schemaVersion).toBe(12)
 
     cleanup()
     await renderDashboard(storage)

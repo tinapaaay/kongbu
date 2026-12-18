@@ -1,3 +1,4 @@
+import { mergeLearnerData } from './mergeLearnerData'
 import { savedCorrectionSchema, withEdit } from '../domain/savedCorrections'
 import { tutorSessionSchema } from '../domain/tutor'
 import { emptyLearnerData, learnerDataSchema, slotFor, type LearnerData } from '../domain/learnerData'
@@ -136,9 +137,19 @@ export function createLocalStorageRepository(
       const current = latest()
       const at = now.toISOString()
       const previous = current.chapterVisits[chapterId]
+      // One record per chapter per day (UTC), not one per visit, so the synced history stays small.
+      // The ID is the same on every device, so two devices visiting on the same day share one cloud row.
+      const id = `visit:${chapterId}:${at.slice(0, 10)}`
+      const today = current.visitRecords.find((record) => record.id === id)
+      const visitRecords = !today
+        ? [...current.visitRecords, { id, chapterId, firstAt: at, lastAt: at }]
+        : today.serverReceivedAt
+          ? current.visitRecords // Already sent: cloud rows never change. chapterVisits below still updates.
+          : current.visitRecords.map((record) => (record.id === id ? { ...record, lastAt: at } : record))
       return write({
         ...current,
         chapterVisits: { ...current.chapterVisits, [chapterId]: { firstAt: previous?.firstAt ?? at, lastAt: at } },
+        visitRecords,
       })
     },
 
@@ -260,6 +271,19 @@ export function createLocalStorageRepository(
     async snoozeBackupReminder(until) {
       const current = latest()
       return write({ ...current, backupReminderSnoozedUntil: until.toISOString() })
+    },
+
+    async forgetAll() {
+      latest()
+      return write(emptyLearnerData())
+    },
+
+    async mergeRecords(data) {
+      const checked = learnerDataSchema.parse(data)
+      const current = latest()
+      const merged = mergeLearnerData(current, checked)
+      if (JSON.stringify(merged) === JSON.stringify(current)) return current
+      return write(merged)
     },
 
     async replaceAll(data) {

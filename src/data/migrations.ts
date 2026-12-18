@@ -2,7 +2,7 @@
  * Saved data carries a schemaVersion. When the format changes, add a step here that upgrades version N to N + 1,
  * so old saved progress keeps working. When a change needs a new version, and the checklist: docs/ADR-004-saved-data-versions.md.
  */
-export const CURRENT_SCHEMA_VERSION = 11
+export const CURRENT_SCHEMA_VERSION = 12
 
 type Migration = (data: Record<string, unknown>) => Record<string, unknown>
 
@@ -77,6 +77,8 @@ function splitSessionSlots(data: Record<string, unknown>): Record<string, unknow
 
 /** Upgrades keyed by the version they upgrade FROM. */
 const migrations: Record<number, Migration> = {
+  // Version 11 → 12: durable visit IDs and receipts protect the sync queue from older tabs.
+  11: (data) => ({ ...data, visitRecords: data.visitRecords ?? Object.entries((data.chapterVisits ?? {}) as Record<string, { firstAt: string; lastAt: string }>).map(([chapterId, visit]) => visit && typeof visit === 'object' ? { id: `legacy-visit:${chapterId}:${visit.firstAt}:${visit.lastAt}`, chapterId, ...visit } : visit) }),
   1: splitHouseholdChores,
   2: addWordReviews,
   3: addDrillReviews,

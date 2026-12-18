@@ -53,3 +53,6 @@ exports/
 # Cloudflare local state and local secret files
 .wrangler/
 .dev.vars*
+
+!.env.example
+.impeccable/review/
