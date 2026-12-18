@@ -312,7 +312,7 @@ A timed practice test across several chapters (issue #24), at `/mock` or from th
 - Cards show the Korean (or the English, if you switch), then the meaning. Answer **Again** or **Got it**; each answer is saved the moment you give it.
 - A missed word goes to the back of the line and comes round again before you finish.
 - Each chapter's tiles show a progress meter (learned, practicing, not started). A session ends with a summary: how many you practiced, the meter growing, what was right the first time, what moved up a level, anything learned today, and when the next review is.
-- Keys: Space or Enter shows the meaning, 1 is Again, 2 is Got it. Taps and clicks in the first 300 ms after the meaning appears are ignored, so a double tap can't grade a card by accident; keys are never delayed.
+- Keys: Space or Enter shows the meaning, 1 is Again, 2 is Got it. L plays the Korean word, or stops it, whenever the Korean is showing. Taps and clicks in the first 300 ms after the meaning appears are ignored, so a double tap can't grade a card by accident; keys are never delayed.
 
 ## Form drills
 

@@ -1,4 +1,4 @@
-import { screen, within } from '@testing-library/react'
+import { act, fireEvent, screen, within } from '@testing-library/react'
 import userEvent from '@testing-library/user-event'
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
 import { getLesson } from '../../content/allContent'
@@ -106,6 +106,60 @@ describe('Word practice (flashcards)', () => {
     } finally {
       removeFakeSpeech()
     }
+  })
+
+  describe('the L key', () => {
+    let engine: ReturnType<typeof installFakeSpeech>
+    beforeEach(() => {
+      engine = installFakeSpeech()
+    })
+    afterEach(() => removeFakeSpeech())
+
+    it('plays the word, and pressing it again stops it', async () => {
+      const user = userEvent.setup()
+      const storage = await openWords()
+      await user.keyboard('l')
+      expect(engine.spoken).toEqual([cards[0].ko])
+      expect(await screen.findByRole('button', { name: `Stop: ${cards[0].ko}` })).toBeInTheDocument()
+      await user.keyboard('l')
+      expect(engine.speaking).toBe(false)
+      expect(engine.spoken).toHaveLength(1)
+      expect(screen.getByRole('button', { name: `Listen: ${cards[0].ko}` })).toBeInTheDocument()
+      // Listening never grades the card.
+      expect(readSaved(storage)?.wordReviews ?? []).toEqual([])
+    })
+
+    it('does nothing while the Korean is hidden, then works once it shows', async () => {
+      const user = userEvent.setup()
+      await openWords()
+      await user.click(screen.getByRole('button', { name: 'English' }))
+      act(() => (document.activeElement as HTMLElement).blur())
+      await user.keyboard('l')
+      expect(engine.spoken).toEqual([])
+      await user.keyboard(' l')
+      expect(engine.spoken).toEqual([cards[0].ko])
+    })
+
+    it('works with a Korean keyboard on, where the key types ㅣ', async () => {
+      await openWords()
+      fireEvent.keyDown(document.body, { key: 'ㅣ', code: 'KeyL' })
+      await vi.waitFor(() => expect(engine.spoken).toEqual([cards[0].ko]))
+    })
+
+    it('leaves browser shortcuts, focused buttons and a held key alone', async () => {
+      await openWords()
+      for (const held of [{ ctrlKey: true }, { altKey: true }, { metaKey: true }, { repeat: true }]) {
+        fireEvent.keyDown(document.body, { key: 'l', code: 'KeyL', ...held })
+      }
+      fireEvent.keyDown(screen.getByRole('button', { name: 'Show meaning' }), { key: 'l', code: 'KeyL' })
+      await act(async () => {})
+      expect(engine.spoken).toEqual([])
+    })
+
+    it('is listed in How flashcards work', async () => {
+      await openWords()
+      expect(screen.getByText(/Hear the word/).closest('li')).toHaveTextContent('L')
+    })
   })
 
   it('lets fast typists press Space then 2 straight away (the double-tap delay is for taps only)', async () => {
