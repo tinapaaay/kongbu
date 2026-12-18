@@ -17,6 +17,17 @@ The first command exports one chapter (use any chapter number that has questions
 - `chapter-11-review-sheet.html`: open it in a browser and print it, or save it as a PDF (A4). Each question is one block that never splits across pages. It shows the id, concept (Korean and English), format, difficulty, prompt, context, the four choices with the correct one marked "✓ Correct answer", the explanation, the current `reviewStatus`, and boxes for the teacher to tick.
 - `chapter-11-review-sheet.csv`: the same questions, one row each, for Excel, Numbers or Google Sheets. The last columns (`korean_ok`, `one_answer`, `explanation_ok`, `level_ok`, `notes`, `approve`) are empty for the teacher.
 
+### Combine chapters in one sheet
+
+```bash
+npm run export:review -- --combined 11-20
+npm run export:review -- --combined 18 19 20
+```
+
+The first command writes `exports/chapters-11-20-review-sheet.html` and `exports/chapters-11-20-review-sheet.csv`. The HTML starts with linked contents and prints each chapter on a fresh page. The CSV starts with a numeric `chapter` column for sorting and filtering. Both keep each question’s current status.
+
+Mix numbers and inclusive ranges (for example, `11 15-17 20`) or use `--combined --all`. Overlapping selections appear once in chapter order. Missing chapters and reversed ranges stop the export before it writes files.
+
 `exports/` is in `.gitignore`. The sheets are copies of `src/content/`, so never commit them; export again after any question changes. They contain only Kongbu's own questions, never textbook pages or audio.
 
 Choice letters a–d are data ids, not the ①–④ the learner sees: the app shuffles choices. Tell the teacher this if they refer to an answer by number.
