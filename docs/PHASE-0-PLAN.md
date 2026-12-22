@@ -489,14 +489,27 @@ Each milestone ends with something you can run and understand.
 | Mobile and desktop work | Playwright at both sizes, plus a manual check |
 | Works without AI | Browser test with network access blocked after loading |
 | Flashcard import safety | **Pending, Phase 3** |
-| No AI secrets in client code | No AI code exists yet. Build scan added now, full check in Phase 4 |
+| No AI secrets in client code | Verified. Backend tests and `npm run check:secrets` check it |
 
 ### Later phases
 
-- [ ] **Phase 2:** Supabase, import/export, question management, multi-device history
-- [ ] **Phase 3:** flashcards, spaced repetition, Smart Review, Targeted Review
-- [ ] **Phase 4:** secure backend and AI tutor
-- [ ] **Phase 5:** listening, audio, richer analytics
+- [ ] **Phase 2: Sync across devices.** Supabase, import/export, question management, multi-device history
+  - [x] Import/export (backup file)
+  - [ ] Supabase and multi-device history (draft PR [#12](https://github.com/tinapaaay/kongbu/pull/12))
+  - [ ] Question management
+- [ ] **Phase 3: Flashcards and smart review.** Flashcards, spaced repetition, Smart Review, Targeted Review
+  - [x] Flashcards and spaced repetition
+  - [x] Targeted Review
+  - [x] Timed exam mode (added after this plan)
+  - [ ] Smart Review (partly built)
+  - [ ] Flashcard import
+- [ ] **Phase 4: AI tutor.** Secure backend and AI tutor
+  - [x] Secure backend, AI grammar practice and role-play
+  - [ ] Voice and broader tutor integration
+- [ ] **Phase 5: Listening and analytics.** Listening, audio, richer analytics
+  - [x] Listening with the device's Korean voice, Chapters 5–21 and 23–25
+  - [ ] Listening for Chapters 1–4 and 22
+  - [ ] Richer analytics
 
 ### Planned local commands
 

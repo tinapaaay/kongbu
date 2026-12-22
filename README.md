@@ -12,6 +12,8 @@ Practice questions are original EPS-TOPIK-style questions, not real exam questio
 
 **Phase 1 (Functional MVP): complete and verified.** The full core workflow works in Chrome and Safari, on desktop and iPhone: Dashboard → Chapter 11 → Quiz → Results → Mistake Review.
 
+**Phases 2 to 5: partly built.** See [Completed and pending](#completed-and-pending) for what is done and what is left in each.
+
 Milestone 11 acted on an outside review: progress is safe with several tabs open, "fixed" and "mastered" need real evidence, mistakes link straight to practice and to the right lesson section, and Settings fits a phone screen.
 
 | Milestone | Status |
@@ -105,7 +107,7 @@ Keyboard note for Safari: Safari on a Mac moves Tab only between text fields by 
 | Chapter filters prevent unrelated questions from appearing | ✅ Verified | Session-building unit test; browser test checks every question id is Chapter 11 |
 | The interface works on mobile and desktop | ✅ Verified | Browser tests on desktop Chrome, desktop Safari, and iPhone Safari |
 | Core quizzes function without AI connectivity | ✅ Verified | Offline browser test; ordinary quizzes make no AI requests |
-| Flashcard imports reject malformed records without silently losing data | ⏳ Pending, Phase 3 | Flashcards are not built yet. Backup restore already follows this rule |
+| Flashcard imports reject malformed records without silently losing data | ⏳ Pending, Phase 3 | Flashcards are built from each chapter's word list, but importing your own is not built yet. Backup restore already follows this rule |
 | AI secrets never appear in client-side code | ✅ Verified locally | Provider credentials stay in the server environment; backend tests and `npm run check:secrets` check the boundary |
 
 ### Definition of Done
@@ -141,12 +143,12 @@ All eight steps pass in the browser tests: open the dashboard, select Chapter 11
 - The 26 Chapter 25 questions, 16 form drills and 8 listening items (Foreign Workers Support Center) are marked `draft`, authored against Book 1, pages 290–299. See the [Chapter 25 review](docs/content/chapter-25-review.md).
 - Chapters 1–25 have content. Other chapters show their real titles with "Content coming later." Further chapters are added one at a time.
 
-**Pending by phase:**
+**Later phases: done and left:**
 
-- **Phase 2:** Supabase database, multi-device progress, question management, import and export.
-- **Phase 3:** flashcards with spaced repetition, Smart Review recommendations, Targeted Review mode, timed exam mode.
-- **Phase 4:** local AI grammar and role-play are implemented; personal hosting uses a private-code gate; voice and broader tutor integration remain future work.
-- **Phase 5:** listening questions with the textbook audio, richer analytics.
+- **Phase 2: Sync across devices.** Done: export and import of all progress as a backup file. In progress: Supabase database and multi-device progress (draft PR [#12](https://github.com/tinapaaay/kongbu/pull/12), tracked in [#5](https://github.com/tinapaaay/kongbu/issues/5)). Left: question management.
+- **Phase 3: Flashcards and smart review.** Done: flashcards with spaced repetition, Targeted Review (short reviews of one concept), timed exam mode (the mock test). Partly done: Smart Review recommendations (the Dashboard suggests a next step and lists what is due). Left: flashcard import.
+- **Phase 4: AI tutor.** Done: AI grammar practice and role-play, saved corrections, personal hosting behind a private code. Left: voice and broader tutor integration.
+- **Phase 5: Listening and analytics.** Partly done: original listening practice read by the device's Korean voice, in Chapters 5–21 and 23–25 ([#21](https://github.com/tinapaaay/kongbu/issues/21)). Left: listening for Chapters 1–4 and 22, richer analytics.
 
 ## Design system
 
