@@ -134,7 +134,8 @@ All eight steps pass in the browser tests: open the dashboard, select Chapter 11
 - The 26 Chapter 18 questions and 20 form drills (Hobbies) are still marked `draft`. They were written by Codex and revised by Claude against Book 1, pages 220–229. See the [Chapter 18 review](docs/content/chapter-18-review.md).
 - The 26 Chapter 19 questions, 16 form drills and 8 listening items (Cooking) are marked `draft`, authored against Book 1, pages 230–239. See the [Chapter 19 review](docs/content/chapter-19-review.md).
 - The 26 Chapter 20 questions and 16 form drills (The Internet and Smartphones) are marked `draft`, authored against Book 1, pages 240–249. See the [Chapter 20 review](docs/content/chapter-20-review.md).
-- Chapters 1–20 have content. Other chapters show their real titles with "Content coming later." Further chapters are added one at a time.
+- The 26 Chapter 22 questions and 16 form drills (Pharmacy) are marked `draft`, authored against Book 1, pages 260–269. See the [Chapter 22 review](docs/content/chapter-22-review.md).
+- Chapters 1–20 and 22 have content. Other chapters show their real titles with "Content coming later." Further chapters are added one at a time.
 
 **Pending by phase:**
 
@@ -197,6 +198,7 @@ All study material lives in `src/content/`, and screens read it only through `sr
 - `chapter-12/`: the lesson, 8 concepts, and 26 original practice questions, at least two per concept, so a mistake can be fixed by a different question. `(으)로` and `~에서 ~까지` are separate concepts, even though the book teaches them on one page.
 - `chapter-19/`: the draft Cooking lesson, 5 concepts, 26 original questions, 16 form drills, and a role-play preset.
 - `chapter-20/`: the draft Internet and Smartphones lesson, 5 concepts, 26 original questions, 16 form drills, and a role-play preset.
+- `chapter-22/`: the draft Pharmacy lesson, 5 concepts, 26 original questions, 16 form drills, and a role-play preset.
 - `schemas.ts`: the rules every chapter, concept, question, and lesson must follow.
 - **What loads when:** chapter titles and concept names load with the app. Each chapter's lesson and questions (`chapter-11/index.ts`) are a separate file, downloaded the first time a screen needs them through `loadChapterContent()` or `useChapterContent()`. The app also downloads your current chapter in the background, so it keeps working if the connection drops after the app opens. `index.ts` finds chapters by their `chapter-NN/` folders, so adding a folder is all it takes: see [Adding a chapter](docs/content/adding-a-chapter.md), which also has the concept ID naming rule and the branch workflow for chapter authors.
 - `questionBuilder.ts`: the shared `questionMaker()` and standard instructions that every chapter's `questions.ts` uses.
@@ -316,7 +318,7 @@ A timed practice test across several chapters (issue #24), at `/mock` or from th
 
 ## Form drills
 
-- Chapters 2–20 have drills (309 in all). They show a **Form drills** tile next to Word practice, and each grammar box that changes a word's form has **Drill the forms**. Particles like (으)로 and 에서/까지 have no drills: they only attach to a noun, so there is no form to practice.
+- Chapters 2–20 and 22 have drills (325 in all). They show a **Form drills** tile next to Word practice, and each grammar box that changes a word's form has **Drill the forms**. Particles like (으)로 and 에서/까지 have no drills: they only attach to a noun, so there is no form to practice.
 - A drill shows a dictionary form plus an ending (닦다 + -아야/어야 되다) and four forms. Right after you answer, you see the result, the right form with its English meaning (닦아야 돼요 have to wipe), and the rule; a missed drill comes round again before you finish. Every drill must have a `meaning`, and `npm test` checks it.
 - Drills use the same spaced review as flashcards, and the Dashboard's **Due for review** box lists both words and forms.
 - **Typing the form (Chapter 11 for now, issue #23).** A **Choose / Type** switch at the top of Form drills lets you type the form in Korean instead of picking it. The choice is remembered on this device (not in saved progress or backups). Drills that can't be typed yet are always shown as choices, and the switch only appears in chapters with typeable drills.
