@@ -32,3 +32,5 @@ Correct answer positions rotate a–d; explanations name content, not positions,
 ## Validation
 
 All `npm run verify` steps passed, run in parallel rather than as one command: lint, typecheck and production build, 520 unit tests, design checks, content splitting/size budgets, secrets scan, tutor build, and browser tests (164 passed, 16 skipped by the existing browser-specific configuration). Chapter 22 passed the phone-width check in all three browser projects. The main file is 163.5 KB of its 165 KB budget; no budgets were raised.
+
+After merging the Chapter 20 listening change from `main`, every step was run again. Two unit runs had failures in unrelated Settings, Study tile, and Mock test files (three tests in total) while other work overloaded the computer. Those files passed on their own, and the full suite then passed with three workers (`npx vitest run --maxWorkers=3`, 520 tests).

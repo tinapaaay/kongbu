@@ -21,6 +21,26 @@ Source: the owner’s local Book 1.pdf, printed/PDF pages 240–249. Read the co
 
 Correct answer positions rotate a–d; explanations name content, not positions, because choices shuffle. In q009, 들고 있어요 is a real but different verb, so the sentence specifies listening through earphones. Drill forms distinguish 고 attachment from the vowel-triggered irregular change in 들을래요. No textbook compositions or audio are reused.
 
+## Listening
+
+Added 22 December 2026: 8 draft items (keys b d a c d a c b) covering all five concepts, read by the device’s Korean voice. Scripts use only grammar taught through Chapter 20. They were checked against the text of pages 240–249 and don’t reuse the book’s conversations (writing a blog about life in Korea, sharing an SNS ID to see restaurant photos), its grammar exercises, its reading passages, or its page 249 listening items (video chat with family, asking for the wifi password, a missed text message, how to watch Korean dramas, the last visit to a homepage).
+
+| Items | Concept | What is tested |
+| --- | --- | --- |
+| l001 | Internet use | Signing up versus deleting an account |
+| l002, l006 | -고 있다 | An action in progress now; an activity continuing these days |
+| l003, l008 | Smartphone use | Saving a photo; 다운로드하다 heard, 내려받다 read |
+| l004, l005 | -(으)ㄹ래요 | Stating a choice after an invitation; accepting an invitation |
+| l007 | Delivery apps | Using a discount coupon |
+
+Doubtful items for the teacher:
+
+- `ch20-l002`: is 아직 못 먹었어요 the natural answer to 점심을 먹었어요?, or would 아직 안 먹었어요 be better?
+- `ch20-l004`: is a plain 아니요, 저는 … 공부할래요 too blunt a way to turn down a coworker’s coffee?
+- `ch20-l005`: is 일이 끝나고 clear at this level? Chapter 8 teaches -고 for actions in order, but only with the same person doing both; here 일 ends and the listener plays.
+- `ch20-l003`, `ch20-l004`, `ch20-l006`: 아기, 단어 and 수업 are not in any lesson word list so far. Are they common enough to use without help?
+- `ch20-l007`: is 배달 앱으로 or 배달 앱에서 more natural with 주문하다?
+
 ## Teacher follow-up
 
 Check naturalness and beginner difficulty of all examples, contexts, and distractors. Confirm the distinction between actions in progress and continuing activities, the conversational register of -(으)ㄹ래요, and the note about 인터넷 카페. The culture note describes chapter examples without guaranteeing features of every delivery app.
@@ -31,3 +51,5 @@ Check naturalness and beginner difficulty of all examples, contexts, and distrac
 - `npm run verify`: passed, including 510 unit tests, production build, design checks, content splitting/size budgets, secrets scan, tutor build, and browser tests.
 - Browser suite: 161 passed, 16 skipped by the existing browser-specific configuration. All 9 core workflow smoke tests passed across Chrome and desktop/iPhone WebKit; Chapter 20 passed the phone-width check in all three projects.
 - Existing non-fatal warnings: Fast Refresh export warning in SpeedToggle.tsx and Vite’s large main-chunk warning. No budgets were raised.
+
+Listening validation: `CI=1 npm run verify` passed on 22 December 2026: 518 unit/component tests; 161 browser tests passed, 16 platform-specific skips. All 8 items were answered in the browser using “Read the script instead”; the sound itself was not listened to, on a computer or a real iPhone.
