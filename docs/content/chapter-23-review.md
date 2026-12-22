@@ -44,3 +44,5 @@ Checked on 22 December 2026, with every part of `npm run verify` run separately:
 - 522 unit/component tests passed.
 - Browser tests: 167 passed and 16 platform-specific skips, including the phone-width check.
 - Safari/iPhone projects are emulation. Sound on a real iPhone remains unchecked.
+
+After merging Chapter 22 from `main` (only the README conflicted), every step was run again and passed: 524 unit/component tests, 170 browser tests with 16 skips, and a 163.9 KB main file.
