@@ -42,7 +42,7 @@ export function LessonContent({ lesson }: { lesson: Lesson }) {
         <div className={styles.vocabGrid}>
           {lesson.vocabulary.map((group, i) => (
             <article
-              key={group.titleKo}
+              key={`${group.conceptId}-${group.titleKo}`}
               className={styles.vocabCard}
               // The first word group for each concept is where "Study this" links land.
               id={lesson.vocabulary.findIndex((g) => g.conceptId === group.conceptId) === i ? studyAnchorId(group.conceptId) : undefined}
