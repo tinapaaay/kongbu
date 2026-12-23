@@ -62,3 +62,15 @@ test('Gemini quota errors preserve the unsent reply and stop without automatic r
   await expect(page.getByRole('button', { name: 'Send reply' })).toBeEnabled()
   expect(requests).toBe(2)
 })
+
+test('if the tutor screen fails to download, "Try again" loads it', async ({ page }) => {
+  await page.route('**/assets/TutorPage-*.js', (route) => route.abort())
+  await page.goto('/learn/16')
+  await page.getByRole('link', { name: 'AI grammar & role-play' }).click()
+  await expect(page.getByRole('alert')).toContainText("couldn't be loaded")
+
+  await page.unroute('**/assets/TutorPage-*.js')
+  await page.getByRole('button', { name: 'Try again' }).click()
+  await expect(page.getByRole('heading', { level: 1 })).toBeVisible()
+  await expect(page.getByRole('alert')).toHaveCount(0)
+})

@@ -2,6 +2,7 @@ import { Component, Suspense, type ReactNode } from 'react'
 import buttons from './buttons.module.css'
 import { forgetFailedChapters } from '../content'
 import { Notice } from './Notice'
+import { forgetFailedScreens } from './screenLoader'
 
 /**
  * Wraps a page that may need to download a chapter's content.
@@ -59,6 +60,7 @@ class LoadErrorBoundary extends Component<BoundaryProps, BoundaryState> {
         <p>
           <button type="button" className={buttons.secondary} onClick={() => {
               forgetFailedChapters()
+              forgetFailedScreens()
               this.setState({ failed: false, failedAt: '' })
             }}>
             Try again
