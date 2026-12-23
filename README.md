@@ -288,7 +288,7 @@ If the check fails, find what grew before raising the budget:
 npx vite build --sourcemap --outDir /tmp/kongbu-size
 ```
 
-Then compare the main file's source map with a source-map viewer. Usual fixes: load a rarely used screen only when it is opened (`React.lazy`), or keep new content in the chapter's own folder.
+Then compare the main file's source map with a source-map viewer. Usual fixes: load a rarely used screen only when it is opened (`screenLoader` in `src/components/`, which the AI tutor screen uses), or keep new content in the chapter's own folder.
 
 ## Study with tutor (no AI required)
 
