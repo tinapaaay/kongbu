@@ -15,16 +15,25 @@ import { LearnerDataProvider } from './data/LearnerDataProvider'
 import { createLocalStorageRepository } from './data/localStorageRepository'
 import { getBrowserStorage } from './data/storage'
 
-// Created once for the whole app. Phase 2 swaps this line for a database repository.
-const repository = createLocalStorageRepository(getBrowserStorage())
-
-createRoot(document.getElementById('root')!).render(
-  <StrictMode>
-    <BrowserRouter basename={import.meta.env.BASE_URL.replace(/\/+$/, '') || '/'}>
-      <LearnerDataProvider repository={repository}>
-        <ServiceWorkerUpdates />
-        <AppRoutes />
-      </LearnerDataProvider>
-    </BrowserRouter>
-  </StrictMode>,
-)
+const storage = getBrowserStorage()
+const local = createLocalStorageRepository(storage)
+const url = import.meta.env.VITE_SUPABASE_URL
+const key = import.meta.env.VITE_SUPABASE_ANON_KEY
+async function start() {
+  const cloud = url && key ? await import('./sync/bootstrap') : null
+  const configured = cloud?.configureCloud(url, key, local, storage, import.meta.env.VITE_SUPABASE_EMAIL_CODES === 'true')
+  const app = (
+    <LearnerDataProvider repository={configured?.repository ?? local}>
+      <ServiceWorkerUpdates />
+      <AppRoutes />
+    </LearnerDataProvider>
+  )
+  createRoot(document.getElementById('root')!).render(
+    <StrictMode>
+      <BrowserRouter basename={import.meta.env.BASE_URL.replace(/\/+$/, '') || '/'}>
+        {configured ? configured.wrap(app) : app}
+      </BrowserRouter>
+    </StrictMode>,
+  )
+}
+void start()

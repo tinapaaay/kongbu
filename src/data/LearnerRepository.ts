@@ -49,6 +49,8 @@ export interface LearnerRepository {
   /** Saves the learner's wording for a kept correction. Changes nothing if it was removed meanwhile. */
   editSavedCorrection(id: string, wording: { corrected: string; explanationEn: string }, now: Date): Promise<LearnerData>
   removeSavedCorrection(id: string): Promise<LearnerData>
+  mergeRecords(data: LearnerData): Promise<LearnerData>
+  forgetAll(): Promise<LearnerData>
   markBackedUp(now: Date): Promise<LearnerData>
   /** Hides the Dashboard's backup reminder until the given time. */
   snoozeBackupReminder(until: Date): Promise<LearnerData>

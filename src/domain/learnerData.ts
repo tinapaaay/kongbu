@@ -74,6 +74,7 @@ export const completedSessionSchema = z.object({
   conceptId: z.string().min(1).optional(),
   startedAt: isoDateTime,
   submittedAt: isoDateTime,
+  serverReceivedAt: isoDateTime.optional(),
   questionIds: z.array(z.string()).min(1),
   choiceOrder: z.record(z.string(), z.array(choiceIdSchema).length(4)),
   correctCount: z.number().int().nonnegative(),
@@ -134,6 +135,7 @@ export const attemptSchema = z.object({
   chapterId: chapterIdSchema,
   conceptId: z.string().min(1),
   answeredAt: isoDateTime,
+  serverReceivedAt: isoDateTime.optional(),
   durationMs: z.number().nonnegative().optional(),
 })
 export type Attempt = z.infer<typeof attemptSchema>
@@ -189,9 +191,16 @@ export const reviewSummarySchema = z.object({
 })
 export type ReviewSummaryRecord = z.infer<typeof reviewSummarySchema>
 
+export const visitRecordSchema = z.object({
+  id: z.string().min(1), chapterId: chapterIdSchema, firstAt: isoDateTime, lastAt: isoDateTime,
+  serverReceivedAt: isoDateTime.optional(),
+})
+export type VisitRecord = z.infer<typeof visitRecordSchema>
+
 export const learnerDataSchema = z.object({
-  schemaVersion: z.literal(11),
+  schemaVersion: z.literal(12),
   chapterVisits: z.record(z.string(), chapterVisitSchema),
+  visitRecords: z.array(visitRecordSchema),
   /** The unfinished practice exam, if any. */
   activeSession: examSlotSchema.nullable(),
   /** The unfinished guided study or concept review, if any. Kept apart so it never replaces an exam. */
@@ -227,7 +236,8 @@ export type LearnerData = z.infer<typeof learnerDataSchema>
 /** A brand-new learner: no visits, no quizzes, no attempts, no flashcard or drill reviews. */
 export function emptyLearnerData(): LearnerData {
   return {
-    schemaVersion: 11,
+    schemaVersion: 12,
+    visitRecords: [],
     chapterVisits: {},
     activeSession: null,
     practiceSession: null,

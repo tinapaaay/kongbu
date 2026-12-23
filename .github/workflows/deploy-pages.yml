@@ -32,6 +32,9 @@ jobs:
       - run: npm run build
         env:
           KONGBU_BASE: /kongbu/
+          VITE_SUPABASE_URL: ${{ vars.VITE_SUPABASE_URL }}
+          VITE_SUPABASE_ANON_KEY: ${{ vars.VITE_SUPABASE_ANON_KEY }}
+          VITE_SUPABASE_EMAIL_CODES: ${{ vars.VITE_SUPABASE_EMAIL_CODES }}
           VITE_TUTOR_API_URL: ${{ vars.VITE_TUTOR_API_URL }}
       - run: npm run check:content-split
       # GitHub Pages has no server-side routing: serve the app for any unknown path,

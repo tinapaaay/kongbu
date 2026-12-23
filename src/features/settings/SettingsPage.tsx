@@ -1,4 +1,4 @@
-import { useEffect, useId, useState, type ChangeEvent } from 'react'
+import { lazy, Suspense, useEffect, useId, useState, type ChangeEvent } from 'react'
 import buttons from '../../components/buttons.module.css'
 import { PageHeader } from '../../components/PageHeader'
 import { formatDate } from '../../components/formatDate'
@@ -24,10 +24,12 @@ interface SettingsPageProps {
   now?: () => Date
 }
 
+const SyncSettings = lazy(() => import('../../sync/SyncSettings').then((module) => ({ default: module.SyncSettings })))
+
 const systemNow = () => new Date()
 
 export function SettingsPage({ download = downloadTextFile, now = systemNow }: SettingsPageProps) {
-  const { data, exportBackup, replaceAll } = useLearnerData()
+  const { data, exportBackup, mergeRecords } = useLearnerData()
   const [appleBrowserTab] = useState(() => isAppleMobileBrowserTab())
   const [persisted, setPersisted] = useState(false)
   useEffect(() => {
@@ -47,6 +49,9 @@ export function SettingsPage({ download = downloadTextFile, now = systemNow }: S
 
   // The same rule as the Dashboard's reminder; Settings shows it even while the Dashboard's is snoozed.
   const reminder = backupReminder(data, openedAt)
+  const syncRecords = [...data.sessions, ...data.attempts, ...data.visitRecords]
+  const localOnly = data.wordReviews.length + data.drillReviews.length + data.tutorSessions.length + data.savedCorrections.length + data.mockResults.length + Object.keys(data.wordSummaries).length + Object.keys(data.drillSummaries).length + [data.activeSession, data.practiceSession, data.mockSession].filter(Boolean).length
+  const deviceProgress = { records: syncRecords.length + localOnly, unsynced: syncRecords.filter((r) => !r.serverReceivedAt).length, localOnly }
 
   async function handleDownload() {
     const { fileName, text } = await exportBackup()
@@ -75,16 +80,17 @@ export function SettingsPage({ download = downloadTextFile, now = systemNow }: S
 
   async function confirmRestore() {
     if (restore.step !== 'confirm') return
-    await replaceAll(restore.data)
+    if (!await mergeRecords(restore.data)) return
     setRestore({ step: 'done', summary: restore.summary })
   }
 
   return (
     <>
       <PageHeader title="Settings" />
+      <Suspense fallback={null}><SyncSettings progress={deviceProgress} /></Suspense>
 
       <div className={styles.explainer}>
-        <p className={styles.strong}>Your progress is saved in this browser only.</p>
+        <p className={styles.strong}>Your progress is saved on this device first, with optional account sync.</p>
         <p>
           Chrome and Safari keep separate copies, and Safari may delete a site's data after about 7 days without a
           visit. Download a backup to keep your progress safe or to move it to another browser.
@@ -129,11 +135,11 @@ export function SettingsPage({ download = downloadTextFile, now = systemNow }: S
           <h2 id="restore-heading" className={styles.panelTitle}>
             Restore from backup
           </h2>
-          <p className={styles.meta}>Replaces the progress in this browser. It does not merge the two.</p>
+          <p className={styles.meta}>Adds missing records from the backup. Existing records and unfinished work on this device are kept.</p>
 
           {restore.step === 'confirm' ? (
             <div className={styles.confirm}>
-              <p className={styles.strong}>Replace progress in this browser?</p>
+              <p className={styles.strong}>Add progress from this backup?</p>
               <p className={styles.meta}>
                 {restore.fileName} was made {restore.summary.exportedAt ? formatDate(restore.summary.exportedAt) : 'on an unknown date'}{' '}
                 and contains {count(restore.summary.quizzes, 'quiz', 'quizzes')},{' '}
@@ -143,14 +149,14 @@ export function SettingsPage({ download = downloadTextFile, now = systemNow }: S
               </p>
               <p className={styles.meta}>
                 This browser's current {count(data.attempts.length, 'answer', 'answers')}
-                {data.savedCorrections.length > 0 && ` and ${count(data.savedCorrections.length, 'saved AI correction', 'saved AI corrections')}`} will be replaced.
+                {data.savedCorrections.length > 0 && ` and ${count(data.savedCorrections.length, 'saved AI correction', 'saved AI corrections')}`} will be kept. Missing records from the backup are added once.
               </p>
               <div className={styles.row}>
                 <button type="button" className={buttons.secondary} onClick={() => setRestore({ step: 'idle' })}>
                   Cancel
                 </button>
                 <button type="button" className={buttons.primary} onClick={confirmRestore}>
-                  Replace progress
+                  Add progress
                 </button>
               </div>
             </div>

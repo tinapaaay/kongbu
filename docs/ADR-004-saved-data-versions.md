@@ -4,7 +4,7 @@
 
 ## Context
 
-Progress is saved in the browser under `hangul-lab:learner-data`, with a `schemaVersion` (now 11). `src/data/migrations.ts` upgrades older data one step at a time (version N to N + 1). Every step must keep working forever, because a learner can restore a backup from any earlier version.
+Progress is saved in the browser under `hangul-lab:learner-data`, with a `schemaVersion` (now 12). `src/data/migrations.ts` upgrades older data one step at a time (version N to N + 1). Every step must keep working forever, because a learner can restore a backup from any earlier version.
 
 Two facts shape every change:
 

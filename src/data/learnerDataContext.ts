@@ -27,6 +27,7 @@ export interface LearnerDataContextValue {
   editSavedCorrection(id: string, wording: { corrected: string; explanationEn: string }): Promise<void>
   removeSavedCorrection(id: string): Promise<void>
   /** Marks the backup time and returns the backup file's name and contents. */
+  mergeRecords(data: LearnerData): Promise<boolean>
   exportBackup(): Promise<{ fileName: string; text: string }>
   /** "Remind me later": hides the Dashboard's backup reminder for a few days. */
   snoozeBackupReminder(): Promise<void>
