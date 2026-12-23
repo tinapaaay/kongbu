@@ -507,7 +507,7 @@ Each milestone ends with something you can run and understand.
   - [x] Secure backend, AI grammar practice and role-play
   - [ ] Voice and broader tutor integration
 - [ ] **Phase 5: Listening and analytics.** Listening, audio, richer analytics
-  - [x] Listening with the device's Korean voice, Chapters 5–21 and 23–28
+  - [x] Listening with the device's Korean voice, Chapters 5–21 and 23–29
   - [ ] Listening for Chapters 1–4 and 22
   - [ ] Richer analytics
 
