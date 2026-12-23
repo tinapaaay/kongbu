@@ -1,10 +1,17 @@
 import { useEffect, useState, useSyncExternalStore, type ReactNode } from 'react'
 import type { SupabaseClient } from '@supabase/supabase-js'
+import { authMessage, type AuthProblem } from './authMessages'
 import { CloudContext } from './cloudContext'
 import type { SyncController } from './syncRepository'
 
-export function CloudProvider({ client, controller, children }: {
-  client: SupabaseClient; controller: SyncController; children: ReactNode
+/** Keeps the original error in the console for debugging, and shows the learner a plain sentence. */
+function fail(cause: AuthProblem, fallback: string): never {
+  console.error('Sign-in problem', cause.code ?? cause.status, cause.message)
+  throw new Error(authMessage(cause, fallback))
+}
+
+export function CloudProvider({ client, controller, emailCodes = false, linkProblem = null, children }: {
+  client: SupabaseClient; controller: SyncController; emailCodes?: boolean; linkProblem?: string | null; children: ReactNode
 }) {
   const [email, setEmail] = useState<string | null>(null)
   const status = useSyncExternalStore(controller.subscribe, controller.getStatus)
@@ -29,16 +36,24 @@ export function CloudProvider({ client, controller, children }: {
   }, [client, controller])
 
   return <CloudContext.Provider value={{
-    configured: true, email, status, sync: controller.sync, forgetDevice: controller.forgetDevice,
+    configured: true, emailCodes, linkProblem, email, status, sync: controller.sync, forgetDevice: controller.forgetDevice,
+    async signInWithPassword(address, password) {
+      const { error } = await client.auth.signInWithPassword({ email: address, password })
+      if (error) fail(error, 'Could not sign in. Check your connection, then try again.')
+    },
+    async setPassword(password) {
+      const { error } = await client.auth.updateUser({ password })
+      if (error) fail(error, 'Could not save the password. Check your connection, then try again.')
+    },
     async signIn(address) {
       const { error } = await client.auth.signInWithOtp({ email: address, options: {
         emailRedirectTo: new URL(`${import.meta.env.BASE_URL}settings`, window.location.origin).href,
       } })
-      if (error) throw new Error('Could not send a sign-in code. Check your email address and connection, then try again.')
+      if (error) fail(error, 'Could not send a sign-in email. Check your email address and connection, then try again.')
     },
     async verifyCode(address, code) {
       const { error } = await client.auth.verifyOtp({ email: address, token: code, type: 'email' })
-      if (error) throw new Error('That code didn’t work. It may be mistyped or expired. Check it, or send a new code.')
+      if (error) fail({ status: error.status, message: error.message }, 'That code didn’t work. It may be mistyped or expired. Check it, or send a new code.')
     },
     async signOut() {
       controller.setUser(null)

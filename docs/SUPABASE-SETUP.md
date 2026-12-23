@@ -12,17 +12,28 @@ without configuration the app continues to store progress locally and offers fil
    `https://tinapaaay.github.io/kongbu/` and add
    `https://tinapaaay.github.io/kongbu/settings` to the redirect allow list.
    For local development also allow `http://localhost:5173/settings`.
-   Then, under **Authentication → Emails**, edit the **Magic Link** and **Confirm signup**
-   templates so they show the code: add a line such as `Your Kongbu sign-in code: {{ .Token }}`.
-   Kongbu signs in with this typed code, not the link, because on iPhone a link opens Safari,
-   which keeps separate storage from the Home Screen app. Keep the default code length.
+   Keep the default **Confirm signup** and **Magic Link** emails. They carry a link, which is only
+   needed on a computer, once: open it there, then set a password in Settings. Every other device,
+   including the iPhone Home Screen app, signs in with that password. This matters because on
+   iPhone a link opens Safari, which keeps separate storage from the Home Screen app.
 4. Copy `.env.example` to `.env.local`. Fill in the project URL and its **public publishable
    key** (`sb_publishable_...`, recommended) or legacy **anon** key. Never use a secret or
    service-role key. These public values are intentionally included in the browser bundle.
 5. For GitHub Pages, add repository Actions **variables** `VITE_SUPABASE_URL` and
    `VITE_SUPABASE_ANON_KEY`. The existing deploy workflow passes them to the production build.
-6. Open Settings, enter your email, and type the code from the email into the same app.
-   Repeat on another device with the same email. Signing in adds that browser's existing records to the account.
+6. On a computer, open Settings, enter your email, and choose **Email me a sign-in link**. Open the
+   link in the same browser, then choose **Set or change password**. On each other device, sign in
+   with that email and password. Signing in adds that browser's existing records to the account.
+
+Supabase's built-in email sends only a few messages an hour, and only to members of the project's
+Supabase team, so use the address of your Supabase account. A forgotten password is replaced the
+same way: get a new link on a computer and set a new one.
+
+**Optional: typed codes.** With a custom email provider (or a paid plan) the templates can be
+edited. Add `Your Kongbu sign-in code: {{ .Token }}` to both, then set the Actions variable
+`VITE_SUPABASE_EMAIL_CODES` to `true`. Settings then asks for a code instead of offering a link.
+Without that text in the emails, leave the variable unset. Inviting other learners needs a custom
+email provider either way.
 
 The browser profile is bound to the first learner who syncs. Signing out keeps local progress.
 To hand the browser to someone else (for example a shared computer), sign out, then choose
@@ -61,7 +72,8 @@ records too. An existing unfinished quiz takes precedence over a backup's unfini
 `npm run verify` covers local behavior, browser regressions, and the migration's RLS rules in
 embedded PostgreSQL (`src/sync/database.test.ts`). `npm run test:e2e:sync` runs the real browser
 client against a local HTTP simulation of Supabase, including two devices, offline/reconnect,
-and duplicate retries. That simulation does not establish hosted Supabase correctness.
+and duplicate retries, plus setting a password after an emailed link and signing in with it on a
+second device. That simulation does not establish hosted Supabase correctness.
 
 Before enabling production sync, verify with the actual configured project:
 
@@ -71,9 +83,10 @@ Before enabling production sync, verify with the actual configured project:
 - Interrupt a response after upload and retry: the record and its original receipt must appear once.
 - Two different users: each can read only their own records; spoofing another `user_id` must fail.
 - Anonymous reads, client timestamp injection, UPDATE, and DELETE must fail on all three tables.
-- On an iPhone with Kongbu added to the Home Screen, sign in by typing the emailed code in the
+- On a computer, open the emailed link and set a password. An expired or reused link says so.
+- On an iPhone with Kongbu added to the Home Screen, sign in with that password in the
   Home Screen app, and confirm that app (not Safari) is the one signed in.
-- A wrong or expired code shows an error and keeps the code form open.
+- A wrong password shows an error and keeps the form open.
 - Confirm sign-out retains local data, and switching accounts is blocked in an already bound profile.
 - Built-in email sending allows only a few sign-in emails per hour. That is enough for one learner;
   set up custom SMTP (Authentication → Emails) before inviting others.
@@ -83,7 +96,7 @@ Before enabling production sync, verify with the actual configured project:
 Hosted authentication, SQL migration application, and live cross-device checks remain pending
 until the owner provisions a project. Keep issue #5 open until those checks pass.
 
-API behavior follows the official [email code sign-in](https://supabase.com/docs/guides/auth/auth-email-passwordless), [verifyOtp](https://supabase.com/docs/reference/javascript/auth-verifyotp),
+API behavior follows the official [email code sign-in](https://supabase.com/docs/guides/auth/auth-email-passwordless), [password sign-in](https://supabase.com/docs/guides/auth/passwords), [verifyOtp](https://supabase.com/docs/reference/javascript/auth-verifyotp),
 [insert-on-conflict](https://supabase.com/docs/reference/javascript/upsert), and
 [row-level security](https://supabase.com/docs/guides/database/postgres/row-level-security) documentation.
 

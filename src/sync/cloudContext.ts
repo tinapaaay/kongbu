@@ -5,7 +5,15 @@ export interface CloudContextValue {
   configured: boolean
   email: string | null
   status: SyncStatus
-  /** Emails a one-time sign-in code. */
+  /** True when the emails carry a typed code. Supabase's built-in email can only send a link. */
+  emailCodes: boolean
+  /** Why an emailed link that was just opened didn't work, if it didn't. */
+  linkProblem: string | null
+  /** Signs in inside this app, so it also works in an iPhone Home Screen app. */
+  signInWithPassword(email: string, password: string): Promise<void>
+  /** Sets or changes the signed-in learner's password. */
+  setPassword(password: string): Promise<void>
+  /** Emails a one-time sign-in link, or a code when `emailCodes` is on. */
   signIn(email: string): Promise<void>
   /**
    * Signs in with the code from that email. A code, not a link, so sign-in happens in the app you
@@ -19,7 +27,7 @@ export interface CloudContextValue {
 }
 const unavailable = async () => {}
 export const CloudContext = createContext<CloudContextValue>({
-  configured: false, email: null, status: { state: 'signed-out', pending: 0 },
-  signIn: unavailable, verifyCode: unavailable, signOut: unavailable, sync: unavailable, forgetDevice: unavailable,
+  configured: false, email: null, emailCodes: false, linkProblem: null, status: { state: 'signed-out', pending: 0 },
+  signInWithPassword: unavailable, setPassword: unavailable, signIn: unavailable, verifyCode: unavailable, signOut: unavailable, sync: unavailable, forgetDevice: unavailable,
 })
 export const useCloud = () => useContext(CloudContext)

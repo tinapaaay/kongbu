@@ -68,7 +68,7 @@ Option B costs a little more than Option A but keeps a hard PRD requirement (off
 
 - **Easier:** progress across devices. Backups become a safety net instead of the only way to move between browsers. Offline quizzes keep working.
 - **Harder:**
-  - Sign-in is needed. The PRD deferred it until the MVP was verified, which is now done. Sign-in uses a code typed into the app rather than an emailed link: on iPhone, a link opens Safari, whose storage is separate from the Home Screen app's, so the wrong app would be signed in.
+  - Sign-in is needed. The PRD deferred it until the MVP was verified, which is now done. On iPhone an emailed link opens Safari, whose storage is separate from the Home Screen app's, so the wrong app would be signed in. So a learner opens the emailed link once on a computer, sets a password, and signs in with it elsewhere. (Changed 2026-12-23: the first design used an emailed code, but Supabase no longer lets new free projects edit the emails without their own email provider. Codes can still be switched on.)
   - Every table needs row-level security, so each learner can read and write only their own rows. Only the public anon key is ever used in the browser; the service role key never is (`npm run check:secrets` already fails a build that contains it).
   - Sync status needs a visible place on screen.
 - **Changes the data model** (saved data version 12, with a migration):

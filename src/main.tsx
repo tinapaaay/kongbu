@@ -21,7 +21,7 @@ const url = import.meta.env.VITE_SUPABASE_URL
 const key = import.meta.env.VITE_SUPABASE_ANON_KEY
 async function start() {
   const cloud = url && key ? await import('./sync/bootstrap') : null
-  const configured = cloud?.configureCloud(url, key, local, storage)
+  const configured = cloud?.configureCloud(url, key, local, storage, import.meta.env.VITE_SUPABASE_EMAIL_CODES === 'true')
   const app = (
     <LearnerDataProvider repository={configured?.repository ?? local}>
       <ServiceWorkerUpdates />

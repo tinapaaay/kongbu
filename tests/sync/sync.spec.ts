@@ -96,3 +96,53 @@ test('two devices converge after offline work, reload and a lost upload response
     await b.screenshot({ path: testInfo.outputPath('sync-mobile.png'), fullPage: true })
   } finally { await laptop.close(); await phone.close() }
 })
+
+test('a password set after an emailed link signs in on a second device', async ({ browser }) => {
+  let saved: string | null = null
+  const session = { access_token: 'e30.eyJzdWIiOiJ4In0.x', refresh_token: 'refresh', token_type: 'bearer', expires_in: 3600, user }
+  async function open(context: BrowserContext, address: string) {
+    await context.route('https://kongbu-test.supabase.co/**', async (route) => {
+      const request = route.request()
+      const url = new URL(request.url())
+      const headers = { 'access-control-allow-origin': '*', 'access-control-allow-headers': '*', 'access-control-allow-methods': '*', 'content-type': 'application/json' }
+      if (request.method() === 'OPTIONS') return route.fulfill({ status: 200, headers })
+      if (url.pathname.endsWith('/token')) {
+        if (request.postDataJSON().password !== saved) return route.fulfill({ status: 400, json: { code: 'invalid_credentials', error_code: 'invalid_credentials', msg: 'Invalid login credentials' }, headers })
+        return route.fulfill({ json: session, headers })
+      }
+      if (url.pathname.endsWith('/user')) {
+        if (request.method() === 'PUT') saved = request.postDataJSON().password
+        return route.fulfill({ json: user, headers })
+      }
+      return request.method() === 'POST' ? route.fulfill({ status: 201, body: '', headers }) : route.fulfill({ json: [], headers })
+    })
+    const page = await context.newPage()
+    await page.goto(address)
+    return page
+  }
+  const laptop = await browser.newContext()
+  const phone = await browser.newContext({ viewport: { width: 390, height: 844 } })
+  try {
+    const expired = await open(laptop, '/settings#error=access_denied&error_code=otp_expired')
+    await expect(expired.getByRole('alert')).toContainText('expired or was already used')
+    await expect(expired).toHaveURL(/\/settings$/)
+    await expired.close()
+    const expires = Math.floor(Date.now() / 1000) + 3600
+    const a = await open(laptop, `/settings#access_token=${session.access_token}&refresh_token=refresh&expires_in=3600&expires_at=${expires}&token_type=bearer&type=magiclink`)
+    await expect(a.getByText('Signed in as learner@example.test')).toBeVisible()
+    await a.getByRole('button', { name: 'Set or change password' }).click()
+    await a.getByLabel('New password', { exact: true }).fill('made up words')
+    await a.getByLabel('New password again').fill('made up words')
+    await a.getByRole('button', { name: 'Save password' }).click()
+    await expect(a.getByText(/Password saved/)).toBeVisible()
+
+    const b = await open(phone, '/settings')
+    await b.getByLabel('Email address').fill('learner@example.test')
+    await b.getByLabel('Password', { exact: true }).fill('wrong words')
+    await b.getByRole('button', { name: 'Sign in', exact: true }).click()
+    await expect(b.getByRole('alert')).toContainText('didn’t match')
+    await b.getByLabel('Password', { exact: true }).fill('made up words')
+    await b.getByRole('button', { name: 'Sign in', exact: true }).click()
+    await expect(b.getByText('Signed in as learner@example.test')).toBeVisible()
+  } finally { await laptop.close(); await phone.close() }
+})

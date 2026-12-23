@@ -84,6 +84,12 @@
   gap: var(--spacing-xs);
 }
 
+/* A little air between the last field and its buttons. */
+.field > button,
+.field > .row {
+  margin-top: var(--spacing-xs);
+}
+
 .label {
   font-weight: 700;
 }
