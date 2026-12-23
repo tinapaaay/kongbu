@@ -59,7 +59,14 @@ describe('Chapter Library', () => {
     const book1 = chapters.filter((c) => c.textbookRef.volume === 1)
     const ready = book1.filter((c) => c.contentStatus === 'available').length
     expect(screen.getAllByText('Not started')).toHaveLength(ready)
-    expect(screen.getAllByText('Coming later')).toHaveLength(book1.length - ready)
+    expect(screen.queryAllByText('Coming later')).toHaveLength(book1.length - ready)
     expect(screen.queryByText(/Practiced|Mastered|Visited/)).not.toBeInTheDocument()
+  })
+
+  it.each([1, 2])('Book %i explains "Coming later" only when some of its chapters are', async (volume) => {
+    await renderAt(`/learn?book=${volume}`)
+    const planned = chapters.filter((c) => c.textbookRef.volume === volume && c.contentStatus === 'planned').length
+    expect(screen.queryAllByText('Coming later')).toHaveLength(planned)
+    expect(screen.queryAllByText(/chapters marked “Coming later”/)).toHaveLength(planned > 0 ? 1 : 0)
   })
 })
