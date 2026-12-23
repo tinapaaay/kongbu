@@ -18,6 +18,7 @@ export function ChapterLibraryPage() {
   const volume = searchParams.get('book') === '2' ? 2 : 1
   const book = books[volume - 1]
   const list = chapters.filter((c) => c.textbookRef.volume === volume)
+  const someComingLater = list.some((c) => c.contentStatus === 'planned')
 
   return (
     <>
@@ -40,8 +41,10 @@ export function ChapterLibraryPage() {
       </nav>
 
       <p className={styles.meta}>
-        {book.label} covers chapters {book.range}. Content is added one chapter at a time; chapters marked
-        &ldquo;Coming later&rdquo; show their textbook title only.
+        {book.label} covers chapters {book.range}.
+        {someComingLater && (
+          <> Content is added one chapter at a time; chapters marked &ldquo;Coming later&rdquo; show their textbook title only.</>
+        )}
       </p>
 
       <table className={styles.table}>

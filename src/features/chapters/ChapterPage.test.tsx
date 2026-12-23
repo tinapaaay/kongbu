@@ -56,7 +56,8 @@ describe('Chapter 11 page', () => {
     renderApp('/learn/11#study-grammar-s-irregular')
     await screen.findByRole('heading', { level: 1 })
     const section = document.getElementById('study-grammar-s-irregular')!
-    expect(section).toHaveFocus()
+    // Focus moves after the page paints, so wait for it instead of checking at once.
+    await vi.waitFor(() => expect(section).toHaveFocus())
     expect(section).toHaveTextContent("'ㅅ' 불규칙")
   })
 

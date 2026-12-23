@@ -1,4 +1,4 @@
-import { useEffect, useReducer, useRef, useState } from 'react'
+import { useEffect, useLayoutEffect, useReducer, useRef, useState } from 'react'
 import { Link, useNavigate } from 'react-router'
 import buttons from '../../components/buttons.module.css'
 import { ConfirmDialog } from '../../components/ConfirmDialog'
@@ -113,7 +113,8 @@ export function QuizPlayer({ initial }: { initial: ActiveSession }) {
 
   // Keyboard shortcuts: 1–4 choose an answer; ← → change question (except inside the answer list,
   // where arrow keys already move between answers).
-  useEffect(() => {
+  // A layout effect starts listening before the screen appears, so a quick first key press is never lost.
+  useLayoutEffect(() => {
     function onKeyDown(event: KeyboardEvent) {
       if (dialog !== 'none' || event.altKey || event.ctrlKey || event.metaKey) return
       const target = event.target as HTMLElement | null

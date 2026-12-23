@@ -100,7 +100,7 @@ function WordStudy({ chapterNumber, titleKo, cards, now }: WordStudyProps) {
     cardRef.current?.focus()
   }
 
-  // Keys: Space or Enter shows the meaning; 1 is Again, 2 is Got it.
+  // Keys: Space or Enter shows the meaning; 1 is Again, 2 is Got it. L belongs to the Listen button.
   useEffect(() => {
     function onKeyDown(event: KeyboardEvent) {
       if (!card || event.altKey || event.ctrlKey || event.metaKey) return
@@ -141,6 +141,7 @@ function WordStudy({ chapterNumber, titleKo, cards, now }: WordStudyProps) {
               title="How flashcards work"
               steps={[
                 { text: 'Look at the word and say its meaning to yourself.' },
+                { text: 'Hear the word whenever the Korean is showing.', keys: ['L'] },
                 { text: 'Show the meaning to check.', keys: ['Space'] },
                 { text: 'Choose Again if you missed it, or Got it if you knew it. Missed words come back before you finish.', keys: ['1', '2'] },
               ]}
@@ -190,8 +191,8 @@ function WordStudy({ chapterNumber, titleKo, cards, now }: WordStudyProps) {
                   )}
                 </div>
               )}
-              {/* Only once the Korean is on screen, so it never gives away a hidden answer. Keyed by card: the next card stops this one. */}
-              {(firstSide === 'ko' || shown) && <SpeakButton key={card.id} text={card.ko} className={styles.listen} />}
+              {/* Only once the Korean is on screen, so neither the button nor its L key gives away a hidden answer. Keyed by card: the next card stops this one. */}
+              {(firstSide === 'ko' || shown) && <SpeakButton key={card.id} text={card.ko} className={styles.listen} listenKey />}
             </div>
 
             <div className={styles.controls}>

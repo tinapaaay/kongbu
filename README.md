@@ -12,6 +12,8 @@ Practice questions are original EPS-TOPIK-style questions, not real exam questio
 
 **Phase 1 (Functional MVP): complete and verified.** The full core workflow works in Chrome and Safari, on desktop and iPhone: Dashboard → Chapter 11 → Quiz → Results → Mistake Review.
 
+**Phases 2 to 5: partly built.** See [Completed and pending](#completed-and-pending) for what is done and what is left in each.
+
 Milestone 11 acted on an outside review: progress is safe with several tabs open, "fixed" and "mastered" need real evidence, mistakes link straight to practice and to the right lesson section, and Settings fits a phone screen.
 
 | Milestone | Status |
@@ -105,7 +107,7 @@ Keyboard note for Safari: Safari on a Mac moves Tab only between text fields by 
 | Chapter filters prevent unrelated questions from appearing | ✅ Verified | Session-building unit test; browser test checks every question id is Chapter 11 |
 | The interface works on mobile and desktop | ✅ Verified | Browser tests on desktop Chrome, desktop Safari, and iPhone Safari |
 | Core quizzes function without AI connectivity | ✅ Verified | Offline browser test; ordinary quizzes make no AI requests |
-| Flashcard imports reject malformed records without silently losing data | ⏳ Pending, Phase 3 | Flashcards are not built yet. Backup restore already follows this rule |
+| Flashcard imports reject malformed records without silently losing data | ⏳ Pending, Phase 3 | Flashcards are built from each chapter's word list, but importing your own is not built yet. Backup restore already follows this rule |
 | AI secrets never appear in client-side code | ✅ Verified locally | Provider credentials stay in the server environment; backend tests and `npm run check:secrets` check the boundary |
 
 ### Definition of Done
@@ -132,14 +134,26 @@ All eight steps pass in the browser tests: open the dashboard, select Chapter 11
 - The 26 Chapter 16 questions (Finding a House) are marked `ai-reviewed` after an AI-assisted review against Book 1, pages 200–209. See the [Chapter 16 review](docs/content/chapter-16-review.md).
 - The 26 Chapter 17 questions (Vacation) are marked `ai-reviewed` after an AI-assisted review against Book 1, pages 210–219. See the [Chapter 17 review](docs/content/chapter-17-review.md).
 - The 26 Chapter 18 questions and 20 form drills (Hobbies) are still marked `draft`. They were written by Codex and revised by Claude against Book 1, pages 220–229. See the [Chapter 18 review](docs/content/chapter-18-review.md).
-- Chapters 1–18 have content. Other chapters show their real titles with "Content coming later." Further chapters are added one at a time.
+- The 26 Chapter 19 questions, 16 form drills and 8 listening items (Cooking) are marked `draft`, authored against Book 1, pages 230–239. See the [Chapter 19 review](docs/content/chapter-19-review.md).
+- The 26 Chapter 20 questions, 16 form drills and 8 listening items (The Internet and Smartphones) are marked `draft`, authored against Book 1, pages 240–249. See the [Chapter 20 review](docs/content/chapter-20-review.md).
+- The 26 Chapter 21 questions, 16 form drills and 8 listening items (Hospital) are marked `draft`, authored against Book 1, pages 250–259. See the [Chapter 21 review](docs/content/chapter-21-review.md).
+- The 26 Chapter 22 questions and 16 form drills (Pharmacy) are marked `draft`, authored against Book 1, pages 260–269. See the [Chapter 22 review](docs/content/chapter-22-review.md).
+- The 26 Chapter 23 questions, 18 form drills and 8 listening items (Post Office) are marked `draft`, authored against Book 1, pages 270–279. See the [Chapter 23 review](docs/content/chapter-23-review.md).
+- The 26 Chapter 24 questions, 16 form drills and 8 listening items (Bank) are marked `draft`, authored against Book 1, pages 280–289. See the [Chapter 24 review](docs/content/chapter-24-review.md).
+- The 26 Chapter 25 questions, 16 form drills and 8 listening items (Foreign Workers Support Center) are marked `draft`, authored against Book 1, pages 290–299. See the [Chapter 25 review](docs/content/chapter-25-review.md).
+- The 26 Chapter 26 questions, 16 form drills and 8 listening items (Korean Housing Culture and Food Culture) are marked `draft`, authored against Book 1, pages 300–309. See the [Chapter 26 review](docs/content/chapter-26-review.md).
+- The 26 Chapter 27 questions, 16 form drills and 8 listening items (Korean Commemorative Days) are marked `draft`, authored against Book 1, pages 310–319. See the [Chapter 27 review](docs/content/chapter-27-review.md).
+- The 26 Chapter 28 questions, 16 form drills and 8 listening items (Korean Traditional Holidays) are marked `draft`, authored against Book 1, pages 320–329. See the [Chapter 28 review](docs/content/chapter-28-review.md).
+- The 26 Chapter 29 questions, 16 form drills and 8 listening items (Korean Etiquette) are marked `draft`, authored against Book 1, pages 330–339. See the [Chapter 29 review](docs/content/chapter-29-review.md).
+- The 26 Chapter 30 questions, 16 form drills and 8 listening items (Korean Popular Culture) are marked `draft`, authored against Book 1, pages 340–349. See the [Chapter 30 review](docs/content/chapter-30-review.md).
+- Chapters 1–30 have content. Other chapters show their real titles with "Content coming later." Further chapters are added one at a time.
 
-**Pending by phase:**
+**Later phases: done and left:**
 
-- **Phase 2:** Supabase database, multi-device progress, question management, import and export.
-- **Phase 3:** flashcards with spaced repetition, Smart Review recommendations, Targeted Review mode, timed exam mode.
-- **Phase 4:** local AI grammar and role-play are implemented; personal hosting uses a private-code gate; voice and broader tutor integration remain future work.
-- **Phase 5:** listening questions with the textbook audio, richer analytics.
+- **Phase 2: Sync across devices.** Done: export and import of all progress as a backup file. In progress: Supabase database and multi-device progress (draft PR [#12](https://github.com/tinapaaay/kongbu/pull/12), tracked in [#5](https://github.com/tinapaaay/kongbu/issues/5)). Left: question management.
+- **Phase 3: Flashcards and smart review.** Done: flashcards with spaced repetition, Targeted Review (short reviews of one concept), timed exam mode (the mock test). Partly done: Smart Review recommendations (the Dashboard suggests a next step and lists what is due). Left: flashcard import.
+- **Phase 4: AI tutor.** Done: AI grammar practice and role-play, saved corrections, personal hosting behind a private code. Left: voice and broader tutor integration.
+- **Phase 5: Listening and analytics.** Partly done: original listening practice read by the device's Korean voice, in Chapters 5–21 and 23–30 ([#21](https://github.com/tinapaaay/kongbu/issues/21)). Left: listening for Chapters 1–4 and 22, richer analytics.
 
 ## Design system
 
@@ -193,6 +207,18 @@ All study material lives in `src/content/`, and screens read it only through `sr
 - `chapter-04/`: the draft lesson, 6 concepts, 26 original questions and 10 drills for -아요/어요, using grammar taught through Chapter 4.
 - `chapter-11/`: the lesson (vocabulary, grammar, culture), 8 concepts, and 22 original practice questions. Household words are split into laundry, cleaning, and cooking, so one right answer about brooms can't fix a laundry mistake.
 - `chapter-12/`: the lesson, 8 concepts, and 26 original practice questions, at least two per concept, so a mistake can be fixed by a different question. `(으)로` and `~에서 ~까지` are separate concepts, even though the book teaches them on one page.
+- `chapter-19/`: the draft Cooking lesson, 5 concepts, 26 original questions, 16 form drills, and a role-play preset.
+- `chapter-20/`: the draft Internet and Smartphones lesson, 5 concepts, 26 original questions, 16 form drills, and a role-play preset.
+- `chapter-21/`: the draft Hospital lesson, 5 concepts, 26 original questions, 16 form drills, 8 listening items, and a role-play preset.
+- `chapter-22/`: the draft Pharmacy lesson, 5 concepts, 26 original questions, 16 form drills, and a role-play preset.
+- `chapter-23/`: the draft Post Office lesson, 5 concepts, 26 original questions, 18 form drills, 8 listening items, and a role-play preset.
+- `chapter-24/`: the draft Bank lesson, 5 concepts, 26 original questions, 16 form drills, 8 listening items, and a role-play preset.
+- `chapter-25/`: the draft Foreign Workers Support Center lesson, 5 concepts, 26 original questions, 16 form drills, 8 listening items, and a role-play preset.
+- `chapter-26/`: the draft Korean Housing and Food Culture lesson, 5 concepts, 26 original questions, 16 form drills, 8 listening items, and a role-play preset.
+- `chapter-27/`: the draft Korean Commemorative Days lesson, 5 concepts, 26 original questions, 16 form drills, 8 listening items, and a role-play preset.
+- `chapter-28/`: the draft Korean Traditional Holidays lesson, 5 concepts, 26 original questions, 16 form drills, 8 listening items, and a role-play preset.
+- `chapter-29/`: the draft Korean Etiquette lesson, 5 concepts, 26 original questions, 16 form drills, 8 listening items, and a role-play preset.
+- `chapter-30/`: the draft Korean Popular Culture lesson, 5 concepts, 26 original questions, 16 form drills, 8 listening items, and a role-play preset.
 - `schemas.ts`: the rules every chapter, concept, question, and lesson must follow.
 - **What loads when:** chapter titles and concept names load with the app. Each chapter's lesson and questions (`chapter-11/index.ts`) are a separate file, downloaded the first time a screen needs them through `loadChapterContent()` or `useChapterContent()`. The app also downloads your current chapter in the background, so it keeps working if the connection drops after the app opens. `index.ts` finds chapters by their `chapter-NN/` folders, so adding a folder is all it takes: see [Adding a chapter](docs/content/adding-a-chapter.md), which also has the concept ID naming rule and the branch workflow for chapter authors.
 - `questionBuilder.ts`: the shared `questionMaker()` and standard instructions that every chapter's `questions.ts` uses.
@@ -245,7 +271,7 @@ Kongbu is a **Progressive Web App**: on Android and desktop Chrome, use **Instal
 
 A **service worker** (`vite-plugin-pwa`) saves every built file the first time the app opens, including each chapter, so after one visit lesson and practice pages open offline. AI practice still needs the local backend and an internet connection. The update notice appears when a new version has been downloaded. The new version loads only when you tap Reload, so a deploy never interrupts a quiz. Browser tests turn the service worker off (`serviceWorkers: 'block'` in `playwright.config.ts`) except in `installable-offline.spec.ts`, because it would answer requests that tests block on purpose.
 
-**Listening.** The speaker buttons on words, grammar examples and flashcards read the Korean aloud with the device's own Korean voice (the browser's Web Speech API). Only voices that run on the device are used, so no text is sent anywhere and it works offline; network voices such as Chrome's "Google 한국의" are ignored. If a device has no Korean voice, the button says so and studying carries on as text. On iPhone, Korean voices can be added in Settings → Accessibility → Spoken Content → Voices. Chapters 5–18 also have [listening practice](#listening-practice) built on the same voices. Why this approach, and what is still to check by hand: [docs/ADR-003-korean-playback.md](docs/ADR-003-korean-playback.md).
+**Listening.** The speaker buttons on words, grammar examples and flashcards read the Korean aloud with the device's own Korean voice (the browser's Web Speech API). Only voices that run on the device are used, so no text is sent anywhere and it works offline; network voices such as Chrome's "Google 한국의" are ignored. If a device has no Korean voice, the button says so and studying carries on as text. On iPhone, Korean voices can be added in Settings → Accessibility → Spoken Content → Voices. Chapters 5–21 and 23–30 also have [listening practice](#listening-practice) built on the same voices. Why this approach, and what is still to check by hand: [docs/ADR-003-korean-playback.md](docs/ADR-003-korean-playback.md).
 
 The icons in `public/` are drawn by `swift scripts/make-icons.swift` (macOS, with the system Korean font). Run it again only if the icon design changes.
 
@@ -268,7 +294,7 @@ If the check fails, find what grew before raising the budget:
 npx vite build --sourcemap --outDir /tmp/kongbu-size
 ```
 
-Then compare the main file's source map with a source-map viewer. Usual fixes: load a rarely used screen only when it is opened (`React.lazy`), or keep new content in the chapter's own folder.
+Then compare the main file's source map with a source-map viewer. Usual fixes: load a rarely used screen only when it is opened (`screenLoader` in `src/components/`, which the AI tutor screen uses), or keep new content in the chapter's own folder.
 
 ## Study with tutor (no AI required)
 
@@ -308,11 +334,11 @@ A timed practice test across several chapters (issue #24), at `/mock` or from th
 - Cards show the Korean (or the English, if you switch), then the meaning. Answer **Again** or **Got it**; each answer is saved the moment you give it.
 - A missed word goes to the back of the line and comes round again before you finish.
 - Each chapter's tiles show a progress meter (learned, practicing, not started). A session ends with a summary: how many you practiced, the meter growing, what was right the first time, what moved up a level, anything learned today, and when the next review is.
-- Keys: Space or Enter shows the meaning, 1 is Again, 2 is Got it. Taps and clicks in the first 300 ms after the meaning appears are ignored, so a double tap can't grade a card by accident; keys are never delayed.
+- Keys: Space or Enter shows the meaning, 1 is Again, 2 is Got it. L plays the Korean word, or stops it, whenever the Korean is showing. Taps and clicks in the first 300 ms after the meaning appears are ignored, so a double tap can't grade a card by accident; keys are never delayed.
 
 ## Form drills
 
-- Chapters 2–18 have drills (277 in all). They show a **Form drills** tile next to Word practice, and each grammar box that changes a word's form has **Drill the forms**. Particles like (으)로 and 에서/까지 have no drills: they only attach to a noun, so there is no form to practice.
+- Chapters 2–30 have drills (471 in all). They show a **Form drills** tile next to Word practice, and each grammar box that changes a word's form has **Drill the forms**. Particles like (으)로 and 에서/까지 have no drills: they only attach to a noun, so there is no form to practice.
 - A drill shows a dictionary form plus an ending (닦다 + -아야/어야 되다) and four forms. Right after you answer, you see the result, the right form with its English meaning (닦아야 돼요 have to wipe), and the rule; a missed drill comes round again before you finish. Every drill must have a `meaning`, and `npm test` checks it.
 - Drills use the same spaced review as flashcards, and the Dashboard's **Due for review** box lists both words and forms.
 - **Typing the form (Chapter 11 for now, issue #23).** A **Choose / Type** switch at the top of Form drills lets you type the form in Korean instead of picking it. The choice is remembered on this device (not in saved progress or backups). Drills that can't be typed yet are always shown as choices, and the switch only appears in chapters with typeable drills.
@@ -325,7 +351,7 @@ A timed practice test across several chapters (issue #24), at `/mock` or from th
 
 ## Listening practice
 
-- **Chapters 5–18, 8 draft items each (112 in all)** (issue #21). Each of those chapter pages shows a **듣기 Listening** tile; the screen is at `/learn/16/listening` and so on. Scripts are original and avoid the book's own listening items.
+- **Chapters 5–21 and 23–30, 8 draft items each (200 in all)** (issue #21). Each of those chapter pages shows a **듣기 Listening** tile; the screen is at `/learn/16/listening` and so on. Scripts are original and avoid the book's own listening items.
 - Press **Play** to hear an original Korean script read by your device's own Korean voice, then choose one of four answers. Speech starts only when you press it, only one clip plays at a time, and pressing Stop, moving on or leaving the screen stops it. In dialogues the man and the woman get two different Korean voices when the device has them (Macs and iPhones usually do); with only one voice, a slightly lower and higher pitch tells them apart.
 - **Slow / Normal** beside Play sets the reading speed. Slow is for learning; Normal is closer to the exam. The choice is remembered on this device (not in your saved data or backups).
 - The script and its English stay hidden until you answer. **Read the script instead** is there for anyone who can't listen (no sound, hearing, a noisy place); those answers are reported separately at the end and never added to the listening score. The same goes for answers you give without hearing the sound (you never pressed Play, or it failed).
