@@ -1,0 +1,147 @@
+import type { Lesson } from '../schemas'
+
+/** Original draft content; pending teacher review. */
+export const chapter48Lesson: Lesson = {
+  chapterId: 'ch48',
+  objectives: [
+    { ko: '배의 부분과 도장 작업을 말해요.', en: 'Name the parts of a ship and talk about painting it.' },
+    { ko: '조금씩 달라지는 것을 말해요.', en: 'Say how something is changing.' },
+    { ko: '좋은 결과의 이유를 말하고 고마움을 전해요.', en: 'Give the reason for a good result and say thanks.' },
+  ],
+  vocabulary: [
+    {
+      titleKo: '배의 부분', titleEn: 'Parts of a ship',
+      conceptId: 'vocabulary.ship-painting', textbookRef: { volume: 2, page: 187 },
+      items: [
+        { ko: '선체', en: 'hull' },
+        { ko: '갑판', en: 'deck' },
+        { ko: '조타실', en: 'wheelhouse' },
+        { ko: '선원실', en: 'crew’s quarters' },
+        { ko: '프로펠러', en: 'propeller' },
+        { ko: '선수부', en: 'bow section' },
+        { ko: '중앙부', en: 'midsection' },
+        { ko: '선미부', en: 'stern section' },
+      ],
+    },
+    {
+      titleKo: '표면 문제', titleEn: 'Surface problems',
+      conceptId: 'vocabulary.ship-painting', textbookRef: { volume: 2, page: 187 },
+      items: [
+        { ko: '녹', en: 'rust' },
+        { ko: '부식', en: 'corrosion' },
+        { ko: '균열', en: 'crack' },
+        { ko: '금이 가다', en: 'to get cracked' },
+        { ko: '변색', en: 'discoloration' },
+        { ko: '물기', en: 'moisture' },
+      ],
+    },
+    {
+      titleKo: '도장 작업', titleEn: 'Painting work',
+      conceptId: 'vocabulary.ship-painting', textbookRef: { volume: 2, page: 187 },
+      items: [
+        { ko: '에어 스프레이 건', en: 'air spray gun' },
+        { ko: '에어리스 스프레이 건', en: 'airless spray gun' },
+        { ko: '에어리스 스프레이 펌프', en: 'airless spray pump' },
+        { ko: '페인트/도료 호스', en: 'paint hose' },
+        { ko: '분사하다', en: 'to spray' },
+        { ko: '면적', en: 'area' },
+        { ko: '골고루', en: 'evenly' },
+        { ko: '매끄럽다', en: 'to be smooth' },
+        { ko: '마무리하다', en: 'to finish' },
+      ],
+    },
+    {
+      titleKo: '비계의 부분', titleEn: 'Parts of a scaffold',
+      conceptId: 'vocabulary.scaffolding', textbookRef: { volume: 2, page: 190 },
+      items: [
+        { ko: '비계기둥', en: 'scaffold pole' },
+        { ko: '작업발판', en: 'work platform' },
+        { ko: '안전난간', en: 'safety railing' },
+        { ko: '안전 로프', en: 'safety rope' },
+        { ko: '장선', en: 'joist' },
+        { ko: '띠장', en: 'wale' },
+        { ko: '가새', en: 'brace' },
+        { ko: '밑받침 철물', en: 'base metal fitting' },
+        { ko: '밑둥잡이', en: 'base stabilizer' },
+        { ko: '깔판', en: 'floorboard' },
+        { ko: '지지대', en: 'support' },
+        { ko: '구조물', en: 'temporary structure' },
+      ],
+    },
+    {
+      titleKo: '설치와 관리', titleEn: 'Setting up and managing',
+      conceptId: 'vocabulary.scaffolding', textbookRef: { volume: 2, page: 190 },
+      items: [
+        { ko: '수평', en: 'horizontal' },
+        { ko: '수직', en: 'vertical' },
+        { ko: '대각선', en: 'diagonal' },
+        { ko: '세우다', en: 'to set up' },
+        { ko: '임시로', en: 'temporarily' },
+        { ko: '안정성', en: 'stability' },
+        { ko: '정기적', en: 'regular' },
+        { ko: '고장', en: 'malfunction' },
+        { ko: '능률', en: 'efficiency' },
+        { ko: '품질', en: 'quality' },
+        { ko: '고객', en: 'customer' },
+      ],
+    },
+  ],
+  grammar: [
+    {
+      conceptId: 'grammar.a-eojida',
+      pattern: '-아지다/어지다',
+      meaningEn: 'become …, get …',
+      explanationEn: 'Attach -아지다/어지다 to an adjective to say that something changes little by little: 춥다 is “to be cold”, and 추워지다 is “to get cold”.',
+      rules: [
+        { when: 'ㅏ or ㅗ in the last syllable', form: '-아지다', example: '작다 → 작아지다' },
+        { when: 'Other vowels', form: '-어지다', example: '넓다 → 넓어지다' },
+        { when: '하다', form: '해지다', example: '조용하다 → 조용해지다' },
+      ],
+      examples: [
+        { ko: '날씨가 많이 추워졌어요.', en: 'The weather has gotten a lot colder.', highlight: '추워졌어요' },
+        { ko: '운동을 해서 몸이 건강해졌어요.', en: 'I exercised, so I’ve become healthier.', highlight: '건강해졌어요' },
+      ],
+      notes: [
+        'The sound changes are the ones you know: 덥다 → 더워지다, 크다 → 커지다, 빠르다 → 빨라지다, 빨갛다 → 빨개지다.',
+        'For a finished change, use the past: 예뻐졌어요 means “has become prettier”.',
+        'With some verbs, it means that something happens by itself or can be done: 이 펜은 글씨가 잘 써져요. (“This pen writes well.”)',
+        'Don’t use it with 있다 or 없다 for people. 없어지다 means “to disappear”.',
+      ],
+      textbookRef: { volume: 2, page: 188 },
+    },
+    {
+      conceptId: 'grammar.deokbune',
+      pattern: '-는/(으)ㄴ 덕분에',
+      meaningEn: 'thanks to …, because of …',
+      explanationEn: 'Use 덕분에 to give the reason for a good result, often with thanks: “Thanks to your help, I finished early”. For a bad result, use 때문에.',
+      rules: [
+        { when: 'Something finished, stem ending in a consonant', form: '-은 덕분에', example: '읽다 → 읽은 덕분에' },
+        { when: 'Something finished, stem ending in a vowel or ㄹ (ㄹ drops)', form: '-ㄴ 덕분에', example: '도와주다 → 도와준 덕분에' },
+        { when: 'Verb, in general or now', form: '-는 덕분에', example: '돕다 → 돕는 덕분에' },
+        { when: 'Noun', form: '덕분에', example: '친구 → 친구 덕분에' },
+      ],
+      examples: [
+        { ko: '선생님 덕분에 시험에 합격했어요.', en: 'Thanks to my teacher, I passed the test.', highlight: '선생님 덕분에' },
+        { ko: '친구가 도와준 덕분에 이사가 빨리 끝났어요.', en: 'Thanks to my friend’s help, the move was finished quickly.', highlight: '도와준 덕분에' },
+      ],
+      notes: [
+        '덕분에요! or 덕분이에요 alone is a friendly answer: 잘 지냈어요? – 네, 덕분에요.',
+        'Don’t use it for bad results. Say 비 때문에 못 갔어요, not 비 덕분에 못 갔어요.',
+        '-기 때문에 (Chapter 25) is a neutral reason, good or bad. 덕분에 is only for good things.',
+      ],
+      textbookRef: { volume: 2, page: 191 },
+    },
+  ],
+  culture: {
+    conceptId: 'culture.shipbuilding',
+    titleKo: '한국의 조선업',
+    titleEn: 'Korea’s Shipbuilding Industry',
+    paragraphs: [
+      'Korea is one of the world’s leading shipbuilding countries. The industry grew quickly from the 1970s, when the government supported it.',
+      'Korean shipyards are known for large ships and special ships, such as gas carriers, oil tankers, and container ships.',
+      'Many shipyards are in the southeast, in cities such as Ulsan and Geoje. People from many countries work there as welders, painters, and in other jobs.',
+      'Work in a shipyard is often high up or in closed spaces. Check your safety rope and scaffold, wear a mask when you paint, and tell someone right away if something looks unsafe.',
+    ],
+    textbookRef: { volume: 2, page: 193 },
+  },
+}
