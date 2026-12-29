@@ -1,0 +1,138 @@
+import type { Lesson } from '../schemas'
+
+/** Original draft content; pending teacher review. */
+export const chapter34Lesson: Lesson = {
+  chapterId: 'ch34',
+  objectives: [
+    { ko: '직장에서 하면 안 되는 말과 행동을 알아요.', en: 'Know which words and actions are not allowed at work.' },
+    { ko: '불쾌한 일이 있을 때 분명하게 말해요.', en: 'Speak up clearly when something makes you uncomfortable.' },
+    { ko: '다른 사람에게 들은 말을 전해요.', en: 'Pass on what someone else told you.' },
+  ],
+  vocabulary: [
+    {
+      titleKo: '하면 안 되는 것', titleEn: 'What is not allowed',
+      conceptId: 'vocabulary.sexual-harassment', textbookRef: { volume: 2, page: 47 },
+      items: [
+        { ko: '성희롱', en: 'sexual harassment' },
+        { ko: '성적 농담', en: 'sexual joke' },
+        { ko: '성차별적 언어', en: 'sexist language' },
+        { ko: '신체 접촉', en: 'physical contact' },
+        { ko: '음담패설', en: 'lewd comments' },
+        { ko: '음란물', en: 'pornography' },
+      ],
+    },
+    {
+      titleKo: '느낌과 표정', titleEn: 'Feelings and reactions',
+      conceptId: 'vocabulary.sexual-harassment', textbookRef: { volume: 2, page: 47 },
+      items: [
+        { ko: '불쾌감', en: 'discomfort' },
+        { ko: '수치심', en: 'shame' },
+        { ko: '거부감', en: 'a sense of repulsion' },
+        { ko: '느끼다', en: 'to feel' },
+        { ko: '표정', en: 'facial expression' },
+        { ko: '깜짝', en: 'with a startle' },
+        { ko: '놀라다', en: 'to be shocked' },
+        { ko: '예민하다', en: 'to be sensitive' },
+        { ko: '심하다', en: 'to be severe' },
+        { ko: '상대방', en: 'the other person' },
+        { ko: '의도', en: 'intention' },
+        { ko: '문제', en: 'problem' },
+        { ko: '조심하다', en: 'to be careful' },
+        { ko: '아까', en: 'earlier' },
+      ],
+    },
+    {
+      titleKo: '예방하기', titleEn: 'Preventing it',
+      conceptId: 'vocabulary.harassment-response', textbookRef: { volume: 2, page: 50 },
+      items: [
+        { ko: '성 인지 감수성', en: 'gender sensitivity' },
+        { ko: '양성평등', en: 'gender equality' },
+        { ko: '성별 차이', en: 'gender difference' },
+        { ko: '이해하다', en: 'to understand' },
+        { ko: '행동하다', en: 'to act' },
+        { ko: '알아차리다', en: 'to realize' },
+        { ko: '상황', en: 'situation' },
+      ],
+    },
+    {
+      titleKo: '도움을 요청할 때', titleEn: 'When you need help',
+      conceptId: 'vocabulary.harassment-response', textbookRef: { volume: 2, page: 50 },
+      items: [
+        { ko: '의사를 표현하다', en: 'to express one’s intention' },
+        { ko: '분명하다', en: 'to be clear' },
+        { ko: '신고하다', en: 'to report' },
+        { ko: '요구하다', en: 'to demand' },
+        { ko: '피해자', en: 'victim' },
+        { ko: '가해자', en: 'perpetrator' },
+        { ko: '증거', en: 'evidence' },
+        { ko: '증인', en: 'witness' },
+        { ko: '확보하다', en: 'to secure' },
+        { ko: '발생하다', en: 'to occur' },
+        { ko: '당하다', en: 'to suffer' },
+        { ko: '성추행', en: 'sexual assault' },
+        { ko: '성범죄', en: 'sex crime' },
+      ],
+    },
+  ],
+  grammar: [
+    {
+      conceptId: 'grammar.deondeyo',
+      pattern: '-던데요',
+      meaningEn: 'I noticed that …, I found that …',
+      explanationEn: 'Use -던데요 to tell someone about something you saw, heard, or found out yourself. It also invites the listener to react, like “I noticed that …, you know?” in English.',
+      rules: [
+        { when: 'Any verb or adjective stem', form: '-던데요', example: '춥다 → 춥던데요' },
+        { when: 'Already finished when you noticed it', form: '-았/었던데요', example: '가다 → 갔던데요' },
+        { when: 'Noun ending in a consonant', form: '이던데요', example: '휴일 → 휴일이던데요' },
+        { when: 'Noun ending in a vowel', form: '던데요', example: '가수 → 가수던데요' },
+      ],
+      examples: [
+        { ko: '아침에 나가 보니까 길이 미끄럽던데요.', en: 'I went out this morning and the road was slippery.', highlight: '미끄럽던데요' },
+        { ko: '민호 씨가 한국말을 아주 잘하던데요.', en: 'I noticed that Minho speaks Korean very well.', highlight: '잘하던데요' },
+      ],
+      notes: [
+        'The stem never changes, because 던 starts with a consonant: 맵다 → 맵던데요, 듣다 → 듣던데요.',
+        'Only use it for things you experienced yourself. If someone told you, use -다고 해요 instead.',
+        'It is usually about other people or things, not about your own actions: 민호 씨가 자던데요, not 저는 자던데요.',
+        'A gentle -던데요 can start a careful conversation: 아까 표정이 안 좋던데요. The other person can then explain.',
+      ],
+      textbookRef: { volume: 2, page: 48 },
+    },
+    {
+      conceptId: 'grammar.dago-hada',
+      pattern: '-(느)ㄴ다고/다고 하다',
+      meaningEn: 'someone says that …, I heard that …',
+      explanationEn: 'Use -(느)ㄴ다고/다고 하다 to pass on what someone else said. You change the end of their sentence to -다고 and add 하다. 해요 is the most common ending when speaking.',
+      rules: [
+        { when: 'Verb stem ending in a consonant', form: '-는다고 하다', example: '읽다 → 읽는다고 하다' },
+        { when: 'Verb stem ending in a vowel or ㄹ (ㄹ drops)', form: '-ㄴ다고 하다', example: '가다 → 간다고 하다' },
+        { when: 'Adjective stem, or 있다/없다', form: '-다고 하다', example: '비싸다 → 비싸다고 하다' },
+        { when: 'Something finished (past)', form: '-았/었다고 하다', example: '자다 → 잤다고 하다' },
+        { when: 'Noun', form: '(이)라고 하다', example: '학생 → 학생이라고 하다' },
+      ],
+      examples: [
+        { ko: '내일은 비가 온다고 해요.', en: 'They say it will rain tomorrow.', highlight: '온다고 해요' },
+        { ko: '동생이 요즘 회사가 바쁘다고 해요.', en: 'My younger sibling says the company is busy these days.', highlight: '바쁘다고 해요' },
+      ],
+      notes: [
+        'It doesn’t matter how polite the original sentence was. “가요”, “갑니다”, and “가” all become 간다고 해요.',
+        'Verbs ending in ㄹ drop it: 살다 → 산다고 해요. Adjectives don’t: 멀다 → 멀다고 해요.',
+        'To say when you heard it, use the past of 하다: 어제 민호 씨가 아프다고 했어요.',
+        'In fast speech, 간다고 해요 is often shortened to 간대요.',
+      ],
+      textbookRef: { volume: 2, page: 51 },
+    },
+  ],
+  culture: {
+    conceptId: 'culture.workplace-harassment',
+    titleKo: '직장 내 성희롱',
+    titleEn: 'Workplace Sexual Harassment',
+    paragraphs: [
+      'Sexual harassment at work means sexual words or actions that make another person feel uncomfortable or ashamed. It includes sexual jokes, comments about someone’s body, showing sexual pictures, unwanted touching, and forcing someone to pour drinks at a company dinner. “I was only joking” is not an excuse.',
+      'To prevent it, keep a respectful distance, don’t comment on people’s bodies, and stop at once if someone looks uncomfortable. What is normal in one country may not be acceptable in another, so be careful until you know.',
+      'If it happens to you, it is not your fault. If you feel safe, say clearly that you don’t like it: 하지 마세요. 불쾌해요. Write down the date, the place, and what happened, keep any messages, and tell someone you trust.',
+      'You can report it to your company, which has to protect the person who reports and deal with the person who did it. You can also get help outside the company, such as from the police (112). The rules are the same for Korean and foreign workers.',
+    ],
+    textbookRef: { volume: 2, page: 53 },
+  },
+}
