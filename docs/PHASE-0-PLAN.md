@@ -488,7 +488,7 @@ Each milestone ends with something you can run and understand.
 | Chapter filters work | Unit test on session creation |
 | Mobile and desktop work | Playwright at both sizes, plus a manual check |
 | Works without AI | Browser test with network access blocked after loading |
-| Flashcard import safety | **Pending, Phase 3** |
+| Flashcard import safety | Verified. Every line is added or listed with its reason ([format](FLASHCARD-IMPORT.md)) |
 | No AI secrets in client code | Verified. Backend tests and `npm run check:secrets` check it |
 
 ### Later phases
@@ -497,12 +497,12 @@ Each milestone ends with something you can run and understand.
   - [x] Import/export (backup file)
   - [x] Supabase and multi-device history ([#12](https://github.com/tinapaaay/kongbu/pull/12))
   - [ ] Question management
-- [ ] **Phase 3: Flashcards and smart review.** Flashcards, spaced repetition, Smart Review, Targeted Review
+- [x] **Phase 3: Flashcards and smart review.** Flashcards, spaced repetition, Smart Review, Targeted Review
   - [x] Flashcards and spaced repetition
   - [x] Targeted Review
   - [x] Timed exam mode (added after this plan)
   - [x] Smart Review
-  - [ ] Flashcard import
+  - [x] Flashcard import
 - [ ] **Phase 4: AI tutor.** Secure backend and AI tutor
   - [x] Secure backend, AI grammar practice and role-play
   - [ ] Voice and broader tutor integration

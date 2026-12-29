@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState } from 'react'
+import { useEffect, useRef, useState, type ReactNode } from 'react'
 import { Link, useLocation, useParams } from 'react-router'
 import buttons from '../../components/buttons.module.css'
 import { NotFoundPage } from '../../components/NotFoundPage'
@@ -42,17 +42,32 @@ export function WordsPage({ now = () => new Date() }: { now?: () => Date }) {
   const visit = useLocation().key
   useDocumentTitle(chapter ? `${chapter.number} ${chapter.titleKo} · Words` : 'Words')
   if (!chapter || !lesson) return <NotFoundPage />
-  return <WordStudy key={`${chapter.id}:${visit}`} chapterNumber={chapter.number} titleKo={chapter.titleKo} cards={cardsForLesson(lesson)} now={now} />
+  return (
+    <WordStudy
+      key={`${chapter.id}:${visit}`}
+      title={
+        <>
+          <span className={styles.num}>{chapter.number}</span> <span lang="ko">{chapter.titleKo}</span>
+          <span className={styles.barSub}> · Words</span>
+        </>
+      }
+      exitTo={`/learn/${chapter.number}#words`}
+      cards={cardsForLesson(lesson)}
+      now={now}
+    />
+  )
 }
 
 interface WordStudyProps {
-  chapterNumber: number
-  titleKo: string
+  title: ReactNode
+  exitTo: string
+  exitLabel?: string
   cards: WordCard[]
   now: () => Date
 }
 
-function WordStudy({ chapterNumber, titleKo, cards, now }: WordStudyProps) {
+/** One flashcard session, for a chapter's words or the learner's own cards. */
+export function WordStudy({ title, exitTo, exitLabel, cards, now }: WordStudyProps) {
   const { data, recordWordReview } = useLearnerData()
   // The deck is chosen once when the page opens; answers given here don't reshuffle it.
   const [queue, setQueue] = useState(() => buildReviewSession(cards, wordHistory(data), now()))
@@ -71,7 +86,6 @@ function WordStudy({ chapterNumber, titleKo, cards, now }: WordStudyProps) {
   const shownAt = useRef(0)
 
   const card = queue[0]
-  const exitTo = `/learn/${chapterNumber}#words`
 
   function show() {
     shownAt.current = performance.now()
@@ -126,8 +140,7 @@ function WordStudy({ chapterNumber, titleKo, cards, now }: WordStudyProps) {
           <span aria-hidden="true">✕</span> Exit
         </Link>
         <p className={styles.barTitle}>
-          <span className={styles.num}>{chapterNumber}</span> <span lang="ko">{titleKo}</span>
-          <span className={styles.barSub}> · Words</span>
+          {title}
         </p>
       </header>
 
@@ -214,7 +227,7 @@ function WordStudy({ chapterNumber, titleKo, cards, now }: WordStudyProps) {
             </div>
           </>
         ) : (
-          <WordsDone cards={cards} opening={opening} missed={missed} exitTo={exitTo} now={now} />
+          <WordsDone cards={cards} opening={opening} missed={missed} exitTo={exitTo} exitLabel={exitLabel} now={now} />
         )}
       </main>
     </>
@@ -227,12 +240,14 @@ function WordsDone({
   opening,
   missed,
   exitTo,
+  exitLabel,
   now,
 }: {
   cards: WordCard[]
   opening: { ids: string[]; states: ReturnType<typeof cardStates>; stats: ReturnType<typeof reviewStats> }
   missed: ReadonlySet<string>
   exitTo: string
+  exitLabel?: string
   now: () => Date
 }) {
   const { data } = useLearnerData()
@@ -248,6 +263,7 @@ function WordsDone({
       after={reviewStats(cards, wordHistory(data), now())}
       newlyLearned={changes.newlyLearned.map((id) => koById.get(id) ?? id)}
       exitTo={exitTo}
+      exitLabel={exitLabel}
       verb="Study"
     />
   )

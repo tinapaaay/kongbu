@@ -7,7 +7,7 @@ import { join } from 'node:path'
 import { gzipSync } from 'node:zlib'
 
 /**
- * Compressed (gzip) size limits, which is roughly what a phone downloads. The main file was 148 KB (by this check) on 5 December 2026,
+ * Compressed (gzip) size limits, which is roughly what a phone downloads. The first download was 148 KB (by this check) on 5 December 2026,
  * so this catches growth, not today's size. Raise it only on purpose, after checking what grew (see README "Download size").
  */
 const MAIN_BUDGET_KB = 165
@@ -33,6 +33,21 @@ const others = await Promise.all(
   scripts.filter((f) => `assets/${f}` !== entry).map(async (f) => ({ f, text: await readFile(join('dist/assets', f), 'utf8') })),
 )
 
+/**
+ * Everything the first visit must download: the main file plus every file it imports directly, and theirs. The build tool
+ * moves code shared with an on-demand screen into its own file, so the main file alone would look smaller than it is.
+ * `import("./x.js")` (with a bracket) is on demand and doesn't count.
+ */
+const textOf = new Map([[entry.replace('assets/', ''), main], ...others.map((o) => [o.f, o.text])])
+const first = new Set()
+function addWithImports(file) {
+  if (first.has(file) || !textOf.has(file)) return
+  first.add(file)
+  for (const [, next] of textOf.get(file).matchAll(/(?:from|import)\s*["']\.\/([^"']+\.js)["']/g)) addWithImports(next)
+}
+addWithImports(entry.replace('assets/', ''))
+const firstText = [...first].map((f) => textOf.get(f)).join('\n')
+
 const problems = []
 for (const dir of chapterDirs) {
   // A sentence that appears only in this chapter's questions: the first explanation.
@@ -42,20 +57,21 @@ for (const dir of chapterDirs) {
     problems.push(`${dir}: could not find a question explanation to look for`)
     continue
   }
-  if (main.includes(marker)) problems.push(`${dir}: its questions are in the main file (${entry})`)
+  if (firstText.includes(marker)) problems.push(`${dir}: its questions are in the first download (${[...first].join(', ')})`)
   const own = others.find((o) => o.text.includes(marker))
   if (!own) problems.push(`${dir}: its questions are not in any separate file`)
   else console.log(`${dir} loads on demand from assets/${own.f}`)
 }
 
-const mainKb = kb(main)
+// Each file is compressed on its own, as it is downloaded.
+const mainKb = [...first].reduce((sum, f) => sum + kb(textOf.get(f)), 0)
 if (mainKb > MAIN_BUDGET_KB) {
   problems.push(
-    `The main file is ${mainKb.toFixed(1)} KB compressed, over the ${MAIN_BUDGET_KB} KB budget. ` +
+    `The first download is ${mainKb.toFixed(1)} KB compressed (${[...first].join(', ')}), over the ${MAIN_BUDGET_KB} KB budget. ` +
       'Find what grew (README "Download size"): load the new code with its screen or chapter instead, ' +
       'or raise MAIN_BUDGET_KB in scripts/check-content-split.mjs on purpose.',
   )
-} else console.log(`Main file: ${mainKb.toFixed(1)} KB compressed (budget ${MAIN_BUDGET_KB} KB)`)
+} else console.log(`First download: ${mainKb.toFixed(1)} KB compressed in ${first.size} ${first.size === 1 ? 'file' : 'files'} (budget ${MAIN_BUDGET_KB} KB)`)
 
 for (const { f, text } of others.filter((o) => /^chapter-\d+-/.test(o.f))) {
   const size = kb(text)

@@ -2,6 +2,8 @@ import { Navigate, Route, Routes } from 'react-router'
 import { AppLayout } from './AppLayout'
 import { QuizLayout } from './QuizLayout'
 import { SmartReviewRoute } from './SmartReviewRoute'
+import { ListeningRoute } from './ListeningRoute'
+import { MyCardsRoute, MyCardsStudyRoute } from './MyCardsRoute'
 import { TutorRoute } from './TutorRoute'
 import { DashboardPage } from '../features/dashboard/DashboardPage'
 import { ChapterLibraryPage } from '../features/chapters/ChapterLibraryPage'
@@ -13,7 +15,6 @@ import { CorrectionsPage } from '../features/corrections/CorrectionsPage'
 import { SettingsPage } from '../features/settings/SettingsPage'
 import { WordsPage } from '../features/words/WordsPage'
 import { DrillsPage } from '../features/drills/DrillsPage'
-import { ListeningPage } from '../features/listening/ListeningPage'
 import { MockSetupPage } from '../features/mock/MockSetupPage'
 import { MockPage } from '../features/quiz/MockPage'
 import { MockResultsPage } from '../features/results/MockResultsPage'
@@ -38,6 +39,7 @@ export function AppRoutes() {
         <Route path="practice" element={<Navigate to="/practice/mistakes" replace />} />
         <Route path="practice/mistakes" element={<MistakesPage />} />
         <Route path="practice/corrections" element={<CorrectionsPage />} />
+        <Route path="practice/cards" element={<MyCardsRoute />} />
         <Route path="quiz/:sessionId/results" element={<ResultsPage />} />
         <Route path="mock" element={<MockSetupPage />} />
         <Route path="mock/:sessionId/results" element={<MockResultsPage />} />
@@ -53,6 +55,9 @@ export function AppRoutes() {
       <Route path="practice/review" element={<QuizLayout />}>
         <Route index element={<SmartReviewRoute />} />
       </Route>
+      <Route path="practice/cards/study" element={<QuizLayout />}>
+        <Route index element={<MyCardsStudyRoute />} />
+      </Route>
       {/* Flashcards and form drills use the same distraction-free frame as a quiz. */}
       <Route path="learn/:chapterNumber/words" element={<QuizLayout />}>
         <Route index element={<WordsPage />} />
@@ -61,7 +66,7 @@ export function AppRoutes() {
         <Route index element={<DrillsPage />} />
       </Route>
       <Route path="learn/:chapterNumber/listening" element={<QuizLayout />}>
-        <Route index element={<ListeningPage />} />
+        <Route index element={<ListeningRoute />} />
       </Route>
     </Routes>
     </>

@@ -18,6 +18,8 @@ interface SessionSummaryProps {
   /** Korean of each item that became learned in this session. */
   newlyLearned: string[]
   exitTo: string
+  /** Where the first button goes back to. */
+  exitLabel?: string
   /** "Study" or "Drill", for the button that starts the next batch. */
   verb: string
 }
@@ -26,7 +28,7 @@ interface SessionSummaryProps {
  * DESIGN.md "Session summary": what you achieved first (a big number, the bar growing, what moved up),
  * then what comes next. It reports only what really happened; it never invents praise.
  */
-export function SessionSummary({ unit, practiced, rightFirstTime, before, after, newlyLearned, exitTo, verb }: SessionSummaryProps) {
+export function SessionSummary({ unit, practiced, rightFirstTime, before, after, newlyLearned, exitTo, exitLabel = 'Back to the chapter', verb }: SessionSummaryProps) {
   const { pathname, search } = useLocation()
   const plural = (n: number) => `${unit}${n === 1 ? '' : 's'}`
   const more = Math.min(after.fresh, 10) + after.due
@@ -83,7 +85,7 @@ export function SessionSummary({ unit, practiced, rightFirstTime, before, after,
 
       <div className={styles.controls}>
         <Link to={exitTo} className={buttons.primary}>
-          Back to the chapter
+          {exitLabel}
         </Link>
         {more > 0 && (
           // Same address, new visit (a new history entry has a new key): the page opens a fresh session.

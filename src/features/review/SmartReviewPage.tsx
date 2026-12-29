@@ -11,6 +11,7 @@ import { defaultMakeId } from '../../domain/random'
 import { buildSmartReview, smartReviewChapterIds, type ReviewItem } from '../../domain/review/smartReview'
 import { smartReviewSessionId } from '../../domain/review/smartReviewId'
 import { cardsForLesson, localDay } from '../../domain/words/spacedReview'
+import { ownWordCards } from '../../domain/words/ownCards'
 import { HowItWorks } from '../../practice/HowItWorks'
 import screen from '../../practice/practiceScreen.module.css'
 import { SpeakButton } from '../../practice/SpeakButton'
@@ -44,7 +45,7 @@ function LoadedReview({ now }: { now: () => Date }) {
           data,
           questions: contents.flatMap((c) => c.questions),
           drills: contents.flatMap((c) => c.drills ?? []),
-          cards: contents.flatMap((c) => (c.lesson ? cardsForLesson(c.lesson) : [])),
+          cards: [...contents.flatMap((c) => (c.lesson ? cardsForLesson(c.lesson) : [])), ...ownWordCards(data.ownCards)],
           now: now(),
         })
       }

@@ -13,6 +13,7 @@ import { conceptStats, weakConcepts } from '../../domain/progress/mistakes'
 import { currentChapter, nextStep, type NextStep } from '../../domain/progress/nextStep'
 import { isSmartReview } from '../../domain/review/smartReviewId'
 import { drillHistory, dueCountsByChapter, wordHistory } from '../../domain/words/spacedReview'
+import { OWN_CARDS } from '../../domain/words/ownCards'
 import { MOCK_MINUTES, MOCK_SIZE } from '../../domain/mock/mockTest'
 import { PracticeConceptButton } from '../../practice/PracticeConceptButton'
 import { quizKindLabel } from '../../practice/quizKindLabel'
@@ -259,6 +260,7 @@ function hasStudiedReviews(data: Parameters<typeof chapterProgress>[1]): boolean
 function DueForReview({ data, today }: { data: Parameters<typeof chapterProgress>[1]; today: Date }) {
   const words = dueCountsByChapter(wordHistory(data), today)
   const forms = dueCountsByChapter(drillHistory(data), today)
+  const own = words.get(OWN_CARDS) ?? 0
   const rows = [...new Set([...words.keys(), ...forms.keys()])]
     .map((chapterId) => ({ chapter: getChapter(chapterId), words: words.get(chapterId) ?? 0, forms: forms.get(chapterId) ?? 0 }))
     .filter((row) => row.chapter !== undefined)
@@ -268,7 +270,7 @@ function DueForReview({ data, today }: { data: Parameters<typeof chapterProgress
       <h2 id="review-heading" className={styles.boxTitle}>
         Due for review
       </h2>
-      {rows.length > 0 ? (
+      {rows.length > 0 || own > 0 ? (
         <ul className={styles.list}>
           {rows.map(({ chapter, words, forms }) => (
             <li key={chapter!.id} className={styles.listRow}>
@@ -289,6 +291,14 @@ function DueForReview({ data, today }: { data: Parameters<typeof chapterProgress
               </span>
             </li>
           ))}
+          {own > 0 && (
+            <li className={styles.listRow}>
+              <span className={styles.strong}>My flashcards</span>
+              <Link to="/practice/cards/study" className={styles.chapterLink}>
+                <span className={styles.num}>{own}</span> <span>{plural(own, 'word')}</span>
+              </Link>
+            </li>
+          )}
         </ul>
       ) : (
         <p className={styles.meta}>Nothing due today. Words and forms you studied come back when it's time.</p>

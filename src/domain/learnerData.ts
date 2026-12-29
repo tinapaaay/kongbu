@@ -1,5 +1,6 @@
 import { z } from 'zod'
 import { savedCorrectionSchema } from './savedCorrections'
+import { OWN_CARDS, ownCardSchema } from './words/ownCards'
 import { tutorSessionSchema } from './tutor'
 import { chapterIdSchema, choiceIdSchema } from '../content/schemas'
 
@@ -151,15 +152,18 @@ export const chapterVisitSchema = z.object({
 })
 export type ChapterVisit = z.infer<typeof chapterVisitSchema>
 
+/** Where a flashcard comes from: a chapter, or the learner's own imported cards (version 13). */
+const cardSourceSchema = z.union([chapterIdSchema, z.literal(OWN_CARDS)])
+
 /**
  * One flashcard answer: "got it" or "again". Never edited after it is saved.
  * When a word is due next is calculated from these facts (see domain/words/spacedReview.ts).
  */
 export const wordReviewSchema = z.object({
   id: z.string().min(1),
-  /** `${chapterId}:${Korean word}`, e.g. "ch11:빨래하다". */
+  /** `${chapterId}:${Korean word}`, e.g. "ch11:빨래하다", or `mine:${Korean word}` for an imported card. */
   cardId: z.string().min(1),
-  chapterId: chapterIdSchema,
+  chapterId: cardSourceSchema,
   result: z.enum(['again', 'got-it']),
   reviewedAt: isoDateTime,
 })
@@ -189,7 +193,7 @@ export type DrillReview = z.infer<typeof drillReviewSchema>
  * Keyed by card id or drill id. Scheduling starts here and replays only the newer facts.
  */
 export const reviewSummarySchema = z.object({
-  chapterId: chapterIdSchema,
+  chapterId: cardSourceSchema,
   box: z.number().int().min(0).max(5),
   reviewCount: z.number().int().positive(),
   lastReviewedAt: isoDateTime,
@@ -203,7 +207,7 @@ export const visitRecordSchema = z.object({
 export type VisitRecord = z.infer<typeof visitRecordSchema>
 
 export const learnerDataSchema = z.object({
-  schemaVersion: z.literal(12),
+  schemaVersion: z.literal(13),
   chapterVisits: z.record(z.string(), chapterVisitSchema),
   visitRecords: z.array(visitRecordSchema),
   /** The unfinished practice exam, if any. */
@@ -228,6 +232,8 @@ export const learnerDataSchema = z.object({
   tutorSessions: z.array(tutorSessionSchema),
   /** AI corrections the learner chose to practice, oldest first. Never counted as answers, mistakes or mastery. */
   savedCorrections: z.array(savedCorrectionSchema),
+  /** Flashcards the learner imported, oldest first. Their reviews are in wordReviews like any other word's. */
+  ownCards: z.array(ownCardSchema),
   /** When a backup file was last downloaded. null means never. */
   lastBackupAt: isoDateTime.nullable(),
   /**
@@ -241,7 +247,7 @@ export type LearnerData = z.infer<typeof learnerDataSchema>
 /** A brand-new learner: no visits, no quizzes, no attempts, no flashcard or drill reviews. */
 export function emptyLearnerData(): LearnerData {
   return {
-    schemaVersion: 12,
+    schemaVersion: 13,
     visitRecords: [],
     chapterVisits: {},
     activeSession: null,
@@ -256,6 +262,7 @@ export function emptyLearnerData(): LearnerData {
     drillSummaries: {},
     tutorSessions: [],
     savedCorrections: [],
+    ownCards: [],
     lastBackupAt: null,
   }
 }

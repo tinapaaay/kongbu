@@ -1,5 +1,6 @@
 import type { ChapterId, Lesson } from '../../content/schemas'
 import type { DrillReview, WordReview } from '../learnerData'
+import { OWN_CARDS } from './ownCards'
 
 /*
   Flashcards with spaced repetition, using the Leitner system.
@@ -32,11 +33,12 @@ export const NEW_WORDS_PER_SESSION = 10
 
 export interface WordCard {
   id: string
-  chapterId: ChapterId
+  /** The chapter it belongs to, or OWN_CARDS for one the learner imported. */
+  chapterId: ChapterId | typeof OWN_CARDS
   /** The Korean word or phrase, exactly as in the lesson. */
   ko: string
   en: string
-  /** The vocabulary group it came from, shown as a hint. */
+  /** The vocabulary group it came from. Empty for an imported card. */
   groupKo: string
   groupEn: string
 }
@@ -108,9 +110,21 @@ function asHistory(input: HistoryInput): ReviewHistory {
   return Array.isArray(input) ? { facts: input, summaries: {} } : (input as ReviewHistory)
 }
 
-/** Flashcard history from saved progress. */
-export function wordHistory(data: { wordReviews: readonly WordReview[]; wordSummaries: Readonly<Record<string, ReviewSummary>> }): ReviewHistory {
-  return { facts: data.wordReviews, summaries: data.wordSummaries }
+/**
+ * Flashcard history from saved progress. Reviews of an own card that was removed stay saved (they were real study, and
+ * count if the card is imported again), but are left out here, so a card that is gone is never "due".
+ */
+export function wordHistory(data: {
+  wordReviews: readonly WordReview[]
+  wordSummaries: Readonly<Record<string, ReviewSummary>>
+  ownCards: readonly { id: string }[]
+}): ReviewHistory {
+  const own = new Set(data.ownCards.map((c) => c.id))
+  const exists = (id: string, chapterId: string) => chapterId !== OWN_CARDS || own.has(id)
+  return {
+    facts: data.wordReviews.filter((r) => exists(r.cardId, r.chapterId)),
+    summaries: Object.fromEntries(Object.entries(data.wordSummaries).filter(([id, s]) => exists(id, s.chapterId))),
+  }
 }
 
 /** Form-drill history from saved progress. */
