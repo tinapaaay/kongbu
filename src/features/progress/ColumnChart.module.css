@@ -1,0 +1,188 @@
+/* DESIGN.md "Trend chart": thin blue columns from one baseline, hairline grid, all text in the app's text colors. */
+.chart {
+  --axis: 44px;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--spacing-xs);
+}
+
+.readout {
+  min-height: 48px;
+  color: var(--color-secondary);
+  font-size: 14px;
+  line-height: 1.5;
+}
+
+.readout strong {
+  color: var(--color-on-surface);
+  font-size: 16px;
+}
+
+.frame {
+  display: grid;
+  grid-template-columns: var(--axis) minmax(0, 1fr);
+  height: 160px;
+  margin-top: var(--spacing-sm);
+}
+
+.marks,
+.plot {
+  position: relative;
+}
+
+.marks span {
+  position: absolute;
+  right: var(--spacing-sm);
+  transform: translateY(50%);
+  color: var(--color-secondary);
+  font: 700 14px/1 var(--font-label);
+  font-variant-numeric: tabular-nums;
+}
+
+.grid,
+.line {
+  position: absolute;
+  right: 0;
+  left: 0;
+  pointer-events: none;
+}
+
+.grid {
+  border-top: 1px solid var(--color-border);
+}
+
+.line {
+  border-top: 1.5px dashed var(--color-secondary);
+}
+
+/* On a white patch, so it stays readable over a tall column. */
+.line span {
+  position: absolute;
+  bottom: 2px;
+  left: 0;
+  padding: 0 var(--spacing-xs);
+  background: var(--color-surface);
+  color: var(--color-secondary);
+  font-size: 14px;
+  line-height: 1.3;
+}
+
+.columns {
+  position: absolute;
+  inset: 0;
+  display: flex;
+}
+
+/* The whole slot is the target, so a short or empty column is as easy to reach as a tall one. */
+.column,
+.active {
+  display: flex;
+  flex: 1 1 0;
+  align-items: flex-end;
+  justify-content: center;
+  min-width: 0;
+  padding: 0 2px;
+  border: 0;
+  background: transparent;
+  cursor: pointer;
+}
+
+.active {
+  background: var(--color-primary-subtle);
+}
+
+.column:focus-visible,
+.active:focus-visible {
+  outline: 3px solid var(--color-primary-strong);
+  outline-offset: 0;
+}
+
+.bar {
+  width: 100%;
+  max-width: 24px;
+  background: var(--color-primary);
+  border-radius: var(--rounded-sm) var(--rounded-sm) 0 0;
+}
+
+.ticks {
+  display: flex;
+  margin-left: var(--axis);
+  color: var(--color-secondary);
+  font: 700 14px/1.5 var(--font-label);
+}
+
+.ticks > span {
+  display: flex;
+  flex: 1 1 0;
+  justify-content: center;
+  min-width: 0;
+  min-height: 21px;
+  white-space: nowrap;
+}
+
+/* A date is wider than its column: the first grows to the right, the last to the left. Numbers stay centered. */
+.ticks > .wide:first-child {
+  justify-content: flex-start;
+}
+
+.ticks > .wide:last-child {
+  justify-content: flex-end;
+}
+
+.details summary {
+  display: inline-flex;
+  align-items: center;
+  min-height: var(--spacing-touch-target);
+  color: var(--color-primary-strong);
+  font-size: 14px;
+  font-weight: 700;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  cursor: pointer;
+}
+
+.details summary:focus-visible {
+  outline: 3px solid var(--color-primary-strong);
+  outline-offset: 2px;
+}
+
+.table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 14px;
+  line-height: 1.5;
+}
+
+.table th,
+.table td {
+  padding: var(--spacing-sm) 0;
+  border-bottom: 1px solid var(--color-border);
+  text-align: left;
+}
+
+.table td,
+.table th:last-child {
+  text-align: right;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+
+.table tbody th {
+  font-weight: 400;
+}
+
+.hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+}
+
+/* Windows high contrast removes backgrounds, which would hide the columns. */
+@media (forced-colors: active) {
+  .bar {
+    background: CanvasText;
+    forced-color-adjust: none;
+  }
+}

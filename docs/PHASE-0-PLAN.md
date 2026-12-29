@@ -508,7 +508,7 @@ Each milestone ends with something you can run and understand.
   - [ ] Voice and broader tutor integration
 - [ ] **Phase 5: Listening and analytics.** Listening, audio, richer analytics
   - [x] Listening with the device's Korean voice, Chapters 1–30
-  - [ ] Richer analytics
+  - [x] Richer analytics
 
 ### Planned local commands
 
