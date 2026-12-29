@@ -132,6 +132,12 @@ describe('Practicing one grammar point', () => {
     }
   })
 
+  it('every grammar box links to the AI tutor for that grammar', async () => {
+    renderApp('/learn/11')
+    const links = await screen.findAllByRole('link', { name: /^Practice with the AI tutor/ })
+    expect(links.map((l) => l.getAttribute('href'))).toEqual(['a-eo-ya-doeda', 'eul-geyo', 's-irregular'].map((id) => `/learn/11/tutor?focus=grammar.${id}`))
+  })
+
   it('starts a concept review for that grammar', async () => {
     const storage = await renderChapter()
     const conceptId = getLesson('ch11')!.grammar[1].conceptId

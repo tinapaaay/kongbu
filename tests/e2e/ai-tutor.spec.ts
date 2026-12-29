@@ -1,5 +1,6 @@
 import { expect, test } from '@playwright/test'
 import AxeBuilder from '@axe-core/playwright'
+import { expectHeading, takeQuickExam } from './helpers.ts'
 
 test('AI role-play has bounded turns, local history, and an accessible correction summary', async ({ page, browserName }) => {
   // Deterministic transport fixture: CI never needs credentials or spends API credits.
@@ -38,6 +39,32 @@ test('AI role-play has bounded turns, local history, and an accessible correctio
   }
   await page.reload()
   await expect(summary).toContainText('Location particle · 2 times')
+})
+
+test('a grammar mistake opens the tutor on that grammar, and a reload keeps the conversation', async ({ page, browserName }) => {
+  await page.setViewportSize({ width: 375, height: 812 })
+  const focuses: string[] = []
+  await page.route('**/api/tutor', async (route) => {
+    focuses.push(route.request().postDataJSON().settings.focus)
+    await route.fulfill({ json: { replyKo: '한 문장을 만들어 보세요.', explanationEn: null, correction: null } })
+  })
+  await takeQuickExam(page) // every question skipped, so its concepts are open mistakes
+  await page.goto('/practice/mistakes')
+  await page.getByRole('link', { name: /^Practice with the AI tutor/ }).first().click()
+  await expectHeading(page, 'AI grammar & role-play')
+  const focus = await page.getByLabel('Grammar focus').inputValue()
+  expect(focus).not.toBe('')
+  expect(focuses).toEqual([])
+  expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(375)
+  if (browserName === 'chromium') {
+    const result = await new AxeBuilder({ page }).withTags(['wcag2a', 'wcag2aa', 'wcag21aa']).analyze()
+    expect(result.violations.map((v) => v.id)).toEqual([])
+  }
+  await page.getByRole('button', { name: 'Start AI practice' }).click()
+  await expect(page.getByText('0 of 8 replies')).toBeVisible()
+  await page.reload()
+  await expect(page.getByText('0 of 8 replies')).toBeVisible()
+  expect(focuses).toEqual([focus])
 })
 
 test('Gemini quota errors preserve the unsent reply and stop without automatic retries', async ({ page }) => {

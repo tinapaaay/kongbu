@@ -155,7 +155,7 @@ All eight steps pass in the browser tests: open the dashboard, select Chapter 11
 
 - **Phase 2: Sync across devices.** Done: export and import of all progress as a backup file. Built and live: optional Supabase sync with password sign-in ([#12](https://github.com/tinapaaay/kongbu/pull/12)); its check on real devices is tracked in [#5](https://github.com/tinapaaay/kongbu/issues/5). Left: question management.
 - **Phase 3: Flashcards and smart review.** Done: flashcards with spaced repetition, Targeted Review (short reviews of one concept), timed exam mode (the mock test), Smart Review (open mistakes, weak concepts, and due words and forms from every chapter in one short session, each with the reason it was chosen), and importing your own flashcards from a CSV file ([format](docs/FLASHCARD-IMPORT.md)). Nothing left.
-- **Phase 4: AI tutor.** Done: AI grammar practice and role-play, saved corrections, personal hosting behind a private code. Left: voice and broader tutor integration.
+- **Phase 4: AI tutor.** Done: AI grammar practice and role-play, saved corrections, personal hosting behind a private code. It also opens from each grammar point and from grammar mistakes ([#53](https://github.com/tinapaaay/kongbu/issues/53)). Left: voice.
 - **Phase 5: Listening and analytics.** Built: original listening practice read by the device's Korean voice, in Chapters 1–30 ([#21](https://github.com/tinapaaay/kongbu/issues/21)). Also Progress over time ([#55](https://github.com/tinapaaay/kongbu/issues/55)), opened from the Dashboard: exam scores, weak concepts and study days, week by week. The listening sound still needs a check by ear.
 
 ## Design system
@@ -392,6 +392,8 @@ A timed practice test across several chapters (issue #24), at `/mock` or from th
 During a session it reads as a chat: the tutor on the left, you on the right, a correction under your own message, a thinking bubble while the tutor answers, and a slim reply bar (Enter sends, Shift+Enter adds a line, never mid-syllable while composing Korean).
 
 Each available chapter has **AI grammar & role-play**. Grammar practice asks one original short exercise at a time and explains your answer. Role-play uses one or two short Korean sentences, continues naturally before an English correction, and stops after eight learner replies. Role-play starts with the chapter's first ready-made scenario. Roles and grammar focus are editable before starting.
+
+**Practice with the AI tutor** appears in each grammar box and beside grammar concepts with open mistakes. It opens the setup in grammar mode with that point chosen. Nothing is sent until you press **Start AI practice**, your missed question and answer are never sent, and older conversations stay in the list. Word and culture mistakes don't have the link, because the tutor's focus is always a grammar point.
 
 Role-play offers ready-made **scenarios** for each chapter (for example, joining a company photo club in Chapter 18). Choosing one shows the situation and fills in the tutor's role, your goal and a grammar focus from that chapter; nothing is sent until **Start AI practice**. You can edit them or choose **Write my own**. Scenarios are original, live in each chapter's folder (`src/content/chapter-NN/roleplays.ts`) so they download with that chapter, and content validation requires at least one for every chapter with a lesson, focused on one of its own grammar points. A saved session keeps the settings it started with.
 

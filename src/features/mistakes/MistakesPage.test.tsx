@@ -89,6 +89,12 @@ describe('Mistake Review: list', () => {
     expect(within(fixed).queryByRole('button', { name: /^Practice this concept/ })).not.toBeInTheDocument()
   })
 
+  it('links open grammar mistakes to the AI tutor, but not word mistakes', async () => {
+    await openMistakes()
+    const links = screen.getAllByRole('link', { name: /^Practice with the AI tutor/ })
+    expect(links.map((l) => l.getAttribute('href'))).toEqual(['/learn/11/tutor?focus=grammar.eul-geyo'])
+  })
+
   it('starts a short quiz on just that concept, missed questions included', async () => {
     const storage = learnerWithMistakes()
     const user = userEvent.setup()
