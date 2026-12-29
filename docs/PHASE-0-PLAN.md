@@ -503,10 +503,10 @@ Each milestone ends with something you can run and understand.
   - [x] Timed exam mode (added after this plan)
   - [x] Smart Review
   - [x] Flashcard import
-- [ ] **Phase 4: AI tutor.** Secure backend and AI tutor
+- [x] **Phase 4: AI tutor.** Secure backend and AI tutor
   - [x] Secure backend, AI grammar practice and role-play
   - [x] Tutor opens from grammar points and grammar mistakes
-  - [ ] Voice
+  - [x] Hearing the tutor's replies with the device's voice
 - [ ] **Phase 5: Listening and analytics.** Listening, audio, richer analytics
   - [x] Listening with the device's Korean voice, Chapters 1–30
   - [x] Richer analytics

@@ -46,6 +46,12 @@ Rules carried over: playback only on request, one clip at a time, stop on Stop, 
 
 **Stopping and failing (16 December 2026).** Some browsers list their voices up to 1.5 seconds late. A clip still waiting for them is dropped if you stop it, start another or leave the screen, so nothing starts talking on the next page. Reloading or closing the page stops speech too. A stopped clip and a failed one both arrive as an "error" from the browser; only a real failure shows a message, and it never marks an answer. If a browser neither plays nor reports an error, Kongbu can't tell: the button stays on Stop, and you can press it and try again.
 
+## AI tutor replies (issue #52, 29 December 2026)
+
+The tutor's Korean replies and corrected sentences use the same Listen button and rules: device voices only, on request, one clip at a time, stopped on leaving or opening another conversation. The text is already on screen, so hearing it makes no request, costs nothing and uses none of the tutor's daily allowance. English explanations are never read.
+
+**Speaking to the tutor is left out.** A browser's speech recognition can send the recording to Apple or Google, and a paid service would need a key and a cost limit. Either would break the promise that no audio leaves the device. Adding it later needs its own decision record covering privacy, consent and cost. Learners can already use their keyboard's own dictation, which their device controls.
+
 ## Manual checks still to do
 
 Automated tests mock speech. On real devices, confirm a word and an example play in Korean, a second tap stops it, and leaving the page stops it:
@@ -54,5 +60,7 @@ Automated tests mock speech. On real devices, confirm a word and an example play
 2. Safari on Mac.
 3. Safari on iPhone, and the Home Screen app, including in Airplane Mode.
 4. Listening (`/learn/16/listening`) on all three: a two-speaker item plays every line in order with two pitches, Stop and Next stop it, and with Korean voices removed the screen offers the script. Also: Back and reload stop it, and it plays in Airplane Mode after one online visit.
+
+5. An AI tutor reply plays in Korean, and a second tap or opening another saved session stops it.
 
 If an iPhone has no Korean voice: Settings → Accessibility → Spoken Content → Voices → Korean (menu names may differ by iOS version).
