@@ -2,23 +2,21 @@ import { Navigate, Route, Routes } from 'react-router'
 import { AppLayout } from './AppLayout'
 import { QuizLayout } from './QuizLayout'
 import { SmartReviewRoute } from './SmartReviewRoute'
+import { CorrectionsRoute } from './CorrectionsRoute'
+import { DrillsRoute } from './DrillsRoute'
 import { ListeningRoute } from './ListeningRoute'
+import { MockResultsRoute, MockRoute, MockSetupRoute } from './MockRoutes'
 import { MyCardsRoute, MyCardsStudyRoute } from './MyCardsRoute'
 import { ProgressRoute } from './ProgressRoute'
 import { TutorRoute } from './TutorRoute'
+import { WordsRoute } from './WordsRoute'
 import { DashboardPage } from '../features/dashboard/DashboardPage'
 import { ChapterLibraryPage } from '../features/chapters/ChapterLibraryPage'
 import { ChapterPage } from '../features/chapters/ChapterPage'
 import { QuizPage } from '../features/quiz/QuizPage'
 import { ResultsPage } from '../features/results/ResultsPage'
 import { MistakesPage } from '../features/mistakes/MistakesPage'
-import { CorrectionsPage } from '../features/corrections/CorrectionsPage'
 import { SettingsPage } from '../features/settings/SettingsPage'
-import { WordsPage } from '../features/words/WordsPage'
-import { DrillsPage } from '../features/drills/DrillsPage'
-import { MockSetupPage } from '../features/mock/MockSetupPage'
-import { MockPage } from '../features/quiz/MockPage'
-import { MockResultsPage } from '../features/results/MockResultsPage'
 import { PrefetchChapters } from './PrefetchChapters'
 import { NotFoundPage } from '../components/NotFoundPage'
 
@@ -39,11 +37,11 @@ export function AppRoutes() {
         <Route path="learn/:chapterNumber/tutor" element={<TutorRoute />} />
         <Route path="practice" element={<Navigate to="/practice/mistakes" replace />} />
         <Route path="practice/mistakes" element={<MistakesPage />} />
-        <Route path="practice/corrections" element={<CorrectionsPage />} />
+        <Route path="practice/corrections" element={<CorrectionsRoute />} />
         <Route path="practice/cards" element={<MyCardsRoute />} />
         <Route path="quiz/:sessionId/results" element={<ResultsPage />} />
-        <Route path="mock" element={<MockSetupPage />} />
-        <Route path="mock/:sessionId/results" element={<MockResultsPage />} />
+        <Route path="mock" element={<MockSetupRoute />} />
+        <Route path="mock/:sessionId/results" element={<MockResultsRoute />} />
         <Route path="progress" element={<ProgressRoute />} />
         <Route path="settings" element={<SettingsPage />} />
         <Route path="*" element={<NotFoundPage />} />
@@ -52,7 +50,7 @@ export function AppRoutes() {
         <Route index element={<QuizPage />} />
       </Route>
       <Route path="mock/:sessionId" element={<QuizLayout />}>
-        <Route index element={<MockPage />} />
+        <Route index element={<MockRoute />} />
       </Route>
       <Route path="practice/review" element={<QuizLayout />}>
         <Route index element={<SmartReviewRoute />} />
@@ -62,10 +60,10 @@ export function AppRoutes() {
       </Route>
       {/* Flashcards and form drills use the same distraction-free frame as a quiz. */}
       <Route path="learn/:chapterNumber/words" element={<QuizLayout />}>
-        <Route index element={<WordsPage />} />
+        <Route index element={<WordsRoute />} />
       </Route>
       <Route path="learn/:chapterNumber/drills" element={<QuizLayout />}>
-        <Route index element={<DrillsPage />} />
+        <Route index element={<DrillsRoute />} />
       </Route>
       <Route path="learn/:chapterNumber/listening" element={<QuizLayout />}>
         <Route index element={<ListeningRoute />} />

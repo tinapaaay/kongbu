@@ -289,7 +289,7 @@ Screens use progress only through `useLearnerData()`. Storage details stay in `s
 
 ## Download size
 
-The first visit downloads the main JavaScript file and the few files it shares with on-demand screens; the check adds them all up. Smart review, My flashcards, Progress over time, Listening and the AI tutor are downloaded when they are opened. Each chapter is its own file, downloaded only when that chapter is opened. `npm run check:content-split`, part of `npm run verify`, measures them compressed (gzip, roughly what a phone downloads) and fails over budget. The budgets are in `scripts/check-content-split.mjs`.
+The first visit downloads the main JavaScript file and the few files it shares with on-demand screens; the check adds them all up. Smart review, My flashcards, Progress over time, Listening, the AI tutor, flashcards, form drills, saved corrections and the mock test are downloaded when they are opened. Each chapter is its own file, downloaded only when that chapter is opened. `npm run check:content-split`, part of `npm run verify`, measures them compressed (gzip, roughly what a phone downloads) and fails over budget. The budgets are in `scripts/check-content-split.mjs`.
 
 | File | 5 Dec 2026 | Budget |
 | --- | --- | --- |
@@ -297,6 +297,8 @@ The first visit downloads the main JavaScript file and the few files it shares w
 | Each chapter | 5–8 KB | 15 KB |
 
 What the first download held then (before compression, 487 KB): React's page rendering (`react-dom`) 42%, Zod (checks saved data and content) 18%, all screens 15%, React Router 8%, study rules 3%, and every chapter's concept names about 1 KB per chapter. So 60 chapters add only about 60 KB before compression, and chapters are not the main growth risk. New screens and libraries are.
+
+On 29 December 2026 it had reached 164.4 KB. Loading flashcards, form drills, saved corrections and the mock test on demand brought it down to 154.7 KB. Each new chapter adds about 0.25 KB, so there is room for all 60.
 
 If the check fails, find what grew before raising the budget:
 
