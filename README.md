@@ -176,14 +176,15 @@ All eight steps pass in the browser tests: open the dashboard, select Chapter 11
 - The 26 Chapter 55 questions, 16 form drills and 8 listening items (Industrial Safety and Hygiene Equipment) are marked `draft`, authored against Book 2, pages 256–265. See the [Chapter 55 review](docs/content/chapter-55-review.md).
 - The 26 Chapter 56 questions, 16 form drills and 8 listening items (Industrial Accidents and First Aid) are marked `draft`, authored against Book 2, pages 266–275. See the [Chapter 56 review](docs/content/chapter-56-review.md).
 - The 26 Chapter 57 questions, 16 form drills and 8 listening items (Employment Permit System) are marked `draft`, authored against Book 2, pages 276–285. See the [Chapter 57 review](docs/content/chapter-57-review.md).
-- Chapters 1–57 have content. Other chapters show their real titles with "Content coming later." Further chapters are added one at a time.
+- The 26 Chapter 58 questions, 16 form drills and 8 listening items (Labor Standards Act) are marked `draft`, authored against Book 2, pages 286–295. See the [Chapter 58 review](docs/content/chapter-58-review.md).
+- Chapters 1–58 have content. Other chapters show their real titles with "Content coming later." Further chapters are added one at a time.
 
 **Later phases: done and left:**
 
 - **Phase 2: Sync across devices.** Done: export and import of all progress as a backup file. Built and live: optional Supabase sync with password sign-in ([#12](https://github.com/tinapaaay/kongbu/pull/12)); its check on real devices is tracked in [#5](https://github.com/tinapaaay/kongbu/issues/5). Left: question management.
 - **Phase 3: Flashcards and smart review.** Done: flashcards with spaced repetition, Targeted Review (short reviews of one concept), timed exam mode (the mock test), Smart Review (open mistakes, weak concepts, and due words and forms from every chapter in one short session, each with the reason it was chosen), and importing your own flashcards from a CSV file ([format](docs/FLASHCARD-IMPORT.md)). Nothing left.
 - **Phase 4: AI tutor.** Done: AI grammar practice and role-play, saved corrections, personal hosting behind a private code. It also opens from each grammar point and from grammar mistakes ([#53](https://github.com/tinapaaay/kongbu/issues/53)), and its Korean can be heard with the device's own voice ([#52](https://github.com/tinapaaay/kongbu/issues/52)). Speaking to the tutor is not planned: see [ADR-003](docs/ADR-003-korean-playback.md#ai-tutor-replies-issue-52-29-december-2026).
-- **Phase 5: Listening and analytics.** Built: original listening practice read by the device's Korean voice, in Chapters 1–57 ([#21](https://github.com/tinapaaay/kongbu/issues/21)). Also Progress over time ([#55](https://github.com/tinapaaay/kongbu/issues/55)), opened from the Dashboard: exam scores, weak concepts and study days, week by week. The listening sound still needs a check by ear.
+- **Phase 5: Listening and analytics.** Built: original listening practice read by the device's Korean voice, in Chapters 1–58 ([#21](https://github.com/tinapaaay/kongbu/issues/21)). Also Progress over time ([#55](https://github.com/tinapaaay/kongbu/issues/55)), opened from the Dashboard: exam scores, weak concepts and study days, week by week. The listening sound still needs a check by ear.
 
 ## Design system
 
@@ -276,6 +277,7 @@ All study material lives in `src/content/`, and screens read it only through `sr
 - `chapter-55/`: the draft Industrial Safety and Hygiene Equipment lesson, 5 concepts, 26 original questions, 16 form drills, 8 listening items, and a role-play preset.
 - `chapter-56/`: the draft Industrial Accidents and First Aid lesson, 5 concepts, 26 original questions, 16 form drills, 8 listening items, and a role-play preset.
 - `chapter-57/`: the draft Employment Permit System lesson, 5 concepts, 26 original questions, 16 form drills, 8 listening items, and a role-play preset.
+- `chapter-58/`: the draft Labor Standards Act lesson, 5 concepts, 26 original questions, 16 form drills, 8 listening items, and a role-play preset.
 - `schemas.ts`: the rules every chapter, concept, question, and lesson must follow.
 - **What loads when:** chapter titles and concept names load with the app. Each chapter's lesson and questions (`chapter-11/index.ts`) are a separate file, downloaded the first time a screen needs them through `loadChapterContent()` or `useChapterContent()`. The app also downloads your current chapter in the background, so it keeps working if the connection drops after the app opens. `index.ts` finds chapters by their `chapter-NN/` folders, so adding a folder is all it takes: see [Adding a chapter](docs/content/adding-a-chapter.md), which also has the concept ID naming rule and the branch workflow for chapter authors.
 - `questionBuilder.ts`: the shared `questionMaker()` and standard instructions that every chapter's `questions.ts` uses.
@@ -331,7 +333,7 @@ Kongbu is a **Progressive Web App**: on Android and desktop Chrome, use **Instal
 
 A **service worker** (`vite-plugin-pwa`) saves every built file the first time the app opens, including each chapter, so after one visit lesson and practice pages open offline. AI practice still needs the local backend and an internet connection. The update notice appears when a new version has been downloaded. The new version loads only when you tap Reload, so a deploy never interrupts a quiz. Browser tests turn the service worker off (`serviceWorkers: 'block'` in `playwright.config.ts`) except in `installable-offline.spec.ts`, because it would answer requests that tests block on purpose.
 
-**Listening.** The speaker buttons on words, grammar examples and flashcards read the Korean aloud with the device's own Korean voice (the browser's Web Speech API). Only voices that run on the device are used, so no text is sent anywhere and it works offline; network voices such as Chrome's "Google 한국의" are ignored. If a device has no Korean voice, the button says so and studying carries on as text. On iPhone, Korean voices can be added in Settings → Accessibility → Spoken Content → Voices. Chapters 1–57 also have [listening practice](#listening-practice) built on the same voices. Why this approach, and what is still to check by hand: [docs/ADR-003-korean-playback.md](docs/ADR-003-korean-playback.md).
+**Listening.** The speaker buttons on words, grammar examples and flashcards read the Korean aloud with the device's own Korean voice (the browser's Web Speech API). Only voices that run on the device are used, so no text is sent anywhere and it works offline; network voices such as Chrome's "Google 한국의" are ignored. If a device has no Korean voice, the button says so and studying carries on as text. On iPhone, Korean voices can be added in Settings → Accessibility → Spoken Content → Voices. Chapters 1–58 also have [listening practice](#listening-practice) built on the same voices. Why this approach, and what is still to check by hand: [docs/ADR-003-korean-playback.md](docs/ADR-003-korean-playback.md).
 
 The icons in `public/` are drawn by `swift scripts/make-icons.swift` (macOS, with the system Korean font). Run it again only if the icon design changes.
 
@@ -400,7 +402,7 @@ A timed practice test across several chapters (issue #24), at `/mock` or from th
 
 ## Form drills
 
-- Chapters 2–57 have drills (903 in all). They show a **Form drills** tile next to Word practice, and each grammar box that changes a word's form has **Drill the forms**. Particles like (으)로 and 에서/까지 have no drills: they only attach to a noun, so there is no form to practice.
+- Chapters 2–58 have drills (919 in all). They show a **Form drills** tile next to Word practice, and each grammar box that changes a word's form has **Drill the forms**. Particles like (으)로 and 에서/까지 have no drills: they only attach to a noun, so there is no form to practice.
 - A drill shows a dictionary form plus an ending (닦다 + -아야/어야 되다) and four forms. Right after you answer, you see the result, the right form with its English meaning (닦아야 돼요 have to wipe), and the rule; a missed drill comes round again before you finish. Every drill must have a `meaning`, and `npm test` checks it.
 - Drills use the same spaced review as flashcards, and the Dashboard's **Due for review** box lists both words and forms.
 - **Typing the form (Chapter 11 for now, issue #23).** A **Choose / Type** switch at the top of Form drills lets you type the form in Korean instead of picking it. The choice is remembered on this device (not in saved progress or backups). Drills that can't be typed yet are always shown as choices, and the switch only appears in chapters with typeable drills.
@@ -413,7 +415,7 @@ A timed practice test across several chapters (issue #24), at `/mock` or from th
 
 ## Listening practice
 
-- **Chapters 1–57, 8 draft items each (456 in all)** (issue #21). Each of those chapter pages shows a **듣기 Listening** tile; the screen is at `/learn/16/listening` and so on. Scripts are original and avoid the book's own listening items.
+- **Chapters 1–58, 8 draft items each (464 in all)** (issue #21). Each of those chapter pages shows a **듣기 Listening** tile; the screen is at `/learn/16/listening` and so on. Scripts are original and avoid the book's own listening items.
 - Press **Play** to hear an original Korean script read by your device's own Korean voice, then choose one of four answers. Speech starts only when you press it, only one clip plays at a time, and pressing Stop, moving on or leaving the screen stops it. In dialogues the man and the woman get two different Korean voices when the device has them (Macs and iPhones usually do); with only one voice, a slightly lower and higher pitch tells them apart.
 - **Slow / Normal** beside Play sets the reading speed. Slow is for learning; Normal is closer to the exam. The choice is remembered on this device (not in your saved data or backups).
 - The script and its English stay hidden until you answer. **Read the script instead** is there for anyone who can't listen (no sound, hearing, a noisy place); those answers are reported separately at the end and never added to the listening score. The same goes for answers you give without hearing the sound (you never pressed Play, or it failed).
