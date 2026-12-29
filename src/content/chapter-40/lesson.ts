@@ -1,0 +1,135 @@
+import type { Lesson } from '../schemas'
+
+/** Original draft content; pending teacher review. */
+export const chapter40Lesson: Lesson = {
+  chapterId: 'ch40',
+  objectives: [
+    { ko: '길이와 무게를 재는 표현을 써요.', en: 'Use expressions for measuring length and weight.' },
+    { ko: '다른 방법으로 바꾸는 것을 말해요.', en: 'Say that you will do something a different way.' },
+    { ko: '본 것을 보고 추측해요.', en: 'Make a guess from what you can see.' },
+  ],
+  vocabulary: [
+    {
+      titleKo: '혼합하기', titleEn: 'Mixing',
+      conceptId: 'vocabulary.mixing-measuring', textbookRef: { volume: 2, page: 107 },
+      items: [
+        { ko: '혼합하다', en: 'to mix' },
+        { ko: '원재료', en: 'raw material' },
+        { ko: '첨가제', en: 'additive' },
+        { ko: '혼합기', en: 'mixer' },
+        { ko: '비율', en: 'ratio' },
+        { ko: '투입하다', en: 'to insert' },
+      ],
+    },
+    {
+      titleKo: '측정하기', titleEn: 'Measuring',
+      conceptId: 'vocabulary.mixing-measuring', textbookRef: { volume: 2, page: 107 },
+      items: [
+        { ko: '측정하다', en: 'to measure' },
+        { ko: '무게를 재다/중량을 측정하다', en: 'to weigh, to measure weight' },
+        { ko: '길이를 측정하다', en: 'to measure length' },
+        { ko: '접시 저울', en: 'pan scale' },
+        { ko: '전자 저울', en: 'electronic scale' },
+        { ko: '자', en: 'ruler' },
+        { ko: '줄자', en: 'tape measure' },
+        { ko: '버니어 캘리퍼스', en: 'vernier calipers' },
+        { ko: '가로', en: 'width' },
+        { ko: '세로', en: 'vertical length' },
+      ],
+    },
+    {
+      titleKo: '불량품', titleEn: 'Defective products',
+      conceptId: 'vocabulary.product-defects', textbookRef: { volume: 2, page: 110 },
+      items: [
+        { ko: '불량품', en: 'defective product' },
+        { ko: '불량품이 나오다', en: 'to come out as a defective product' },
+        { ko: '제품', en: 'product' },
+        { ko: '검사하다', en: 'to inspect' },
+        { ko: '휘다', en: 'to bend, to be bent' },
+        { ko: '깨지다', en: 'to break' },
+        { ko: '성형이 덜 되다', en: 'to have incomplete molding' },
+        { ko: '검은 점이 생기다', en: 'to have black spots appear' },
+        { ko: '검은 줄이 생기다', en: 'to have black lines appear' },
+        { ko: '표면', en: 'surface' },
+        { ko: '이상이 있다', en: 'to have an issue' },
+        { ko: '원인', en: 'cause' },
+      ],
+    },
+    {
+      titleKo: '조치하기', titleEn: 'Taking action',
+      conceptId: 'vocabulary.product-defects', textbookRef: { volume: 2, page: 110 },
+      items: [
+        { ko: '조치', en: 'action' },
+        { ko: '조치를 취하다', en: 'to take action' },
+        { ko: '작동을 중지하다', en: 'to stop the operation' },
+        { ko: '살펴보다', en: 'to take a look' },
+        { ko: '압력', en: 'pressure' },
+        { ko: '압력을 낮추다', en: 'to lower the pressure' },
+        { ko: '압력을 높이다', en: 'to raise the pressure' },
+        { ko: '온도를 조절하다', en: 'to adjust the temperature' },
+        { ko: '온도를 낮추다', en: 'to lower the temperature' },
+        { ko: '온도를 높이다', en: 'to raise the temperature' },
+      ],
+    },
+  ],
+  grammar: [
+    {
+      conceptId: 'grammar.neun-daesine',
+      pattern: '-는 대신에',
+      meaningEn: 'instead of …-ing',
+      explanationEn: 'Attach -는 대신에 to a verb to say that you do one thing and not the other. The thing you don’t do comes first.',
+      rules: [
+        { when: 'Verb stem', form: '-는 대신에', example: '가다 → 가는 대신에' },
+        { when: 'Verb stem ending in ㄹ (ㄹ drops)', form: '-는 대신에', example: '만들다 → 만드는 대신에' },
+        { when: 'Noun', form: '대신에', example: '커피 → 커피 대신에' },
+      ],
+      examples: [
+        { ko: '택시를 타는 대신에 걸어갔어요.', en: 'I walked instead of taking a taxi.', highlight: '타는 대신에' },
+        { ko: '오늘은 밥 대신에 빵을 먹었어요.', en: 'I had bread instead of rice today.', highlight: '밥 대신에' },
+      ],
+      notes: [
+        '에 can be left out: 가는 대신, 커피 대신.',
+        'With a person, 대신에 means “in place of”: 수진 씨 대신에 제가 갈게요.',
+        'It can also mean “in return for”: 오늘 일찍 가는 대신에 내일 늦게까지 일할게요.',
+        'The form before 대신에 is the one you already use before a noun: 먹는 음식 → 먹는 대신에.',
+      ],
+      textbookRef: { volume: 2, page: 108 },
+    },
+    {
+      conceptId: 'grammar.na-boda',
+      pattern: '-나/(으)ㄴ가 보다',
+      meaningEn: 'it seems …, … must be …',
+      explanationEn: 'Use -나/(으)ㄴ가 보다 to guess from something you can see or hear. You didn’t experience it yourself, but there is a sign: people are carrying umbrellas, so 비가 오나 봐요.',
+      rules: [
+        { when: 'Verb stem, or 있다/없다', form: '-나 보다', example: '자다 → 자나 봐요' },
+        { when: 'Adjective stem ending in a consonant', form: '-은가 보다', example: '좋다 → 좋은가 봐요' },
+        { when: 'Adjective stem ending in a vowel or ㄹ (ㄹ drops)', form: '-ㄴ가 보다', example: '아프다 → 아픈가 봐요' },
+        { when: 'Something finished (past)', form: '-았/었나 보다', example: '가다 → 갔나 봐요' },
+        { when: 'Noun', form: '인가 보다', example: '학생 → 학생인가 봐요' },
+      ],
+      examples: [
+        { ko: '불이 꺼져 있어요. 아무도 없나 봐요.', en: 'The light is off. It seems that no one is there.', highlight: '없나 봐요' },
+        { ko: '가게 앞에 사람이 많네요. 음식이 맛있나 봐요.', en: 'There are many people in front of the restaurant. The food must be good.', highlight: '맛있나 봐요' },
+      ],
+      notes: [
+        'Say 봐요 in conversation, and 봅니다 in formal speech.',
+        'ㅂ changes in adjectives: 맵다 → 매운가 봐요, 춥다 → 추운가 봐요.',
+        'Don’t use it for things you know yourself: 저는 배고파요, not 저는 배고픈가 봐요.',
+        '-는/(으)ㄴ 것 같다 (Chapter 30) can be a guess without a sign. -나 보다 needs something you noticed.',
+      ],
+      textbookRef: { volume: 2, page: 111 },
+    },
+  ],
+  culture: {
+    conceptId: 'culture.ecofriendly-energy',
+    titleKo: '친환경 에너지',
+    titleEn: 'Eco-friendly Energy',
+    paragraphs: [
+      'Eco-friendly energy (친환경 에너지) comes from nature and does less harm to the environment than oil, coal, or gas. Many countries are developing it because of climate change.',
+      'There are several kinds: solar energy (태양광) from sunlight, wind energy (풍력), hydropower (수력) from flowing water, energy from the sea (해양 에너지), and geothermal energy (지열) from heat inside the Earth.',
+      'It costs a lot to build at first. After that, it costs little to run, it does not run out, and it produces less greenhouse gas.',
+      'Companies also try to save energy and cut waste. You can help at work and in the dormitory: turn off machines and lights you are not using, and sort your trash (분리수거).',
+    ],
+    textbookRef: { volume: 2, page: 113 },
+  },
+}
