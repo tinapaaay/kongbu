@@ -508,7 +508,7 @@ Each milestone ends with something you can run and understand.
   - [x] Tutor opens from grammar points and grammar mistakes
   - [x] Hearing the tutor's replies with the device's voice
 - [ ] **Phase 5: Listening and analytics.** Listening, audio, richer analytics
-  - [x] Listening with the device's Korean voice, Chapters 1–36
+  - [x] Listening with the device's Korean voice, Chapters 1–37
   - [x] Richer analytics
 
 ### Planned local commands

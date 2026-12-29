@@ -1,0 +1,148 @@
+import type { Lesson } from '../schemas'
+
+/** Original draft content; pending teacher review. */
+export const chapter37Lesson: Lesson = {
+  chapterId: 'ch37',
+  objectives: [
+    { ko: '기계를 켜고 끄는 방법을 말해요.', en: 'Explain how to turn a machine on and off.' },
+    { ko: '기계에 생긴 문제를 설명해요.', en: 'Describe a problem with a machine.' },
+    { ko: '다른 사람이 제안한 것을 전해요.', en: 'Pass on what someone suggested doing together.' },
+  ],
+  vocabulary: [
+    {
+      titleKo: '기계를 켜고 끌 때', titleEn: 'Starting and stopping a machine',
+      conceptId: 'vocabulary.operating-machines', textbookRef: { volume: 2, page: 77 },
+      items: [
+        { ko: '작동하다', en: 'to operate' },
+        { ko: '멈추다', en: 'to stop' },
+        { ko: '전원을 켜다', en: 'to turn on the power' },
+        { ko: '전원을 끄다', en: 'to turn off the power' },
+        { ko: '스위치를 올리다', en: 'to turn on the switch' },
+        { ko: '스위치를 내리다', en: 'to turn off the switch' },
+        { ko: '레버를 당기다', en: 'to pull the lever' },
+        { ko: '레버를 밀다', en: 'to push the lever' },
+        { ko: '버튼을 누르다', en: 'to press a button' },
+        { ko: '핸들을 돌리다', en: 'to turn a handle' },
+      ],
+    },
+    {
+      titleKo: '부품과 점검', titleEn: 'Parts and inspection',
+      conceptId: 'vocabulary.operating-machines', textbookRef: { volume: 2, page: 77 },
+      items: [
+        { ko: '부품을 장착하다/끼우다', en: 'to install/insert a part' },
+        { ko: '부품을 해체하다/빼다', en: 'to disassemble/remove a part' },
+        { ko: '점검하다', en: 'to inspect' },
+        { ko: '이물질', en: 'foreign substance' },
+        { ko: '끼다', en: 'to get stuck' },
+        { ko: '밀리다', en: 'to be delayed' },
+        { ko: '환풍기', en: 'ventilator' },
+        { ko: '제대로', en: 'properly' },
+        { ko: '우선', en: 'first of all' },
+        { ko: '아무리', en: 'no matter how' },
+      ],
+    },
+    {
+      titleKo: '방향', titleEn: 'Directions',
+      conceptId: 'vocabulary.operating-machines', textbookRef: { volume: 2, page: 77 },
+      items: [
+        { ko: '좌', en: 'left' },
+        { ko: '우', en: 'right' },
+        { ko: '상', en: 'up' },
+        { ko: '하', en: 'down' },
+        { ko: '회전', en: 'rotation' },
+      ],
+    },
+    {
+      titleKo: '기계와 기구', titleEn: 'Machines and tools',
+      conceptId: 'vocabulary.tools-uses', textbookRef: { volume: 2, page: 80 },
+      items: [
+        { ko: '밀링 머신', en: 'milling machine' },
+        { ko: '선반 기계', en: 'lathe machine' },
+        { ko: '프레스 기계', en: 'press machine' },
+        { ko: '드릴링머신', en: 'drilling machine' },
+        { ko: '전동커터기', en: 'electric cutter' },
+        { ko: '에어컴프레서', en: 'air compressor' },
+        { ko: '도면', en: 'blueprint' },
+        { ko: '칩', en: 'chip' },
+      ],
+    },
+    {
+      titleKo: '작업', titleEn: 'What you do with them',
+      conceptId: 'vocabulary.tools-uses', textbookRef: { volume: 2, page: 80 },
+      items: [
+        { ko: '구멍을 내다/뚫다', en: 'to drill holes' },
+        { ko: '자르다', en: 'to cut' },
+        { ko: '깎다', en: 'to trim' },
+        { ko: '도려내다', en: 'to carve' },
+        { ko: '공작물을 갈다', en: 'to grind a workpiece' },
+        { ko: '철판을 구부리다', en: 'to bend a metal plate' },
+        { ko: '철판을 찍어 내다', en: 'to stamp a metal plate' },
+        { ko: '압축하다', en: 'to compress' },
+        { ko: '먼지를 떨다', en: 'to dust off' },
+        { ko: '정확하다', en: 'to be accurate' },
+        { ko: '양', en: 'quantity' },
+        { ko: '낫다', en: 'to be better' },
+      ],
+    },
+  ],
+  grammar: [
+    {
+      conceptId: 'grammar.a-eo-do-concession',
+      pattern: '-아도/어도',
+      meaningEn: 'even if …, although …',
+      explanationEn: 'Use -아도/어도 when the second part is not what you would expect from the first: “even if I sleep, I’m tired”. Make the -아요/어요 form, take away 요, and add 도.',
+      rules: [
+        { when: 'Last stem vowel is ㅏ or ㅗ', form: '-아도', example: '비싸다 → 비싸도' },
+        { when: 'Any other stem vowel', form: '-어도', example: '먹다 → 먹어도' },
+        { when: '하다 word', form: '-해도', example: '공부하다 → 공부해도' },
+        { when: 'Something already done', form: '-았/었어도', example: '자다 → 잤어도' },
+      ],
+      examples: [
+        { ko: '이 약을 먹어도 계속 아파요.', en: 'Even if I take this medicine, it still hurts.', highlight: '먹어도' },
+        { ko: '비가 와도 축구를 할 거예요.', en: 'We will play soccer even if it rains.', highlight: '와도' },
+      ],
+      notes: [
+        'Stems change as they do before -아요/어요: 덥다 → 더워도, 듣다 → 들어도, 크다 → 커도, 누르다 → 눌러도.',
+        'Add 아무리 at the front to make it stronger: 아무리 바빠도 means “no matter how busy”.',
+        'You already know one use of this form: -아도/어도 돼요 means “you may” (even if you do it, it’s okay).',
+        'Compare with -지만: 비가 오지만 says that it is raining now. 비가 와도 can also mean “even if it rains”.',
+      ],
+      textbookRef: { volume: 2, page: 78 },
+    },
+    {
+      conceptId: 'grammar.jago-hada',
+      pattern: '-자고 하다',
+      meaningEn: '… suggests that we …',
+      explanationEn: 'Use -자고 하다 to pass on a suggestion to do something together. It is how you report sentences like 갑시다, 갈까요?, or 가자.',
+      rules: [
+        { when: 'Any verb stem', form: '-자고 하다', example: '가다 → 가자고 하다' },
+        { when: 'Said earlier', form: '-자고 했어요', example: '먹다 → 먹자고 했어요' },
+        { when: 'Someone you respect', form: '-자고 하셨어요', example: '쉬다 → 쉬자고 하셨어요' },
+        { when: 'Suggestion not to do something', form: '-지 말자고 하다', example: '타다 → 타지 말자고 하다' },
+      ],
+      examples: [
+        { ko: '친구가 주말에 바다에 가자고 했어요.', en: 'My friend suggested going to the sea this weekend.', highlight: '가자고 했어요' },
+        { ko: '수진 씨가 회의를 내일 하자고 해요.', en: 'Sujin suggests having the meeting tomorrow.', highlight: '하자고 해요' },
+      ],
+      notes: [
+        'The stem never changes, because 자 starts with a consonant: 듣다 → 듣자고 해요, 만들다 → 만들자고 해요.',
+        'Use it only for doing something together. To pass on a fact, use -(느)ㄴ다고/다고 해요 (Chapter 34).',
+        'Only verbs work here. You can’t suggest an adjective: 조용히 하자고 해요, not 조용하자고 해요.',
+        'In fast speech, 가자고 해요 is often shortened to 가재요.',
+      ],
+      textbookRef: { volume: 2, page: 81 },
+    },
+  ],
+  culture: {
+    conceptId: 'culture.home-appliances',
+    titleKo: '한국의 가전제품',
+    titleEn: 'Korea’s Home Appliances',
+    paragraphs: [
+      'Korean home appliances, such as televisions, refrigerators, washing machines, air conditioners, and vacuum cleaners, are used all over the world. The best-known brands are Samsung and LG.',
+      'Many new appliances have smart features. You can turn on the air conditioner with your phone before you get home, and some refrigerators can tell you which food will expire soon.',
+      'People can also choose the color and parts of some appliances to match their home. These are often called 비스포크 (bespoke) products.',
+      'If you buy an appliance in Korea, keep the receipt and the manual (설명서). If it breaks, call the brand’s service center (서비스 센터). A dormitory or rented room often comes with some appliances, so ask before you buy your own.',
+    ],
+    textbookRef: { volume: 2, page: 83 },
+  },
+}
