@@ -1,0 +1,135 @@
+import type { Lesson } from '../schemas'
+
+/** Original draft content; pending teacher review. */
+export const chapter39Lesson: Lesson = {
+  chapterId: 'ch39',
+  objectives: [
+    { ko: '공구의 이름과 쓰는 방법을 말해요.', en: 'Say the names of tools and how to use them.' },
+    { ko: '다른 사람이 시킨 일을 전해요.', en: 'Pass on what someone told you to do.' },
+    { ko: '일하기 전에 할 것을 말해요.', en: 'Say what to do before starting work.' },
+  ],
+  vocabulary: [
+    {
+      titleKo: '공구 종류', titleEn: 'Types of tools',
+      conceptId: 'vocabulary.metalwork-tools', textbookRef: { volume: 2, page: 97 },
+      items: [
+        { ko: '망치', en: 'hammer' },
+        { ko: '전기 드릴', en: 'electric drill' },
+        { ko: '쇠톱', en: 'hacksaw' },
+        { ko: '줄', en: 'file' },
+        { ko: '정', en: 'chisel' },
+        { ko: '리머', en: 'reamer' },
+        { ko: '금 긋기 바늘', en: 'scriber' },
+        { ko: '바이스', en: 'vise' },
+      ],
+    },
+    {
+      titleKo: '공구 사용법', titleEn: 'Tool usage',
+      conceptId: 'vocabulary.metalwork-tools', textbookRef: { volume: 2, page: 97 },
+      items: [
+        { ko: '못을 박다', en: 'to hammer a nail' },
+        { ko: '구멍을 뚫다', en: 'to drill a hole' },
+        { ko: '파이프를 자르다', en: 'to cut a pipe' },
+        { ko: '금속을 깎다', en: 'to shave metal' },
+        { ko: '돌을 쪼다', en: 'to chisel stone' },
+        { ko: '구멍을 다듬다', en: 'to smooth a hole' },
+        { ko: '금을 긋다', en: 'to draw a line' },
+        { ko: '물체를 고정하다', en: 'to fix/fasten an object' },
+      ],
+    },
+    {
+      titleKo: '절단', titleEn: 'Cutting',
+      conceptId: 'vocabulary.cutting-welding', textbookRef: { volume: 2, page: 100 },
+      items: [
+        { ko: '절단하다', en: 'to cut' },
+        { ko: '판금 가위', en: 'sheet metal shears' },
+        { ko: '절단기', en: 'cutter' },
+        { ko: '전기 절단기', en: 'chop saw' },
+        { ko: '굵다', en: 'to be thick (in diameter)' },
+        { ko: '가늘다', en: 'to be thin (in diameter)' },
+        { ko: '두껍다', en: 'to be thick' },
+        { ko: '얇다', en: 'to be thin' },
+        { ko: '두께', en: 'thickness' },
+        { ko: '밀리미터', en: 'millimeter (mm)' },
+        { ko: '속도가 빠르다/느리다', en: 'to have fast/slow speed' },
+      ],
+    },
+    {
+      titleKo: '용접', titleEn: 'Welding',
+      conceptId: 'vocabulary.cutting-welding', textbookRef: { volume: 2, page: 100 },
+      items: [
+        { ko: '용접하다', en: 'to weld' },
+        { ko: '토치', en: 'torch' },
+        { ko: '용접봉', en: 'welding rod' },
+        { ko: '가스 용접기', en: 'gas welder' },
+        { ko: '전기 용접기', en: 'electric welder' },
+        { ko: '불꽃을 조절하다', en: 'to adjust the flame' },
+        { ko: '불꽃이 튀다', en: 'to have sparks fly' },
+        { ko: '불꽃이 세다/약하다', en: 'to have a strong/weak flame' },
+        { ko: '조절기', en: 'regulator' },
+        { ko: '가스가 새다', en: 'to leak gas' },
+        { ko: '소화기', en: 'fire extinguisher' },
+        { ko: '준비하다', en: 'to prepare' },
+      ],
+    },
+  ],
+  grammar: [
+    {
+      conceptId: 'grammar.eurago-hada',
+      pattern: '-(으)라고 하다',
+      meaningEn: '… tells someone to …',
+      explanationEn: 'Use -(으)라고 하다 to pass on an order or instruction. It is how you report sentences like 하세요 or 해라: “the boss told me to …”.',
+      rules: [
+        { when: 'Verb stem ending in a consonant', form: '-으라고 하다', example: '읽다 → 읽으라고 하다' },
+        { when: 'Verb stem ending in a vowel', form: '-라고 하다', example: '쉬다 → 쉬라고 하다' },
+        { when: 'Verb stem ending in ㄹ', form: '-라고 하다', example: '열다 → 열라고 하다' },
+        { when: 'An order not to do something', form: '-지 말라고 하다', example: '뛰다 → 뛰지 말라고 하다' },
+      ],
+      examples: [
+        { ko: '의사 선생님이 물을 많이 마시라고 했어요.', en: 'The doctor told me to drink a lot of water.', highlight: '마시라고 했어요' },
+        { ko: '엄마가 저녁에 일찍 오라고 하셨어요.', en: 'Mom told me to come home early this evening.', highlight: '오라고 하셨어요' },
+      ],
+      notes: [
+        'ㅂ and ㄷ change before 으: 눕다 → 누우라고, 듣다 → 들으라고.',
+        'You now know three ways to pass on what was said: a fact (-다고, Chapter 34), a suggestion (-자고, Chapter 37), and an order (-(으)라고).',
+        'With a noun, (이)라고 하다 means “is called” or “says it is”: 이건 망치라고 해요. It looks the same but is a different pattern.',
+        'When someone asks for something for themselves with 주세요, use 달라고 하다: 물 좀 주세요 → 물을 달라고 했어요.',
+      ],
+      textbookRef: { volume: 2, page: 98 },
+    },
+    {
+      conceptId: 'grammar.gi-jeone',
+      pattern: '-기 전에',
+      meaningEn: 'before …-ing',
+      explanationEn: 'Attach -기 전에 to a verb to say what happens first. The action before 전에 comes second in time: 자기 전에 이를 닦아요 means “I brush my teeth before I sleep”.',
+      rules: [
+        { when: 'Any verb stem', form: '-기 전에', example: '나가다 → 나가기 전에' },
+        { when: 'Noun', form: '전에', example: '수업 → 수업 전에' },
+        { when: 'An amount of time', form: '전에 (ago)', example: '한 시간 → 한 시간 전에' },
+      ],
+      examples: [
+        { ko: '자기 전에 이를 닦아요.', en: 'I brush my teeth before I go to sleep.', highlight: '자기 전에' },
+        { ko: '한국에 오기 전에 한국어를 배웠어요.', en: 'I learned Korean before I came to Korea.', highlight: '오기 전에' },
+      ],
+      notes: [
+        'The stem never changes, because 기 starts with a consonant: 듣다 → 듣기 전에, 만들다 → 만들기 전에.',
+        'Don’t use the past before 전에, even about the past: 어제 자기 전에 책을 읽었어요.',
+        'The opposite is -(으)ㄴ 후에 (“after”): 이를 닦은 후에 자요.',
+        'Compare 밥을 먹기 전에 (before eating) and 삼십 분 전에 (30 minutes ago).',
+      ],
+      textbookRef: { volume: 2, page: 101 },
+    },
+  ],
+  culture: {
+    conceptId: 'culture.grinder-safety',
+    titleKo: '그라인더 사용 시 주의 사항',
+    titleEn: 'Safety Precautions When Using a Grinder',
+    paragraphs: [
+      'A grinder is a power tool with a disc that spins very fast. It is used to cut things or to make a surface smooth. It is useful, but it can cause serious injuries, so only use one after you have been trained.',
+      'Before you start, check that the switch is off before you plug it in. Turn off the power before you change the disc, too. Wear safety goggles and a dust mask, and never take off the safety cover (안전 커버).',
+      'Sparks can start a fire. Clear the area around you and keep a fire extinguisher (소화기) close by.',
+      'If the disc gets stuck, the grinder can jump toward you. This is called kickback (킥백). Don’t force the tool, and follow your workplace’s own rules. If you are not sure, stop and ask: 이거 어떻게 하는지 다시 보여 주시겠어요?',
+    ],
+    textbookRef: { volume: 2, page: 103 },
+  },
+}
