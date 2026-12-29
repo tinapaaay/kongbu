@@ -63,4 +63,4 @@ An AI reader (Claude) read every question, drill and listening item still marked
 
 It fixed seven questions and drills in Chapters [7](chapter-07-review.md), [8](chapter-08-review.md), [10](chapter-10-review.md) and [19](chapter-19-review.md), four lesson lines in Chapters [5](chapter-05-review.md), [6](chapter-06-review.md), [14](chapter-14-review.md) and [16](chapter-16-review.md), and one listening line in Chapter 6. Ids, choice letters and correct answers did not change.
 
-**Limits:** the reader is not a Korean teacher. The textbook was not available, so nothing was compared with it for level, vocabulary or originality. For that reason no status was raised. Questions, drills and listening items already marked `ai-reviewed` were not part of this read.
+**Limits:** the reader is not a Korean teacher. It did not compare anything with the textbook for level, vocabulary or originality. For that reason no status was raised. Questions, drills and listening items already marked `ai-reviewed` were not part of this read.
