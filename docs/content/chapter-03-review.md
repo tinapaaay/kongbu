@@ -58,3 +58,9 @@ Existing IDs were checked first; none collide. Keys: a 7, b 7, c 6, d 6.
 ## Validation
 
 `CI=1 npm run verify` passed; see the commit for counts. Chapter 3 joins the phone-width check automatically (it finds chapters by folder). The library test now expects Chapter 3 linked and Chapter 4 (동작과 사물) shown unlinked.
+
+## Listening (added 29 December 2026)
+
+8 draft items (keys a d b c b c d a), covering every concept in the chapter, read by the device’s Korean voice. The scripts are original and were compared with the book’s p.79 listening items and dialogues so as not to repeat them. They use only grammar taught through Chapter 3. Written by Claude; no human Korean teacher has checked them.
+
+For the teacher: l007 asks for a fact about Busan from the culture note, so it tests more than hearing. Check that is fair at this level.

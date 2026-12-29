@@ -199,6 +199,12 @@ describe('validation catches broken content', () => {
     expect(errors).toMatch(/unknown concept "grammar.not-real"/)
   })
 
+  it('gives every chapter with a lesson eight listening items', () => {
+    for (const { chapterId } of lessons) {
+      expect(listening.filter((l) => l.chapterId === chapterId), chapterId).toHaveLength(8)
+    }
+  })
+
   it('records where every listening item’s sound comes from, and starts them as original drafts or better', () => {
     expect(listening.length).toBeGreaterThan(0)
     for (const item of listening) {

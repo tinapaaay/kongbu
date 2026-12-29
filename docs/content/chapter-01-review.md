@@ -29,3 +29,9 @@ The basic yes/no exchange (“…입니까? / 네, …입니다. / 아니요, �
 ## Validation
 
 `npm test` checks four different choices, valid concept IDs and keys, at least two questions per concept, and explanations that never mention option numbers. These checks protect the data. They cannot prove the Korean is correct.
+
+## Listening (added 29 December 2026)
+
+8 draft items (keys b a d c b a c d), covering every concept in the chapter, read by the device’s Korean voice. The scripts are original and were compared with the book’s p.59 listening items and dialogues so as not to repeat them. They use only grammar taught through Chapter 1. Written by Claude; no human Korean teacher has checked them.
+
+For the teacher: l002 (when the set phrases are said) and l006 (how to greet a teacher) have English choices. l007 adds the name 카말, which is not from the book.

@@ -8,7 +8,6 @@ Source: the owner’s local Book 1.pdf, printed/PDF pages 260–269. Read the te
 - Vocabulary and English meanings follow pp.261/264: 12 symptoms, 4 supplementary words, and 16 medicines and treatments.
 - Original objectives, explanations, examples, 26 questions, 16 form drills (8 per pattern), and a role-play preset.
 - Every question and drill remains draft. This authoring check is not independent AI approval or teacher approval.
-- No listening items yet.
 
 ## Answer rationale and coverage
 
@@ -36,3 +35,9 @@ All `npm run verify` steps passed, run in parallel rather than as one command: l
 After merging the Chapter 20 listening change from `main`, every step was run again. Two unit runs had failures in unrelated Settings, Study tile, and Mock test files (three tests in total) while other work overloaded the computer. Those files passed on their own, and the full suite then passed with three workers (`npx vitest run --maxWorkers=3`, 520 tests).
 
 After merging Chapter 21 from `main`, every step passed again: 522 unit tests, 167 browser tests (16 skipped), and a 163.7 KB main file.
+
+## Listening (added 29 December 2026)
+
+8 draft items (keys c a b a d d c b), covering every concept in the chapter, read by the device’s Korean voice. The scripts are original and were compared with the book’s p.269 listening items and dialogues so as not to repeat them. They use only grammar taught through Chapter 22. Written by Claude; no human Korean teacher has checked them.
+
+For the teacher: l002 uses 약을 먹으면 졸리니까. Check that it sounds natural for a pharmacist. l003 says 손을 베였어요; the word list prints 손이 베이다.

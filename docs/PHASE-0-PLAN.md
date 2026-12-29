@@ -495,7 +495,7 @@ Each milestone ends with something you can run and understand.
 
 - [ ] **Phase 2: Sync across devices.** Supabase, import/export, question management, multi-device history
   - [x] Import/export (backup file)
-  - [ ] Supabase and multi-device history (draft PR [#12](https://github.com/tinapaaay/kongbu/pull/12))
+  - [x] Supabase and multi-device history ([#12](https://github.com/tinapaaay/kongbu/pull/12))
   - [ ] Question management
 - [ ] **Phase 3: Flashcards and smart review.** Flashcards, spaced repetition, Smart Review, Targeted Review
   - [x] Flashcards and spaced repetition
@@ -507,8 +507,7 @@ Each milestone ends with something you can run and understand.
   - [x] Secure backend, AI grammar practice and role-play
   - [ ] Voice and broader tutor integration
 - [ ] **Phase 5: Listening and analytics.** Listening, audio, richer analytics
-  - [x] Listening with the device's Korean voice, Chapters 5–21 and 23–30
-  - [ ] Listening for Chapters 1–4 and 22
+  - [x] Listening with the device's Korean voice, Chapters 1–30
   - [ ] Richer analytics
 
 ### Planned local commands
