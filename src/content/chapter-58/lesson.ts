@@ -1,0 +1,137 @@
+import type { Lesson } from '../schemas'
+
+/** Original draft content; pending teacher review. */
+export const chapter58Lesson: Lesson = {
+  chapterId: 'ch58',
+  objectives: [
+    { ko: '근로 조건을 묻고 대답해요.', en: 'Ask and answer questions about working conditions.' },
+    { ko: '하나가 아니라 다른 것도 있다고 말해요.', en: 'Say that it isn’t only one thing.' },
+    { ko: '바라는 것을 말해요.', en: 'Talk about what you hope for.' },
+  ],
+  vocabulary: [
+    {
+      titleKo: '근로 계약서', titleEn: 'Labor contract',
+      conceptId: 'vocabulary.working-conditions', textbookRef: { volume: 2, page: 287 },
+      items: [
+        { ko: '표준근로계약서', en: 'standard labor contract' },
+        { ko: '근로 조건', en: 'working conditions' },
+        { ko: '근로 계약 기간', en: 'period of employment' },
+        { ko: '수습 기간', en: 'probationary period' },
+        { ko: '근로 시간', en: 'working hours' },
+        { ko: '휴게 시간', en: 'recess hours' },
+        { ko: '임금', en: 'payment' },
+        { ko: '임금 지급일', en: 'payday' },
+        { ko: '지급 방법', en: 'payment method' },
+        { ko: '업무 내용', en: 'job duties' },
+        { ko: '숙식', en: 'room and board' },
+      ],
+    },
+    {
+      titleKo: '일과 돈', titleEn: 'Work and money',
+      conceptId: 'vocabulary.working-conditions', textbookRef: { volume: 2, page: 287 },
+      items: [
+        { ko: '제공하다', en: 'to provide' },
+        { ko: '부담하다', en: 'to bear a responsibility' },
+        { ko: '월급이 들어오다', en: 'to receive one’s monthly salary' },
+        { ko: '야간', en: 'night-time' },
+        { ko: '휴일', en: 'holiday' },
+        { ko: '기본', en: 'basic' },
+        { ko: '수당', en: 'extra pay' },
+        { ko: '궁금하다', en: 'to be curious' },
+      ],
+    },
+    {
+      titleKo: '받는 돈', titleEn: 'Money you receive',
+      conceptId: 'vocabulary.pay-stub', textbookRef: { volume: 2, page: 290 },
+      items: [
+        { ko: '급여 명세서', en: 'pay stub' },
+        { ko: '기본급', en: 'base pay' },
+        { ko: '연장 근로 수당', en: 'overtime pay' },
+        { ko: '야간 근로 수당', en: 'night work allowance' },
+        { ko: '휴일 근로 수당', en: 'holiday pay' },
+        { ko: '식대', en: 'meal expense' },
+        { ko: '상여금', en: 'bonus' },
+        { ko: '지급 내역', en: 'details of payment' },
+        { ko: '지급액', en: 'payment amount' },
+        { ko: '실수령액', en: 'net pay' },
+      ],
+    },
+    {
+      titleKo: '빼는 돈', titleEn: 'Money taken out',
+      conceptId: 'vocabulary.pay-stub', textbookRef: { volume: 2, page: 290 },
+      items: [
+        { ko: '공제 내역', en: 'deduction details' },
+        { ko: '공제액', en: 'deduction amount' },
+        { ko: '소득세', en: 'income tax' },
+        { ko: '주민세', en: 'resident tax' },
+        { ko: '국민연금', en: 'national pension' },
+        { ko: '건강보험', en: 'health insurance' },
+        { ko: '고용보험', en: 'employment insurance' },
+        { ko: '연말정산 환급', en: 'year-end tax refund' },
+        { ko: '세금', en: 'tax' },
+        { ko: '보험', en: 'insurance' },
+        { ko: '금액', en: 'amount' },
+        { ko: '실제로', en: 'in reality' },
+        { ko: '떨어지다', en: 'to run out (of)' },
+        { ko: '에 대해서', en: 'about' },
+      ],
+    },
+  ],
+  grammar: [
+    {
+      conceptId: 'grammar.ppunman-anira',
+      pattern: '뿐만 아니라',
+      meaningEn: 'not only … but also …',
+      explanationEn: 'Use 뿐만 아니라 to say that something is not the only one: there is more. The next part usually has 도.',
+      rules: [
+        { when: 'Noun', form: '뿐만 아니라', example: '영어 → 영어뿐만 아니라' },
+        { when: 'Verb or adjective: stem ending in a consonant', form: '-을 뿐만 아니라', example: '좋다 → 좋을 뿐만 아니라' },
+        { when: 'Verb or adjective: stem ending in a vowel or ㄹ (ㄹ stays, no 을)', form: '-ㄹ 뿐만 아니라', example: '싸다 → 쌀 뿐만 아니라, 길다 → 길 뿐만 아니라' },
+      ],
+      examples: [
+        { ko: '민수 씨는 영어뿐만 아니라 중국어도 잘해요.', en: 'Minsu speaks not only English but also Chinese.', highlight: '영어뿐만 아니라' },
+        { ko: '이 식당은 쌀 뿐만 아니라 맛있어요.', en: 'This restaurant is not only cheap but also good.', highlight: '쌀 뿐만 아니라' },
+      ],
+      notes: [
+        'Write 뿐 right after a noun (영어뿐만), but with a space after a verb or adjective (쌀 뿐만).',
+        'Both parts should go the same way: two good things or two bad things.',
+        'For something finished, use -았/었을 뿐만 아니라: 늦었을 뿐만 아니라 준비도 안 했어요.',
+        '만 can be left out: 영어뿐 아니라.',
+      ],
+      textbookRef: { volume: 2, page: 288 },
+    },
+    {
+      conceptId: 'grammar.eumyeon-joketda',
+      pattern: '-(으)면 좋겠다',
+      meaningEn: 'I hope …, I wish …',
+      explanationEn: 'Use -(으)면 좋겠어요 to say what you hope will happen or what you wish were true.',
+      rules: [
+        { when: 'Stem ending in a consonant', form: '-으면 좋겠다', example: '있다 → 있으면 좋겠어요' },
+        { when: 'Stem ending in a vowel or ㄹ', form: '-면 좋겠다', example: '가다 → 가면 좋겠어요, 살다 → 살면 좋겠어요' },
+      ],
+      examples: [
+        { ko: '내일 날씨가 좋으면 좋겠어요.', en: 'I hope the weather is nice tomorrow.', highlight: '좋으면 좋겠어요' },
+        { ko: '빨리 가족을 만나면 좋겠어요.', en: 'I hope I can see my family soon.', highlight: '만나면 좋겠어요' },
+      ],
+      notes: [
+        '-았/었으면 좋겠어요 is also very common and sounds a little stronger: 돈이 많았으면 좋겠어요.',
+        'To hope that something doesn’t happen, use -지 않으면 or 안 …(으)면: 비가 안 오면 좋겠어요.',
+        '좋겠어요! alone tells someone “You must be happy!” or “Lucky you!”',
+        '-고 싶어요 is only for your own actions. -(으)면 좋겠어요 also works for other people and things.',
+      ],
+      textbookRef: { volume: 2, page: 291 },
+    },
+  ],
+  culture: {
+    conceptId: 'culture.standard-labor-contract',
+    titleKo: '표준근로계약서',
+    titleEn: 'The Standard Labor Contract',
+    paragraphs: [
+      'The standard labor contract (표준근로계약서) protects both workers and employers. It is written before you start, and both sides sign it.',
+      'Check these parts: how long the contract lasts, whether there is a probationary period, where you will work and what you will do, working hours and breaks, days off, pay and payday, and whether you get housing and meals.',
+      'If the company gives you housing or meals, the contract must show how much of the cost you pay.',
+      'Keep a copy of your contract and every pay stub. If the pay is different from the contract, ask your company first. You can also call 1350, the labor ministry’s helpline, for advice.',
+    ],
+    textbookRef: { volume: 2, page: 293 },
+  },
+}
