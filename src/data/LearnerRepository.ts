@@ -1,4 +1,5 @@
 import type { SavedCorrection } from '../domain/savedCorrections'
+import type { OwnCard } from '../domain/words/ownCards'
 import type { TutorSession } from '../domain/tutor'
 import type { ActiveSession, Attempt, CompletedSession, DrillReview, LearnerData, MockResult, MockSession, WordReview } from '../domain/learnerData'
 
@@ -49,6 +50,10 @@ export interface LearnerRepository {
   /** Saves the learner's wording for a kept correction. Changes nothing if it was removed meanwhile. */
   editSavedCorrection(id: string, wording: { corrected: string; explanationEn: string }, now: Date): Promise<LearnerData>
   removeSavedCorrection(id: string): Promise<LearnerData>
+  /** Adds imported flashcards. A card whose id is already saved is kept as it is, never replaced. */
+  addOwnCards(cards: OwnCard[]): Promise<LearnerData>
+  /** Removes one imported card. Its past reviews stay saved, and count again if it is imported again. */
+  removeOwnCard(id: string): Promise<LearnerData>
   mergeRecords(data: LearnerData): Promise<LearnerData>
   forgetAll(): Promise<LearnerData>
   markBackedUp(now: Date): Promise<LearnerData>

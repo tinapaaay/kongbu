@@ -1,0 +1,27 @@
+/* Shared file picker: Settings (restore) and My flashcards (import). */
+.file {
+  font: inherit;
+  width: 100%;
+  min-width: 0;
+  color: var(--color-secondary);
+}
+
+/* The browser's own "Choose File" button, restyled as a secondary button.
+   The real file input stays, so its label, keyboard use, and screen reader support are unchanged. */
+.file::file-selector-button {
+  min-height: var(--spacing-touch-target);
+  margin-right: var(--spacing-sm);
+  padding: 0 var(--spacing-lg);
+  border: 1px solid var(--color-primary);
+  border-radius: var(--rounded-md);
+  background: var(--color-surface);
+  color: var(--color-primary-strong);
+  font: 700 16px/1.5 var(--font-ko);
+  cursor: pointer;
+}
+
+@media (hover: hover) {
+  .file::file-selector-button:hover {
+    background: var(--color-neutral);
+  }
+}

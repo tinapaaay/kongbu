@@ -1,4 +1,5 @@
 import type { SavedCorrection } from '../domain/savedCorrections'
+import type { OwnCard } from '../domain/words/ownCards'
 import type { TutorSession } from '../domain/tutor'
 import { createContext, useContext } from 'react'
 import type { ActiveSession, Attempt, CompletedSession, DrillReview, LearnerData, MockResult, MockSession, WordReview } from '../domain/learnerData'
@@ -26,6 +27,9 @@ export interface LearnerDataContextValue {
   saveCorrection(item: SavedCorrection): Promise<void>
   editSavedCorrection(id: string, wording: { corrected: string; explanationEn: string }): Promise<void>
   removeSavedCorrection(id: string): Promise<void>
+  /** Adds imported flashcards, keeping any already saved. Returns false if they couldn't be saved. */
+  addOwnCards(cards: OwnCard[]): Promise<boolean>
+  removeOwnCard(id: string): Promise<void>
   /** Marks the backup time and returns the backup file's name and contents. */
   mergeRecords(data: LearnerData): Promise<boolean>
   exportBackup(): Promise<{ fileName: string; text: string }>

@@ -47,6 +47,10 @@ export function ChapterLibraryPage() {
         )}
       </p>
 
+      <p className={styles.meta}>
+        Learning other words too? <Link to="/practice/cards">Import your own flashcards</Link>.
+      </p>
+
       <table className={styles.table}>
         <caption className={styles.visuallyHidden}>
           {book.label} chapters

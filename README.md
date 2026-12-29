@@ -81,6 +81,8 @@ There are two kinds of tests.
 
 | Browser test file | What it proves |
 |---|---|
+| `smart-review.spec.ts` | Smart review brings back missed questions, says why, saves each answer, passes accessibility checks and fits a phone |
+| `my-flashcards.spec.ts` | Importing a flashcard file shows what was left out and why, keeps the cards after a reload, passes accessibility checks and fits a phone |
 | `definition-of-done.spec.ts` | The PRD's Definition of Done end to end, including a refresh mid-quiz and returning later. Also proves chapter filtering and double-submit safety |
 | `offline-and-privacy.spec.ts` | Quizzes work with the network switched off, and ordinary study never contacts another website |
 | `installable-offline.spec.ts` | The manifest and icons make the app installable; after one visit, every page and chapter opens with no internet, even after a reload, and listening plays offline with a stand-in voice (Chrome only: Playwright's service worker support is reliable only there) |
@@ -107,7 +109,7 @@ Keyboard note for Safari: Safari on a Mac moves Tab only between text fields by 
 | Chapter filters prevent unrelated questions from appearing | ✅ Verified | Session-building unit test; browser test checks every question id is Chapter 11 |
 | The interface works on mobile and desktop | ✅ Verified | Browser tests on desktop Chrome, desktop Safari, and iPhone Safari |
 | Core quizzes function without AI connectivity | ✅ Verified | Offline browser test; ordinary quizzes make no AI requests |
-| Flashcard imports reject malformed records without silently losing data | ⏳ Pending, Phase 3 | Flashcards are built from each chapter's word list, but importing your own is not built yet. Backup restore already follows this rule |
+| Flashcard imports reject malformed records without silently losing data | ✅ Verified | Every line of a file is either added or listed with its line number and reason, before anything is saved ([format](docs/FLASHCARD-IMPORT.md)); unit, screen and browser tests check it. Backup restore follows the same rule |
 | AI secrets never appear in client-side code | ✅ Verified locally | Provider credentials stay in the server environment; backend tests and `npm run check:secrets` check the boundary |
 
 ### Definition of Done
@@ -151,7 +153,7 @@ All eight steps pass in the browser tests: open the dashboard, select Chapter 11
 **Later phases: done and left:**
 
 - **Phase 2: Sync across devices.** Done: export and import of all progress as a backup file. Built and live: optional Supabase sync with password sign-in ([#12](https://github.com/tinapaaay/kongbu/pull/12)); its check on real devices is tracked in [#5](https://github.com/tinapaaay/kongbu/issues/5). Left: question management.
-- **Phase 3: Flashcards and smart review.** Done: flashcards with spaced repetition, Targeted Review (short reviews of one concept), timed exam mode (the mock test), Smart Review (open mistakes, weak concepts, and due words and forms from every chapter in one short session, each with the reason it was chosen). Left: flashcard import.
+- **Phase 3: Flashcards and smart review.** Done: flashcards with spaced repetition, Targeted Review (short reviews of one concept), timed exam mode (the mock test), Smart Review (open mistakes, weak concepts, and due words and forms from every chapter in one short session, each with the reason it was chosen), and importing your own flashcards from a CSV file ([format](docs/FLASHCARD-IMPORT.md)). Nothing left.
 - **Phase 4: AI tutor.** Done: AI grammar practice and role-play, saved corrections, personal hosting behind a private code. Left: voice and broader tutor integration.
 - **Phase 5: Listening and analytics.** Partly done: original listening practice read by the device's Korean voice, in Chapters 1–30 ([#21](https://github.com/tinapaaay/kongbu/issues/21)). Left: richer analytics.
 
@@ -248,16 +250,18 @@ The rules in `src/domain/` are plain TypeScript functions with no screens or sto
 | Chapter progress (Dashboard) counts only chapters that have content, found from the content folders, so it grows as chapters are added. The rest are listed as coming later, and all 60 stay on Learn. Exam scores and mastery are unchanged | `features/dashboard/DashboardPage.tsx` |
 | The Dashboard's next step: an unfinished exam, then unfinished practice, then open mistakes, then the current chapter. If both an exam and practice are unfinished, it links to the other one too | `progress/nextStep.ts` |
 | Flashcards use the Leitner system: each word sits in box 0–5. Got it moves it up one box, Again sends it to box 0. It comes back after 1, 1, 3, 7, 14, or 30 days (calendar days). Box 3 and up counts as learned. A session is every due word, then up to 10 new ones | `words/spacedReview.ts` (also schedules form drills: right = Got it, wrong = Again) |
+| Smart review: up to 15 items across chapters. Questions on concepts with open mistakes (at most two per concept, missed ones first), due forms and due words take turns filling it, and each says why it was chosen. Each question is saved as a one-question concept review, so the rules above apply unchanged | `review/smartReview.ts` |
+| Imported flashcards: every line of the file becomes a card or is listed with the reason. A word already saved is never replaced | `words/importCards.ts` |
 
 ## Saved progress
 
 Progress is saved in the browser's localStorage under one key, `hangul-lab:learner-data`, as a single JSON value. The key keeps the app's old name on purpose: renaming it would make existing progress look empty. Each change rewrites the whole value in one step, so it is never half-saved.
 
 - **Reload safe:** chapter visits, unfinished quizzes, submitted quizzes, and answers survive refreshes.
-- **Saved-data versions:** saved progress is now version 12. Before changing what is saved, read [ADR-004](docs/ADR-004-saved-data-versions.md): it says when a change needs a new version (anything the learner would mind losing, or any rename or move) and when an optional field is enough, with a checklist. `src/data/schemaVersion.test.ts` fails if the version changes without an upgrade step and a test for it.
+- **Saved-data versions:** saved progress is now version 13. Before changing what is saved, read [ADR-004](docs/ADR-004-saved-data-versions.md): it says when a change needs a new version (anything the learner would mind losing, or any rename or move) and when an optional field is enough, with a checklist. `src/data/schemaVersion.test.ts` fails if the version changes without an upgrade step and a test for it.
 - **Unfinished quizzes:** there are two separate slots. One holds an unfinished practice exam; the other holds unfinished practice (Study with tutor or a short concept review). So you can leave an exam half done, practice any chapter, and come back to the exam exactly as you left it: same questions, order, answers, position and timing. A slot never replaces its quiz with a new one; you finish or resume it first. Form drills and flashcards never use a slot. (Saved data version 8 split the old single slot; older progress and backups upgrade automatically.) A mock test has a third slot of its own, so it never replaces or is replaced by an exam or practice (version 10).
 - **Several tabs:** every change starts from the latest saved copy, not the tab's own older copy, so a forgotten tab can't erase work from another tab. Tabs also update when another tab saves.
-- **Format versions:** saved data has a `schemaVersion` (now 12). Older saved data and backups are upgraded when loaded. Version 1 → 2 moved old household-word answers to the new laundry, cleaning, and cooking concepts. Version 2 → 3 added flashcard reviews (`wordReviews`), one saved fact per Again or Got it; when each word is due is calculated from them. Version 3 → 4 added form-drill answers (`drillReviews`). Version 4 → 5 added `wordSummaries` and `drillSummaries` for compaction. Version 5 → 6 allows guided-study sessions. Version 6 → 7 adds AI tutor conversations without changing earlier progress. Version 7 → 8 split the unfinished-quiz slot in two. Version 8 → 9 dates AI replies. Version 9 → 10 adds the mock-test slot (`mockSession`) and finished mock tests (`mockResults`), starting empty. Version 10 → 11 adds AI corrections saved for practice (`savedCorrections`), starting empty: nothing is taken from older conversations. Version 11 → 12 adds stable chapter-visit records and server receipts for optional sync without changing earlier migrations.
+- **Format versions:** saved data has a `schemaVersion` (now 13). Older saved data and backups are upgraded when loaded. Version 1 → 2 moved old household-word answers to the new laundry, cleaning, and cooking concepts. Version 2 → 3 added flashcard reviews (`wordReviews`), one saved fact per Again or Got it; when each word is due is calculated from them. Version 3 → 4 added form-drill answers (`drillReviews`). Version 4 → 5 added `wordSummaries` and `drillSummaries` for compaction. Version 5 → 6 allows guided-study sessions. Version 6 → 7 adds AI tutor conversations without changing earlier progress. Version 7 → 8 split the unfinished-quiz slot in two. Version 8 → 9 dates AI replies. Version 9 → 10 adds the mock-test slot (`mockSession`) and finished mock tests (`mockResults`), starting empty. Version 10 → 11 adds AI corrections saved for practice (`savedCorrections`), starting empty: nothing is taken from older conversations. Version 11 → 12 adds stable chapter-visit records and server receipts for optional sync without changing earlier migrations. Version 12 → 13 adds flashcards you import (`ownCards`), starting empty.
 - **Staying small (compaction):** each new flashcard or drill answer also folds answers older than 60 days into one summary per word or drill (its box, review count, and last review time), then drops them. The schedule comes out exactly the same (`domain/words/compaction.ts`, tested against the full history). Without this, steady daily use would fill the browser's ~5 MB within a year.
 - **Storage use:** Settings shows how much room saved progress takes, and asks for a backup from 70% full.
 - **Damaged data:** if saved data can't be read, a copy is kept under `hangul-lab:damaged-copy:<time>` and every page shows a warning. Nothing is silently deleted.
@@ -279,14 +283,14 @@ Screens use progress only through `useLearnerData()`. Storage details stay in `s
 
 ## Download size
 
-The first visit downloads one main JavaScript file. Each chapter is its own file, downloaded only when that chapter is opened. `npm run check:content-split`, part of `npm run verify`, measures them compressed (gzip, roughly what a phone downloads) and fails over budget. The budgets are in `scripts/check-content-split.mjs`.
+The first visit downloads the main JavaScript file and the few files it shares with on-demand screens; the check adds them all up. Smart review, My flashcards, Listening and the AI tutor are downloaded when they are opened. Each chapter is its own file, downloaded only when that chapter is opened. `npm run check:content-split`, part of `npm run verify`, measures them compressed (gzip, roughly what a phone downloads) and fails over budget. The budgets are in `scripts/check-content-split.mjs`.
 
 | File | 5 Dec 2026 | Budget |
 | --- | --- | --- |
-| Main file | 148 KB | 165 KB |
+| First download | 148 KB | 165 KB |
 | Each chapter | 5–8 KB | 15 KB |
 
-What the main file holds (before compression, 487 KB): React's page rendering (`react-dom`) 42%, Zod (checks saved data and content) 18%, all screens 15%, React Router 8%, study rules 3%, and every chapter's concept names about 1 KB per chapter. So 60 chapters add only about 60 KB before compression, and chapters are not the main growth risk. New screens and libraries are.
+What the first download held then (before compression, 487 KB): React's page rendering (`react-dom`) 42%, Zod (checks saved data and content) 18%, all screens 15%, React Router 8%, study rules 3%, and every chapter's concept names about 1 KB per chapter. So 60 chapters add only about 60 KB before compression, and chapters are not the main growth risk. New screens and libraries are.
 
 If the check fails, find what grew before raising the budget:
 

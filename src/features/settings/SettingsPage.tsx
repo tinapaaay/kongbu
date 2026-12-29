@@ -9,6 +9,7 @@ import { isAppleMobileBrowserTab, isStoragePersisted } from '../../data/storageS
 import { formatBytes, savedSizeBytes, STORAGE_BUDGET_BYTES, storageLevel } from '../../data/storageSize'
 import { backupReminder, backupReminderText } from '../../domain/backupReminder'
 import type { LearnerData } from '../../domain/learnerData'
+import fileInput from '../../components/fileInput.module.css'
 import { isSmartReview } from '../../domain/review/smartReviewId'
 import styles from './SettingsPage.module.css'
 
@@ -51,7 +52,7 @@ export function SettingsPage({ download = downloadTextFile, now = systemNow }: S
   // The same rule as the Dashboard's reminder; Settings shows it even while the Dashboard's is snoozed.
   const reminder = backupReminder(data, openedAt)
   const syncRecords = [...data.sessions, ...data.attempts, ...data.visitRecords]
-  const localOnly = data.wordReviews.length + data.drillReviews.length + data.tutorSessions.length + data.savedCorrections.length + data.mockResults.length + Object.keys(data.wordSummaries).length + Object.keys(data.drillSummaries).length + [data.activeSession, data.practiceSession, data.mockSession].filter(Boolean).length
+  const localOnly = data.wordReviews.length + data.drillReviews.length + data.tutorSessions.length + data.savedCorrections.length + data.ownCards.length + data.mockResults.length + Object.keys(data.wordSummaries).length + Object.keys(data.drillSummaries).length + [data.activeSession, data.practiceSession, data.mockSession].filter(Boolean).length
   const deviceProgress = { records: syncRecords.length + localOnly, unsynced: syncRecords.filter((r) => !r.serverReceivedAt).length, localOnly }
 
   async function handleDownload() {
@@ -114,7 +115,7 @@ export function SettingsPage({ download = downloadTextFile, now = systemNow }: S
             Download backup
           </h2>
           <p className={styles.meta}>
-            Saves every quiz, answer, flashcard and drill review, chapter visit, AI tutor conversation, and saved correction as one file. The file can contain what you wrote to the tutor, so keep it private. This browser has{' '}
+            Saves every quiz, answer, flashcard and drill review, chapter visit, AI tutor conversation, saved correction, and flashcard of your own as one file. The file can contain what you wrote to the tutor, so keep it private. This browser has{' '}
             <strong>{count(data.sessions.filter((s) => !isSmartReview(s)).length, 'quiz', 'quizzes')}</strong> and{' '}
             <strong>{count(data.attempts.length, 'answer', 'answers')}</strong> saved.
           </p>
@@ -146,7 +147,8 @@ export function SettingsPage({ download = downloadTextFile, now = systemNow }: S
                 and contains {count(restore.summary.quizzes, 'quiz', 'quizzes')},{' '}
                 {count(restore.summary.answers, 'answer', 'answers')}, and{' '}
                 {count(restore.summary.chaptersVisited, 'visited chapter', 'visited chapters')}
-                {restore.summary.savedCorrections > 0 && `, plus ${count(restore.summary.savedCorrections, 'saved AI correction', 'saved AI corrections')}`}.
+                {restore.summary.savedCorrections > 0 && `, plus ${count(restore.summary.savedCorrections, 'saved AI correction', 'saved AI corrections')}`}
+                {restore.summary.ownCards > 0 && `, plus ${count(restore.summary.ownCards, 'flashcard of your own', 'flashcards of your own')}`}.
               </p>
               <p className={styles.meta}>
                 This browser's current {count(data.attempts.length, 'answer', 'answers')}
@@ -173,7 +175,7 @@ export function SettingsPage({ download = downloadTextFile, now = systemNow }: S
                 aria-describedby={fileHintId}
                 aria-invalid={restore.step === 'error' ? true : undefined}
                 onChange={handleFile}
-                className={styles.file}
+                className={fileInput.file}
               />
               <p id={fileHintId} className={styles.meta}>
                 The file is checked before anything changes.

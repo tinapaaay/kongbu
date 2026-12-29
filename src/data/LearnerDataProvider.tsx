@@ -104,6 +104,18 @@ export function LearnerDataProvider({ repository, now = systemNow, children }: L
       removeSavedCorrection: async (id: string) => {
         await run(() => repository.removeSavedCorrection(id))
       },
+      addOwnCards: async (cards: Parameters<LearnerRepository['addOwnCards']>[0]) => {
+        let saved = true
+        await run(async () => {
+          try { return await repository.addOwnCards(cards) }
+          catch (error) { saved = false; throw error }
+        })
+        if (saved) void requestPersistentStorage()
+        return saved
+      },
+      removeOwnCard: async (id: string) => {
+        await run(() => repository.removeOwnCard(id))
+      },
       exportBackup: async () => {
         const at = now()
         const updated = await run(() => repository.markBackedUp(at))

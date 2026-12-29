@@ -48,6 +48,7 @@ export function mergeLearnerData(local: LearnerData, incoming: LearnerData): Lea
     // These editable records are device-local. An existing local copy wins on backup import.
     tutorSessions: union(local.tutorSessions, incoming.tutorSessions),
     savedCorrections: union(local.savedCorrections, incoming.savedCorrections),
+    ownCards: union(local.ownCards, incoming.ownCards),
     visitRecords: union(local.visitRecords, incoming.visitRecords),
     sessions,
     attempts: union(local.attempts, incoming.attempts),
