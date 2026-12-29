@@ -25,6 +25,7 @@ describe('Chapter Library', () => {
     await renderAt('/learn?book=2')
     expect(rows()).toHaveLength(30)
     expect(screen.getByText('근로자 보험')).toBeInTheDocument()
+    expect(screen.getByRole('link', { name: '복장과 근무 태도' })).toHaveAttribute('href', '/learn/31')
     expect(within(screen.getByRole('table')).queryByText('집안일')).not.toBeInTheDocument()
   })
 
