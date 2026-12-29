@@ -1,6 +1,7 @@
 import { Navigate, Route, Routes } from 'react-router'
 import { AppLayout } from './AppLayout'
 import { QuizLayout } from './QuizLayout'
+import { SmartReviewRoute } from './SmartReviewRoute'
 import { TutorRoute } from './TutorRoute'
 import { DashboardPage } from '../features/dashboard/DashboardPage'
 import { ChapterLibraryPage } from '../features/chapters/ChapterLibraryPage'
@@ -48,6 +49,9 @@ export function AppRoutes() {
       </Route>
       <Route path="mock/:sessionId" element={<QuizLayout />}>
         <Route index element={<MockPage />} />
+      </Route>
+      <Route path="practice/review" element={<QuizLayout />}>
+        <Route index element={<SmartReviewRoute />} />
       </Route>
       {/* Flashcards and form drills use the same distraction-free frame as a quiz. */}
       <Route path="learn/:chapterNumber/words" element={<QuizLayout />}>

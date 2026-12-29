@@ -1,3 +1,4 @@
+import { isSmartReview } from '../domain/review/smartReviewId'
 import { learnerDataSchema, type LearnerData } from '../domain/learnerData'
 import { migrate } from './migrations'
 
@@ -80,7 +81,7 @@ export function parseBackup(text: string): ParseBackupResult {
     data,
     summary: {
       exportedAt: typeof file.exportedAt === 'string' ? file.exportedAt : '',
-      quizzes: data.sessions.length + data.mockResults.length,
+      quizzes: data.sessions.filter((s) => !isSmartReview(s)).length + data.mockResults.length,
       answers: data.attempts.length,
       chaptersVisited: Object.keys(data.chapterVisits).length,
       hasUnfinishedQuiz: data.activeSession !== null || data.practiceSession !== null || data.mockSession !== null,

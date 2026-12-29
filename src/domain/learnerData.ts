@@ -65,6 +65,11 @@ export function findUnfinished(data: Pick<LearnerData, SessionSlot>, id: string 
   return unfinishedSessions(data).find((s) => s.id === id)
 }
 
+/** Questions still being asked in any unfinished exam, practice quiz or mock test. */
+export function findOpenQuestionIds(data: Pick<LearnerData, SessionSlot | 'mockSession'>): Set<string> {
+  return new Set([data.activeSession, data.practiceSession, data.mockSession].flatMap((s) => s?.questionIds ?? []))
+}
+
 /** A submitted quiz. The score is stored as a convenience; attempts remain the source of truth. */
 export const completedSessionSchema = z.object({
   id: z.string().min(1),

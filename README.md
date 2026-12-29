@@ -151,7 +151,7 @@ All eight steps pass in the browser tests: open the dashboard, select Chapter 11
 **Later phases: done and left:**
 
 - **Phase 2: Sync across devices.** Done: export and import of all progress as a backup file. Built and live: optional Supabase sync with password sign-in ([#12](https://github.com/tinapaaay/kongbu/pull/12)); its check on real devices is tracked in [#5](https://github.com/tinapaaay/kongbu/issues/5). Left: question management.
-- **Phase 3: Flashcards and smart review.** Done: flashcards with spaced repetition, Targeted Review (short reviews of one concept), timed exam mode (the mock test). Partly done: Smart Review recommendations (the Dashboard suggests a next step and lists what is due). Left: flashcard import.
+- **Phase 3: Flashcards and smart review.** Done: flashcards with spaced repetition, Targeted Review (short reviews of one concept), timed exam mode (the mock test), Smart Review (open mistakes, weak concepts, and due words and forms from every chapter in one short session, each with the reason it was chosen). Left: flashcard import.
 - **Phase 4: AI tutor.** Done: AI grammar practice and role-play, saved corrections, personal hosting behind a private code. Left: voice and broader tutor integration.
 - **Phase 5: Listening and analytics.** Partly done: original listening practice read by the device's Korean voice, in Chapters 1–30 ([#21](https://github.com/tinapaaay/kongbu/issues/21)). Left: richer analytics.
 

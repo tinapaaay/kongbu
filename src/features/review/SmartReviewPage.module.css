@@ -1,0 +1,71 @@
+/* DESIGN.md "Smart review": the drill frame, plus why each item was chosen, a question's own box, and a flashcard. */
+.item:focus {
+  outline: none;
+}
+
+.why {
+  margin-bottom: var(--spacing-md);
+  padding: var(--spacing-sm) var(--spacing-md);
+  background: var(--color-primary-subtle);
+  border-radius: var(--rounded-sm);
+  font-size: 14px;
+  line-height: 1.5;
+}
+
+.question {
+  float: left;
+  width: 100%;
+  margin-bottom: var(--spacing-sm);
+  padding: 0;
+  font-size: 18px;
+  font-weight: 700;
+  line-height: 1.6;
+}
+
+.afterQuestion {
+  clear: both;
+}
+
+.context {
+  /* pre-wrap keeps line breaks in dialogues and the width of fill-in blanks. */
+  white-space: pre-wrap;
+  margin-bottom: var(--spacing-md);
+  padding: var(--spacing-md) var(--spacing-lg);
+  border: 1px solid var(--color-border);
+  border-radius: var(--rounded-md);
+  font-size: 18px;
+  line-height: 1.8;
+}
+
+.card {
+  display: grid;
+  gap: var(--spacing-md);
+  min-height: 240px;
+  align-content: center;
+  justify-items: center;
+  padding: var(--spacing-xl);
+  background: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: var(--rounded-md);
+  text-align: center;
+}
+
+.word {
+  font-size: 26px;
+  font-weight: 700;
+  line-height: 1.3;
+}
+
+.meaning {
+  color: var(--color-gloss);
+  font-size: 18px;
+  line-height: 1.6;
+}
+
+.results {
+  display: grid;
+  gap: var(--spacing-xs);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
