@@ -16,8 +16,8 @@ import {
 } from './allContent'
 import { validateContent, type ContentBundle } from './validate'
 
-/** A chapter with no content yet, for "nothing here" checks. Found, not hard-coded, so adding chapters never breaks these tests. */
-const EMPTY = chapters.find((c) => c.contentStatus === 'planned')!
+/** A chapter id with no content folder, for "nothing here" checks. No real chapter is empty any more, so it's made up. */
+const NO_SUCH_CHAPTER = 'ch99'
 
 const real: ContentBundle = { chapters, concepts, questions, lessons, drills, roleplays, listening }
 
@@ -76,7 +76,7 @@ describe('real content', () => {
   })
 
   it('filters questions by chapter without mixing in others', () => {
-    expect(getQuestionsForChapter(EMPTY.id)).toEqual([])
+    expect(getQuestionsForChapter(NO_SUCH_CHAPTER)).toEqual([])
     expect(getQuestionsForChapter('ch11').every((q) => q.chapterId === 'ch11')).toBe(true)
   })
 
@@ -133,10 +133,9 @@ describe('validation catches broken content', () => {
 
   it('rejects questions for chapters that are not available', () => {
     const bundle = copy()
-    const question = firstQuestion(bundle)
-    question.chapterId = EMPTY.id
-    question.id = `${EMPTY.id}-q001`
-    expect(validateContent(bundle).join('\n')).toMatch(new RegExp(`chapter ${EMPTY.number}, which is not available`))
+    const chapter = bundle.chapters.find((c) => c.id === firstQuestion(bundle).chapterId)!
+    chapter.contentStatus = 'planned'
+    expect(validateContent(bundle).join('\n')).toMatch(new RegExp(`chapter ${chapter.number}, which is not available`))
   })
 
   it('rejects an available chapter with too few questions', () => {
@@ -234,7 +233,7 @@ describe('on-demand chapter content', () => {
 
   it('gives chapters without content an empty result, with nothing to download', async () => {
     const { loadChapterContent, hasContent } = await import('./index')
-    expect(hasContent(EMPTY.id)).toBe(false)
-    expect(await loadChapterContent(EMPTY.id)).toEqual({ questions: [] })
+    expect(hasContent(NO_SUCH_CHAPTER)).toBe(false)
+    expect(await loadChapterContent(NO_SUCH_CHAPTER)).toEqual({ questions: [] })
   })
 })

@@ -128,14 +128,16 @@ export function DashboardPage() {
               <span className={styles.num}>{counts.visited}</span> visited ·{' '}
               <span className={styles.num}>{counts['not-started']}</span> not started
             </p>
-            {chapters.length > available.length && (
-              <p className={styles.meta}>
-                <span className={styles.num}>{chapters.length - available.length}</span> more coming later.{' '}
-                <Link to="/learn" className={styles.inlineLink}>
-                  See all {chapters.length} chapters
-                </Link>
-              </p>
-            )}
+            <p className={styles.meta}>
+              {chapters.length > available.length && (
+                <>
+                  <span className={styles.num}>{chapters.length - available.length}</span> more coming later.{' '}
+                </>
+              )}
+              <Link to="/learn" className={styles.inlineLink}>
+                See all {chapters.length} chapters
+              </Link>
+            </p>
           </section>
 
           <MockTestBox data={data} />

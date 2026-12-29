@@ -1,7 +1,7 @@
 import { cleanup, screen, within } from '@testing-library/react'
 import userEvent from '@testing-library/user-event'
 import { describe, expect, it, vi } from 'vitest'
-import { chapters, getLesson, getQuestionsForChapter, studyAnchorId } from '../../content/allContent'
+import { getLesson, getQuestionsForChapter, studyAnchorId } from '../../content/allContent'
 import { MemoryStorage } from '../../data/storage'
 import { makeSession } from '../../domain/testFixtures'
 import { renderApp } from '../../test/renderApp'
@@ -257,15 +257,5 @@ describe('Exam and study buttons (always in place, always naming their kind)', (
     expect(saved.activeSession).toBeNull()
     expect(saved.sessions).toHaveLength(0)
     expect(saved.attempts).toHaveLength(0)
-  })
-})
-
-describe('Chapters without content', () => {
-  it('shows the real title and says content is coming later', async () => {
-    const empty = chapters.find((c) => c.contentStatus === 'planned')!
-    await renderChapter(`/learn/${empty.number}`)
-    expect(screen.getByRole('heading', { level: 1, name: empty.titleKo })).toBeInTheDocument()
-    expect(screen.getByText(/coming later/)).toBeInTheDocument()
-    expect(screen.queryByRole('button', { name: /practice exam/ })).not.toBeInTheDocument()
   })
 })

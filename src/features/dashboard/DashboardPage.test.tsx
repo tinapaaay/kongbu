@@ -31,7 +31,8 @@ describe('Dashboard for a new learner', () => {
     const available = chapters.filter((c) => c.contentStatus === 'available').length
     expect(available).toBeGreaterThan(1)
     expect(section('Chapter progress')).toHaveTextContent(`${available} chapters to study: 0 mastered · 0 practiced · 0 visited · ${available} not started`)
-    expect(section('Chapter progress')).toHaveTextContent(`${60 - available} more coming later.`)
+    if (available < 60) expect(section('Chapter progress')).toHaveTextContent(`${60 - available} more coming later.`)
+    else expect(section('Chapter progress')).not.toHaveTextContent('coming later')
     expect(within(section('Chapter progress')).getByRole('link', { name: 'See all 60 chapters' })).toHaveAttribute('href', '/learn')
     const week = section('This week')
     expect(week).toHaveTextContent('0 study days')

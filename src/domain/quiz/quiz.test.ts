@@ -51,7 +51,8 @@ describe('buildChapterSession', () => {
   })
 
   it('refuses when a chapter has too few questions', () => {
-    const result = buildChapterSession({ chapterId: 'ch60', questions, attempts: [], now: NOW })
+    const others = questions.filter((q) => q.chapterId !== 'ch60')
+    const result = buildChapterSession({ chapterId: 'ch60', questions: others, attempts: [], now: NOW })
     expect(result).toEqual({ ok: false, reason: 'not-enough-questions', available: 0, needed: 10 })
   })
 
