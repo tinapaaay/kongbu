@@ -27,3 +27,12 @@ Teacher follow-up: check naturalness, spacing, level, answer uniqueness and expl
 Validation: content validation passed (64 tests). `CI=1 npm run verify` passed on 17 December 2026: 508 unit/component tests; 158 browser tests passed, 16 platform-specific skips. Lint, typecheck, design checks, production build, chapter download limits, secret scan and tutor deployment dry-run passed. Safari/iPhone browser projects are emulation; real iPhone keyboard, sound and lock/background checks remain pending.
 
 Listening validation: `CI=1 npm run verify` passed on 22 December 2026: 518 unit/component tests; 161 browser tests passed, 16 platform-specific skips. Sound on a real iPhone remains unchecked.
+
+## AI proofread (29 December 2026)
+
+- **q015:** the explanation said ㅡ drops before 아. It drops before 어 here (쓰 + 어 → 써).
+- **q024:** 생선을 볶다 (stir-frying fish) is unusual, so the food is now 돼지고기 (pork).
+- **q010:** the explanation listed the other meanings in a different order from the choices. It now names each verb.
+- **q012:** the explanation only described the book’s wording. It now says how 끓이다 and 삶다 differ.
+
+Statuses are unchanged. See [what this read covered](teacher-review.md#ai-proofread-29-december-2026).

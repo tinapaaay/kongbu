@@ -137,7 +137,7 @@ export const chapter8Questions: Question[] = [
     id: 'ch8-q019', conceptId: 'grammar.eusi-honorific', format: 'sentence-completion', difficulty: 1,
     prompt: 'Choose what goes in the blank.',
     context: { kind: 'sentence', text: '할아버지(          ) 마당에 계세요.' },
-    choices: ['께서', '을', '에서', '의'], correctChoiceId: 'a',
+    choices: ['께서', '을', '에서', '에'], correctChoiceId: 'a',
     explanation: 'With a respectful verb like 계세요, the person takes 께서, the respectful form of 이/가.',
   }),
   q({

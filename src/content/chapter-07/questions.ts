@@ -100,7 +100,7 @@ export const chapter7Questions: Question[] = [
   }),
   q({
     id: 'ch7-q014', conceptId: 'vocabulary.degree-words', format: 'dialogue-completion', difficulty: 2,
-    prompt: DIALOGUE,
+    prompt: 'Choose the word that means “not really.”',
     context: { kind: 'dialogue', text: '가: 오늘 많이 추워요?\n나: 아니요, (          ) 안 추워요.' },
     choices: ['정말', '많이', '별로', '너무'], correctChoiceId: 'c',
     explanation: '별로 goes with 안 to mean not really: 별로 안 추워요 (it isn’t really cold).',

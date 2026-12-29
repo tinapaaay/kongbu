@@ -136,7 +136,7 @@ export const chapter5Lesson: Lesson = {
       notes: [
         'An easy way to build it: take the present form from Chapter 4 and swap 요 for ㅆ어요. 가요 → 갔어요, 봐요 → 봤어요, 마셔요 → 마셨어요, 해요 → 했어요.',
         'The vowels merge just as they did in Chapter 4: 가 + 았 is 갔, never 가았.',
-        'The ㅆ is a double ㅅ. 갔어요 and 갓어요 sound alike, but only 갔어요 is right.',
+        'The ㅆ is a double ㅅ. 갔어요 is said [가써요], with a strong ㅆ sound. 갓어요 is a spelling mistake.',
         'Past-time words make a sentence past, so the verb must match: 어제, 지난주, 작년 go with -았/었-.',
       ],
       textbookRef: { volume: 1, page: 95 },

@@ -45,3 +45,9 @@ This review does not certify originality against every published textbook or exa
 Chapter 14 also has original form drills in `src/content/chapter-14/drills.ts`, all marked `ai-reviewed`: 10 for -(으)세요. Each gives a dictionary form and an ending and asks for the right form. The wrong forms are mistakes learners really make: a missing or extra 으 (앉세요, 오으세요), ㄹ that should drop (열으세요, 만들세요), ㄷ irregulars (걷으세요, 듣으세요), and 드세요, which is a real word (the polite form of 먹다) but not the form of 듣다. Forms that are also correct are never used as wrong answers. (으)로 for direction is a particle and has no drills.
 
 **Point worth a teacher's check.** 들다 (to hold) also gives 드세요; the drill asks about 듣다, so 드세요 stays wrong there.
+
+## AI proofread (29 December 2026)
+
+- **Lesson example for (으)로:** 점심 먹고 식당으로 오세요 means “come after eating lunch”, not “come for lunch”. It is now 열두 시에 식당으로 오세요, “Come to the cafeteria at twelve.”
+
+Statuses are unchanged. See [what this read covered](teacher-review.md#ai-proofread-29-december-2026).
