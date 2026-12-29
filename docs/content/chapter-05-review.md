@@ -68,3 +68,9 @@ Forms that are uncontracted but still correct (보았어요, 마시었어요) ar
 ## Validation
 
 `CI=1 npm run verify` passed; see the commit for counts. Chapter 5 joins the phone-width and listening checks automatically. The library test now expects Chapter 5 linked and Chapter 6 (하루 일과) shown unlinked.
+
+## AI proofread (29 December 2026)
+
+- **Lesson, -았/었- notes:** the notes said 갔어요 and 갓어요 sound alike. They don’t: 갔어요 is said [가써요]. The note now says so.
+
+Statuses are unchanged. See [what this read covered](teacher-review.md#ai-proofread-29-december-2026).

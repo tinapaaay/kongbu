@@ -108,7 +108,7 @@ export const chapter6Lesson: Lesson = {
       examples: [
         { ko: '저는 매일 여섯 시에 일어납니다.', en: 'I get up at six every day.', highlight: '일어납니다' },
         { ko: '선생님, 오늘 몇 시에 퇴근합니까?', en: 'What time are you leaving work today?', highlight: '퇴근합니까' },
-        { ko: '어제 밤에 샤워했습니다.', en: 'I took a shower last night.', highlight: '샤워했습니다' },
+        { ko: '어젯밤에 샤워했습니다.', en: 'I took a shower last night.', highlight: '샤워했습니다' },
       ],
       notes: [
         'It means the same as -아요/어요. Only the tone changes: -(스)ㅂ니다 is more formal and distant, -아요/어요 is polite but friendly.',

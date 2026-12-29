@@ -39,7 +39,7 @@ export const chapter6Listening: ListeningItem[] = [
     id: 'ch6-l004', conceptId: 'vocabulary.daily-routine-verbs',
     promptEn: 'Listen. What did the woman do last night?',
     script: [
-      { speaker: 'man', ko: '어제 밤에 뭐 했어요?' },
+      { speaker: 'man', ko: '어젯밤에 뭐 했어요?' },
       { speaker: 'woman', ko: '방을 청소했어요. 그리고 샤워했어요.' },
     ],
     scriptEn: 'Man: What did you do last night? Woman: I cleaned my room. Then I took a shower.',

@@ -170,7 +170,7 @@ make({
     '삶다'
   ],
   correctChoiceId: 'b',
-  explanation: '튀기다 means deep frying. The others are slicing, boiling in water, and reheating.'
+  explanation: '튀기다 means deep frying. 데우다 is to reheat, 썰다 to slice and 삶다 to boil in water.'
 }),
 make({
   id: 'ch19-q011',
@@ -202,7 +202,7 @@ make({
     '끓이다'
   ],
   correctChoiceId: 'd',
-  explanation: 'The book uses 끓이다 for boiling in broth and 삶다 for boiling food in water.'
+  explanation: '끓이다 is to boil soup or stew, or to bring water to a boil. 삶다 is to cook food in boiling water, such as eggs or potatoes.'
 }),
 make({
   id: 'ch19-q013',
@@ -258,7 +258,7 @@ make({
     '쓰어'
   ],
   correctChoiceId: 'c',
-  explanation: '쓰다 loses ㅡ before 아 here, producing 써.',
+  explanation: '쓰다 loses ㅡ before 어: 쓰 + 어 becomes 써.',
   context: {
     kind: 'sentence',
     text: '이 모자를 한번 (          ) 보세요.'
@@ -441,7 +441,7 @@ make({
   explanation: '볶다 takes 아서 because its stem vowel is ㅗ. Past tense stays on the last predicate.',
   context: {
     kind: 'sentence',
-    text: '생선을 (          ) 가족하고 나눠 먹었어요.'
+    text: '돼지고기를 (          ) 가족하고 나눠 먹었어요.'
   }
 }),
 make({

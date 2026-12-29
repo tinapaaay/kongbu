@@ -59,3 +59,9 @@ Existing IDs were checked first; none collide (Chapter 11 already has `grammar.s
 ## Validation
 
 `CI=1 npm run verify`; see the commit for counts. Chapter 7 joins the phone-width and listening checks automatically. The library test now expects Chapter 7 linked and Chapter 8 (가족과 친구) shown unlinked.
+
+## AI proofread (29 December 2026)
+
+- **q014:** two answers were right. 많이 안 추워요 (“not very cold”) is as natural as 별로 안 추워요, and 정말 안 추워요 also works. The prompt now asks for the word that means “not really,” so only 별로 fits.
+
+Statuses are unchanged. See [what this read covered](teacher-review.md#ai-proofread-29-december-2026).

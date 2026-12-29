@@ -77,7 +77,7 @@ export const chapter14Lesson: Lesson = {
       examples: [
         { ko: '사거리에서 왼쪽으로 가세요.', en: 'Turn left at the crossroads.', highlight: '왼쪽으로' },
         { ko: '엘리베이터를 타고 5층으로 올라가세요.', en: 'Take the elevator up to the 5th floor.', highlight: '5층으로' },
-        { ko: '점심 먹고 식당으로 오세요.', en: 'Come to the cafeteria for lunch.', highlight: '식당으로' },
+        { ko: '열두 시에 식당으로 오세요.', en: 'Come to the cafeteria at twelve.', highlight: '식당으로' },
       ],
       notes: [
         'It is the same particle as in Chapter 12 (버스로, by bus). After a place or direction it means “toward”; after a vehicle or tool it means “by, with.”',

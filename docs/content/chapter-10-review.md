@@ -58,3 +58,9 @@ Existing IDs were checked first; none collide (`vocabulary.describing-words` is 
 ## Validation
 
 `CI=1 npm run verify`; see the commit for counts. Chapter 10 joins the phone-width and listening checks automatically. The library test now expects Chapter 10 linked and Chapter 19 (요리) shown unlinked.
+
+## AI proofread (29 December 2026)
+
+- **Drill d015:** the explanation seemed to say 들어 is written the way it sounds. It now says that it sounds like [드러] but keeps the stem 들.
+
+Statuses are unchanged. See [what this read covered](teacher-review.md#ai-proofread-29-december-2026).

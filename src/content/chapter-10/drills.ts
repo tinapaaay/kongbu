@@ -115,7 +115,7 @@ export const chapter10Drills: Drill[] = [
     base: '들다', ending: '-아/어 주세요', answer: '들어 주세요',
     meaning: 'please hold (it)',
     wrong: ['드러 주세요', '들아 주세요', '드어 주세요'],
-    explanation: 'ㄹ stays before a vowel. Write it as sounded out by syllable: 들 + 어.',
+    explanation: 'ㄹ stays before a vowel. It sounds like [드러], but write the whole stem: 들 + 어.',
   }),
   d({
     id: 'ch10-d016', conceptId: 'grammar.a-eo-juseyo',

@@ -104,7 +104,7 @@ export const chapter16Lesson: Lesson = {
       examples: [
         { ko: '이 집은 오래됐지만 깨끗해요.', en: 'This place is old, but it’s clean.', highlight: '오래됐지만' },
         { ko: '전망은 좋지만 교통이 불편해요.', en: 'The view is good, but it’s hard to get around.', highlight: '좋지만' },
-        { ko: '휴가지만 집에서 쉴 거예요.', en: 'It’s a holiday, but I’ll rest at home.', highlight: '휴가지만' },
+        { ko: '휴가지만 집에서 쉴 거예요.', en: 'I’m on vacation, but I’ll rest at home.', highlight: '휴가지만' },
       ],
       notes: [
         'Both halves must contrast. If they don’t, use -고 (and): 방이 넓고 깨끗해요.',

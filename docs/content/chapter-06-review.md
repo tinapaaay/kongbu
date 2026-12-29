@@ -66,3 +66,9 @@ Existing IDs were checked first; none collide (`grammar.eseo-kkaji` already exis
 ## Validation
 
 `CI=1 npm run verify`; see the commit for counts. Chapter 6 joins the phone-width and listening checks automatically. The library test now expects Chapter 6 linked and Chapter 7 (계절과 날씨) shown unlinked.
+
+## AI proofread (29 December 2026)
+
+- **Lesson example and listening item ch6-l004:** 어제 밤에 → 어젯밤에, the standard word for “last night”.
+
+Statuses are unchanged. See [what this read covered](teacher-review.md#ai-proofread-29-december-2026).

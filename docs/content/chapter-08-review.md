@@ -61,3 +61,9 @@ Existing IDs were checked first; none collide (`grammar.go-itda-state` and `gram
 ## Validation
 
 `CI=1 npm run verify`; see the commit for counts. Chapter 8 joins the phone-width and listening checks automatically. The library test now expects Chapter 8 linked and Chapter 9 (음식 주문) shown unlinked.
+
+## AI proofread (29 December 2026)
+
+- **q019:** 의 made a second grammatical sentence (할아버지의 마당에 계세요, “is in Grandfather’s yard”). That choice is now 에, which cannot fit.
+
+Statuses are unchanged. See [what this read covered](teacher-review.md#ai-proofread-29-december-2026).
