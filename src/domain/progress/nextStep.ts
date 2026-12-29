@@ -1,5 +1,6 @@
 import type { Chapter } from '../../content/schemas'
 import { unfinishedSessions, type ActiveSession, type LearnerData } from '../learnerData'
+import { isSmartReview } from '../review/smartReviewId'
 import { chapterProgress, type ChapterProgress } from './chapterProgress'
 import { weakConcepts, type ConceptStats } from './mistakes'
 
@@ -23,13 +24,13 @@ export type NextStep =
 
 /**
  * The current chapter: the most recently visited or quizzed chapter that has content,
- * or the baseline chapter for a new learner.
+ * or the baseline chapter for a new learner. A Smart Review crosses chapters, so it never moves you to another one.
  */
 export function currentChapter(data: LearnerData, chapters: Chapter[]): Chapter {
   const available = chapters.filter((c) => c.contentStatus === 'available')
   const lastActivity = (c: Chapter) => {
     const visit = data.chapterVisits[c.id]?.lastAt ?? ''
-    const quiz = data.sessions.filter((s) => s.chapterId === c.id).map((s) => s.submittedAt).sort().at(-1) ?? ''
+    const quiz = data.sessions.filter((s) => s.chapterId === c.id && !isSmartReview(s)).map((s) => s.submittedAt).sort().at(-1) ?? ''
     return visit > quiz ? visit : quiz
   }
   const recent = [...available].sort((a, b) => lastActivity(b).localeCompare(lastActivity(a)))[0]

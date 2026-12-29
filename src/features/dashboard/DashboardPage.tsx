@@ -11,6 +11,7 @@ import { weekActivity, weekTotals, type DayActivity } from '../../domain/progres
 import { chapterProgress, percent, type ChapterStatus } from '../../domain/progress/chapterProgress'
 import { conceptStats, weakConcepts } from '../../domain/progress/mistakes'
 import { currentChapter, nextStep, type NextStep } from '../../domain/progress/nextStep'
+import { isSmartReview } from '../../domain/review/smartReviewId'
 import { drillHistory, dueCountsByChapter, wordHistory } from '../../domain/words/spacedReview'
 import { MOCK_MINUTES, MOCK_SIZE } from '../../domain/mock/mockTest'
 import { PracticeConceptButton } from '../../practice/PracticeConceptButton'
@@ -93,6 +94,7 @@ export function DashboardPage() {
         </section>
 
         <div className={styles.column}>
+          <SmartReviewBox data={data} today={today} />
           {hasStudiedReviews(data) && <DueForReview data={data} today={today} />}
 
           <section className={styles.box} aria-labelledby="progress-heading">
@@ -217,6 +219,27 @@ function MockTestBox({ data }: { data: Parameters<typeof chapterProgress>[1] }) 
       </p>
       <Link to={data.mockSession ? `/mock/${data.mockSession.id}` : '/mock'} className={styles.chapterLink}>
         {data.mockSession ? 'Resume mock test' : 'Start a mock test'}
+      </Link>
+    </section>
+  )
+}
+
+/** DESIGN.md "Smart review": one session across chapters. Shown only when there is something to review. */
+function SmartReviewBox({ data, today }: { data: Parameters<typeof chapterProgress>[1]; today: Date }) {
+  const weak = weakConcepts(data.attempts).length
+  const due = [wordHistory(data), drillHistory(data)].flatMap((h) => [...dueCountsByChapter(h, today).values()]).reduce((a, b) => a + b, 0)
+  if (weak + due === 0) return null
+  return (
+    <section className={styles.box} aria-labelledby="smart-heading">
+      <h2 id="smart-heading" className={styles.boxTitle}>
+        Smart review
+      </h2>
+      <p className={styles.meta}>
+        <span className={styles.num}>{weak}</span> weak {plural(weak, 'concept')} and <span className={styles.num}>{due}</span> due{' '}
+        {plural(due, 'word or form', 'words and forms')}, in one short session across chapters.
+      </p>
+      <Link to="/practice/review" className={styles.chapterLink}>
+        Start smart review
       </Link>
     </section>
   )
@@ -372,7 +395,7 @@ function statusCounts(data: Parameters<typeof chapterProgress>[1], available: ty
 
 /** Concepts from the most recent exam, with how that exam went for each. */
 function recentlyStudied(data: Parameters<typeof chapterProgress>[1]) {
-  const latest = [...data.sessions].sort((a, b) => b.submittedAt.localeCompare(a.submittedAt))[0]
+  const latest = data.sessions.filter((s) => !isSmartReview(s)).sort((a, b) => b.submittedAt.localeCompare(a.submittedAt))[0]
   if (!latest) return []
   return conceptStats(data.attempts.filter((a) => a.sessionId === latest.id))
 }

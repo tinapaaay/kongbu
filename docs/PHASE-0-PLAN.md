@@ -501,7 +501,7 @@ Each milestone ends with something you can run and understand.
   - [x] Flashcards and spaced repetition
   - [x] Targeted Review
   - [x] Timed exam mode (added after this plan)
-  - [ ] Smart Review (partly built)
+  - [x] Smart Review
   - [ ] Flashcard import
 - [ ] **Phase 4: AI tutor.** Secure backend and AI tutor
   - [x] Secure backend, AI grammar practice and role-play

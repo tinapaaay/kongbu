@@ -9,6 +9,7 @@ import { isAppleMobileBrowserTab, isStoragePersisted } from '../../data/storageS
 import { formatBytes, savedSizeBytes, STORAGE_BUDGET_BYTES, storageLevel } from '../../data/storageSize'
 import { backupReminder, backupReminderText } from '../../domain/backupReminder'
 import type { LearnerData } from '../../domain/learnerData'
+import { isSmartReview } from '../../domain/review/smartReviewId'
 import styles from './SettingsPage.module.css'
 
 type RestoreState =
@@ -114,7 +115,7 @@ export function SettingsPage({ download = downloadTextFile, now = systemNow }: S
           </h2>
           <p className={styles.meta}>
             Saves every quiz, answer, flashcard and drill review, chapter visit, AI tutor conversation, and saved correction as one file. The file can contain what you wrote to the tutor, so keep it private. This browser has{' '}
-            <strong>{count(data.sessions.length, 'quiz', 'quizzes')}</strong> and{' '}
+            <strong>{count(data.sessions.filter((s) => !isSmartReview(s)).length, 'quiz', 'quizzes')}</strong> and{' '}
             <strong>{count(data.attempts.length, 'answer', 'answers')}</strong> saved.
           </p>
           <p className={styles.meta}>
