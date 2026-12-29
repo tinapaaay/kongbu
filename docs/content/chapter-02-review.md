@@ -108,3 +108,9 @@ One earlier final-suite attempt timed out in existing iPhone Safari Chapter 11 c
 No validation rule is weakened. The content suite already selects an unfilled chapter dynamically. The library UI test formerly expected Chapter 2 to be unlinked; it now checks that available Chapter 2 links to /learn/2 and that still-empty Chapter 3 remains visible but unlinked. The empty-content assertion is preserved, not removed.
 
 The saved-data schema remains version 7 and the storage key remains `hangul-lab:learner-data`. Tutor, worker and secrets are outside this change. No AI API calls are made.
+
+## Listening (added 29 December 2026)
+
+8 draft items (keys c a d b c a d b), covering every concept in the chapter, read by the device’s Korean voice. The scripts are original and were compared with the book’s p.69 listening items and dialogues so as not to repeat them. They use only grammar taught through Chapter 2. Written by Claude; no human Korean teacher has checked them.
+
+For the teacher: l007 uses 원 플러스 원, which is not in the word list; the choices are English. l006 and l008 have English choices so the listener must catch the owner.

@@ -124,10 +124,10 @@ All eight steps pass in the browser tests: open the dashboard, select Chapter 11
 - If the same quiz is open in two tabs, the tab that saves last keeps its answers for that quiz. Submitted quizzes are never lost.
 - Progress is stored per browser. Optional Supabase sync shares completed chapter quizzes, answers and visits; see [setup](docs/SUPABASE-SETUP.md). Other study data moves through backups.
 - The 26 Chapter 12 questions (Public Transportation) are marked `ai-reviewed` after an AI-assisted review against Book 1, pages 160–169. Ten were rewritten or edited, mostly so they no longer mirror the book's own test items. See the [Chapter 12 review](docs/content/chapter-12-review.md).
-- The 24 Chapter 1 questions (Self Introduction) are marked `ai-reviewed` after an AI-assisted review against Book 1, pages 50–59. They use only the grammar Chapter 1 teaches (입니다/입니까?, 은/는). See the [Chapter 1 review](docs/content/chapter-01-review.md).
-- The 26 Chapter 2 questions and 16 noun-predicate drills (Daily Necessities) are marked `draft`. They were written by Codex and revised by Claude. Vocabulary pairs match Book 1 pp.61/64 exactly; teaching content is original. See the [Chapter 2 review](docs/content/chapter-02-review.md).
-- The 26 Chapter 3 questions and 10 drills (Locations and Places) are marked `draft`, written by Claude. Vocabulary pairs match Book 1 pp.71/74 exactly; teaching content is original. See the [Chapter 3 review](docs/content/chapter-03-review.md).
-- The 26 Chapter 4 questions and 10 drills (Actions and Objects) are marked `draft`, written by Claude. Vocabulary pairs match Book 1 pp.81/84 exactly; teaching content is original. See the [Chapter 4 review](docs/content/chapter-04-review.md).
+- The 24 Chapter 1 questions (Self Introduction) are marked `ai-reviewed` after an AI-assisted review against Book 1, pages 50–59. They use only the grammar Chapter 1 teaches (입니다/입니까?, 은/는). Its 8 listening items are `draft`. See the [Chapter 1 review](docs/content/chapter-01-review.md).
+- The 26 Chapter 2 questions, 16 noun-predicate drills and 8 listening items (Daily Necessities) are marked `draft`. They were written by Codex and revised by Claude. Vocabulary pairs match Book 1 pp.61/64 exactly; teaching content is original. See the [Chapter 2 review](docs/content/chapter-02-review.md).
+- The 26 Chapter 3 questions, 10 drills and 8 listening items (Locations and Places) are marked `draft`, written by Claude. Vocabulary pairs match Book 1 pp.71/74 exactly; teaching content is original. See the [Chapter 3 review](docs/content/chapter-03-review.md).
+- The 26 Chapter 4 questions, 10 drills and 8 listening items (Actions and Objects) are marked `draft`, written by Claude. Vocabulary pairs match Book 1 pp.81/84 exactly; teaching content is original. See the [Chapter 4 review](docs/content/chapter-04-review.md).
 - The 26 Chapter 13 questions (Weekend Activities) are marked `ai-reviewed` after an AI-assisted review against Book 1, pages 170–179. See the [Chapter 13 review](docs/content/chapter-13-review.md).
 - The 26 Chapter 14 questions (Getting Directions) are marked `ai-reviewed` after an AI-assisted review against Book 1, pages 180–189. See the [Chapter 14 review](docs/content/chapter-14-review.md).
 - The 27 Chapter 15 questions (Clothing) are marked `ai-reviewed` after an AI-assisted review against Book 1, pages 190–199. See the [Chapter 15 review](docs/content/chapter-15-review.md).
@@ -137,7 +137,7 @@ All eight steps pass in the browser tests: open the dashboard, select Chapter 11
 - The 26 Chapter 19 questions, 16 form drills and 8 listening items (Cooking) are marked `draft`, authored against Book 1, pages 230–239. See the [Chapter 19 review](docs/content/chapter-19-review.md).
 - The 26 Chapter 20 questions, 16 form drills and 8 listening items (The Internet and Smartphones) are marked `draft`, authored against Book 1, pages 240–249. See the [Chapter 20 review](docs/content/chapter-20-review.md).
 - The 26 Chapter 21 questions, 16 form drills and 8 listening items (Hospital) are marked `draft`, authored against Book 1, pages 250–259. See the [Chapter 21 review](docs/content/chapter-21-review.md).
-- The 26 Chapter 22 questions and 16 form drills (Pharmacy) are marked `draft`, authored against Book 1, pages 260–269. See the [Chapter 22 review](docs/content/chapter-22-review.md).
+- The 26 Chapter 22 questions, 16 form drills and 8 listening items (Pharmacy) are marked `draft`, authored against Book 1, pages 260–269. See the [Chapter 22 review](docs/content/chapter-22-review.md).
 - The 26 Chapter 23 questions, 18 form drills and 8 listening items (Post Office) are marked `draft`, authored against Book 1, pages 270–279. See the [Chapter 23 review](docs/content/chapter-23-review.md).
 - The 26 Chapter 24 questions, 16 form drills and 8 listening items (Bank) are marked `draft`, authored against Book 1, pages 280–289. See the [Chapter 24 review](docs/content/chapter-24-review.md).
 - The 26 Chapter 25 questions, 16 form drills and 8 listening items (Foreign Workers Support Center) are marked `draft`, authored against Book 1, pages 290–299. See the [Chapter 25 review](docs/content/chapter-25-review.md).
@@ -150,10 +150,10 @@ All eight steps pass in the browser tests: open the dashboard, select Chapter 11
 
 **Later phases: done and left:**
 
-- **Phase 2: Sync across devices.** Done: export and import of all progress as a backup file. In progress: Supabase database and multi-device progress (draft PR [#12](https://github.com/tinapaaay/kongbu/pull/12), tracked in [#5](https://github.com/tinapaaay/kongbu/issues/5)). Left: question management.
+- **Phase 2: Sync across devices.** Done: export and import of all progress as a backup file. Built and live: optional Supabase sync with password sign-in ([#12](https://github.com/tinapaaay/kongbu/pull/12)); its check on real devices is tracked in [#5](https://github.com/tinapaaay/kongbu/issues/5). Left: question management.
 - **Phase 3: Flashcards and smart review.** Done: flashcards with spaced repetition, Targeted Review (short reviews of one concept), timed exam mode (the mock test). Partly done: Smart Review recommendations (the Dashboard suggests a next step and lists what is due). Left: flashcard import.
 - **Phase 4: AI tutor.** Done: AI grammar practice and role-play, saved corrections, personal hosting behind a private code. Left: voice and broader tutor integration.
-- **Phase 5: Listening and analytics.** Partly done: original listening practice read by the device's Korean voice, in Chapters 5–21 and 23–30 ([#21](https://github.com/tinapaaay/kongbu/issues/21)). Left: listening for Chapters 1–4 and 22, richer analytics.
+- **Phase 5: Listening and analytics.** Partly done: original listening practice read by the device's Korean voice, in Chapters 1–30 ([#21](https://github.com/tinapaaay/kongbu/issues/21)). Left: richer analytics.
 
 ## Design system
 
@@ -201,16 +201,16 @@ docs/             Plan, decision records (ADR-002 to ADR-004), and design refere
 All study material lives in `src/content/`, and screens read it only through `src/content/index.ts`.
 
 - `chapters.ts`: all 60 chapters from both books' contents pages.
-- `chapter-01/`: the lesson, 6 concepts, and 24 original practice questions that use only Chapter 1 grammar.
-- `chapter-02/`: the draft lesson, 7 concepts, 26 original questions and 16 noun-predicate drills using grammar taught through Chapter 2.
-- `chapter-03/`: the draft lesson, 7 concepts, 26 original questions and 10 drills for 이/가 있어요, 없어요, using grammar taught through Chapter 3.
-- `chapter-04/`: the draft lesson, 6 concepts, 26 original questions and 10 drills for -아요/어요, using grammar taught through Chapter 4.
+- `chapter-01/`: the lesson, 6 concepts, 24 original practice questions that use only Chapter 1 grammar, and 8 draft listening items.
+- `chapter-02/`: the draft lesson, 7 concepts, 26 original questions, 16 noun-predicate drills and 8 listening items using grammar taught through Chapter 2.
+- `chapter-03/`: the draft lesson, 7 concepts, 26 original questions, 8 listening items and 10 drills for 이/가 있어요, 없어요, using grammar taught through Chapter 3.
+- `chapter-04/`: the draft lesson, 6 concepts, 26 original questions, 8 listening items and 10 drills for -아요/어요, using grammar taught through Chapter 4.
 - `chapter-11/`: the lesson (vocabulary, grammar, culture), 8 concepts, and 22 original practice questions. Household words are split into laundry, cleaning, and cooking, so one right answer about brooms can't fix a laundry mistake.
 - `chapter-12/`: the lesson, 8 concepts, and 26 original practice questions, at least two per concept, so a mistake can be fixed by a different question. `(으)로` and `~에서 ~까지` are separate concepts, even though the book teaches them on one page.
 - `chapter-19/`: the draft Cooking lesson, 5 concepts, 26 original questions, 16 form drills, and a role-play preset.
 - `chapter-20/`: the draft Internet and Smartphones lesson, 5 concepts, 26 original questions, 16 form drills, and a role-play preset.
 - `chapter-21/`: the draft Hospital lesson, 5 concepts, 26 original questions, 16 form drills, 8 listening items, and a role-play preset.
-- `chapter-22/`: the draft Pharmacy lesson, 5 concepts, 26 original questions, 16 form drills, and a role-play preset.
+- `chapter-22/`: the draft Pharmacy lesson, 5 concepts, 26 original questions, 16 form drills, 8 listening items, and a role-play preset.
 - `chapter-23/`: the draft Post Office lesson, 5 concepts, 26 original questions, 18 form drills, 8 listening items, and a role-play preset.
 - `chapter-24/`: the draft Bank lesson, 5 concepts, 26 original questions, 16 form drills, 8 listening items, and a role-play preset.
 - `chapter-25/`: the draft Foreign Workers Support Center lesson, 5 concepts, 26 original questions, 16 form drills, 8 listening items, and a role-play preset.
@@ -351,12 +351,12 @@ A timed practice test across several chapters (issue #24), at `/mock` or from th
 
 ## Listening practice
 
-- **Chapters 5–21 and 23–30, 8 draft items each (200 in all)** (issue #21). Each of those chapter pages shows a **듣기 Listening** tile; the screen is at `/learn/16/listening` and so on. Scripts are original and avoid the book's own listening items.
+- **Chapters 1–30, 8 draft items each (240 in all)** (issue #21). Each of those chapter pages shows a **듣기 Listening** tile; the screen is at `/learn/16/listening` and so on. Scripts are original and avoid the book's own listening items.
 - Press **Play** to hear an original Korean script read by your device's own Korean voice, then choose one of four answers. Speech starts only when you press it, only one clip plays at a time, and pressing Stop, moving on or leaving the screen stops it. In dialogues the man and the woman get two different Korean voices when the device has them (Macs and iPhones usually do); with only one voice, a slightly lower and higher pitch tells them apart.
 - **Slow / Normal** beside Play sets the reading speed. Slow is for learning; Normal is closer to the exam. The choice is remembered on this device (not in your saved data or backups).
 - The script and its English stay hidden until you answer. **Read the script instead** is there for anyone who can't listen (no sound, hearing, a noisy place); those answers are reported separately at the end and never added to the listening score. The same goes for answers you give without hearing the sound (you never pressed Play, or it failed).
 - With no Korean voice on the device, or if the voice fails partway, the screen says so and answers nothing for you; you can try again or read the script.
-- **Nothing is saved yet.** Listening doesn't change chapter progress, mastery, exam results or the saved-data version (still 11). A later step can add saved results with a new version.
+- **Nothing is saved yet.** Listening doesn't change chapter progress, mastery, exam results or the saved-data version. A later step can add saved results with a new version.
 - **Offline and privacy:** items are part of their chapter's file. After one full visit to the app, every chapter's listening opens offline, even one you haven't opened yet (tested in Chromium with a stand-in voice). The sound also works offline if the device has a Korean voice installed; if not, you can still read the script. Sound comes from the device's own voice (ADR-003), so no text leaves the device and nothing is recorded or redistributed. Each item records this in `audio.source` and `audio.licence`.
 - Items live in `src/content/chapter-NN/listening.ts`, built with `listeningMaker('chN')`. `npm test` checks them: a concept from the same chapter, four different choices, a prompt with no Korean in it (so it can't give the script away) and an audio-source record. Browser tests use a stand-in voice to check that sound plays only on request, the script stays hidden, and going back stops it.
 

@@ -58,3 +58,9 @@ Forms that are uncontracted but still correct (보아요, 마시어요) are neve
 ## Validation
 
 `CI=1 npm run verify` passed; see the commit for counts. Chapter 4 joins the phone-width check automatically. The library test now expects Chapter 4 linked and Chapter 5 (날짜와 요일) shown unlinked.
+
+## Listening (added 29 December 2026)
+
+8 draft items (keys c b a d c b d a), covering every concept in the chapter, read by the device’s Korean voice. The scripts are original and were compared with the book’s p.89 listening items and dialogues so as not to repeat them. They use only grammar taught through Chapter 4. Written by Claude; no human Korean teacher has checked them.
+
+For the teacher: l006 repeats 없어요 in two short sentences because 도 and 하고 are not taught yet. Check that it does not sound too stiff.
