@@ -1,0 +1,137 @@
+import type { Lesson } from '../schemas'
+
+/** Original draft content; pending teacher review. */
+export const chapter33Lesson: Lesson = {
+  chapterId: 'ch33',
+  objectives: [
+    { ko: '직장의 분위기를 말해요.', en: 'Talk about the atmosphere at work.' },
+    { ko: '동료와 어떻게 지내는지 말해요.', en: 'Talk about how you get along with coworkers.' },
+    { ko: '상대방이 모르는 이유를 설명해요.', en: 'Explain a reason the other person doesn’t know.' },
+  ],
+  vocabulary: [
+    {
+      titleKo: '직장 사람들', titleEn: 'People at work',
+      conceptId: 'vocabulary.workplace-atmosphere', textbookRef: { volume: 2, page: 37 },
+      items: [
+        { ko: '동료', en: 'colleague' },
+        { ko: '상사', en: 'boss' },
+        { ko: '부하', en: 'subordinate' },
+        { ko: '윗분', en: 'superior' },
+        { ko: '모두', en: 'everyone' },
+      ],
+    },
+    {
+      titleKo: '직장의 분위기', titleEn: 'Atmosphere at work',
+      conceptId: 'vocabulary.workplace-atmosphere', textbookRef: { volume: 2, page: 37 },
+      items: [
+        { ko: '사이가 좋다', en: 'to have a good relationship' },
+        { ko: '사이가 나쁘다', en: 'to have a bad relationship' },
+        { ko: '가깝다', en: 'to be close' },
+        { ko: '친하다', en: 'to be close (friends)' },
+        { ko: '격려하다', en: 'to encourage' },
+        { ko: '서로 위해 주다', en: 'to care for each other' },
+        { ko: '분위기가 좋다', en: 'to have a good atmosphere' },
+        { ko: '분위기가 나쁘다', en: 'to have a bad atmosphere' },
+        { ko: '자유롭다', en: 'to be free/lenient' },
+        { ko: '규율이 엄격하다', en: 'to have strict rules' },
+        { ko: '잘하다', en: 'to do well' },
+        { ko: '힘내다', en: 'to stay strong' },
+        { ko: '정도', en: 'degree' },
+        { ko: '지내다', en: 'to spend time' },
+      ],
+    },
+    {
+      titleKo: '가까운 동료', titleEn: 'Getting along',
+      conceptId: 'vocabulary.colleague-relationships', textbookRef: { volume: 2, page: 40 },
+      items: [
+        { ko: '믿다', en: 'to trust' },
+        { ko: '의지하다', en: 'to rely on' },
+        { ko: '아끼다', en: 'to cherish' },
+        { ko: '따르다', en: 'to follow' },
+        { ko: '사과하다', en: 'to apologize' },
+        { ko: '화해하다', en: 'to reconcile' },
+        { ko: '에게/한테', en: 'to (someone)' },
+        { ko: '생각하다', en: 'to think' },
+      ],
+    },
+    {
+      titleKo: '문제가 있을 때', titleEn: 'When there is trouble',
+      conceptId: 'vocabulary.colleague-relationships', textbookRef: { volume: 2, page: 40 },
+      items: [
+        { ko: '화를 내다', en: 'to get angry' },
+        { ko: '짜증을 내다', en: 'to get irritated' },
+        { ko: '말다툼을 하다', en: 'to argue' },
+        { ko: '소리를 지르다', en: 'to yell' },
+        { ko: '오해하다', en: 'to misunderstand' },
+        { ko: '놀리다', en: 'to tease' },
+        { ko: '잔소리하다', en: 'to nag' },
+        { ko: '무섭다', en: 'to be scary' },
+        { ko: '사고가 나다', en: 'to have an accident' },
+        { ko: '부장', en: 'department head' },
+        { ko: '자꾸', en: 'repeatedly' },
+        { ko: '가끔', en: 'sometimes' },
+        { ko: '그래도', en: 'still, even then' },
+      ],
+    },
+  ],
+  grammar: [
+    {
+      conceptId: 'grammar.neun-pyeonida',
+      pattern: '-는/(으)ㄴ 편이다',
+      meaningEn: 'rather …, tend to …',
+      explanationEn: 'Use -는/(으)ㄴ 편이다 to say that something is more one way than the other. It is softer than stating a plain fact, like “rather” or “tend to” in English.',
+      rules: [
+        { when: 'Verb stem, or 있다/없다', form: '-는 편이다', example: '먹다 → 먹는 편이다' },
+        { when: 'Adjective stem ending in a consonant', form: '-은 편이다', example: '높다 → 높은 편이다' },
+        { when: 'Adjective stem ending in a vowel', form: '-ㄴ 편이다', example: '빠르다 → 빠른 편이다' },
+        { when: 'Adjective stem ending in ㄹ', form: '-ㄴ 편이다 (ㄹ drops)', example: '길다 → 긴 편이다' },
+      ],
+      examples: [
+        { ko: '저는 아침에 일찍 일어나는 편이에요.', en: 'I tend to get up early in the morning.', highlight: '일어나는 편이에요' },
+        { ko: '우리 동네는 밤에 조용한 편이에요.', en: 'My neighborhood is rather quiet at night.', highlight: '조용한 편이에요' },
+      ],
+      notes: [
+        'The form before 편 is the same one you use before a noun: 매운 음식 → 매운 편이다, 먹는 음식 → 먹는 편이다.',
+        'Verbs ending in ㄹ also drop it: 만들다 → 만드는 편이다.',
+        'For the past, change 이다: 어릴 때는 키가 작은 편이었어요.',
+        'It compares or describes in general, so don’t use it for exact facts: 저는 서른 살이에요, not 서른 살인 편이에요.',
+      ],
+      textbookRef: { volume: 2, page: 38 },
+    },
+    {
+      conceptId: 'grammar.geodeunyo',
+      pattern: '-거든요',
+      meaningEn: 'because, you see',
+      explanationEn: 'Use -거든요 at the end of a sentence to explain a reason or a fact that you think the listener doesn’t know. It usually comes after the thing you are explaining.',
+      rules: [
+        { when: 'Any verb or adjective stem', form: '-거든요', example: '바쁘다 → 바쁘거든요' },
+        { when: 'Something finished (past)', form: '-았/었거든요', example: '먹다 → 먹었거든요' },
+        { when: 'Noun ending in a consonant', form: '이거든요', example: '생일 → 생일이거든요' },
+        { when: 'Noun ending in a vowel', form: '거든요', example: '휴가 → 휴가거든요' },
+      ],
+      examples: [
+        { ko: '저 먼저 갈게요. 병원에 가야 되거든요.', en: 'I’ll leave first. I have to go to the hospital, you see.', highlight: '되거든요' },
+        { ko: '오늘은 커피를 안 마실래요. 어제 잠을 못 잤거든요.', en: 'I won’t have coffee today. I couldn’t sleep last night, you see.', highlight: '잤거든요' },
+      ],
+      notes: [
+        'The stem never changes, because 거 starts with a consonant: 듣다 → 듣거든요, 춥다 → 춥거든요.',
+        '-거든요 gives information that is new to the listener. -잖아요 (Chapter 32) reminds the listener of something they already know.',
+        'Give the reason second: 못 가요. 바쁘거든요. To put the reason first in one sentence, use -아서/어서 or -(으)니까.',
+        'It is for conversation. Don’t use it in a formal report, and don’t use it too often with your boss, because it can sound like an excuse.',
+      ],
+      textbookRef: { volume: 2, page: 41 },
+    },
+  ],
+  culture: {
+    conceptId: 'culture.company-dinner',
+    titleKo: '한국의 회식 문화',
+    titleEn: 'Korea’s Company Dinner Culture',
+    paragraphs: [
+      'A 회식 (hoesik) is a meal that people from the same company or team have together, usually in the evening after work. The company often pays. It gives coworkers time to get to know each other outside work.',
+      'People usually talk about hobbies, family, food, and daily life instead of work. If you are new, it is a good chance to learn names and practice Korean.',
+      'There is often alcohol at a 회식, but you don’t have to drink. If you don’t drink because of your religion, your health, or any other reason, say so politely: 죄송하지만 저는 술을 못 마셔요. You can join in with water or a soft drink.',
+      'Company dinners are changing. Some teams now have lunch together, watch a movie, or play a sport instead. How often they happen, and whether everyone joins, depends on the company. If you can’t go, tell your team early.',
+    ],
+    textbookRef: { volume: 2, page: 43 },
+  },
+}
