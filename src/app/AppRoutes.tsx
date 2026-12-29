@@ -4,6 +4,7 @@ import { QuizLayout } from './QuizLayout'
 import { SmartReviewRoute } from './SmartReviewRoute'
 import { ListeningRoute } from './ListeningRoute'
 import { MyCardsRoute, MyCardsStudyRoute } from './MyCardsRoute'
+import { ProgressRoute } from './ProgressRoute'
 import { TutorRoute } from './TutorRoute'
 import { DashboardPage } from '../features/dashboard/DashboardPage'
 import { ChapterLibraryPage } from '../features/chapters/ChapterLibraryPage'
@@ -43,6 +44,7 @@ export function AppRoutes() {
         <Route path="quiz/:sessionId/results" element={<ResultsPage />} />
         <Route path="mock" element={<MockSetupPage />} />
         <Route path="mock/:sessionId/results" element={<MockResultsPage />} />
+        <Route path="progress" element={<ProgressRoute />} />
         <Route path="settings" element={<SettingsPage />} />
         <Route path="*" element={<NotFoundPage />} />
       </Route>

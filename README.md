@@ -82,6 +82,7 @@ There are two kinds of tests.
 | Browser test file | What it proves |
 |---|---|
 | `smart-review.spec.ts` | Smart review brings back missed questions, says why, saves each answer, passes accessibility checks and fits a phone |
+| `progress.spec.ts` | Progress over time invents nothing for a new learner, charts saved exams, passes accessibility checks and fits a phone |
 | `my-flashcards.spec.ts` | Importing a flashcard file shows what was left out and why, keeps the cards after a reload, passes accessibility checks and fits a phone |
 | `definition-of-done.spec.ts` | The PRD's Definition of Done end to end, including a refresh mid-quiz and returning later. Also proves chapter filtering and double-submit safety |
 | `offline-and-privacy.spec.ts` | Quizzes work with the network switched off, and ordinary study never contacts another website |
@@ -155,7 +156,7 @@ All eight steps pass in the browser tests: open the dashboard, select Chapter 11
 - **Phase 2: Sync across devices.** Done: export and import of all progress as a backup file. Built and live: optional Supabase sync with password sign-in ([#12](https://github.com/tinapaaay/kongbu/pull/12)); its check on real devices is tracked in [#5](https://github.com/tinapaaay/kongbu/issues/5). Left: question management.
 - **Phase 3: Flashcards and smart review.** Done: flashcards with spaced repetition, Targeted Review (short reviews of one concept), timed exam mode (the mock test), Smart Review (open mistakes, weak concepts, and due words and forms from every chapter in one short session, each with the reason it was chosen), and importing your own flashcards from a CSV file ([format](docs/FLASHCARD-IMPORT.md)). Nothing left.
 - **Phase 4: AI tutor.** Done: AI grammar practice and role-play, saved corrections, personal hosting behind a private code. Left: voice and broader tutor integration.
-- **Phase 5: Listening and analytics.** Partly done: original listening practice read by the device's Korean voice, in Chapters 1–30 ([#21](https://github.com/tinapaaay/kongbu/issues/21)). Left: richer analytics.
+- **Phase 5: Listening and analytics.** Built: original listening practice read by the device's Korean voice, in Chapters 1–30 ([#21](https://github.com/tinapaaay/kongbu/issues/21)). Also Progress over time ([#55](https://github.com/tinapaaay/kongbu/issues/55)), opened from the Dashboard: exam scores, weak concepts and study days, week by week. The listening sound still needs a check by ear.
 
 ## Design system
 
@@ -251,6 +252,7 @@ The rules in `src/domain/` are plain TypeScript functions with no screens or sto
 | The Dashboard's next step: an unfinished exam, then unfinished practice, then open mistakes, then the current chapter. If both an exam and practice are unfinished, it links to the other one too | `progress/nextStep.ts` |
 | Flashcards use the Leitner system: each word sits in box 0–5. Got it moves it up one box, Again sends it to box 0. It comes back after 1, 1, 3, 7, 14, or 30 days (calendar days). Box 3 and up counts as learned. A session is every due word, then up to 10 new ones | `words/spacedReview.ts` (also schedules form drills: right = Got it, wrong = Again) |
 | Smart review: up to 15 items across chapters. Questions on concepts with open mistakes (at most two per concept, missed ones first), due forms and due words take turns filling it, and each says why it was chosen. Each question is saved as a one-question concept review, so the rules above apply unchanged | `review/smartReview.ts` |
+| Progress over time: scores come from practice exams and mock tests only; a concept counts as weak from the week it is missed until the week it is fixed; study days follow the Dashboard's rule. At most 8 weeks, none before the first saved study, and no chart until there are two points | `progress/trends.ts` |
 | Imported flashcards: every line of the file becomes a card or is listed with the reason. A word already saved is never replaced | `words/importCards.ts` |
 
 ## Saved progress
@@ -283,7 +285,7 @@ Screens use progress only through `useLearnerData()`. Storage details stay in `s
 
 ## Download size
 
-The first visit downloads the main JavaScript file and the few files it shares with on-demand screens; the check adds them all up. Smart review, My flashcards, Listening and the AI tutor are downloaded when they are opened. Each chapter is its own file, downloaded only when that chapter is opened. `npm run check:content-split`, part of `npm run verify`, measures them compressed (gzip, roughly what a phone downloads) and fails over budget. The budgets are in `scripts/check-content-split.mjs`.
+The first visit downloads the main JavaScript file and the few files it shares with on-demand screens; the check adds them all up. Smart review, My flashcards, Progress over time, Listening and the AI tutor are downloaded when they are opened. Each chapter is its own file, downloaded only when that chapter is opened. `npm run check:content-split`, part of `npm run verify`, measures them compressed (gzip, roughly what a phone downloads) and fails over budget. The budgets are in `scripts/check-content-split.mjs`.
 
 | File | 5 Dec 2026 | Budget |
 | --- | --- | --- |

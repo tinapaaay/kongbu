@@ -175,6 +175,9 @@ export function DashboardPage() {
                 <span className={styles.num}>{totals.aiReplies}</span> {plural(totals.aiReplies, 'AI reply', 'AI replies')}
               </li>
             </ul>
+            <Link to="/progress" className={styles.chapterLink}>
+              See progress over time
+            </Link>
           </section>
         </div>
       </div>
