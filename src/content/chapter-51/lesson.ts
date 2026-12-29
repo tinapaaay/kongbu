@@ -1,0 +1,147 @@
+import type { Lesson } from '../schemas'
+
+/** Original draft content; pending teacher review. */
+export const chapter51Lesson: Lesson = {
+  chapterId: 'ch51',
+  objectives: [
+    { ko: '호텔 물건과 객실 청소를 말해요.', en: 'Talk about hotel supplies and cleaning rooms.' },
+    { ko: '끝난 일을 바꾸거나 되돌린 것을 말해요.', en: 'Say that you finished something and then changed or undid it.' },
+    { ko: '친한 친구에게 반말로 말해요.', en: 'Use casual speech with close friends.' },
+  ],
+  vocabulary: [
+    {
+      titleKo: '비품실과 청소도구', titleEn: 'Supply room and cleaning tools',
+      conceptId: 'vocabulary.hotel-supplies', textbookRef: { volume: 2, page: 217 },
+      items: [
+        { ko: '비품실/린넨실', en: 'supply room/linen room' },
+        { ko: '청소도구함', en: 'cleaning tool box' },
+        { ko: '하우스키핑 카트', en: 'housekeeping cart' },
+        { ko: '수거함', en: 'collection bin' },
+        { ko: '마른걸레', en: 'dry cloth' },
+        { ko: '대걸레', en: 'mop' },
+        { ko: '방향제', en: 'air freshener' },
+        { ko: '전화선', en: 'phone cord' },
+        { ko: '손잡이', en: 'handle' },
+        { ko: '전동식', en: 'motor operated' },
+      ],
+    },
+    {
+      titleKo: '객실에 두는 물건', titleEn: 'Things for guests',
+      conceptId: 'vocabulary.hotel-supplies', textbookRef: { volume: 2, page: 217 },
+      items: [
+        { ko: '수건', en: 'towel' },
+        { ko: '시트', en: 'bed sheet' },
+        { ko: '목욕가운', en: 'bathrobe' },
+        { ko: '소모품/어메니티', en: 'consumable/amenity' },
+        { ko: '샴푸', en: 'shampoo' },
+        { ko: '린스', en: '(hair) conditioner' },
+        { ko: '바디워시', en: 'body wash' },
+        { ko: '비누', en: 'soap' },
+        { ko: '치약', en: 'toothpaste' },
+        { ko: '칫솔', en: 'toothbrush' },
+        { ko: '생수', en: 'bottled water' },
+      ],
+    },
+    {
+      titleKo: '하는 일', titleEn: 'Actions',
+      conceptId: 'vocabulary.hotel-supplies', textbookRef: { volume: 2, page: 217 },
+      items: [
+        { ko: '플러그를 꽂다/빼다', en: 'to plug in/unplug a plug' },
+        { ko: '마스터키를 대다/떼다', en: 'to tap/remove a master key' },
+        { ko: '커튼을 치다', en: 'to draw the curtains' },
+      ],
+    },
+    {
+      titleKo: '객실', titleEn: 'Guest room',
+      conceptId: 'vocabulary.room-cleaning', textbookRef: { volume: 2, page: 220 },
+      items: [
+        { ko: '객실', en: 'guest room' },
+        { ko: '전등', en: 'light' },
+        { ko: '화장대', en: 'dressing table' },
+        { ko: '객실 전화기', en: 'room phone' },
+        { ko: '이불보', en: 'duvet cover' },
+        { ko: '침대보', en: 'bed sheet' },
+        { ko: '미니바', en: 'mini bar' },
+        { ko: '스낵', en: 'snacks' },
+        { ko: '리모컨', en: 'remote control' },
+        { ko: '헤어드라이어', en: 'hair dryer' },
+        { ko: '슬리퍼', en: 'slippers' },
+        { ko: '옷걸이', en: 'hanger' },
+        { ko: '얼룩', en: 'stain' },
+      ],
+    },
+    {
+      titleKo: '객실 정비', titleEn: 'Getting a room ready',
+      conceptId: 'vocabulary.room-cleaning', textbookRef: { volume: 2, page: 220 },
+      items: [
+        { ko: '시트를 교체하다', en: 'to change the sheets' },
+        { ko: '스위치를 켜다/끄다', en: 'to turn on/off the switch' },
+        { ko: '쓰레기를 줍다', en: 'to pick up trash' },
+        { ko: '가져다 놓다', en: 'to place/put down' },
+        { ko: 'DND 카드', en: 'do not disturb card' },
+        { ko: '메이크업 카드', en: 'makeup card' },
+        { ko: '메이드 보고서', en: 'maid report' },
+      ],
+    },
+  ],
+  grammar: [
+    {
+      conceptId: 'grammar.atdaga',
+      pattern: '-았다가/었다가',
+      meaningEn: 'did …, and then …',
+      explanationEn: 'Use -았다가/었다가 when one action was completed and then a different or opposite one followed: you went and came back, or turned something on and off again.',
+      rules: [
+        { when: 'ㅏ or ㅗ in the last syllable', form: '-았다가', example: '사다 → 샀다가' },
+        { when: 'Other vowels', form: '-었다가', example: '벗다 → 벗었다가' },
+        { when: '하다', form: '했다가', example: '예약하다 → 예약했다가' },
+      ],
+      examples: [
+        { ko: '창문을 열었다가 추워서 닫았어요.', en: 'I opened the window, and then closed it because it was cold.', highlight: '열었다가' },
+        { ko: '은행에 갔다가 집에 왔어요.', en: 'I went to the bank and then came home.', highlight: '갔다가' },
+      ],
+      notes: [
+        'Compare -다가 (Chapter 50): 학교에 가다가 means on the way, before arriving. 학교에 갔다가 means after getting there.',
+        'The same person does both actions.',
+        '갔다 오다 and 왔다 가다 are everyday short forms: 갔다 올게요. (“I’ll be back.”)',
+      ],
+      textbookRef: { volume: 2, page: 218 },
+    },
+    {
+      conceptId: 'grammar.banmal',
+      pattern: '반말',
+      meaningEn: 'casual speech',
+      explanationEn: '반말 is speech without 요. Use it with close friends of the same age, children, and people who told you it’s okay. With anyone else, it can sound rude.',
+      rules: [
+        { when: 'Statement', form: '-아/어', example: '먹어요 → 먹어' },
+        { when: 'With a noun', form: '-(이)야', example: '학생이에요 → 학생이야, 친구예요 → 친구야' },
+        { when: 'Question', form: '-아/어?, -니?, -(으)냐?', example: '가요? → 가?, 가니?' },
+        { when: 'Suggestion', form: '-자', example: '갑시다 → 가자' },
+        { when: 'Order', form: '-아/어, -아라/어라', example: '앉으세요 → 앉아, 앉아라' },
+        { when: 'Yes and no', form: '응, 아니', example: '네 → 응, 아니요 → 아니' },
+      ],
+      examples: [
+        { ko: '오늘 뭐 해?', en: 'What are you doing today?', highlight: '해' },
+        { ko: '같이 밥 먹자.', en: 'Let’s eat together.', highlight: '먹자' },
+      ],
+      notes: [
+        '저 becomes 나, and 제 becomes 내. 제가 becomes 내가.',
+        'To call a friend, add 아 or 야 to the name, without 씨: 민준아, 수지야.',
+        'Future: 갈 거예요 → 갈 거야. Don’t: 가지 마세요 → 가지 마.',
+        'At work, use 요 or -습니다 unless you and your coworker have agreed to use 반말: 우리 말 놓을까요? (“Shall we drop the polite speech?”)',
+      ],
+      textbookRef: { volume: 2, page: 221 },
+    },
+  ],
+  culture: {
+    conceptId: 'culture.tourist-spots',
+    titleKo: '한국의 관광지',
+    titleEn: 'Tourist Spots in Korea',
+    paragraphs: [
+      'For history and traditional culture, visit Gyeongju (Bulguksa Temple and Seokguram), Andong (Hahoe Village), or Jeonju (Hanok Village).',
+      'For nature, there are Jeju Island, with beaches and Hallasan, the highest mountain in South Korea, and Seoraksan, which looks different in every season.',
+      'In big cities you can enjoy shopping, food, and K-culture: Gyeongbokgung Palace and Namsan in Seoul, the sea and seafood in Busan, and walks through old alleys in Daegu.',
+      'Weekends and holidays are crowded, so book trains and rooms early. Many tourist offices (관광 안내소) have free maps in several languages.',
+    ],
+    textbookRef: { volume: 2, page: 223 },
+  },
+}
