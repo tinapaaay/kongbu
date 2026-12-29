@@ -1,6 +1,6 @@
 import { Fragment, useEffect, useRef, useState } from 'react'
 import { Link, useParams, useSearchParams } from 'react-router'
-import { getChapterByNumber, type Chapter, type Lesson, type RoleplayPreset } from '../../content'
+import { getChapterByNumber, studyAnchorId, type Chapter, type Lesson, type RoleplayPreset } from '../../content'
 import { useChapterContent } from '../../content/useChapterContent'
 import { NotFoundPage } from '../../components/NotFoundPage'
 import { PageHeader } from '../../components/PageHeader'
@@ -31,16 +31,18 @@ function TutorWorkspace({ chapter, lesson, presets }: { chapter: Chapter; lesson
   const { data, saveTutorSession } = useLearnerData()
   const history = data.tutorSessions.filter((s) => s.chapterId === chapter.id)
   // A saved correction links back to its conversation with ?session=…; otherwise the latest one opens.
-  const [searchParams] = useSearchParams()
+  // A grammar point or a mistake links here with ?focus=<concept id>: a new grammar session on that point, ready to start.
+  const [searchParams, setSearchParams] = useSearchParams()
+  const [focusPoint] = useState(() => lesson.grammar.find((g) => g.conceptId === searchParams.get('focus')))
   const [selectedId, setSelectedId] = useState<string | null>(
-    () => (history.find((s) => s.id === searchParams.get('session')) ?? history.at(-1))?.id ?? null,
+    () => focusPoint ? null : (history.find((s) => s.id === searchParams.get('session')) ?? history.at(-1))?.id ?? null,
   )
   const session = history.find((s) => s.id === selectedId)
   // Role-play starts from the chapter's first ready-made scenario; you can pick another or write your own.
   const [scenarioId, setScenarioId] = useState(presets[0]?.id ?? CUSTOM)
   const scenario = presets.find((p) => p.id === scenarioId)
   const [settings, setSettings] = useState<TutorSettings>({
-    mode: 'grammar', focus: '',
+    mode: 'grammar', focus: focusPoint?.pattern ?? '',
     agentRole: presets[0]?.agentRole ?? '친절한 동료',
     learnerGoal: presets[0]?.learnerGoal ?? `${chapter.titleKo}에 대해 이야기하는 초급 학습자`,
   })
@@ -101,6 +103,8 @@ function TutorWorkspace({ chapter, lesson, presets }: { chapter: Chapter; lesson
       }
       await saveTutorSession(next)
       setSelectedId(next.id)
+      // From here on, a reload reopens this conversation instead of setting up another one.
+      if (!session && searchParams.has('focus')) setSearchParams({ session: next.id }, { replace: true })
       attempt.current = null
       setDraft('')
       if (draftRef.current) draftRef.current.style.height = ''
@@ -115,7 +119,7 @@ function TutorWorkspace({ chapter, lesson, presets }: { chapter: Chapter; lesson
     <>
       <PageHeader title="AI grammar & role-play" gloss={`Chapter ${chapter.number} · ${chapter.titleKo}`} />
       {!session && <p className={styles.intro}>Practice one short turn at a time. Replies and corrections are AI suggestions, separate from your exam scores.</p>}
-      <Link className={styles.back} to={`/learn/${chapter.number}`}>Back to the lesson</Link>
+      <Link className={styles.back} to={`/learn/${chapter.number}${focusPoint ? `#${studyAnchorId(focusPoint.conceptId)}` : ''}`}>Back to the lesson</Link>
       {data.savedCorrections.length > 0 && <Link className={`${styles.back} ${styles.savedLink}`} to="/practice/corrections">Practice saved corrections ({data.savedCorrections.length})</Link>}
       {needsCode && <div className={styles.history}>
         <label htmlFor="tutor-code">Private tutor code</label>

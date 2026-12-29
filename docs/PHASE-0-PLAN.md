@@ -505,7 +505,8 @@ Each milestone ends with something you can run and understand.
   - [x] Flashcard import
 - [ ] **Phase 4: AI tutor.** Secure backend and AI tutor
   - [x] Secure backend, AI grammar practice and role-play
-  - [ ] Voice and broader tutor integration
+  - [x] Tutor opens from grammar points and grammar mistakes
+  - [ ] Voice
 - [ ] **Phase 5: Listening and analytics.** Listening, audio, richer analytics
   - [x] Listening with the device's Korean voice, Chapters 1–30
   - [x] Richer analytics

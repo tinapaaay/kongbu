@@ -10,6 +10,7 @@ import { useLearnerData } from '../../data/learnerDataContext'
 import { keepBlanksTogether } from '../../domain/quiz/playableQuestion'
 import { conceptStats, listMistakes, type MistakeEntry } from '../../domain/progress/mistakes'
 import { PracticeConceptButton } from '../../practice/PracticeConceptButton'
+import { TutorLink } from '../../practice/TutorLink'
 import { rangeStart, useMistakeFilters, type DateRange } from './useMistakeFilters'
 import styles from './MistakesPage.module.css'
 import { DiscardQuizButton } from '../../practice/DiscardQuizButton'
@@ -185,6 +186,7 @@ export function MistakesPage() {
                             Study in Chapter {chapter.number} (p.{concept.textbookRef.page})
                           </Link>
                         )}
+                        {open > 0 && <TutorLink conceptId={conceptId} className={styles.studyLink} />}
                       </div>
                     </header>
                     <ul className={styles.list}>

@@ -216,6 +216,34 @@ describe('AI grammar and role-play', () => {
     expect(requestTutor).not.toHaveBeenCalled()
   })
 
+  it('opens ready for one grammar point from a link, sends nothing by itself, and keeps older sessions', async () => {
+    const user = userEvent.setup()
+    const older = makeTutorSession({ id: 'older' })
+    const storage = storageWith({ tutorSessions: [older] })
+    renderApp('/learn/16/tutor?focus=grammar.go-sipda', { storage })
+    const focus = await screen.findByLabelText('Grammar focus')
+    const point = (await loadChapterContent('ch16')).lesson!.grammar.find((g) => g.conceptId === 'grammar.go-sipda')!
+    expect(focus).toHaveValue(point.pattern)
+    expect(screen.getByLabelText('Practice mode')).toHaveValue('grammar')
+    expect(screen.getByLabelText('Saved sessions')).toHaveValue('')
+    expect(screen.getByRole('link', { name: 'Back to the lesson' })).toHaveAttribute('href', '/learn/16#study-grammar-go-sipda')
+    expect(requestTutor).not.toHaveBeenCalled()
+
+    vi.mocked(requestTutor).mockResolvedValue(opening)
+    await user.click(screen.getByRole('button', { name: 'Start AI practice' }))
+    await screen.findByText(opening.replyKo)
+    expect(vi.mocked(requestTutor).mock.calls[0][0].settings).toMatchObject({ mode: 'grammar', focus: point.pattern })
+    const saved = readSaved(storage)
+    expect(saved.tutorSessions).toHaveLength(2)
+    expect(saved.tutorSessions[0]).toEqual(older)
+    expect([saved.attempts, saved.sessions]).toEqual([[], []])
+  })
+
+  it('ignores a grammar point that is not in the chapter', async () => {
+    renderApp('/learn/16/tutor?focus=grammar.nope', { storage: storageWith({ tutorSessions: [makeTutorSession({ id: 'latest' })] }) })
+    expect(await screen.findByLabelText('Saved sessions')).toHaveValue('latest')
+  })
+
   it('opens the conversation a saved correction came from', async () => {
     const older = makeTutorSession({ id: 'older' })
     renderApp('/learn/16/tutor?session=older', { storage: storageWith({ tutorSessions: [older, makeTutorSession({ id: 'newer' })] }) })
