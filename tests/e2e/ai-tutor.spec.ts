@@ -1,6 +1,6 @@
 import { expect, test } from '@playwright/test'
 import AxeBuilder from '@axe-core/playwright'
-import { expectHeading, takeQuickExam } from './helpers.ts'
+import { expectHeading, fakeKoreanVoice, takeQuickExam } from './helpers.ts'
 
 test('AI role-play has bounded turns, local history, and an accessible correction summary', async ({ page, browserName }) => {
   // Deterministic transport fixture: CI never needs credentials or spends API credits.
@@ -48,6 +48,7 @@ test('a grammar mistake opens the tutor on that grammar, and a reload keeps the 
     focuses.push(route.request().postDataJSON().settings.focus)
     await route.fulfill({ json: { replyKo: '한 문장을 만들어 보세요.', explanationEn: null, correction: null } })
   })
+  const speech = await fakeKoreanVoice(page)
   await takeQuickExam(page) // every question skipped, so its concepts are open mistakes
   await page.goto('/practice/mistakes')
   await page.getByRole('link', { name: /^Practice with the AI tutor/ }).first().click()
@@ -64,6 +65,10 @@ test('a grammar mistake opens the tutor on that grammar, and a reload keeps the 
   await expect(page.getByText('0 of 8 replies')).toBeVisible()
   await page.reload()
   await expect(page.getByText('0 of 8 replies')).toBeVisible()
+  expect((await speech()).spoken).toEqual([])
+  await page.getByRole('button', { name: 'Listen: tutor reply 1' }).click()
+  expect((await speech()).spoken).toEqual(['한 문장을 만들어 보세요.'])
+  // Hearing a reply asks the AI for nothing.
   expect(focuses).toEqual([focus])
 })
 

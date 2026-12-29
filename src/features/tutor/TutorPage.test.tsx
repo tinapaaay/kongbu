@@ -6,12 +6,13 @@ import { renderApp } from '../../test/renderApp'
 import { readSaved, storageWith } from '../../test/seed'
 import { makeTutorSession } from '../../domain/testFixtures'
 import { loadChapterContent } from '../../content'
+import { installFakeSpeech, removeFakeSpeech } from '../../test/fakeSpeech'
 import { MemoryStorage } from '../../data/storage'
 
 vi.mock('../../tutor/client', () => ({ requestTutor: vi.fn() }))
 beforeEach(() => vi.mocked(requestTutor).mockReset())
 // Release settled mock promises after each rendered conversation.
-afterEach(() => { vi.mocked(requestTutor).mockReset(); vi.unstubAllEnvs(); sessionStorage.clear() })
+afterEach(() => { vi.mocked(requestTutor).mockReset(); vi.unstubAllEnvs(); sessionStorage.clear(); removeFakeSpeech() })
 const opening = { replyKo: '어서 오세요. 어떤 집을 찾으세요?', explanationEn: null, correction: null }
 
 describe('AI grammar and role-play', () => {
@@ -237,6 +238,25 @@ describe('AI grammar and role-play', () => {
     expect(saved.tutorSessions).toHaveLength(2)
     expect(saved.tutorSessions[0]).toEqual(older)
     expect([saved.attempts, saved.sessions]).toEqual([[], []])
+  })
+
+  it('reads a reply or a better version aloud only when asked, and stops when another conversation opens', async () => {
+    const engine = installFakeSpeech()
+    const user = userEvent.setup()
+    const storage = storageWith({ tutorSessions: [makeTutorSession({ id: 'older' }), makeTutorSession({ id: 'newer' })] })
+    renderApp('/learn/16/tutor', { storage })
+    const listen = await screen.findByRole('button', { name: 'Listen: tutor reply 1' })
+    expect(engine.spoken).toEqual([])
+    await user.click(listen)
+    await user.click(screen.getByRole('button', { name: 'Listen: better version of your reply 1' }))
+    // Only the Korean is read: never the English explanation.
+    expect(engine.spoken).toEqual(['어떤 집을 찾으세요?', '회사에서 가까워요.'])
+    expect(engine.speaking).toBe(true)
+    const before = storage.getItem('hangul-lab:learner-data')
+    await user.selectOptions(screen.getByLabelText('Saved sessions'), 'older')
+    expect(engine.speaking).toBe(false)
+    expect(storage.getItem('hangul-lab:learner-data')).toBe(before)
+    expect(requestTutor).not.toHaveBeenCalled()
   })
 
   it('ignores a grammar point that is not in the chapter', async () => {

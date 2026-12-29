@@ -101,6 +101,10 @@
 .better { color: var(--color-secondary); font-weight: 700; }
 .why { color: var(--color-secondary); font-size: 14px; line-height: 1.5; }
 
+/* Korean with its Listen button at the end of the first line. */
+.heard { display: flex; align-items: flex-start; justify-content: space-between; gap: var(--spacing-sm); }
+.heard > p { min-width: 0; overflow-wrap: anywhere; }
+
 /* "Save for practice", then a quiet "Saved" with a link to the list. */
 .save { display: flex; flex-wrap: wrap; align-items: center; gap: var(--spacing-xs) var(--spacing-md); margin-top: var(--spacing-xs); }
 .save a { display: inline-flex; align-items: center; min-height: var(--spacing-touch-target); color: var(--color-primary-strong); font-weight: 700; }

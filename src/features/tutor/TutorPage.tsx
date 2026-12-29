@@ -12,6 +12,7 @@ import { parseChapterNumber } from '../../domain/chapterNumber'
 import { loadTutorCode, rememberTutorCode } from '../../tutor/accessCode'
 import { requestTutor } from '../../tutor/client'
 import { HowItWorks } from '../../practice/HowItWorks'
+import { SpeakButton } from '../../practice/SpeakButton'
 import { SaveCorrectionButton } from './SaveCorrectionButton'
 import styles from './TutorPage.module.css'
 
@@ -197,7 +198,8 @@ function TutorWorkspace({ chapter, lesson, presets }: { chapter: Chapter; lesson
             <span className={styles.count}>{count} of {TUTOR_REPLY_LIMIT} replies</span>
           </span>
         </div>
-        <ol className={styles.conversation} aria-label="Practice conversation">
+        {/* Keyed by session, so opening another conversation stops a reply that is still being read aloud. */}
+        <ol key={session.id} className={styles.conversation} aria-label="Practice conversation">
           {session.turns.map((turn, i) => <Fragment key={i}>
             {turn.user !== null && <li className={styles.rowLearner}>
               <section className={styles.learner} aria-label={`Your reply ${i}`}>
@@ -205,7 +207,10 @@ function TutorWorkspace({ chapter, lesson, presets }: { chapter: Chapter; lesson
               </section>
               {/* The correction belongs to your own message, so it hangs right under it. */}
               {turn.reply.correction && <div className={styles.correction}>
-                <p><span className={styles.better}>Better:</span> <strong lang="ko">{turn.reply.correction.corrected}</strong></p>
+                <div className={styles.heard}>
+                  <p><span className={styles.better}>Better:</span> <strong lang="ko">{turn.reply.correction.corrected}</strong></p>
+                  <SpeakButton text={turn.reply.correction.corrected} label={`better version of your reply ${i}`} />
+                </div>
                 <p className={styles.why}>{turn.reply.correction.explanationEn}</p>
                 <SaveCorrectionButton session={session} turnIndex={i} />
               </div>}
@@ -213,7 +218,11 @@ function TutorWorkspace({ chapter, lesson, presets }: { chapter: Chapter; lesson
             <li className={styles.rowTutor}>
               {currentSettings.mode === 'roleplay' && <span className={styles.speaker} lang="ko">{currentSettings.agentRole}</span>}
               <section ref={i === session.turns.length - 1 ? replyRef : undefined} tabIndex={-1} className={styles.tutor} aria-label={`Tutor reply ${i + 1}`}>
-                <p lang="ko" className={styles.korean}>{turn.reply.replyKo}</p>
+                <div className={styles.heard}>
+                  <p lang="ko" className={styles.korean}>{turn.reply.replyKo}</p>
+                  {/* Named by position, not text: a reply can be several sentences long. */}
+                  <SpeakButton text={turn.reply.replyKo} label={`tutor reply ${i + 1}`} />
+                </div>
                 {turn.reply.explanationEn && <p className={styles.gloss}>{turn.reply.explanationEn}</p>}
               </section>
             </li>
