@@ -1,6 +1,6 @@
 import type { ChapterId, Lesson } from '../../content/schemas'
 import type { DrillReview, WordReview } from '../learnerData'
-import { OWN_CARDS } from './ownCards'
+import { OWN_CARDS, ownCards, type CardRecord } from './ownCards'
 
 /*
   Flashcards with spaced repetition, using the Leitner system.
@@ -117,9 +117,9 @@ function asHistory(input: HistoryInput): ReviewHistory {
 export function wordHistory(data: {
   wordReviews: readonly WordReview[]
   wordSummaries: Readonly<Record<string, ReviewSummary>>
-  ownCards: readonly { id: string }[]
+  cardRecords: readonly CardRecord[]
 }): ReviewHistory {
-  const own = new Set(data.ownCards.map((c) => c.id))
+  const own = new Set(ownCards(data).map((c) => c.id))
   const exists = (id: string, chapterId: string) => chapterId !== OWN_CARDS || own.has(id)
   return {
     facts: data.wordReviews.filter((r) => exists(r.cardId, r.chapterId)),

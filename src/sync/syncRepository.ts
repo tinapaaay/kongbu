@@ -4,7 +4,7 @@ import type { StorageLike } from '../data/storage'
 
 /** What the cloud returned, plus how many stored rows this app version couldn't read. */
 export type ExchangeResult = LearnerData & { skipped?: number }
-export type RecordKey = 'sessions' | 'attempts' | 'visitRecords'
+export type RecordKey = 'sessions' | 'attempts' | 'visitRecords' | 'cardRecords'
 /** Per kind of record: download only rows the server received at or after this time. Missing means everything. */
 export type SyncCursor = Partial<Record<RecordKey, string>>
 export interface SyncTransport {
@@ -26,7 +26,7 @@ export const OWNER_KEY = 'kongbu:sync-owner'
  * Rows already on this device are combined by ID, so reading one twice is harmless.
  */
 const CURSOR_OVERLAP_MS = 10 * 60_000
-const RECORD_KEYS: RecordKey[] = ['sessions', 'attempts', 'visitRecords']
+const RECORD_KEYS: RecordKey[] = ['sessions', 'attempts', 'visitRecords', 'cardRecords']
 
 /** Where to start the next download: the newest server receipt on this device, minus the overlap. */
 export function syncCursor(data: LearnerData): SyncCursor {
@@ -38,7 +38,7 @@ export function syncCursor(data: LearnerData): SyncCursor {
   }
   return cursor
 }
-const count = (data: LearnerData) => data.attempts.length + data.sessions.length + data.visitRecords.length
+const count = (data: LearnerData) => RECORD_KEYS.reduce((sum, key) => sum + data[key].length, 0)
 function pendingData(data: LearnerData): LearnerData {
   return {
     ...data,
@@ -47,11 +47,11 @@ function pendingData(data: LearnerData): LearnerData {
     mockSession: null,
     tutorSessions: [],
     savedCorrections: [],
-    ownCards: [],
     wordReviews: [], drillReviews: [], wordSummaries: {}, drillSummaries: {}, mockResults: [],
     attempts: data.attempts.filter((r) => !r.serverReceivedAt),
     sessions: data.sessions.filter((r) => !r.serverReceivedAt),
     visitRecords: data.visitRecords.filter((r) => !r.serverReceivedAt),
+    cardRecords: data.cardRecords.filter((r) => !r.serverReceivedAt),
   }
 }
 
@@ -165,6 +165,7 @@ export function createSyncRepository(local: LearnerRepository, transport: SyncTr
     replaceAll: (...args) => change(() => local.replaceAll(...args)),
     markBackedUp: (...args) => change(() => local.markBackedUp(...args)),
     mergeRecords: (...args) => change(() => local.mergeRecords(...args)),
+    restoreBackup: (...args) => change(() => local.restoreBackup(...args)),
     forgetAll: () => change(() => local.forgetAll()),
   }
   return {

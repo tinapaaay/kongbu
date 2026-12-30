@@ -1,5 +1,5 @@
-import { mergeLearnerData } from './mergeLearnerData'
-import { ownCardSchema } from '../domain/words/ownCards'
+import { mergeLearnerData, restoreLearnerData } from './mergeLearnerData'
+import { addCards, removeCard } from '../domain/words/ownCards'
 import { savedCorrectionSchema, withEdit } from '../domain/savedCorrections'
 import { tutorSessionSchema } from '../domain/tutor'
 import { emptyLearnerData, learnerDataSchema, slotFor, type LearnerData } from '../domain/learnerData'
@@ -266,15 +266,14 @@ export function createLocalStorageRepository(
 
     async addOwnCards(cards) {
       const current = latest()
-      const have = new Set(current.ownCards.map((c) => c.id))
-      const added = cards.map((c) => ownCardSchema.parse(c)).filter((c) => !have.has(c.id) && have.add(c.id))
-      return added.length === 0 ? current : write({ ...current, ownCards: [...current.ownCards, ...added] })
+      const cardRecords = addCards(current.cardRecords, cards)
+      return cardRecords.length === current.cardRecords.length ? current : write({ ...current, cardRecords })
     },
 
     async removeOwnCard(id) {
       const current = latest()
-      if (!current.ownCards.some((c) => c.id === id)) return current
-      return write({ ...current, ownCards: current.ownCards.filter((c) => c.id !== id) })
+      const cardRecords = removeCard(current.cardRecords, id)
+      return cardRecords.length === current.cardRecords.length ? current : write({ ...current, cardRecords })
     },
 
     async markBackedUp(now) {
@@ -298,6 +297,14 @@ export function createLocalStorageRepository(
       const merged = mergeLearnerData(current, checked)
       if (JSON.stringify(merged) === JSON.stringify(current)) return current
       return write(merged)
+    },
+
+    async restoreBackup(data) {
+      const checked = learnerDataSchema.parse(data)
+      const current = latest()
+      const restored = restoreLearnerData(current, checked)
+      if (JSON.stringify(restored) === JSON.stringify(current)) return current
+      return write(restored)
     },
 
     async replaceAll(data) {

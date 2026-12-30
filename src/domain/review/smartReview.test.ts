@@ -8,7 +8,7 @@ import { listMistakes } from '../progress/mistakes'
 import { seededRandom } from '../random'
 import { makeAttempt, makeSession } from '../testFixtures'
 import { cardsForLesson } from '../words/spacedReview'
-import { ownWordCards } from '../words/ownCards'
+import { addCards, ownCards, ownWordCards } from '../words/ownCards'
 import { buildSmartReview, QUESTIONS_PER_CONCEPT, SMART_REVIEW_SIZE, smartReviewChapterIds } from './smartReview'
 import { isSmartReview, smartReviewSessionId } from './smartReviewId'
 
@@ -113,8 +113,8 @@ describe('buildSmartReview', () => {
 
   it('includes the learner’s own cards when they are due', () => {
     const own = { id: 'mine:연장', ko: '연장', en: 'tool', addedAt: '2026-12-01T03:00:00.000Z' }
-    const d = data({ ownCards: [own], wordReviews: [{ ...word(0, '2026-12-01T03:00:00.000Z'), cardId: own.id, chapterId: 'mine' }] })
-    const items = buildSmartReview({ data: d, questions, drills, cards: ownWordCards(d.ownCards), now })
+    const d = data({ cardRecords: addCards([], [own]), wordReviews: [{ ...word(0, '2026-12-01T03:00:00.000Z'), cardId: own.id, chapterId: 'mine' }] })
+    const items = buildSmartReview({ data: d, questions, drills, cards: ownWordCards(ownCards(d)), now })
     expect(items).toMatchObject([{ kind: 'word', card: { ko: '연장', chapterId: 'mine' } }])
   })
 

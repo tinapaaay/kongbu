@@ -94,7 +94,7 @@ export function SyncSettings() {
     {!cloud.configured ? <p className={styles.meta}>Cloud sync is not set up yet. Your progress is saved in this browser. Use a backup to move it to another device.</p>
       : cloud.email ? <>
         <p className={styles.meta}>Signed in as {cloud.email}</p>
-        <p role="status" className={styles.meta}>{cloud.status.state === 'synced' ? 'Chapter quizzes, answers, and visits synced.'
+        <p role="status" className={styles.meta}>{cloud.status.state === 'synced' ? 'Chapter quizzes, answers, visits, and your own flashcards synced.'
           : cloud.status.message ?? `${cloud.status.pending} records waiting to sync.`}</p>
         <div className={styles.row}>
           <button className={buttons.primary} disabled={busy || cloud.status.state === 'syncing'} onClick={() => void run(cloud.sync, '')}>Sync now</button>
@@ -138,11 +138,11 @@ export function SyncSettings() {
         <dl className={styles.scope}>
           <div>
             <dt className={styles.label}>Syncs</dt>
-            <dd>Completed chapter quizzes, answers, and chapter visits</dd>
+            <dd>Completed chapter quizzes, answers, chapter visits, and the flashcards you imported</dd>
           </div>
           <div>
             <dt className={styles.label}>Stays on this device</dt>
-            <dd>Unfinished quizzes, mock results, flashcard and drill reviews, your own flashcards, AI chats, and saved corrections. Use a backup to move these.</dd>
+            <dd>Unfinished quizzes, mock results, flashcard and drill reviews, AI chats, and saved corrections. Use a backup to move these.</dd>
           </div>
         </dl>
         <p className={styles.body}><strong>First time here?</strong> Enter your email, then choose “Email me a sign-in {cloud.emailCodes ? 'code' : 'link'}”. You can set a password after you sign in.</p>

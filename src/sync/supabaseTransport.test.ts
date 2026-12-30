@@ -1,6 +1,7 @@
 import { afterEach, describe, expect, it, vi } from 'vitest'
 import type { SupabaseClient } from '@supabase/supabase-js'
 import { emptyLearnerData } from '../domain/learnerData'
+import { addCards, removeCard } from '../domain/words/ownCards'
 import { makeAttempt } from '../domain/testFixtures'
 import { createSupabaseTransport } from './supabaseTransport'
 
@@ -81,4 +82,12 @@ describe('downloading only what is new', () => {
     expect(result.attempts).toEqual([{ ...resent, serverReceivedAt: '2026-11-21T09:00:00.000000Z' }])
     expect(client.calls).toContain('learner_attempts ids resent')
   })
+})
+
+it('sends and reads own flashcards, added and removed, in their own table', async () => {
+  const cardRecords = removeCard(addCards([], [{ ko: '톱', en: 'saw', addedAt: '2026-12-01T03:00:00.000Z' }]), 'mine:톱')
+  const client = fakeClient({ learner_cards: cardRecords.map((payload) => ({ id: payload.id, payload, received_at: at })) })
+  const result = await createSupabaseTransport(client).exchange('learner', { ...emptyLearnerData(), cardRecords })
+  expect(result.cardRecords).toEqual(cardRecords.map((r) => ({ ...r, serverReceivedAt: '2026-11-21T10:00:00.123456Z' })))
+  expect(result.skipped).toBe(0)
 })

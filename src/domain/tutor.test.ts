@@ -35,7 +35,7 @@ describe('tutor history', () => {
   it('migrates version 6 without changing quiz, word, or drill history', () => {
     const { tutorSessions: _unused, ...old } = { ...emptyLearnerData(), schemaVersion: 6 }
     const result = migrate(old)
-    expect(result).toEqual({ ok: true, data: { ...old, schemaVersion: 13, tutorSessions: [] } })
+    expect(result).toEqual({ ok: true, data: { ...old, schemaVersion: 14, tutorSessions: [] } })
     expect(learnerDataSchema.safeParse(result.ok && result.data).success).toBe(true)
   })
 

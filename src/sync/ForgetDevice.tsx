@@ -5,7 +5,7 @@ import styles from '../features/settings/SettingsPage.module.css'
 
 /** What is saved in this browser, so the forget step can say exactly what will be removed. */
 export interface DeviceProgress {
-  /** Quizzes, answers, and chapter visits saved here. */
+  /** Everything saved here: quizzes, answers, chapter visits, own flashcards and other study data. */
   records: number
   /** Of those, how many no account has received yet. Forgetting loses them for good. */
   localOnly?: number
@@ -45,7 +45,7 @@ export function ForgetDevice({ progress }: { progress: DeviceProgress }) {
         <p id={`${id}-question`} className={styles.strong}>Forget all progress on this device?</p>
         <div id={`${id}-details`} className={styles.details}>
           <p className={styles.body}>
-            This removes {progress.records} saved {progress.records === 1 ? 'record' : 'records'} (quizzes, answers, visits, and other study data) from this browser.
+            This removes {progress.records} saved {progress.records === 1 ? 'record' : 'records'} (quizzes, answers, visits, flashcards, and other study data) from this browser.
             Progress already synced stays in your account and comes back when you sign in again.
           </p>
           {progress.unsynced > 0 && <p className={styles.reminder}>

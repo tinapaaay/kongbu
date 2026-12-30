@@ -32,7 +32,7 @@ describe('v12 migration', () => {
     const old = { ...emptyLearnerData(), schemaVersion: 2, chapterVisits: { ch11: { firstAt: '2026-11-20T00:00:00Z', lastAt: '2026-11-21T00:00:00Z' } } }
     const { visitRecords: _unused, ...legacy } = old
     const result = migrate(legacy)
-    expect(result).toMatchObject({ ok: true, data: { schemaVersion: 13, visitRecords: [{ chapterId: 'ch11' }] } })
+    expect(result).toMatchObject({ ok: true, data: { schemaVersion: 14, visitRecords: [{ chapterId: 'ch11' }] } })
     expect(migrate(legacy)).toEqual(result)
   })
   it('does not throw on a malformed old visit', () => {

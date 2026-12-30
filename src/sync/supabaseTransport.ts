@@ -1,5 +1,6 @@
 import type { SupabaseClient } from '@supabase/supabase-js'
 import { emptyLearnerData, attemptSchema, completedSessionSchema, visitRecordSchema } from '../domain/learnerData'
+import { cardRecordSchema } from '../domain/words/ownCards'
 import type { ExchangeResult, SyncTransport } from './syncRepository'
 
 const PAGE_SIZE = 500
@@ -12,6 +13,7 @@ export function createSupabaseTransport(client: SupabaseClient): SyncTransport {
         { table: 'learner_quizzes', key: 'sessions', schema: completedSessionSchema },
         { table: 'learner_attempts', key: 'attempts', schema: attemptSchema },
         { table: 'learner_visits', key: 'visitRecords', schema: visitRecordSchema },
+        { table: 'learner_cards', key: 'cardRecords', schema: cardRecordSchema },
       ] as const
       for (const { table, key, schema } of groups) {
         const records = pending[key]

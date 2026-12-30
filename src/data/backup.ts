@@ -1,5 +1,6 @@
 import { isSmartReview } from '../domain/review/smartReviewId'
 import { learnerDataSchema, type LearnerData } from '../domain/learnerData'
+import { ownCards } from '../domain/words/ownCards'
 import { migrate } from './migrations'
 
 /**
@@ -87,7 +88,7 @@ export function parseBackup(text: string): ParseBackupResult {
       chaptersVisited: Object.keys(data.chapterVisits).length,
       hasUnfinishedQuiz: data.activeSession !== null || data.practiceSession !== null || data.mockSession !== null,
       savedCorrections: data.savedCorrections.length,
-      ownCards: data.ownCards.length,
+      ownCards: ownCards(data).length,
     },
   }
 }

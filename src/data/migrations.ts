@@ -1,8 +1,10 @@
+import { cardRecordId } from '../domain/words/ownCards'
+
 /**
  * Saved data carries a schemaVersion. When the format changes, add a step here that upgrades version N to N + 1,
  * so old saved progress keeps working. When a change needs a new version, and the checklist: docs/ADR-004-saved-data-versions.md.
  */
-export const CURRENT_SCHEMA_VERSION = 13
+export const CURRENT_SCHEMA_VERSION = 14
 
 type Migration = (data: Record<string, unknown>) => Record<string, unknown>
 
@@ -75,6 +77,24 @@ function splitSessionSlots(data: Record<string, unknown>): Record<string, unknow
     : { ...data, practiceSession: data.practiceSession ?? null }
 }
 
+/**
+ * Version 13 → 14: your own flashcards become a list of cards added and removed, so account sync can combine devices
+ * (docs/ADR-002). Record ids come from each card's text and date, so upgrading the same data again gives the same records.
+ * The version goes up because an older app tab would drop the list when it saves; now that tab becomes read-only instead.
+ * A damaged entry is passed on unchanged, so the check after upgrading reports it instead of it quietly disappearing.
+ */
+function cardsToRecords({ ownCards, ...data }: Record<string, unknown>): Record<string, unknown> {
+  if (!Array.isArray(ownCards)) return { ...data, cardRecords: ownCards ?? [] }
+  return {
+    ...data,
+    cardRecords: ownCards.map((card: unknown, position) => {
+      if (typeof card !== 'object' || card === null) return card
+      const { ko, en, addedAt } = card as { ko: string; en: string; addedAt: string }
+      return { kind: 'added', id: cardRecordId({ ko, en, addedAt }), ko, en, addedAt, position }
+    }),
+  }
+}
+
 /** Upgrades keyed by the version they upgrade FROM. */
 const migrations: Record<number, Migration> = {
   // Version 11 → 12: durable visit IDs and receipts protect the sync queue from older tabs.
@@ -104,6 +124,7 @@ const migrations: Record<number, Migration> = {
   // Version 12 → 13: flashcards the learner imports (issue #51). The version goes up because an older app tab would drop
   // the cards when it saves, and would call reviews of them damaged; the higher version makes that tab read-only instead.
   12: (data) => ({ ...data, ownCards: Array.isArray(data.ownCards) ? data.ownCards : [] }),
+  13: cardsToRecords,
 }
 
 export type MigrationResult =

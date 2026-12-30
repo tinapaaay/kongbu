@@ -47,7 +47,7 @@ test('two devices converge after offline work, reload and a lost upload response
   const a = await laptop.newPage(); const b = await phone.newPage()
   try {
     await a.goto('/settings'); await b.goto('/settings')
-    for (const page of [a, b]) await expect(page.getByText('Chapter quizzes, answers, and visits synced.')).toBeVisible()
+    for (const page of [a, b]) await expect(page.getByText('Chapter quizzes, answers, visits, and your own flashcards synced.')).toBeVisible()
     for (const page of [a, b]) {
       await page.getByRole('link', { name: /^(Dashboard|Home)$/ }).click()
       await page.waitForLoadState('networkidle')
@@ -77,12 +77,12 @@ test('two devices converge after offline work, reload and a lost upload response
     await laptop.setOffline(false)
     await expect(a.getByRole('status').filter({ hasText: 'Could not send progress' })).toBeVisible({ timeout: 20_000 })
     await a.reload()
-    await expect(a.getByText('Chapter quizzes, answers, and visits synced.')).toBeVisible()
+    await expect(a.getByText('Chapter quizzes, answers, visits, and your own flashcards synced.')).toBeVisible()
     disconnected.delete(phone)
     await phone.setOffline(false)
-    await expect(b.getByText('Chapter quizzes, answers, and visits synced.')).toBeVisible()
+    await expect(b.getByText('Chapter quizzes, answers, visits, and your own flashcards synced.')).toBeVisible()
     await a.getByRole('button', { name: 'Sync now', exact: true }).click()
-    await expect(a.getByText('Chapter quizzes, answers, and visits synced.')).toBeVisible()
+    await expect(a.getByText('Chapter quizzes, answers, visits, and your own flashcards synced.')).toBeVisible()
     for (const [page, active] of [[a, activeA], [b, activeB]] as const) {
       await expect.poll(() => page.evaluate(() => JSON.parse(localStorage.getItem('hangul-lab:learner-data')!).sessions.length)).toBe(2)
       const saved = await page.evaluate(() => JSON.parse(localStorage.getItem('hangul-lab:learner-data')!))
@@ -92,6 +92,22 @@ test('two devices converge after offline work, reload and a lost upload response
     expect(rows.get('learner_quizzes')?.size).toBe(2)
     expect(rows.get('learner_attempts')?.size).toBe(20)
     expect(duplicateUploads).toBeGreaterThan(0)
+    // Own flashcards: added on the laptop, seen on the phone, removed there, and gone from the laptop.
+    await a.goto('/practice/cards'); await b.goto('/practice/cards')
+    await a.getByLabel('Flashcard file').setInputFiles({ name: 'work.csv', mimeType: 'text/csv', buffer: Buffer.from('korean,english\n연장,tool\n망치,hammer\n') })
+    await a.getByRole('button', { name: 'Add 2 cards' }).click()
+    await expect.poll(() => rows.get('learner_cards')?.size).toBe(2)
+    const refresh = (page: typeof a) => page.evaluate(() => window.dispatchEvent(new Event('focus')))
+    await refresh(b)
+    await b.getByRole('button', { name: 'Remove 연장' }).click()
+    await b.getByRole('dialog').getByRole('button', { name: 'Remove', exact: true }).click()
+    await expect.poll(() => rows.get('learner_cards')?.size).toBe(3)
+    await refresh(a)
+    for (const page of [a, b]) {
+      await expect(page.getByRole('heading', { name: '1 card', exact: true })).toBeVisible()
+      await expect(page.getByRole('button', { name: 'Remove 망치' })).toBeVisible()
+    }
+    await a.goto('/settings'); await b.goto('/settings')
     await a.screenshot({ path: testInfo.outputPath('sync-desktop.png'), fullPage: true })
     await b.screenshot({ path: testInfo.outputPath('sync-mobile.png'), fullPage: true })
   } finally { await laptop.close(); await phone.close() }
