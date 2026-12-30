@@ -75,6 +75,7 @@ describe('Settings: restore', () => {
     await userEvent.upload(screen.getByLabelText('Backup file'), backupFile(backupWithProgress))
 
     expect(await screen.findByText('Add progress from this backup?')).toBeInTheDocument()
+    expect(screen.getByRole('button', { name: 'Cancel' })).toHaveFocus()
     expect(screen.getByText(/contains 1 quiz, 2 answers/)).toBeInTheDocument()
     expect(storage.getItem(STORAGE_KEY)).toBeNull()
   })
@@ -85,7 +86,9 @@ describe('Settings: restore', () => {
     await userEvent.click(await screen.findByRole('button', { name: 'Add progress' }))
 
     expect(await screen.findByRole('status')).toHaveTextContent('Progress restored: 1 quiz and 2 answers')
+    expect(screen.getByText(/Progress restored/)).toHaveFocus()
     expect(savedData(storage).attempts).toHaveLength(2)
+    expect(screen.getByText(/This browser has/)).toHaveTextContent('1 quiz and 2 answers saved (3 records in all')
   })
 
   it('changes nothing when cancelled', async () => {
@@ -93,7 +96,7 @@ describe('Settings: restore', () => {
     await userEvent.upload(screen.getByLabelText('Backup file'), backupFile(backupWithProgress))
     await userEvent.click(await screen.findByRole('button', { name: 'Cancel' }))
 
-    expect(screen.getByLabelText('Backup file')).toBeInTheDocument()
+    expect(screen.getByLabelText('Backup file')).toHaveFocus()
     expect(storage.getItem(STORAGE_KEY)).toBeNull()
   })
 

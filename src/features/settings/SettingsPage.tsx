@@ -1,4 +1,4 @@
-import { lazy, Suspense, useEffect, useId, useState, type ChangeEvent } from 'react'
+import { lazy, Suspense, useEffect, useId, useRef, useState, type ChangeEvent } from 'react'
 import buttons from '../../components/buttons.module.css'
 import { PageHeader } from '../../components/PageHeader'
 import { formatDate } from '../../components/formatDate'
@@ -44,6 +44,17 @@ export function SettingsPage({ download = downloadTextFile, now = systemNow }: S
     }
   }, [])
   const [restore, setRestore] = useState<RestoreState>({ step: 'idle' })
+  const fileRef = useRef<HTMLInputElement>(null)
+  const cancelRestoreRef = useRef<HTMLButtonElement>(null)
+  const restoredRef = useRef<HTMLParagraphElement>(null)
+  const previousStep = useRef<RestoreState['step']>('idle')
+  // The confirm step replaces the file picker and the other way round, so keyboard focus moves along with it.
+  useEffect(() => {
+    if (restore.step === 'confirm') cancelRestoreRef.current?.focus()
+    else if (restore.step === 'done') restoredRef.current?.focus()
+    else if (previousStep.current === 'confirm') fileRef.current?.focus()
+    previousStep.current = restore.step
+  }, [restore.step])
   const [downloaded, setDownloaded] = useState(false)
   const fileInputId = useId()
   const fileHintId = useId()
@@ -114,10 +125,16 @@ export function SettingsPage({ download = downloadTextFile, now = systemNow }: S
           <h2 id="backup-heading" className={styles.panelTitle}>
             Download backup
           </h2>
+          <p className={styles.body}>
+            Saves all your progress as one file: quizzes, answers, flashcard and drill reviews, chapter visits, AI tutor conversations, saved corrections, and your own flashcards.
+          </p>
+          <p className={styles.meta}>The file can contain what you wrote to the tutor, so keep it private.</p>
           <p className={styles.meta}>
-            Saves every quiz, answer, flashcard and drill review, chapter visit, AI tutor conversation, saved correction, and flashcard of your own as one file. The file can contain what you wrote to the tutor, so keep it private. This browser has{' '}
+            This browser has{' '}
             <strong>{count(data.sessions.filter((s) => !isSmartReview(s)).length, 'quiz', 'quizzes')}</strong> and{' '}
-            <strong>{count(data.attempts.length, 'answer', 'answers')}</strong> saved.
+            <strong>{count(data.attempts.length, 'answer', 'answers')}</strong> saved
+            {/* The same total as the Forget step, which also counts visits, reviews, and other study data. */}
+            {deviceProgress.records > 0 && ` (${count(deviceProgress.records, 'record', 'records')} in all, with visits and other study data)`}.
           </p>
           <p className={styles.meta}>
             Last backup: {data.lastBackupAt ? formatDate(data.lastBackupAt) : 'never'}
@@ -137,12 +154,12 @@ export function SettingsPage({ download = downloadTextFile, now = systemNow }: S
           <h2 id="restore-heading" className={styles.panelTitle}>
             Restore from backup
           </h2>
-          <p className={styles.meta}>Adds missing records from the backup. Existing records and unfinished work on this device are kept.</p>
+          <p className={styles.body}>Adds missing records from the backup. Existing records and unfinished work on this device are kept.</p>
 
           {restore.step === 'confirm' ? (
-            <div className={styles.confirm}>
-              <p className={styles.strong}>Add progress from this backup?</p>
-              <p className={styles.meta}>
+            <div role="group" aria-labelledby={`${fileInputId}-question`} aria-describedby={`${fileInputId}-details`} className={styles.confirm}>
+              <p id={`${fileInputId}-question`} className={styles.strong}>Add progress from this backup?</p>
+              <p id={`${fileInputId}-details`} className={styles.body}>
                 {restore.fileName} was made {restore.summary.exportedAt ? formatDate(restore.summary.exportedAt) : 'on an unknown date'}{' '}
                 and contains {count(restore.summary.quizzes, 'quiz', 'quizzes')},{' '}
                 {count(restore.summary.answers, 'answer', 'answers')}, and{' '}
@@ -155,7 +172,7 @@ export function SettingsPage({ download = downloadTextFile, now = systemNow }: S
                 {data.savedCorrections.length > 0 && ` and ${count(data.savedCorrections.length, 'saved AI correction', 'saved AI corrections')}`} will be kept. Missing records from the backup are added once.
               </p>
               <div className={styles.row}>
-                <button type="button" className={buttons.secondary} onClick={() => setRestore({ step: 'idle' })}>
+                <button ref={cancelRestoreRef} type="button" className={buttons.secondary} onClick={() => setRestore({ step: 'idle' })}>
                   Cancel
                 </button>
                 <button type="button" className={buttons.primary} onClick={confirmRestore}>
@@ -170,6 +187,7 @@ export function SettingsPage({ download = downloadTextFile, now = systemNow }: S
               </label>
               <input
                 id={fileInputId}
+                ref={fileRef}
                 type="file"
                 accept="application/json,.json"
                 aria-describedby={fileHintId}
@@ -189,7 +207,7 @@ export function SettingsPage({ download = downloadTextFile, now = systemNow }: S
             </p>
           )}
           {restore.step === 'done' && (
-            <p role="status" className={styles.success}>
+            <p ref={restoredRef} tabIndex={-1} role="status" className={styles.success}>
               Progress restored: {count(restore.summary.quizzes, 'quiz', 'quizzes')} and{' '}
               {count(restore.summary.answers, 'answer', 'answers')}.
             </p>

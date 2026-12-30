@@ -23,6 +23,7 @@ it('sends a code only after an explicit email submission, then asks for the code
   expect(signIn).toHaveBeenCalledWith('learner@example.test')
   expect(await screen.findByRole('status')).toHaveTextContent('We emailed a sign-in code to learner@example.test')
   expect(screen.getByLabelText('Sign-in code')).toHaveAttribute('autocomplete', 'one-time-code')
+  expect(screen.getByLabelText('Sign-in code')).toHaveFocus()
 })
 it('signs in with the typed code, ignoring spaces, in this app rather than through a link', async () => {
   const verifyCode = vi.fn(async () => {})
@@ -138,6 +139,7 @@ it('saves a new password only when both entries match', async () => {
   const setPassword = vi.fn(async () => {})
   show({ ...signedIn, setPassword })
   await userEvent.click(screen.getByRole('button', { name: 'Set or change password' }))
+  expect(screen.getByLabelText('New password')).toHaveFocus()
   await userEvent.type(screen.getByLabelText('New password'), 'made up words')
   await userEvent.type(screen.getByLabelText('New password again'), 'made up wards')
   await userEvent.click(screen.getByRole('button', { name: 'Save password' }))
@@ -149,6 +151,7 @@ it('saves a new password only when both entries match', async () => {
   expect(setPassword).toHaveBeenCalledWith('made up words')
   expect(await screen.findByText(/Password saved/)).toBeVisible()
   expect(screen.queryByLabelText('New password')).not.toBeInTheDocument()
+  expect(screen.getByRole('button', { name: 'Set or change password' })).toHaveFocus()
 })
 it('keeps the password form open when saving fails', async () => {
   show({ ...signedIn, setPassword: async () => { throw new Error('Choose a stronger password') } })

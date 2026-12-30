@@ -67,6 +67,24 @@
   line-height: 1.5;
 }
 
+/* What a box is for, or what an action will change. Hints stay in .meta. */
+.body {
+  max-width: 68ch;
+  line-height: 1.5;
+}
+
+/* What sync covers, as two short groups. */
+.scope {
+  margin: 0;
+  display: grid;
+  gap: var(--spacing-sm);
+  line-height: 1.5;
+}
+
+.scope dd {
+  margin: 0;
+}
+
 .meta strong {
   color: var(--color-on-surface);
 }
@@ -75,7 +93,6 @@
   background: var(--color-word-bank);
   border-radius: var(--rounded-sm);
   padding: var(--spacing-sm) var(--spacing-md);
-  font-size: 14px;
   line-height: 1.5;
 }
 
@@ -135,6 +152,15 @@
 }
 
 @media (max-width: 767px) {
+  /* One button width on phones: buttons fill their box, or share a row when both fit. */
+  .panel > button {
+    width: 100%;
+  }
+
+  .row > button {
+    flex: 1 1 auto;
+  }
+
   .grid {
     grid-template-columns: minmax(0, 1fr);
   }

@@ -44,7 +44,7 @@ export function ForgetDevice({ progress }: { progress: DeviceProgress }) {
       <div role="group" aria-labelledby={`${id}-question`} aria-describedby={`${id}-details`} className={styles.confirm}>
         <p id={`${id}-question`} className={styles.strong}>Forget all progress on this device?</p>
         <div id={`${id}-details`} className={styles.details}>
-          <p className={styles.meta}>
+          <p className={styles.body}>
             This removes {progress.records} saved {progress.records === 1 ? 'record' : 'records'} (quizzes, answers, visits, and other study data) from this browser.
             Progress already synced stays in your account and comes back when you sign in again.
           </p>
@@ -62,7 +62,7 @@ export function ForgetDevice({ progress }: { progress: DeviceProgress }) {
         </div>
       </div>
     ) : progress.records > 0 && <>
-      <p className={styles.meta}>Remove this browser’s progress so the next person starts fresh.</p>
+      <p className={styles.body}>Remove this browser’s progress so the next person starts fresh.</p>
       <button ref={openRef} type="button" className={buttons.secondary} onClick={() => setStep('confirming')}>Forget this device’s progress</button>
     </>}
     {error && <p role="alert" className={styles.error}>{error}</p>}
