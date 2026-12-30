@@ -120,7 +120,7 @@ describe('Mistake Review: list', () => {
     // The only concept starts open.
     const item = screen.getByRole('article')
     expect(item).toHaveTextContent(/Missed 2 times, last on/)
-    expect(within(item).getByRole('link', { name: 'See that exam' })).toHaveAttribute('href', '/quiz/new/results')
+    expect(within(item).getByRole('link', { name: 'See that quiz' })).toHaveAttribute('href', '/quiz/new/results')
     expect(summary()).toHaveTextContent('1 open mistake across 1 concept')
     expect(screen.getByText('1 open')).toBeInTheDocument()
   })
@@ -174,14 +174,24 @@ describe('Mistake Review: list', () => {
     expect(quiz.questionIds.length).toBeLessThanOrEqual(5)
   })
 
-  it('links each mistake to the exam it came from', async () => {
+  it('links each mistake to the quiz it came from', async () => {
     const { user } = await openMistakes()
     const item = within(await openGroup(user, '쓰레기 분리배출 어휘')).getByRole('article')
-    expect(within(item).getByRole('link', { name: 'See that exam' })).toHaveAttribute('href', '/quiz/new/results')
+    expect(within(item).getByRole('link', { name: 'See that quiz' })).toHaveAttribute('href', '/quiz/new/results')
   })
 })
 
 describe('Mistake Review: filters', () => {
+  it('has a button for phones that opens the filters and says how many are on', async () => {
+    const { user } = await openMistakes(`/practice/mistakes?chapter=ch11&range=30`)
+    const toggle = screen.getByRole('button', { name: 'Filters (2 on)' })
+    expect(toggle).toHaveAttribute('aria-expanded', 'false')
+    await user.click(toggle)
+    expect(toggle).toHaveAttribute('aria-expanded', 'true')
+    await user.click(screen.getByRole('button', { name: 'Clear filters' }))
+    expect(screen.getByRole('button', { name: 'Filters' })).toBeInTheDocument()
+  })
+
   it('switches between open, fixed and all, and keeps the choice when filters are cleared', async () => {
     const { user } = await openMistakes(`/practice/mistakes?range=30`)
     await user.click(screen.getByRole('button', { name: 'All' }))
@@ -230,6 +240,7 @@ describe('Mistake Review: empty states', () => {
   it('explains that mistakes appear after the first exam', async () => {
     await openMistakes('/practice/mistakes', storageWith({}))
     expect(screen.getByText(/No mistakes yet/)).toBeInTheDocument()
+    expect(screen.getByRole('link', { name: 'Choose a chapter' })).toHaveAttribute('href', '/learn')
     expect(screen.queryByRole('form')).not.toBeInTheDocument()
   })
 

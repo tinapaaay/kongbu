@@ -33,6 +33,9 @@ export function MistakesPage() {
   const { filters, update, clear, isFiltered } = useMistakeFilters()
   // Read the clock once per visit, not on every render.
   const [now] = useState(() => new Date())
+  // Phones only: wide screens always show the filters.
+  const [filtersOpen, setFiltersOpen] = useState(false)
+  const filtersId = useId()
   const chapterSelectId = useId()
   const conceptSelectId = useId()
   const rangeSelectId = useId()
@@ -57,6 +60,7 @@ export function MistakesPage() {
 
   // Loaded once for the whole page, so opening a concept never waits for a download.
   const questionsById = useQuestionsById(allMistakes.map((m) => m.attempt.chapterId))
+  const filtersOn = [filters.chapterId, filters.conceptId, filters.range !== 'all'].filter(Boolean).length
   const groups = groupByConcept(matching, filters.status)
   const statsByConcept = new Map(conceptStats(data.attempts).map((s) => [s.conceptId, s]))
   const open = matching.filter((m) => m.status === 'open')
@@ -82,7 +86,7 @@ export function MistakesPage() {
               : 'No mistakes recorded. Every answer in your practice exams so far was correct.'}
           </p>
           <p>
-            <Link to="/learn/11">Open Chapter 11</Link>
+            <Link to="/learn">Choose a chapter</Link>
           </p>
         </Notice>
       ) : (
@@ -101,7 +105,22 @@ export function MistakesPage() {
             </section>
           )}
 
-          <form className={styles.filters} aria-label="Filter mistakes" onSubmit={(e) => e.preventDefault()}>
+          {/* The number says a list is filtered even while the filters are folded away. */}
+          <button
+            type="button"
+            className={`${buttons.secondary} ${styles.filtersToggle}`}
+            aria-expanded={filtersOpen}
+            aria-controls={filtersId}
+            onClick={() => setFiltersOpen(!filtersOpen)}
+          >
+            {filtersOn > 0 ? `Filters (${filtersOn} on)` : 'Filters'}
+          </button>
+          <form
+            id={filtersId}
+            className={[styles.filters, isFiltered && styles.withClear, !filtersOpen && styles.folded].filter(Boolean).join(' ')}
+            aria-label="Filter mistakes"
+            onSubmit={(e) => e.preventDefault()}
+          >
             <div className={styles.field}>
               <label htmlFor={chapterSelectId}>Chapter</label>
               <select
@@ -308,7 +327,7 @@ function MistakeItem({ missed, question, showStatus }: MistakeItemProps) {
   return (
     <article className={styles.item}>
       <div className={styles.itemHead}>
-        <p className={styles.prompt} lang="ko">
+        <p lang="ko">
           {question?.prompt ?? 'Question no longer available'}
         </p>
         {showStatus && (
@@ -352,7 +371,7 @@ function MistakeItem({ missed, question, showStatus }: MistakeItemProps) {
         {mock ? (
           <Link to={`/mock/${attempt.sessionId}/results`}>See that mock test</Link>
         ) : (
-          <Link to={`/quiz/${attempt.sessionId}/results`}>See that exam</Link>
+          <Link to={`/quiz/${attempt.sessionId}/results`}>See that quiz</Link>
         )}
       </p>
     </article>
