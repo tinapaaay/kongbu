@@ -233,6 +233,8 @@
   display: flex;
   flex-wrap: wrap;
   gap: var(--spacing-sm);
+  /* The buttons need their own space from answer ④. */
+  margin-top: var(--spacing-lg);
 }
 
 .controls button:disabled {
@@ -266,11 +268,6 @@
     padding: var(--spacing-md) var(--spacing-margin-mobile) var(--spacing-xl);
   }
 
-
-  /* On phones the buttons need their own space from answer ④. */
-  .controls {
-    margin-top: var(--spacing-lg);
-  }
 
   .controls > button:not(.submit) {
     flex: 1;

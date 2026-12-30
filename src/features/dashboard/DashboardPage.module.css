@@ -103,6 +103,12 @@
   border-radius: var(--rounded-md);
 }
 
+/* Smart review closes the To review box, below a rule. */
+.smart {
+  padding-top: var(--spacing-md);
+  border-top: 1px solid var(--color-border);
+}
+
 .boxHead {
   display: flex;
   justify-content: space-between;
@@ -229,10 +235,6 @@
 
 .dayActive .num {
   color: var(--color-primary-strong);
-}
-
-.recent {
-  margin-top: var(--spacing-lg);
 }
 
 .recentList {

@@ -41,7 +41,9 @@ describe('Mock test: starting', () => {
     const user = userEvent.setup()
     renderApp('/mock', { storage })
 
-    expect(await screen.findByRole('checkbox', { name: /^9/ })).toBeChecked()
+    expect(await screen.findByRole('button', { name: 'Studied (2)' })).toHaveAttribute('aria-pressed', 'true')
+    await user.click(screen.getByText('Choose one by one'))
+    expect(screen.getByRole('checkbox', { name: /^9/ })).toBeChecked()
     expect(screen.getByRole('checkbox', { name: /^10/ })).toBeChecked()
     expect(screen.getByRole('checkbox', { name: /^11/ })).not.toBeChecked()
     expect(screen.getByText(/not an official EPS-TOPIK exam/)).toBeInTheDocument()
@@ -59,9 +61,30 @@ describe('Mock test: starting', () => {
   it('needs at least one chapter', async () => {
     const user = userEvent.setup()
     renderApp('/mock')
-    await user.click(await screen.findByRole('button', { name: 'Clear' }))
+    await user.click(await screen.findByText('Choose one by one'))
+    await user.click(screen.getByRole('button', { name: 'Clear' }))
     await user.click(screen.getByRole('button', { name: /^Start 25-minute test$/ }))
     expect(screen.getByRole('alert')).toHaveTextContent('Choose at least one chapter.')
+  })
+
+  it('picks a whole book in one tap, and shows no quick choice once the chapters differ', async () => {
+    const user = userEvent.setup()
+    renderApp('/mock')
+    const all = await screen.findByRole('button', { name: 'All chapters (60)' })
+    const book2 = screen.getByRole('button', { name: 'Book 2 (30)' })
+    expect(all).toHaveAttribute('aria-pressed', 'true')
+    expect(screen.queryByRole('button', { name: /^Studied/ })).not.toBeInTheDocument()
+
+    await user.click(book2)
+    expect(all).toHaveAttribute('aria-pressed', 'false')
+    expect(book2).toHaveAttribute('aria-pressed', 'true')
+    expect(screen.getByRole('button', { name: 'Start 25-minute test (30 chapters)' })).toBeInTheDocument()
+
+    await user.click(screen.getByText('Choose one by one'))
+    expect(screen.getByRole('checkbox', { name: /^30/ })).not.toBeChecked()
+    await user.click(screen.getByRole('checkbox', { name: /^31/ }))
+    expect(book2).toHaveAttribute('aria-pressed', 'false')
+    expect(screen.getByRole('button', { name: 'Start 25-minute test (29 chapters)' })).toBeInTheDocument()
   })
 
   it('offers to resume an unfinished mock test instead of starting another', async () => {
