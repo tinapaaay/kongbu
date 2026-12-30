@@ -12,10 +12,19 @@
 
 .filters {
   display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr)) auto;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
   gap: var(--spacing-sm) var(--spacing-md);
   align-items: end;
   margin-bottom: var(--spacing-md);
+}
+
+/* Room for the Clear filters button, only while it is there, so the row always reaches the page's edge. */
+.withClear {
+  grid-template-columns: repeat(3, minmax(0, 1fr)) auto;
+}
+
+.filtersToggle {
+  display: none;
 }
 
 .field {
@@ -38,8 +47,38 @@
   font: 400 16px/1.4 var(--font-ko);
 }
 
-.summary {
+/* The page's one primary action, in the pale blue of the Dashboard's next step. */
+.start {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: var(--spacing-md) var(--spacing-lg);
   margin-bottom: var(--spacing-lg);
+  padding: var(--spacing-md) var(--spacing-lg);
+  border-radius: var(--rounded-md);
+  background: var(--color-primary-subtle);
+}
+
+.start > a {
+  flex: none;
+}
+
+.startTitle {
+  font-size: 20px;
+  line-height: 1.4;
+  font-weight: 700;
+}
+
+.listHead {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: var(--spacing-sm) var(--spacing-md);
+  margin-bottom: var(--spacing-md);
+}
+
+.summary {
   color: var(--color-secondary);
 }
 
@@ -60,18 +99,27 @@
 
 .groups {
   display: grid;
-  gap: var(--spacing-xl);
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--spacing-sm);
+}
+
+.group {
+  border: 1px solid var(--color-border);
+  border-radius: var(--rounded-md);
 }
 
 .groupHead {
+  position: relative;
   display: flex;
-  justify-content: space-between;
-  align-items: flex-start;
-  flex-wrap: wrap;
+  align-items: center;
   gap: var(--spacing-sm) var(--spacing-md);
-  padding-bottom: var(--spacing-sm);
-  margin-bottom: var(--spacing-md);
-  border-bottom: 1px solid var(--color-outline);
+  padding: var(--spacing-sm) var(--spacing-md);
+}
+
+.groupName {
+  flex: 1;
+  min-width: 0;
+  padding-left: var(--spacing-lg);
 }
 
 .groupTitle {
@@ -80,10 +128,69 @@
   font-weight: 700;
 }
 
-.groupSide {
-  display: grid;
-  justify-items: end;
-  gap: var(--spacing-xs);
+.groupToggle {
+  padding: 0;
+  border: 0;
+  background: none;
+  color: inherit;
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+}
+
+/* The whole row opens the concept, not just its name. Practice sits above this layer. */
+.groupToggle::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: var(--rounded-md);
+}
+
+.groupToggle:focus-visible {
+  outline: none;
+}
+
+.groupToggle:focus-visible::after {
+  outline: 3px solid var(--color-primary-strong);
+  outline-offset: 2px;
+}
+
+/* The same turning arrow as the answers on Results. The empty text after the slash keeps it out of the button's name. */
+.groupToggle::before,
+.answer summary::before {
+  content: '▸' / '';
+  color: var(--color-secondary);
+  font-size: 16px;
+  font-weight: 400;
+  transition: transform 120ms;
+}
+
+.groupToggle::before {
+  position: absolute;
+  left: var(--spacing-md);
+  /* Beside the name's first line, wherever the rest of the row wraps. */
+  top: var(--spacing-sm);
+}
+
+.groupToggle[aria-expanded='true']::before,
+.answer[open] summary::before {
+  transform: rotate(90deg);
+}
+
+.groupHead > button {
+  position: relative;
+  flex: none;
+}
+
+.groupBody {
+  padding: var(--spacing-sm) var(--spacing-md) 0;
+  border-top: 1px solid var(--color-border);
+}
+
+.studyLinks {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0 var(--spacing-lg);
 }
 
 .studyLink {
@@ -140,16 +247,13 @@
   list-style: none;
   margin: 0;
   padding: 0;
-  display: grid;
-  gap: var(--spacing-sm);
 }
 
 .item {
   display: grid;
   gap: var(--spacing-sm);
-  padding: var(--spacing-md);
-  border: 1px solid var(--color-border);
-  border-radius: var(--rounded-md);
+  padding: var(--spacing-md) 0;
+  border-top: 1px solid var(--color-border);
 }
 
 .itemHead {
@@ -159,15 +263,19 @@
   gap: var(--spacing-sm);
 }
 
-.prompt {
-  font-weight: 700;
-}
-
 .context {
   white-space: pre-wrap;
   padding: var(--spacing-sm) var(--spacing-md);
   border-radius: var(--rounded-sm);
   background: var(--color-neutral);
+}
+
+.choices {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: var(--spacing-xs);
 }
 
 .answers {
@@ -196,17 +304,23 @@
   color: var(--color-success);
 }
 
-.explanation summary {
-  cursor: pointer;
-  color: var(--color-primary-strong);
-  font-weight: 700;
-  font-size: 14px;
-  min-height: 32px;
+.answer summary {
   display: flex;
   align-items: center;
+  gap: var(--spacing-sm);
+  min-height: var(--spacing-touch-target);
+  color: var(--color-primary-strong);
+  font-weight: 700;
+  list-style: none;
+  cursor: pointer;
 }
 
-.explanation p {
+.answer summary::-webkit-details-marker {
+  display: none;
+}
+
+.explanation {
+  margin-top: var(--spacing-sm);
   padding: var(--spacing-sm) var(--spacing-md);
   border-radius: var(--rounded-sm);
   background: var(--color-neutral);
@@ -217,8 +331,34 @@
     grid-template-columns: 1fr;
   }
 
-  .groupSide {
-    justify-items: start;
+  .filtersToggle {
+    display: inline-flex;
+    margin-bottom: var(--spacing-md);
+  }
+
+  .folded {
+    display: none;
+  }
+
+  .start {
+    flex-direction: column;
+    align-items: stretch;
+    padding: var(--spacing-md);
+  }
+
+  /* On the narrowest phones the status and Practice drop below the name. */
+  .groupHead {
+    flex-wrap: wrap;
+    gap: var(--spacing-sm);
+    padding-right: var(--spacing-sm);
+  }
+
+  .groupName {
+    flex-basis: 144px;
+  }
+
+  .groupHead > button {
+    padding: 0 var(--spacing-md);
   }
 
   .answers {

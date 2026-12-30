@@ -45,6 +45,11 @@ test.describe('automated accessibility checks', () => {
     await page.goto('/practice/mistakes')
     await expectHeading(page, 'Mistakes')
     await expectNoViolations(page)
+    // Again with a concept and its first answer open.
+    await page.locator('h2 button').first().click()
+    await page.getByText('Show answer').first().click()
+    await expect(page.getByText('Hide answer')).toBeVisible()
+    await expectNoViolations(page)
 
     await page.goto('/')
     await expectHeading(page, '오늘의 공부')

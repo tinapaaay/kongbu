@@ -157,6 +157,8 @@ describe('Mock test: afterwards', () => {
     const mock = makeMock(26 * 60_000, ['ch10'])
     const { result, attempts } = scoreMock(mock, byId, new Date())
     renderApp('/practice/mistakes', { storage: storageWith({ mockResults: [result], attempts }) })
+    const concept = within((await screen.findAllByRole('region', { name: /./ })).at(-1)!).getByRole('button', { expanded: false })
+    await userEvent.setup().click(concept)
     const links = await screen.findAllByRole('link', { name: 'See that mock test' })
     expect(links[0]).toHaveAttribute('href', `/mock/${mock.id}/results`)
   })

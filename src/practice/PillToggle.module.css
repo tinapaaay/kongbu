@@ -1,5 +1,5 @@
-/* DESIGN.md speed-toggle: a small two-part pill (Slow/Normal in Listening, Choose/Type in Form drills).
-   The chosen half is filled pale blue, the other plain. */
+/* DESIGN.md speed-toggle: a small pill (Slow/Normal in Listening, Choose/Type in Form drills, Open/Fixed/All in Mistakes).
+   The chosen part is filled pale blue, the others plain. */
 .toggle {
   display: inline-flex;
   padding: 2px;
