@@ -7,6 +7,7 @@ import { getChapterByNumber, getConcept, studyAnchorId, type Drill } from '../..
 import { useChapterContent } from '../../content/useChapterContent'
 import { useLearnerData } from '../../data/learnerDataContext'
 import { parseChapterNumber } from '../../domain/chapterNumber'
+import { mixGrammar } from '../../domain/drills/mixGrammar'
 import { checkTyped, tidyTyped, type TypedResult } from '../../domain/drills/typedAnswer'
 import { defaultMakeId, shuffle } from '../../domain/random'
 import { buildReviewSession, cardStates, drillHistory, levelChanges, reviewStats } from '../../domain/words/spacedReview'
@@ -50,7 +51,7 @@ type Answer =
 
 /**
  * Form drills: change a word into the right form, with the rule shown right after each answer.
- * Due drills come first, then up to ten new ones. `?concept=` limits it to one grammar point.
+ * Due drills come first, then up to ten new ones, taking turns between grammar points. `?concept=` limits it to one grammar point.
  */
 export function DrillsPage({ now = () => new Date() }: { now?: () => Date }) {
   const chapterNumber = parseChapterNumber(useParams().chapterNumber)
@@ -85,7 +86,7 @@ interface DrillSessionProps {
 function DrillSession({ chapterNumber, titleKo, conceptId, drills, now }: DrillSessionProps) {
   const { data, recordDrillReview } = useLearnerData()
   // Chosen once when the page opens, like a quiz: answering doesn't reshuffle the session.
-  const [queue, setQueue] = useState(() => buildReviewSession(drills, drillHistory(data), now()))
+  const [queue, setQueue] = useState(() => buildReviewSession(mixGrammar(drills), drillHistory(data), now()))
   const [startSize] = useState(queue.length)
   // Where things stood when the session opened, so the summary can show what changed.
   const [opening] = useState(() => ({
