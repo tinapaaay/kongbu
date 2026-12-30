@@ -1,16 +1,18 @@
 import { render, screen } from '@testing-library/react'
 import userEvent from '@testing-library/user-event'
+import { useState } from 'react'
 import { MemoryRouter } from 'react-router'
 import { expect, it, vi } from 'vitest'
-import { CloudContext, type CloudContextValue } from './cloudContext'
-import { SyncSettings, type DeviceProgress } from './SyncSettings'
+import { CloudContext, useCloud, type CloudContextValue } from './cloudContext'
+import { ForgetDevice, type DeviceProgress } from './ForgetDevice'
+import { SyncSettings } from './SyncSettings'
 
-function show(overrides: Partial<CloudContextValue> = {}, progress?: DeviceProgress) {
+function show(overrides: Partial<CloudContextValue> = {}, progress: DeviceProgress = { records: 0, unsynced: 0 }) {
   const signIn = vi.fn(async () => {})
   render(<MemoryRouter><CloudContext.Provider value={{
-    configured: true, emailCodes: true, linkProblem: null, email: null, status: { state: 'signed-out', pending: 0 },
+    configured: true, emailCodes: true, linkProblem: null, openedFromLink: false, email: null, status: { state: 'signed-out', pending: 0 },
     signInWithPassword: async () => {}, setPassword: async () => {}, signIn, verifyCode: async () => {}, signOut: async () => {}, sync: async () => {}, forgetDevice: async () => {}, ...overrides,
-  }}><SyncSettings progress={progress} /></CloudContext.Provider></MemoryRouter>)
+  }}><SyncSettings /><ForgetDevice progress={progress} /></CloudContext.Provider></MemoryRouter>)
   return signIn
 }
 it('sends a code only after an explicit email submission, then asks for the code', async () => {
@@ -61,12 +63,14 @@ it('forgets this device only after a confirm step that warns about records not s
   expect(forgetDevice).not.toHaveBeenCalled()
   expect(screen.getByText(/removes 12 saved records/)).toBeVisible()
   expect(screen.getByText(/3 records haven’t synced yet and will be lost/)).toBeVisible()
-  await userEvent.click(screen.getByRole('button', { name: 'Cancel' }))
+  expect(screen.getByRole('button', { name: 'Cancel' })).toHaveFocus()
+  await userEvent.keyboard('{Enter}')
   expect(forgetDevice).not.toHaveBeenCalled()
+  expect(screen.getByRole('button', { name: 'Forget this device’s progress' })).toHaveFocus()
   await userEvent.click(screen.getByRole('button', { name: 'Forget this device’s progress' }))
   await userEvent.click(screen.getByRole('button', { name: 'Forget progress' }))
   expect(forgetDevice).toHaveBeenCalledOnce()
-  expect(await screen.findByText(/progress was forgotten/)).toBeVisible()
+  expect(await screen.findByText(/progress was forgotten/)).toHaveFocus()
 })
 it('offers to forget the device only when signed out and something is saved', () => {
   show({ email: 'learner@example.test', status: { state: 'synced', pending: 0 } }, { records: 5, unsynced: 0 })
@@ -112,6 +116,19 @@ it('emails a link without needing a password, and never asks for a code the emai
   expect(signIn).toHaveBeenCalledWith('learner@example.test')
   expect(await screen.findByRole('status')).toHaveTextContent('Open it in this browser')
   expect(screen.queryByLabelText('Sign-in code')).not.toBeInTheDocument()
+})
+it('still confirms after forgetting, when nothing is left to forget', async () => {
+  function Device() {
+    const [records, setRecords] = useState(2)
+    return <CloudContext.Provider value={{ ...useCloud(), configured: true, forgetDevice: async () => setRecords(0) }}>
+      <ForgetDevice progress={{ records, unsynced: 0 }} />
+    </CloudContext.Provider>
+  }
+  render(<Device />)
+  await userEvent.click(screen.getByRole('button', { name: 'Forget this device’s progress' }))
+  await userEvent.click(screen.getByRole('button', { name: 'Forget progress' }))
+  expect(await screen.findByText(/progress was forgotten/)).toHaveFocus()
+  expect(screen.queryByRole('button')).not.toBeInTheDocument()
 })
 it('explains an emailed link that failed', () => {
   show({ emailCodes: false, linkProblem: 'That sign-in email has expired or was already used.' })

@@ -9,6 +9,8 @@ export interface CloudContextValue {
   emailCodes: boolean
   /** Why an emailed link that was just opened didn't work, if it didn't. */
   linkProblem: string | null
+  /** True when an emailed link, working or not, opened the app. */
+  openedFromLink: boolean
   /** Signs in inside this app, so it also works in an iPhone Home Screen app. */
   signInWithPassword(email: string, password: string): Promise<void>
   /** Sets or changes the signed-in learner's password. */
@@ -27,7 +29,7 @@ export interface CloudContextValue {
 }
 const unavailable = async () => {}
 export const CloudContext = createContext<CloudContextValue>({
-  configured: false, email: null, emailCodes: false, linkProblem: null, status: { state: 'signed-out', pending: 0 },
+  configured: false, email: null, emailCodes: false, linkProblem: null, openedFromLink: false, status: { state: 'signed-out', pending: 0 },
   signInWithPassword: unavailable, setPassword: unavailable, signIn: unavailable, verifyCode: unavailable, signOut: unavailable, sync: unavailable, forgetDevice: unavailable,
 })
 export const useCloud = () => useContext(CloudContext)

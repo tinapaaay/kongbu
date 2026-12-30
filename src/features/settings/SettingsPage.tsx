@@ -28,6 +28,8 @@ interface SettingsPageProps {
 
 const SyncSettings = lazy(() => import('../../sync/SyncSettings').then((module) => ({ default: module.SyncSettings })))
 
+const ForgetDevice = lazy(() => import('../../sync/ForgetDevice').then((module) => ({ default: module.ForgetDevice })))
+
 const systemNow = () => new Date()
 
 export function SettingsPage({ download = downloadTextFile, now = systemNow }: SettingsPageProps) {
@@ -89,8 +91,6 @@ export function SettingsPage({ download = downloadTextFile, now = systemNow }: S
   return (
     <>
       <PageHeader title="Settings" />
-      <Suspense fallback={null}><SyncSettings progress={deviceProgress} /></Suspense>
-
       <div className={styles.explainer}>
         <p className={styles.strong}>Your progress is saved on this device first, with optional account sync.</p>
         <p>
@@ -196,6 +196,12 @@ export function SettingsPage({ download = downloadTextFile, now = systemNow }: S
           )}
         </section>
       </div>
+
+      {/* The id sits outside the lazy part, so the footer's "Sync settings" link always finds it. */}
+      <div id="sync" tabIndex={-1} className={styles.section}>
+        <Suspense fallback={<div className={styles.syncPlaceholder} />}><SyncSettings /></Suspense>
+      </div>
+      <Suspense fallback={null}><ForgetDevice progress={deviceProgress} /></Suspense>
 
       <section className={styles.about} aria-labelledby="about-heading">
         <h2 id="about-heading" className={styles.panelTitle}>

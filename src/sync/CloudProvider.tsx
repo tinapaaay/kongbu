@@ -10,8 +10,8 @@ function fail(cause: AuthProblem, fallback: string): never {
   throw new Error(authMessage(cause, fallback))
 }
 
-export function CloudProvider({ client, controller, emailCodes = false, linkProblem = null, children }: {
-  client: SupabaseClient; controller: SyncController; emailCodes?: boolean; linkProblem?: string | null; children: ReactNode
+export function CloudProvider({ client, controller, emailCodes = false, linkProblem = null, openedFromLink = false, children }: {
+  client: SupabaseClient; controller: SyncController; emailCodes?: boolean; linkProblem?: string | null; openedFromLink?: boolean; children: ReactNode
 }) {
   const [email, setEmail] = useState<string | null>(null)
   const status = useSyncExternalStore(controller.subscribe, controller.getStatus)
@@ -36,7 +36,7 @@ export function CloudProvider({ client, controller, emailCodes = false, linkProb
   }, [client, controller])
 
   return <CloudContext.Provider value={{
-    configured: true, emailCodes, linkProblem, email, status, sync: controller.sync, forgetDevice: controller.forgetDevice,
+    configured: true, emailCodes, linkProblem, openedFromLink, email, status, sync: controller.sync, forgetDevice: controller.forgetDevice,
     async signInWithPassword(address, password) {
       const { error } = await client.auth.signInWithPassword({ email: address, password })
       if (error) fail(error, 'Could not sign in. Check your connection, then try again.')
