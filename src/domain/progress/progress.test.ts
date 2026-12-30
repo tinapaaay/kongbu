@@ -4,7 +4,7 @@ import { emptyLearnerData, learnerDataSchema, type LearnerData } from '../learne
 import { makeAttempt, makeSession, minutes } from '../testFixtures'
 import { localDateKey, weekActivity, weekTotals } from './activity'
 import { chapterProgress, percent } from './chapterProgress'
-import { conceptStats, listMistakes, weakConcepts } from './mistakes'
+import { conceptStats, listMissedQuestions, listMistakes, weakConcepts } from './mistakes'
 
 /** Chapter 11's real concept list, as the screens pass it. */
 const CH11_CONCEPTS = conceptIdsForChapter('ch11')
@@ -12,6 +12,29 @@ const ch11Progress = (data: LearnerData, conceptIds = CH11_CONCEPTS) => chapterP
 
 const EUL = 'grammar.eul-geyo'
 const MUST = 'grammar.a-eo-ya-doeda'
+
+describe('listMissedQuestions', () => {
+  const miss = (sessionId: string, at: number) => makeAttempt({ questionId: 'ch11-q004', isCorrect: false, sessionId, answeredAt: minutes(at) })
+  const right = (sessionId: string, at: number) => makeAttempt({ questionId: 'ch11-q004', isCorrect: true, sessionId, answeredAt: minutes(at) })
+
+  it('joins repeat misses of one question, keeping the latest, and counts them once', () => {
+    const attempts = [miss('s1', 1), miss('s2', 5)]
+    expect(listMissedQuestions(attempts)).toEqual([{ attempt: attempts[1], timesMissed: 2, status: 'open' }])
+    expect(conceptStats(attempts)[0]).toMatchObject({ total: 2, openMistakes: 1 })
+  })
+
+  it('is open again when a fixed question is missed later, and fixed once that miss is fixed too', () => {
+    const attempts = [miss('s1', 1), right('s2', 3), miss('s3', 5)]
+    expect(listMissedQuestions(attempts)[0].status).toBe('open')
+    expect(listMissedQuestions([...attempts, right('s4', 8)])[0]).toMatchObject({ status: 'fixed', fixedAt: minutes(8), timesMissed: 2 })
+  })
+
+  it('filters by the latest miss but still counts the earlier ones', () => {
+    const attempts = [miss('s1', 1), miss('s2', 5)]
+    expect(listMissedQuestions(attempts, { since: new Date(minutes(3)) })[0].timesMissed).toBe(2)
+    expect(listMissedQuestions(attempts, { since: new Date(minutes(6)) })).toEqual([])
+  })
+})
 
 describe('listMistakes', () => {
   it('lists only wrong answers, newest first', () => {

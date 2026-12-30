@@ -45,6 +45,34 @@ export function listMistakes(attempts: Attempt[], filter: MistakeFilter = {}): M
     .sort((x, y) => y.attempt.answeredAt.localeCompare(x.attempt.answeredAt))
 }
 
+/** One question the learner has missed at least once, however many times. */
+export interface MissedQuestion {
+  /** The latest miss. */
+  attempt: Attempt
+  timesMissed: number
+  /** Open while any of its misses is still open. */
+  status: 'open' | 'fixed'
+  fixedAt?: string
+}
+
+/**
+ * Mistakes with repeat misses of the same question joined into one, most recently missed first.
+ * The filters choose questions; the count and status always describe the question's whole history.
+ */
+export function listMissedQuestions(attempts: Attempt[], filter: MistakeFilter = {}): MissedQuestion[] {
+  const { since, ...rest } = filter
+  const sinceIso = since?.toISOString()
+  // listMistakes is newest first, so each group starts with the latest miss and groups come out newest first.
+  return [...groupBy(listMistakes(attempts, rest), (m) => m.attempt.questionId).values()]
+    .map((misses): MissedQuestion => {
+      const { attempt } = misses[0]
+      const base = { attempt, timesMissed: misses.length }
+      if (misses.some((m) => m.status === 'open')) return { ...base, status: 'open' }
+      return { ...base, status: 'fixed', fixedAt: misses.map((m) => m.fixedAt!).sort().at(-1) }
+    })
+    .filter((q) => !sinceIso || q.attempt.answeredAt >= sinceIso)
+}
+
 /** The moment enough later evidence existed to fix this mistake, or undefined if it is still open. */
 function whenFixed(mistake: Attempt, correctOnConcept: Attempt[]): string | undefined {
   const later = correctOnConcept
@@ -69,7 +97,7 @@ export interface ConceptStats {
   chapterId: string
   correct: number
   total: number
-  /** Mistakes not yet fixed by a later correct answer. */
+  /** Missed questions not yet fixed by later correct answers. A question missed twice counts once. */
   openMistakes: number
   lastAnsweredAt: string
   lastMissedAt?: string
@@ -78,10 +106,8 @@ export interface ConceptStats {
 /** Per-concept totals. Always shown with counts, so one answer never looks like mastery. */
 export function conceptStats(attempts: Attempt[]): ConceptStats[] {
   const openByConcept = new Map<string, number>()
-  for (const entry of listMistakes(attempts)) {
-    if (entry.status === 'open') {
-      openByConcept.set(entry.attempt.conceptId, (openByConcept.get(entry.attempt.conceptId) ?? 0) + 1)
-    }
+  for (const { attempt, status } of listMissedQuestions(attempts)) {
+    if (status === 'open') openByConcept.set(attempt.conceptId, (openByConcept.get(attempt.conceptId) ?? 0) + 1)
   }
 
   return [...groupBy(attempts, (a) => a.conceptId).entries()].map(([conceptId, list]) => {

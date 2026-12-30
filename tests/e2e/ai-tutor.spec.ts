@@ -51,6 +51,9 @@ test('a grammar mistake opens the tutor on that grammar, and a reload keeps the 
   const speech = await fakeKoreanVoice(page)
   await takeQuickExam(page) // every question skipped, so its concepts are open mistakes
   await page.goto('/practice/mistakes')
+  // Each concept is a closed row; open them all to reach a grammar one's tutor link.
+  await expect(page.locator('h2 button').first()).toBeVisible()
+  for (const concept of await page.locator('h2 button').all()) await concept.click()
   await page.getByRole('link', { name: /^Practice with the AI tutor/ }).first().click()
   await expectHeading(page, 'AI grammar & role-play')
   const focus = await page.getByLabel('Grammar focus').inputValue()

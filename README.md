@@ -306,6 +306,7 @@ The rules in `src/domain/` are plain TypeScript functions with no screens or sto
 | The quiz screen gets questions without the answer key or explanation | `quiz/playableQuestion.ts` |
 | Scoring compares answers with the stored key. Skipped questions count as wrong | `quiz/scoreSession.ts` |
 | A mistake is fixed when, in a later quiz, the same question is answered correctly, or two different questions on the same concept are | `progress/mistakes.ts` |
+| A question missed several times is one mistake, everywhere mistakes are counted | `progress/mistakes.ts` |
 | Mastered means the latest practice exam had at least 10 questions and at least 80% correct, every concept in the chapter has a right answer, and there are no open mistakes | `progress/chapterProgress.ts` |
 | This week (Dashboard): a study day is any local calendar day, Monday to Sunday, with at least one quiz answer, flashcard, form drill or AI reply you sent. Each kind keeps its own count; none is relabelled as another. Each saved fact counts once, even if a backup or second tab saved it twice. AI replies count from saved-data version 9, which records when each reply was sent; older replies have no date and aren't guessed. Opening a page or the tutor's first line doesn't count | `progress/activity.ts` |
 | Chapter progress (Dashboard) counts only chapters that have content, found from the content folders, so it grows as chapters are added. The rest are listed as coming later, and all 60 stay on Learn. Exam scores and mastery are unchanged | `features/dashboard/DashboardPage.tsx` |
@@ -374,7 +375,7 @@ Implementation: `guided-study` is a session type in `src/domain/learnerData.ts`.
 
 ## Taking a quiz
 
-- Start a practice exam from a chapter page, or a concept review: "Practice this grammar" at the end of each grammar box, or "Practice this concept" on Mistakes. A concept review has up to 5 questions, missed ones first, and counts as practice but not toward mastery. A quiz in progress is resumed rather than replaced.
+- Start a practice exam from a chapter page, or a concept review: "Practice this grammar" at the end of each grammar box, or "Practice" beside a concept on Mistakes. A concept review has up to 5 questions, missed ones first, and counts as practice but not toward mastery. A quiz in progress is resumed rather than replaced.
 - Choose with the mouse, by tapping, or with keys 1–4. Move with Previous and Next, the question numbers, or ← and →.
 - Every answer and move is saved immediately, so a refresh returns to the same question.
 - Submit at any time. The confirmation lists unanswered questions, which count as incorrect.
@@ -436,7 +437,7 @@ A timed practice test across several chapters (issue #24), at `/mock` or from th
 | `/learn` | Chapter Library |
 | `/learn/11` | One chapter (1–60). `#study-grammar-eul-geyo` and similar open the section that teaches a concept |
 | `/practice` | Redirects to `/practice/mistakes` |
-| `/practice/mistakes` | Mistake Review. Filters are in the address: `?chapter=ch11&concept=grammar.eul-geyo&range=7` |
+| `/practice/mistakes` | Mistake Review. Filters are in the address: `?chapter=ch11&concept=grammar.eul-geyo&range=7&status=all`. Without `status`, only open mistakes are listed |
 | `/practice/corrections` | AI corrections you saved: try again, compare, edit, remove |
 | `/learn/16/tutor` | AI grammar practice or eight-reply role-play, with locally saved conversations |
 | `/learn/11/words` | Flashcards for a chapter's words (no main navigation) |

@@ -4,16 +4,29 @@ import buttons from '../../components/buttons.module.css'
 import { formatDate } from '../../components/formatDate'
 import { Notice } from '../../components/Notice'
 import { PageHeader } from '../../components/PageHeader'
-import { getChapter, getConcept, studyAnchorId } from '../../content'
+import { getChapter, getConcept, studyAnchorId, type Question } from '../../content'
 import { useQuestionsById } from '../../content/useChapterContent'
 import { useLearnerData } from '../../data/learnerDataContext'
-import { keepBlanksTogether } from '../../domain/quiz/playableQuestion'
-import { conceptStats, listMistakes, type MistakeEntry } from '../../domain/progress/mistakes'
+import { CHOICE_MARKERS, keepBlanksTogether } from '../../domain/quiz/playableQuestion'
+import {
+  conceptStats,
+  FIXED_BY_OTHER_QUESTIONS,
+  listMissedQuestions,
+  type ConceptStats,
+  type MissedQuestion,
+} from '../../domain/progress/mistakes'
+import { PillToggle } from '../../practice/PillToggle'
 import { PracticeConceptButton } from '../../practice/PracticeConceptButton'
 import { TutorLink } from '../../practice/TutorLink'
-import { rangeStart, useMistakeFilters, type DateRange } from './useMistakeFilters'
+import { rangeStart, useMistakeFilters, type DateRange, type StatusView } from './useMistakeFilters'
 import styles from './MistakesPage.module.css'
 import { DiscardQuizButton } from '../../practice/DiscardQuizButton'
+
+const STATUS_OPTIONS = [
+  { value: 'open', label: 'Open' },
+  { value: 'fixed', label: 'Fixed' },
+  { value: 'all', label: 'All' },
+] as const
 
 export function MistakesPage() {
   const { data } = useLearnerData()
@@ -24,8 +37,9 @@ export function MistakesPage() {
   const conceptSelectId = useId()
   const rangeSelectId = useId()
 
-  const allMistakes = listMistakes(data.attempts)
-  const mistakes = listMistakes(data.attempts, {
+  const allMistakes = listMissedQuestions(data.attempts)
+  // Everything the filters let through, open and fixed, for the counts. The Open / Fixed / All switch then picks from it.
+  const matching = listMissedQuestions(data.attempts, {
     chapterId: filters.chapterId || undefined,
     conceptId: filters.conceptId || undefined,
     since: rangeStart(filters.range, now),
@@ -41,10 +55,14 @@ export function MistakesPage() {
     ),
   ]
 
-  const groups = groupByConcept(mistakes)
+  // Loaded once for the whole page, so opening a concept never waits for a download.
+  const questionsById = useQuestionsById(allMistakes.map((m) => m.attempt.chapterId))
+  const groups = groupByConcept(matching, filters.status)
   const statsByConcept = new Map(conceptStats(data.attempts).map((s) => [s.conceptId, s]))
-  const openCount = mistakes.filter((m) => m.status === 'open').length
-  const fixedCount = mistakes.length - openCount
+  const open = matching.filter((m) => m.status === 'open')
+  const openCount = open.length
+  const openConcepts = new Set(open.map((m) => m.attempt.conceptId)).size
+  const fixedCount = matching.length - openCount
 
   return (
     <>
@@ -69,6 +87,20 @@ export function MistakesPage() {
         </Notice>
       ) : (
         <>
+          {allMistakes.some((m) => m.status === 'open') && (
+            <section className={styles.start} aria-labelledby="smart-review-heading">
+              <div>
+                <h2 id="smart-review-heading" className={styles.startTitle}>
+                  Smart review
+                </h2>
+                <p>One short session on your open mistakes from every chapter, plus any words and forms that are due.</p>
+              </div>
+              <Link to="/practice/review" className={buttons.primary}>
+                Start smart review
+              </Link>
+            </section>
+          )}
+
           <form className={styles.filters} aria-label="Filter mistakes" onSubmit={(e) => e.preventDefault()}>
             <div className={styles.field}>
               <label htmlFor={chapterSelectId}>Chapter</label>
@@ -134,13 +166,22 @@ export function MistakesPage() {
             </Notice>
           )}
 
-          <p className={styles.summary} aria-live="polite">
-            <strong>{openCount}</strong> open {openCount === 1 ? 'mistake' : 'mistakes'} across{' '}
-            <strong>{groups.length}</strong> {groups.length === 1 ? 'concept' : 'concepts'} · <strong>{fixedCount}</strong>{' '}
-            fixed
-          </p>
+          <div className={styles.listHead}>
+            <div>
+              <p className={styles.summary} aria-live="polite">
+                <strong>{openCount}</strong> open {openCount === 1 ? 'mistake' : 'mistakes'} across{' '}
+                <strong>{openConcepts}</strong> {openConcepts === 1 ? 'concept' : 'concepts'} ·{' '}
+                <strong>{fixedCount}</strong> fixed
+              </p>
+              <p className={styles.meta}>
+                A mistake is fixed when, in a later quiz, you get the same question right, or {FIXED_BY_OTHER_QUESTIONS}{' '}
+                different questions on its concept.
+              </p>
+            </div>
+            <PillToggle label="Show" options={STATUS_OPTIONS} value={filters.status} onChange={(status) => update({ status })} />
+          </div>
 
-          {groups.length === 0 ? (
+          {matching.length === 0 ? (
             <Notice>
               <p>Nothing matches these filters.</p>
               <p>
@@ -149,56 +190,26 @@ export function MistakesPage() {
                 </button>
               </p>
             </Notice>
+          ) : groups.length === 0 ? (
+            <Notice>
+              <p>
+                {filters.status === 'open'
+                  ? 'No open mistakes here. Choose Fixed to look back at the ones you fixed.'
+                  : 'No fixed mistakes here yet.'}
+              </p>
+            </Notice>
           ) : (
             <div className={styles.groups}>
-              {groups.map(({ conceptId, entries }) => {
-                const concept = getConcept(conceptId)
-                const stats = statsByConcept.get(conceptId)
-                const chapter = getChapter(entries[0].attempt.chapterId)
-                const open = entries.filter((e) => e.status === 'open').length
-                return (
-                  <section key={conceptId} className={styles.group} aria-labelledby={`concept-${conceptId}`}>
-                    <header className={styles.groupHead}>
-                      <div>
-                        <h2 id={`concept-${conceptId}`} className={styles.groupTitle}>
-                          <span lang="ko">{concept?.label ?? conceptId}</span>
-                        </h2>
-                        <p className={styles.gloss}>{concept?.labelEn}</p>
-                        {stats && (
-                          <p className={styles.meta}>
-                            Missed <span className={styles.num}>{stats.total - stats.correct}</span>{' '}
-                            {stats.total - stats.correct === 1 ? 'time' : 'times'} ·{' '}
-                            <span className={styles.num}>
-                              {stats.correct}/{stats.total}
-                            </span>{' '}
-                            correct overall
-                            {stats.lastMissedAt && ` · last missed ${formatDate(stats.lastMissedAt)}`}
-                          </p>
-                        )}
-                      </div>
-                      <div className={styles.groupSide}>
-                        <span className={open > 0 ? styles.pillOpen : styles.pillFixed}>
-                          {open > 0 ? `${open} open` : 'All fixed'}
-                        </span>
-                        {open > 0 && <PracticeConceptButton conceptId={conceptId} label="Practice this concept" />}
-                        {chapter && concept && (
-                          <Link to={`/learn/${chapter.number}#${studyAnchorId(conceptId)}`} className={styles.studyLink}>
-                            Study in Chapter {chapter.number} (p.{concept.textbookRef.page})
-                          </Link>
-                        )}
-                        {open > 0 && <TutorLink conceptId={conceptId} className={styles.studyLink} />}
-                      </div>
-                    </header>
-                    <ul className={styles.list}>
-                      {entries.map((entry) => (
-                        <li key={entry.attempt.id}>
-                          <MistakeItem entry={entry} />
-                        </li>
-                      ))}
-                    </ul>
-                  </section>
-                )
-              })}
+              {groups.map((group) => (
+                <ConceptGroup
+                  // A filter that leaves one concept opens it, so a new number of groups starts fresh.
+                  key={`${group.conceptId}:${groups.length === 1}`}
+                  group={group}
+                  stats={statsByConcept.get(group.conceptId)}
+                  questionsById={questionsById}
+                  startOpen={groups.length === 1}
+                />
+              ))}
             </div>
           )}
         </>
@@ -207,14 +218,92 @@ export function MistakesPage() {
   )
 }
 
-function MistakeItem({ entry }: { entry: MistakeEntry }) {
-  const { attempt, status } = entry
+interface ConceptGroupProps {
+  group: Group
+  stats: ConceptStats | undefined
+  questionsById: Map<string, Question>
+  startOpen: boolean
+}
+
+/** One concept as a single row. Its name opens the missed questions; Practice works without opening it. */
+function ConceptGroup({ group, stats, questionsById, startOpen }: ConceptGroupProps) {
+  const { conceptId, shown, open } = group
+  const [expanded, setExpanded] = useState(startOpen)
+  const bodyId = useId()
+  const concept = getConcept(conceptId)
+  const chapter = getChapter(shown[0].attempt.chapterId)
+  // The row already says "2 open" or "All fixed", so questions only need their own label when both kinds are listed.
+  const mixed = new Set(shown.map((q) => q.status)).size > 1
+
+  return (
+    <section className={styles.group} aria-labelledby={`concept-${conceptId}`}>
+      <header className={styles.groupHead}>
+        <div className={styles.groupName}>
+          <h2 id={`concept-${conceptId}`} className={styles.groupTitle}>
+            <button
+              type="button"
+              className={styles.groupToggle}
+              aria-expanded={expanded}
+              aria-controls={expanded ? bodyId : undefined}
+              onClick={() => setExpanded(!expanded)}
+            >
+              <span lang="ko">{concept?.label ?? conceptId}</span>
+            </button>
+          </h2>
+          <p className={styles.gloss}>{concept?.labelEn}</p>
+        </div>
+        <span className={open > 0 ? styles.pillOpen : styles.pillFixed}>{open > 0 ? `${open} open` : 'All fixed'}</span>
+        {open > 0 && <PracticeConceptButton conceptId={conceptId} />}
+      </header>
+      {expanded && (
+        <div id={bodyId} className={styles.groupBody}>
+          {stats && (
+            <p className={styles.meta}>
+              Missed <span className={styles.num}>{stats.total - stats.correct}</span>{' '}
+              {stats.total - stats.correct === 1 ? 'time' : 'times'} ·{' '}
+              <span className={styles.num}>
+                {stats.correct}/{stats.total}
+              </span>{' '}
+              correct overall
+              {stats.lastMissedAt && ` · last missed ${formatDate(stats.lastMissedAt)}`}
+            </p>
+          )}
+          <div className={styles.studyLinks}>
+            {chapter && concept && (
+              <Link to={`/learn/${chapter.number}#${studyAnchorId(conceptId)}`} className={styles.studyLink}>
+                Study in Chapter {chapter.number} (p.{concept.textbookRef.page})
+              </Link>
+            )}
+            {open > 0 && <TutorLink conceptId={conceptId} className={styles.studyLink} />}
+          </div>
+          <ul className={styles.list}>
+            {shown.map((missed) => (
+              <li key={missed.attempt.questionId}>
+                <MistakeItem missed={missed} question={questionsById.get(missed.attempt.questionId)} showStatus={mixed} />
+              </li>
+            ))}
+          </ul>
+        </div>
+      )}
+    </section>
+  )
+}
+
+interface MistakeItemProps {
+  missed: MissedQuestion
+  question: Question | undefined
+  showStatus: boolean
+}
+
+/** One missed question, shown as it was asked. The answer stays hidden until asked for, so you can try it again first. */
+function MistakeItem({ missed, question, showStatus }: MistakeItemProps) {
+  const { attempt, status, timesMissed, fixedAt } = missed
   const { data } = useLearnerData()
-  const fromMock = data.mockResults.some((r) => r.id === attempt.sessionId)
-  const question = useQuestionsById([attempt.chapterId]).get(attempt.questionId)
-  const textOf = (id: string | null) => (id ? (question?.choices.find((c) => c.id === id)?.text ?? id) : null)
-  const picked = textOf(attempt.selectedChoiceId)
-  const correct = textOf(attempt.correctChoiceId)
+  const [revealed, setRevealed] = useState(false)
+  const mock = data.mockResults.find((r) => r.id === attempt.sessionId)
+  const quiz = mock ?? data.sessions.find((s) => s.id === attempt.sessionId)
+  const choiceIds = quiz?.choiceOrder[attempt.questionId] ?? question?.choices.map((c) => c.id) ?? []
+  const choiceText = (id: string) => question?.choices.find((c) => c.id === id)?.text ?? id
 
   return (
     <article className={styles.item}>
@@ -222,35 +311,45 @@ function MistakeItem({ entry }: { entry: MistakeEntry }) {
         <p className={styles.prompt} lang="ko">
           {question?.prompt ?? 'Question no longer available'}
         </p>
-        <span className={status === 'open' ? styles.pillOpen : styles.pillFixed}>
-          {status === 'open' ? 'Open' : 'Fixed'}
-        </span>
+        {showStatus && (
+          <span className={status === 'open' ? styles.pillOpen : styles.pillFixed}>
+            {status === 'open' ? 'Open' : 'Fixed'}
+          </span>
+        )}
       </div>
       {question?.context && (
         <p className={styles.context} lang="ko">
           {keepBlanksTogether(question.context.text)}
         </p>
       )}
-      <dl className={styles.answers}>
-        <dt>Your answer</dt>
-        <dd lang="ko" className={styles.wrong}>
-          {picked ?? <span lang="en">Skipped</span>}
-        </dd>
-        <dt>Correct</dt>
-        <dd lang="ko" className={styles.right}>
-          {correct}
-        </dd>
-      </dl>
       {question && (
-        <details className={styles.explanation}>
-          <summary>Explanation</summary>
-          <p>{question.explanation}</p>
-        </details>
+        <ul className={styles.choices} aria-label="Choices">
+          {choiceIds.map((id, i) => (
+            <li key={id}>
+              <span aria-hidden="true">{CHOICE_MARKERS[i]}</span> <span lang="ko">{choiceText(id)}</span>
+            </li>
+          ))}
+        </ul>
       )}
+      <details className={styles.answer} onToggle={(e) => setRevealed(e.currentTarget.open)}>
+        <summary>{revealed ? 'Hide answer' : 'Show answer'}</summary>
+        <dl className={styles.answers}>
+          <dt>Your answer</dt>
+          <dd lang={attempt.selectedChoiceId ? 'ko' : undefined} className={styles.wrong}>
+            {attempt.selectedChoiceId ? choiceText(attempt.selectedChoiceId) : 'Skipped'}
+          </dd>
+          <dt>Correct</dt>
+          <dd lang="ko" className={styles.right}>
+            {choiceText(attempt.correctChoiceId)}
+          </dd>
+        </dl>
+        {question && <p className={styles.explanation}>{question.explanation}</p>}
+      </details>
       <p className={styles.meta}>
-        Missed {formatDate(attempt.answeredAt)}
-        {entry.fixedAt && ` · fixed ${formatDate(entry.fixedAt)}`} ·{' '}
-        {fromMock ? (
+        {timesMissed > 1 ? `Missed ${timesMissed} times, last on ` : 'Missed '}
+        {formatDate(attempt.answeredAt)}
+        {fixedAt && ` · fixed ${formatDate(fixedAt)}`} ·{' '}
+        {mock ? (
           <Link to={`/mock/${attempt.sessionId}/results`}>See that mock test</Link>
         ) : (
           <Link to={`/quiz/${attempt.sessionId}/results`}>See that exam</Link>
@@ -260,22 +359,29 @@ function MistakeItem({ entry }: { entry: MistakeEntry }) {
   )
 }
 
-interface ConceptGroup {
+interface Group {
   conceptId: string
-  entries: MistakeEntry[]
+  /** The questions the Open / Fixed / All switch lets through. Never empty. */
+  shown: MissedQuestion[]
+  /** Open questions on this concept, whichever view is chosen. */
+  open: number
 }
 
-/** Groups mistakes by concept: concepts with more open mistakes first, then the most recently missed. */
-function groupByConcept(entries: MistakeEntry[]): ConceptGroup[] {
-  const map = new Map<string, MistakeEntry[]>()
-  for (const entry of entries) {
-    const list = map.get(entry.attempt.conceptId) ?? []
-    list.push(entry)
-    map.set(entry.attempt.conceptId, list)
+/** Groups missed questions by concept: concepts with more open mistakes first, then the most recently missed. */
+function groupByConcept(questions: MissedQuestion[], status: StatusView): Group[] {
+  const map = new Map<string, MissedQuestion[]>()
+  for (const question of questions) {
+    const list = map.get(question.attempt.conceptId) ?? []
+    list.push(question)
+    map.set(question.attempt.conceptId, list)
   }
-  const open = (g: ConceptGroup) => g.entries.filter((e) => e.status === 'open').length
-  const latest = (g: ConceptGroup) => g.entries[0].attempt.answeredAt
+  const latest = (g: Group) => g.shown[0].attempt.answeredAt
   return [...map.entries()]
-    .map(([conceptId, list]) => ({ conceptId, entries: list }))
-    .sort((a, b) => open(b) - open(a) || latest(b).localeCompare(latest(a)))
+    .map(([conceptId, list]) => ({
+      conceptId,
+      shown: list.filter((q) => status === 'all' || q.status === status),
+      open: list.filter((q) => q.status === 'open').length,
+    }))
+    .filter((g) => g.shown.length > 0)
+    .sort((a, b) => b.open - a.open || latest(b).localeCompare(latest(a)))
 }

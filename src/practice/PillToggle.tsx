@@ -1,8 +1,8 @@
 import styles from './PillToggle.module.css'
 
 /**
- * DESIGN.md "Speed toggle": a small two-part pill of toggle buttons (`aria-pressed`), not links or tabs.
- * Used for Slow/Normal in Listening and Choose/Type in Form drills.
+ * DESIGN.md "Speed toggle": a small pill of toggle buttons (`aria-pressed`), not links or tabs.
+ * Used for Slow/Normal in Listening and Choose/Type in Form drills, and Open/Fixed/All in Mistakes.
  */
 export function PillToggle<T extends string>({
   label,
