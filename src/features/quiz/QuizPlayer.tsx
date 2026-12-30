@@ -156,6 +156,7 @@ export function QuizPlayer({ initial }: { initial: ActiveSession }) {
         {guided ? (
           <HowItWorks
             id="tutor"
+            done={index !== initial.currentIndex}
             title="How Study with tutor works"
             steps={[
               { text: 'Choose an answer.', keys: ['1–4'] },
@@ -166,6 +167,7 @@ export function QuizPlayer({ initial }: { initial: ActiveSession }) {
         ) : (
           <HowItWorks
             id="quiz"
+            done={index !== initial.currentIndex}
             title="How a quiz works"
             steps={[
               { text: 'Choose an answer.', keys: ['1–4'] },

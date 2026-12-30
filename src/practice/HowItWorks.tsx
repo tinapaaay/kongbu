@@ -38,13 +38,15 @@ interface HowItWorksProps {
   id: GuideId
   title: string
   steps: GuideStep[]
+  /** Turns true once the learner has moved on, so a first-time guide closes by itself. One they reopened stays. */
+  done?: boolean
 }
 
 /**
  * DESIGN.md "How it works": shown the first time a screen opens, then only when asked.
  * Replaces the "Keys:" line that used to sit under every question.
  */
-export function HowItWorks({ id, title, steps }: HowItWorksProps) {
+export function HowItWorks({ id, title, steps, done = false }: HowItWorksProps) {
   const [firstTime] = useState(() => !readSeen().includes(id))
   const [open, setOpen] = useState(firstTime)
   const boxRef = useRef<HTMLElement>(null)
@@ -55,6 +57,12 @@ export function HowItWorks({ id, title, steps }: HowItWorksProps) {
   useEffect(() => {
     if (open && reopened) boxRef.current?.focus()
   }, [open, reopened])
+
+  // Closed while rendering, so the next question never appears lower down and then jumps up.
+  if (done && open && !reopened) setOpen(false)
+  useEffect(() => {
+    if (done) markSeen(id)
+  }, [done, id])
 
   function close() {
     markSeen(id)
@@ -102,7 +110,7 @@ export function HowItWorks({ id, title, steps }: HowItWorksProps) {
       <div>
         {/* Secondary: the screen's own action (Show meaning, Check answer) stays the one primary button. */}
         <button type="button" className={buttons.secondary} onClick={close}>
-          {reopened ? 'Close' : 'Start'}
+          Close
         </button>
       </div>
     </section>

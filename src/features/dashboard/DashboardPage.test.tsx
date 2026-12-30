@@ -25,7 +25,7 @@ describe('Dashboard for a new learner', () => {
 
   it('shows honest empty states', async () => {
     await renderDashboard()
-    expect(within(section('Weak concepts')).getByText(/appear here after your first practice exam/)).toBeInTheDocument()
+    expect(within(section('To review')).getByText(/appear here after your first practice exam/)).toBeInTheDocument()
     expect(within(section('Chapter progress')).getByText('Not started')).toBeInTheDocument()
     // Only chapters with content count; the rest are "coming later", found from the content folders, not a fixed number.
     const available = chapters.filter((c) => c.contentStatus === 'available').length
@@ -72,7 +72,7 @@ describe('Dashboard for a returning learner', () => {
     await renderDashboard(storageWith({ sessions: [makeSession({ correctCount: 6, totalCount: 10 })], attempts }))
 
     expect(within(section('Review -(으)ㄹ게요')).getByRole('link', { name: 'Review mistakes' })).toBeInTheDocument()
-    const weak = section('Weak concepts')
+    const weak = section('To review')
     expect(within(weak).getByText('2 open')).toBeInTheDocument()
     expect(within(weak).getByText('1/3')).toBeInTheDocument()
     expect(within(section('Chapter progress')).getByText('Practiced')).toBeInTheDocument()

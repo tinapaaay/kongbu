@@ -48,56 +48,99 @@ export function DashboardPage() {
       <BackupReminderPanel now={today} />
 
       <div className={styles.grid}>
-        <section className={styles.box} aria-labelledby="weak-heading">
-          <div className={styles.boxHead}>
-            <h2 id="weak-heading" className={styles.boxTitle}>
-              Weak concepts
-            </h2>
-            {hasQuizzes && (
-              <Link to="/practice/mistakes" className={styles.more}>
-                See all mistakes
-              </Link>
-            )}
-          </div>
-          {weak.length > 0 ? (
-            <ul className={styles.list}>
-              {weak.map((stat) => {
-                const concept = getConcept(stat.conceptId)
-                return (
-                  <li key={stat.conceptId} className={styles.listRow}>
-                    <div>
-                      <p className={styles.strong} lang="ko">
-                        {concept?.label ?? stat.conceptId}
-                      </p>
-                      <p className={styles.gloss}>{concept?.labelEn}</p>
-                    </div>
-                    <div className={styles.right}>
-                      <span className={styles.openPill}>{stat.openMistakes} open</span>
-                      <p className={styles.meta}>
-                        <span className={styles.num}>
-                          {stat.correct}/{stat.total}
-                        </span>{' '}
-                        correct
-                      </p>
-                      <PracticeConceptButton conceptId={stat.conceptId} />
-                    </div>
-                  </li>
-                )
-              })}
-            </ul>
-          ) : (
-            <p className={styles.meta}>
-              {hasQuizzes
-                ? 'No open mistakes. Every concept you missed has since been answered correctly.'
-                : 'Concepts you miss will appear here after your first practice exam.'}
-            </p>
-          )}
-        </section>
-
+        {/* What to do now and how the week is going on the left; where you stand on the right. On phones, one after the other. */}
         <div className={styles.column}>
-          <SmartReviewBox data={data} today={today} />
+          <section className={styles.box} aria-labelledby="to-review-heading">
+            <div className={styles.boxHead}>
+              <h2 id="to-review-heading" className={styles.boxTitle}>
+                To review
+              </h2>
+              {hasQuizzes && (
+                <Link to="/practice/mistakes" className={styles.more}>
+                  See all mistakes
+                </Link>
+              )}
+            </div>
+            {weak.length > 0 ? (
+              <ul className={styles.list}>
+                {weak.map((stat) => {
+                  const concept = getConcept(stat.conceptId)
+                  return (
+                    <li key={stat.conceptId} className={styles.listRow}>
+                      <div>
+                        <p className={styles.strong} lang="ko">
+                          {concept?.label ?? stat.conceptId}
+                        </p>
+                        <p className={styles.gloss}>{concept?.labelEn}</p>
+                      </div>
+                      <div className={styles.right}>
+                        <span className={styles.openPill}>{stat.openMistakes} open</span>
+                        <p className={styles.meta}>
+                          <span className={styles.num}>
+                            {stat.correct}/{stat.total}
+                          </span>{' '}
+                          correct
+                        </p>
+                        <PracticeConceptButton conceptId={stat.conceptId} />
+                      </div>
+                    </li>
+                  )
+                })}
+              </ul>
+            ) : (
+              <p className={styles.meta}>
+                {hasQuizzes
+                  ? 'No open mistakes. Every concept you missed has since been answered correctly.'
+                  : 'Concepts you miss will appear here after your first practice exam.'}
+              </p>
+            )}
+            <SmartReviewRow data={data} today={today} />
+          </section>
+
           {hasStudiedReviews(data) && <DueForReview data={data} today={today} />}
 
+          <section className={styles.box} aria-labelledby="week-heading">
+            <h2 id="week-heading" className={styles.boxTitle}>
+              This week
+            </h2>
+            {/* A day counts if you studied anything: a quiz, flashcards, form drills or an AI reply. */}
+            <ol className={styles.week}>
+              {week.map((day) => (
+                <li key={day.date} className={day.studied ? styles.dayActive : styles.day}>
+                  <span aria-hidden="true">{day.weekday.slice(0, 1)}</span>
+                  <span className={styles.num} aria-hidden="true">
+                    {day.studied ? '✓' : '–'}
+                  </span>
+                  <span className={styles.visuallyHidden}>
+                    {day.weekday}: {dayLabel(day)}
+                  </span>
+                </li>
+              ))}
+            </ol>
+            <p className={styles.meta}>
+              <span className={styles.num}>{totals.studyDays}</span> {totals.studyDays === 1 ? 'study day' : 'study days'}
+            </p>
+            <ul className={styles.weekKinds}>
+              <li>
+                <span className={styles.num}>{totals.questions}</span> {plural(totals.questions, 'quiz answer')}
+              </li>
+              <li>
+                <span className={styles.num}>{totals.words}</span> {plural(totals.words, 'flashcard')}
+              </li>
+              <li>
+                <span className={styles.num}>{totals.forms}</span> {plural(totals.forms, 'form drill')}
+              </li>
+              <li>
+                <span className={styles.num}>{totals.aiReplies}</span> {plural(totals.aiReplies, 'AI reply', 'AI replies')}
+              </li>
+            </ul>
+            <Link to="/progress" className={styles.chapterLink}>
+              See progress over time
+            </Link>
+          </section>
+        </div>
+
+        <div className={styles.column}>
           <section className={styles.box} aria-labelledby="progress-heading">
             <h2 id="progress-heading" className={styles.boxTitle}>
               Chapter progress
@@ -142,68 +185,28 @@ export function DashboardPage() {
 
           <MockTestBox data={data} />
 
-          <section className={styles.box} aria-labelledby="week-heading">
-            <h2 id="week-heading" className={styles.boxTitle}>
-              This week
-            </h2>
-            {/* A day counts if you studied anything: a quiz, flashcards, form drills or an AI reply. */}
-            <ol className={styles.week}>
-              {week.map((day) => (
-                <li key={day.date} className={day.studied ? styles.dayActive : styles.day}>
-                  <span aria-hidden="true">{day.weekday.slice(0, 1)}</span>
-                  <span className={styles.num} aria-hidden="true">
-                    {day.studied ? '✓' : '–'}
-                  </span>
-                  <span className={styles.visuallyHidden}>
-                    {day.weekday}: {dayLabel(day)}
-                  </span>
-                </li>
-              ))}
-            </ol>
-            <p className={styles.meta}>
-              <span className={styles.num}>{totals.studyDays}</span> {totals.studyDays === 1 ? 'study day' : 'study days'}
-            </p>
-            <ul className={styles.weekKinds}>
-              <li>
-                <span className={styles.num}>{totals.questions}</span> {plural(totals.questions, 'quiz answer')}
-              </li>
-              <li>
-                <span className={styles.num}>{totals.words}</span> {plural(totals.words, 'flashcard')}
-              </li>
-              <li>
-                <span className={styles.num}>{totals.forms}</span> {plural(totals.forms, 'form drill')}
-              </li>
-              <li>
-                <span className={styles.num}>{totals.aiReplies}</span> {plural(totals.aiReplies, 'AI reply', 'AI replies')}
-              </li>
-            </ul>
-            <Link to="/progress" className={styles.chapterLink}>
-              See progress over time
-            </Link>
-          </section>
+          {recent.length > 0 && (
+            <section className={styles.box} aria-labelledby="recent-heading">
+              <h2 id="recent-heading" className={styles.boxTitle}>
+                Recently studied
+              </h2>
+              <ul className={styles.recentList}>
+                {recent.map((r) => (
+                  <li key={r.conceptId}>
+                    <span lang="ko">{getConcept(r.conceptId)?.label ?? r.conceptId}</span>{' '}
+                    <span className={styles.meta}>
+                      <span className={styles.num}>
+                        {r.correct}/{r.total}
+                      </span>{' '}
+                      in your last session
+                    </span>
+                  </li>
+                ))}
+              </ul>
+            </section>
+          )}
         </div>
       </div>
-
-      {recent.length > 0 && (
-        <section className={`${styles.box} ${styles.recent}`} aria-labelledby="recent-heading">
-          <h2 id="recent-heading" className={styles.boxTitle}>
-            Recently studied
-          </h2>
-          <ul className={styles.recentList}>
-            {recent.map((r) => (
-              <li key={r.conceptId}>
-                <span lang="ko">{getConcept(r.conceptId)?.label ?? r.conceptId}</span>{' '}
-                <span className={styles.meta}>
-                  <span className={styles.num}>
-                    {r.correct}/{r.total}
-                  </span>{' '}
-                  in your last session
-                </span>
-              </li>
-            ))}
-          </ul>
-        </section>
-      )}
     </>
   )
 }
@@ -230,16 +233,13 @@ function MockTestBox({ data }: { data: Parameters<typeof chapterProgress>[1] }) 
   )
 }
 
-/** DESIGN.md "Smart review": one session across chapters. Shown only when there is something to review. */
-function SmartReviewBox({ data, today }: { data: Parameters<typeof chapterProgress>[1]; today: Date }) {
+/** DESIGN.md "To review": the way into Smart review, one session across chapters. Shown only when there is something to review. */
+function SmartReviewRow({ data, today }: { data: Parameters<typeof chapterProgress>[1]; today: Date }) {
   const weak = weakConcepts(data.attempts).length
   const due = [wordHistory(data), drillHistory(data)].flatMap((h) => [...dueCountsByChapter(h, today).values()]).reduce((a, b) => a + b, 0)
   if (weak + due === 0) return null
   return (
-    <section className={styles.box} aria-labelledby="smart-heading">
-      <h2 id="smart-heading" className={styles.boxTitle}>
-        Smart review
-      </h2>
+    <div className={styles.smart}>
       <p className={styles.meta}>
         <span className={styles.num}>{weak}</span> weak {plural(weak, 'concept')} and <span className={styles.num}>{due}</span> due{' '}
         {plural(due, 'word or form', 'words and forms')}, in one short session across chapters.
@@ -247,7 +247,7 @@ function SmartReviewBox({ data, today }: { data: Parameters<typeof chapterProgre
       <Link to="/practice/review" className={styles.chapterLink}>
         Start smart review
       </Link>
-    </section>
+    </div>
   )
 }
 
