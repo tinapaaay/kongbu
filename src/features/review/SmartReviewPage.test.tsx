@@ -85,7 +85,7 @@ describe('Smart Review', () => {
 
   it('is offered on the Dashboard only when there is something to review', async () => {
     renderApp('/', { storage: storageWith({ attempts: [mistake], wordReviews: [dueWord] }) })
-    const box = await screen.findByRole('region', { name: 'Smart review' })
+    const box = await screen.findByRole('region', { name: 'To review' })
     expect(box).toHaveTextContent('1 weak concept and 1 due word or form')
     expect(within(box).getByRole('link', { name: 'Start smart review' })).toHaveAttribute('href', '/practice/review')
   })
@@ -93,6 +93,6 @@ describe('Smart Review', () => {
   it('is not offered to a new learner', async () => {
     renderApp('/')
     await screen.findByRole('heading', { level: 1, name: '오늘의 공부' })
-    expect(screen.queryByRole('region', { name: 'Smart review' })).not.toBeInTheDocument()
+    expect(screen.queryByRole('link', { name: 'Start smart review' })).not.toBeInTheDocument()
   })
 })
