@@ -1,6 +1,6 @@
 import { SyncIndicator } from '../sync/SyncIndicator'
 import { useEffect, useRef } from 'react'
-import { Link, NavLink, Outlet, useLocation } from 'react-router'
+import { Link, NavLink, Outlet, useLocation, useNavigationType } from 'react-router'
 import { ContentBoundary } from '../components/ContentBoundary'
 import { navItems } from './navItems'
 import { StorageNotice } from './StorageNotice'
@@ -12,17 +12,23 @@ import styles from './AppLayout.module.css'
  */
 export function AppLayout() {
   const mainRef = useRef<HTMLElement>(null)
-  const { pathname, hash } = useLocation()
+  const { pathname, hash, key } = useLocation()
+  const navigationType = useNavigationType()
   /** null until the first page has been shown. */
   const previousPath = useRef<string | null>(null)
+  const previousKey = useRef<string | null>(null)
 
   // After moving to a different page, start at the top and move keyboard and
   // screen reader focus to the new content, like a full page load would.
   // A link with #section (like /learn/11#study-grammar-eul-geyo) goes to that section instead,
   // including when the page is first opened from such a link.
-  // Comparing paths (not counting renders) also works when React runs effects twice in development.
+  // On the same page, only a pressed link to a #section scrolls; Back keeps the browser's own position.
+  // Comparing visits (not counting renders) also works when React runs effects twice in development.
   useEffect(() => {
-    if (previousPath.current === pathname) return
+    if (previousKey.current === key && previousPath.current === pathname) return
+    previousKey.current = key
+    const samePage = previousPath.current === pathname
+    if (samePage && (!hash || navigationType === 'POP')) return
     const firstPage = previousPath.current === null
     previousPath.current = pathname
     const target = hash ? document.getElementById(decodeURIComponent(hash.slice(1))) : null
@@ -31,10 +37,10 @@ export function AppLayout() {
       target.focus({ preventScroll: true })
       return
     }
-    if (firstPage) return
+    if (firstPage || samePage) return
     window.scrollTo(0, 0)
     mainRef.current?.focus({ preventScroll: true })
-  }, [pathname, hash])
+  }, [pathname, hash, key, navigationType])
 
   return (
     <div className={styles.shell}>

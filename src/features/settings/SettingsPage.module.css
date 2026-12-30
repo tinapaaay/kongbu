@@ -9,8 +9,12 @@
   background: var(--color-neutral);
   border-radius: var(--rounded-lg);
   padding: var(--spacing-lg);
-  max-width: 68ch;
   margin-bottom: var(--spacing-lg);
+}
+
+/* The box lines up with the panels; only its text keeps a readable line length. */
+.explainer > * {
+  max-width: 68ch;
 }
 
 .explainer > * + * {
@@ -40,6 +44,16 @@
   justify-items: start;
 }
 
+/* Same space as between the boxes in .grid. */
+.section {
+  margin-top: var(--spacing-lg);
+}
+
+/* About as tall as the sign-in form, so the page doesn't jump when it loads. */
+.syncPlaceholder {
+  min-height: 480px;
+}
+
 .panelTitle {
   font-size: 20px;
   line-height: 1.4;
@@ -47,9 +61,28 @@
 }
 
 .meta {
+  max-width: 68ch;
   color: var(--color-secondary);
   font-size: 14px;
   line-height: 1.5;
+}
+
+/* What a box is for, or what an action will change. Hints stay in .meta. */
+.body {
+  max-width: 68ch;
+  line-height: 1.5;
+}
+
+/* What sync covers, as two short groups. */
+.scope {
+  margin: 0;
+  display: grid;
+  gap: var(--spacing-sm);
+  line-height: 1.5;
+}
+
+.scope dd {
+  margin: 0;
 }
 
 .meta strong {
@@ -60,7 +93,6 @@
   background: var(--color-word-bank);
   border-radius: var(--rounded-sm);
   padding: var(--spacing-sm) var(--spacing-md);
-  font-size: 14px;
   line-height: 1.5;
 }
 
@@ -79,15 +111,22 @@
   padding: var(--spacing-md);
 }
 
+.details {
+  display: grid;
+  gap: var(--spacing-sm);
+}
+
+/* Sync forms: a clear step between fields, and no field wider than an email address needs. */
+.form {
+  display: grid;
+  gap: var(--spacing-md);
+  width: 100%;
+  max-width: 400px;
+}
+
 .field {
   display: grid;
   gap: var(--spacing-xs);
-}
-
-/* A little air between the last field and its buttons. */
-.field > button,
-.field > .row {
-  margin-top: var(--spacing-xs);
 }
 
 .label {
@@ -113,6 +152,15 @@
 }
 
 @media (max-width: 767px) {
+  /* One button width on phones: buttons fill their box, or share a row when both fit. */
+  .panel > button {
+    width: 100%;
+  }
+
+  .row > button {
+    flex: 1 1 auto;
+  }
+
   .grid {
     grid-template-columns: minmax(0, 1fr);
   }

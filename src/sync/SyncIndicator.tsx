@@ -9,5 +9,5 @@ export function SyncIndicator() {
     : status.state === 'syncing' ? `Syncing · ${status.pending} records waiting`
       : status.state === 'offline' ? `Offline · ${status.pending} records waiting`
         : 'Sync needs attention'
-  return <p role="status" className={styles.meta}>{label}. <Link to="/settings">Sync settings</Link></p>
+  return <p role="status" className={styles.meta}>{label}. <Link to="/settings#sync">Sync settings</Link></p>
 }
