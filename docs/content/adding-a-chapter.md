@@ -7,7 +7,7 @@ Chapters are found by folder. To add Chapter 7, create `src/content/chapter-07/`
 | `concepts.ts` | `export const concepts: Concept[]`: what the chapter teaches, each with a stable ID |
 | `lesson.ts` | vocabulary, grammar, and culture. Word lists use the book's words and the book's English meanings (cited by page); objectives, explanations, examples, and culture notes are written in our own words |
 | `questions.ts` | original questions built with `questionMaker('ch7')` and `PROMPTS` from `../questionBuilder` |
-| `drills.ts` | form drills built with `drillMaker('ch7')`: at least 8 per grammar point that changes a word's form, none for plain particles. Leave the file out if the chapter has no such grammar |
+| `drills.ts` | form drills built with `drillMaker('ch7')`: at least 8 per grammar point with more than one form, including particles like 을/를 and (으)로; none for particles that never change, like 에서. Leave the file out if the chapter has no such grammar |
 | `roleplays.ts` | at least one ready-made AI role-play (`ch7-r01`): an original situation, with its focus set to one of this chapter's grammar patterns |
 | `index.ts` | `export const chapterContent = { lesson, questions, drills, roleplays }` |
 

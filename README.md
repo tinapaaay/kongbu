@@ -127,10 +127,10 @@ All eight steps pass in the browser tests: open the dashboard, select Chapter 11
 - If the same quiz is open in two tabs, the tab that saves last keeps its answers for that quiz. Submitted quizzes are never lost.
 - Progress is stored per browser. Optional Supabase sync shares completed chapter quizzes, answers and visits; see [setup](docs/SUPABASE-SETUP.md). Other study data moves through backups.
 - The 26 Chapter 12 questions (Public Transportation) are marked `ai-reviewed` after an AI-assisted review against Book 1, pages 160–169. Ten were rewritten or edited, mostly so they no longer mirror the book's own test items. See the [Chapter 12 review](docs/content/chapter-12-review.md).
-- The 24 Chapter 1 questions (Self Introduction) are marked `ai-reviewed` after an AI-assisted review against Book 1, pages 50–59. They use only the grammar Chapter 1 teaches (입니다/입니까?, 은/는). Its 8 listening items are `draft`. See the [Chapter 1 review](docs/content/chapter-01-review.md).
+- The 24 Chapter 1 questions (Self Introduction) are marked `ai-reviewed` after an AI-assisted review against Book 1, pages 50–59. They use only the grammar Chapter 1 teaches (입니다/입니까?, 은/는). Its 16 drills and 8 listening items are `draft`. See the [Chapter 1 review](docs/content/chapter-01-review.md).
 - The 26 Chapter 2 questions, 16 noun-predicate drills and 8 listening items (Daily Necessities) are marked `draft`. They were written by Codex and revised by Claude. Vocabulary pairs match Book 1 pp.61/64 exactly; teaching content is original. See the [Chapter 2 review](docs/content/chapter-02-review.md).
 - The 26 Chapter 3 questions, 10 drills and 8 listening items (Locations and Places) are marked `draft`, written by Claude. Vocabulary pairs match Book 1 pp.71/74 exactly; teaching content is original. See the [Chapter 3 review](docs/content/chapter-03-review.md).
-- The 26 Chapter 4 questions, 10 drills and 8 listening items (Actions and Objects) are marked `draft`, written by Claude. Vocabulary pairs match Book 1 pp.81/84 exactly; teaching content is original. See the [Chapter 4 review](docs/content/chapter-04-review.md).
+- The 26 Chapter 4 questions, 18 drills and 8 listening items (Actions and Objects) are marked `draft`, written by Claude. Vocabulary pairs match Book 1 pp.81/84 exactly; teaching content is original. See the [Chapter 4 review](docs/content/chapter-04-review.md).
 - The 26 Chapter 13 questions (Weekend Activities) are marked `ai-reviewed` after an AI-assisted review against Book 1, pages 170–179. See the [Chapter 13 review](docs/content/chapter-13-review.md).
 - The 26 Chapter 14 questions (Getting Directions) are marked `ai-reviewed` after an AI-assisted review against Book 1, pages 180–189. See the [Chapter 14 review](docs/content/chapter-14-review.md).
 - The 27 Chapter 15 questions (Clothing) are marked `ai-reviewed` after an AI-assisted review against Book 1, pages 190–199. See the [Chapter 15 review](docs/content/chapter-15-review.md).
@@ -234,10 +234,10 @@ docs/             Plan, decision records (ADR-002 to ADR-004), and design refere
 All study material lives in `src/content/`, and screens read it only through `src/content/index.ts`.
 
 - `chapters.ts`: all 60 chapters from both books' contents pages.
-- `chapter-01/`: the lesson, 6 concepts, 24 original practice questions that use only Chapter 1 grammar, and 8 draft listening items.
+- `chapter-01/`: the lesson, 6 concepts, 24 original practice questions that use only Chapter 1 grammar, 16 draft drills and 8 draft listening items.
 - `chapter-02/`: the draft lesson, 7 concepts, 26 original questions, 16 noun-predicate drills and 8 listening items using grammar taught through Chapter 2.
 - `chapter-03/`: the draft lesson, 7 concepts, 26 original questions, 8 listening items and 10 drills for 이/가 있어요, 없어요, using grammar taught through Chapter 3.
-- `chapter-04/`: the draft lesson, 6 concepts, 26 original questions, 8 listening items and 10 drills for -아요/어요, using grammar taught through Chapter 4.
+- `chapter-04/`: the draft lesson, 6 concepts, 26 original questions, 8 listening items and 18 drills for -아요/어요 and 을/를, using grammar taught through Chapter 4.
 - `chapter-11/`: the lesson (vocabulary, grammar, culture), 8 concepts, and 22 original practice questions. Household words are split into laundry, cleaning, and cooking, so one right answer about brooms can't fix a laundry mistake.
 - `chapter-12/`: the lesson, 8 concepts, and 26 original practice questions, at least two per concept, so a mistake can be fixed by a different question. `(으)로` and `~에서 ~까지` are separate concepts, even though the book teaches them on one page.
 - `chapter-19/`: the draft Cooking lesson, 5 concepts, 26 original questions, 16 form drills, and a role-play preset.
@@ -407,7 +407,7 @@ A timed practice test across several chapters (issue #24), at `/mock` or from th
 
 ## Form drills
 
-- Chapters 2–60 have drills (951 in all). They show a **Form drills** tile next to Word practice, and each grammar box that changes a word's form has **Drill the forms**. Particles like (으)로 and 에서/까지 have no drills: they only attach to a noun, so there is no form to practice.
+- All 60 chapters have drills (991 in all). They show a **Form drills** tile next to Word practice, and each grammar box with more than one form to choose from has **Drill the forms**, including particles that change with the noun (은/는, 을/를, (으)로). Six grammar points never change (의, 에 for place and for time, 에서, 하고, 에서/까지), so they have no drills.
 - A drill shows a dictionary form plus an ending (닦다 + -아야/어야 되다) and four forms. Right after you answer, you see the result, the right form with its English meaning (닦아야 돼요 have to wipe), and the rule; a missed drill comes round again before you finish. Every drill must have a `meaning`, and `npm test` checks it.
 - A session takes turns between the chapter's grammar points, so ten new drills never practice only one when there are more (`domain/drills/mixGrammar.ts`).
 - Drills use the same spaced review as flashcards, and the Dashboard's **Due for review** box lists both words and forms.
