@@ -6,8 +6,8 @@ without configuration the app continues to store progress locally and offers fil
 ## Owner setup
 
 1. Create a Supabase account and project. Sign in directly; do not share your password.
-2. Run `supabase/migrations/202611210001_progress.sql` in the project's SQL editor (once),
-   or apply it through the Supabase CLI migration workflow.
+2. Run every file in `supabase/migrations/` in the project's SQL editor, in name order (once each),
+   or apply them through the Supabase CLI migration workflow.
 3. Enable email authentication. Set the production Site URL to
    `https://tinapaaay.github.io/kongbu/` and add
    `https://tinapaaay.github.io/kongbu/settings` to the redirect allow list.
@@ -43,7 +43,7 @@ haven't synced yet. There is no account deletion UI yet.
 
 ## Data and security
 
-Three append-only tables (`learner_quizzes`, `learner_attempts`, `learner_visits`) use a composite
+Four append-only tables (`learner_quizzes`, `learner_attempts`, `learner_visits`, `learner_cards`) use a composite
 `(user_id, id)` primary key. RLS grants authenticated learners SELECT and INSERT only for their
 own user ID. Anonymous reads and all client UPDATE/DELETE operations are forbidden. INSERT
 column grants prevent clients from forging `received_at`. Duplicate inserts use ON CONFLICT
@@ -62,6 +62,11 @@ A device with no receipts yet (new, or just forgotten) downloads everything. An 
 Chapter visits are stored as one record per chapter per UTC day (`visit:<chapter>:<date>`), not
 one per visit. A visit record still waiting to sync is updated in place; once the server has it,
 later visits that day only update the device's own "last visited" time.
+
+Your own flashcards are stored as one row per card added and one per card removed, never edited.
+A removal names the exact card it removes, so devices reach the same list without comparing clocks.
+**Add the `learner_cards` table before deploying an app version that uses it:** a sync that can't find
+a table stops with an error, and progress waits on the device until the table exists.
 
 Unfinished quizzes are never uploaded. Backup restore unions IDs, preserves current records,
 and combines visit ranges. Imported receipts are discarded so this account acknowledges the
@@ -82,7 +87,7 @@ Before enabling production sync, verify with the actual configured project:
 - Reload while offline with pending progress, then reconnect and confirm the queue drains.
 - Interrupt a response after upload and retry: the record and its original receipt must appear once.
 - Two different users: each can read only their own records; spoofing another `user_id` must fail.
-- Anonymous reads, client timestamp injection, UPDATE, and DELETE must fail on all three tables.
+- Anonymous reads, client timestamp injection, UPDATE, and DELETE must fail on all four tables.
 - On a computer, open the emailed link and set a password. An expired or reused link says so.
 - On an iPhone with Kongbu added to the Home Screen, sign in with that password in the
   Home Screen app, and confirm that app (not Safari) is the one signed in.
@@ -102,4 +107,4 @@ API behavior follows the official [email code sign-in](https://supabase.com/docs
 
 ## Current saved-data coverage
 
-Version 11 upgrades to 12 without changing earlier migrations or the storage key. Only completed chapter quizzes, attempts and chapter visits sync. Exam, practice and mock-test slots, mock results, word/drill reviews and summaries, AI conversations and saved corrections remain local. Use backups to transfer them. Import preserves existing local copies by ID (including local edits) and adds missing records; it is not conflict resolution for independently edited conversations or corrections.
+Completed chapter quizzes, attempts, chapter visits and imported flashcards (saved-data version 14) sync. Exam, practice and mock-test slots, mock results, word/drill reviews and summaries, AI conversations and saved corrections remain local. Use backups to transfer them. Import preserves existing local copies by ID (including local edits) and adds missing records; it is not conflict resolution for independently edited conversations or corrections.

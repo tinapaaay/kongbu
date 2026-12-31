@@ -1,7 +1,7 @@
 // @vitest-environment node
 /// <reference types="node" />
 import { PGlite } from '@electric-sql/pglite'
-import { readFile } from 'node:fs/promises'
+import { readdir, readFile } from 'node:fs/promises'
 import { afterAll, beforeAll, expect, it } from 'vitest'
 
 const db = new PGlite()
@@ -18,11 +18,13 @@ beforeAll(async () => {
     grant usage on schema auth to authenticated;
     insert into auth.users values ('${alice}'), ('${bob}');
   `)
-  await db.exec(await readFile(new URL('../../supabase/migrations/202611210001_progress.sql', import.meta.url), 'utf8'))
+  // Every migration, in order, as the hosted project runs them.
+  const folder = new URL('../../supabase/migrations/', import.meta.url)
+  for (const file of (await readdir(folder)).sort()) await db.exec(await readFile(new URL(file, folder), 'utf8'))
 }, 30_000)
 afterAll(async () => { await db.close() })
 
-for (const table of ['learner_quizzes', 'learner_attempts', 'learner_visits']) {
+for (const table of ['learner_quizzes', 'learner_attempts', 'learner_visits', 'learner_cards']) {
   it(`${table}: isolates learners, rejects spoofing, and keeps duplicate records immutable`, async () => {
     await db.exec(`set role authenticated; set request.jwt.claim.sub = '${alice}';`)
     await db.query(`insert into public.${table} (user_id,id,payload) values ($1,'one','{"id":"one","answer":"first"}')`, [alice])
@@ -53,5 +55,5 @@ for (const table of ['learner_quizzes', 'learner_attempts', 'learner_visits']) {
 it('every table has an index for "rows received since", so incremental downloads stay fast', async () => {
   const { rows } = await db.query<{ tablename: string; indexdef: string }>(
     `select tablename, indexdef from pg_indexes where schemaname = 'public' and indexdef like '%(user_id, received_at, id)%' order by tablename`)
-  expect(rows.map((r) => r.tablename)).toEqual(['learner_attempts', 'learner_quizzes', 'learner_visits'])
+  expect(rows.map((r) => r.tablename)).toEqual(['learner_attempts', 'learner_cards', 'learner_quizzes', 'learner_visits'])
 })

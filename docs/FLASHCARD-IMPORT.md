@@ -36,6 +36,12 @@ To change a meaning, remove the card and import it again; its reviews continue.
 
 ## Where cards are kept
 
-In this browser's saved progress (`ownCards`, saved-data version 13) and in backups. Restoring a backup adds missing cards and keeps the ones already here. Account sync doesn't copy them.
+In this browser's saved progress (`cardRecords`, since saved-data version 14) and in backups. Restoring a backup adds missing cards, including ones you removed since, and keeps the ones already here.
+
+**Account sync.** If you are signed in, the cards are copied to your other devices, and a card you remove is removed there too. The file itself is never uploaded, only the cards. Review progress is not synced yet, so each device schedules the cards by what you studied on it.
+
+- If two devices add the same word with different meanings, both show the one added first. Removing it removes both.
+- If one device removes a word while another, not yet synced, adds it again, the new card stays.
+- Two devices together can go over 2,000 cards. All are kept; you can import more once you are under the limit.
 
 The rules are in `src/domain/words/importCards.ts`, tested line by line in `importCards.test.ts`.

@@ -8,7 +8,7 @@ import { useDocumentTitle } from '../../components/useDocumentTitle'
 import { downloadTextFile } from '../../data/download'
 import { useLearnerData } from '../../data/learnerDataContext'
 import { CARD_FILE_EXAMPLE, decodeCardFile, MAX_CARD_FILE_BYTES, readCardFile, type LeftOut } from '../../domain/words/importCards'
-import { ownCardId, ownWordCards, type OwnCard } from '../../domain/words/ownCards'
+import { ownCards, ownWordCards, type OwnCard } from '../../domain/words/ownCards'
 import { NEW_WORDS_PER_SESSION, reviewStats, wordHistory } from '../../domain/words/spacedReview'
 import { ProgressMeter } from '../../practice/ProgressMeter'
 import styles from './MyCardsPage.module.css'
@@ -33,7 +33,7 @@ export function MyCardsPage({ now = () => new Date() }: { now?: () => Date }) {
     if (removals > 0) listRef.current?.focus()
   }, [removals])
 
-  const cards = data.ownCards
+  const cards = ownCards(data)
   const stats = reviewStats(cards, wordHistory(data), today)
   const toStudy = stats.due + Math.min(stats.fresh, NEW_WORDS_PER_SESSION)
 
@@ -48,8 +48,9 @@ export function MyCardsPage({ now = () => new Date() }: { now?: () => Date }) {
     <>
       <PageHeader title="My flashcards" eyebrow="Practice" />
       <p className={styles.intro}>
-        Words of your own, studied on the same schedule as chapter words. They are saved in this browser and included in
-        your backups, but account sync doesn’t copy them.
+        Words of your own, studied on the same schedule as chapter words. They are saved in this browser and in your
+        backups. If you sign in to sync, the cards are copied to your other devices, but each device keeps its own review
+        progress.
       </p>
 
       {cards.length > 0 && (
@@ -105,7 +106,10 @@ export function MyCardsPage({ now = () => new Date() }: { now?: () => Date }) {
         <p>
           <span lang="ko">{removing?.ko}</span> · {removing?.en}
         </p>
-        <p>Its past reviews stay saved. If you import the word again, it continues where you left off.</p>
+        <p>
+          If you sync, it is removed from your other devices too. Its past reviews stay saved, so if you import the word again,
+          it continues where you left off.
+        </p>
       </ConfirmDialog>
     </>
   )
@@ -132,7 +136,7 @@ function ImportPanel({ now }: { now: () => Date }) {
     if (!bytes) return fail('This file is too large. A flashcard file can be up to 1 MB.')
     const text = decodeCardFile(bytes)
     if (text === null) return fail('This file isn’t saved as UTF-8 text, so its Korean can’t be read. In Excel, choose “CSV UTF-8” when saving.')
-    const result = readCardFile(text, data.ownCards)
+    const result = readCardFile(text, ownCards(data))
     if (!result.ok) return fail(result.message)
     if (result.cards.length === 0) return fail('No line in this file can be added.', result.leftOut)
     setState({ step: 'confirm', fileName: file.name, cards: result.cards, leftOut: result.leftOut })
@@ -142,7 +146,7 @@ function ImportPanel({ now }: { now: () => Date }) {
     if (state.step !== 'confirm' || saving) return
     setSaving(true)
     const addedAt = now().toISOString()
-    const saved = await addOwnCards(state.cards.map(({ ko, en }) => ({ id: ownCardId(ko), ko, en, addedAt })))
+    const saved = await addOwnCards(state.cards.map(({ ko, en }) => ({ ko, en, addedAt })))
     setSaving(false)
     setState({
       step: 'choose',
@@ -210,7 +214,7 @@ function ImportPanel({ now }: { now: () => Date }) {
               className={fileInput.file}
             />
             <p id={hintId} className={styles.meta}>
-              The file stays on this device and is checked before anything is added.
+              The file is checked on this device before anything is added.
             </p>
           </div>
         </>
@@ -257,6 +261,7 @@ export function MyCardsStudyPage({ now = () => new Date() }: { now?: () => Date 
   const { data } = useLearnerData()
   const visit = useLocation().key
   useDocumentTitle('My flashcards · Study')
-  if (data.ownCards.length === 0) return <Navigate to="/practice/cards" replace />
-  return <WordStudy key={visit} title="My flashcards" exitTo="/practice/cards" exitLabel="Back to my flashcards" cards={ownWordCards(data.ownCards)} now={now} />
+  const cards = ownCards(data)
+  if (cards.length === 0) return <Navigate to="/practice/cards" replace />
+  return <WordStudy key={visit} title="My flashcards" exitTo="/practice/cards" exitLabel="Back to my flashcards" cards={ownWordCards(cards)} now={now} />
 }

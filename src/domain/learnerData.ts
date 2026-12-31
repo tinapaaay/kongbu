@@ -1,6 +1,6 @@
 import { z } from 'zod'
 import { savedCorrectionSchema } from './savedCorrections'
-import { OWN_CARDS, ownCardSchema } from './words/ownCards'
+import { cardRecordSchema, OWN_CARDS } from './words/ownCards'
 import { tutorSessionSchema } from './tutor'
 import { chapterIdSchema, choiceIdSchema } from '../content/schemas'
 
@@ -207,7 +207,7 @@ export const visitRecordSchema = z.object({
 export type VisitRecord = z.infer<typeof visitRecordSchema>
 
 export const learnerDataSchema = z.object({
-  schemaVersion: z.literal(13),
+  schemaVersion: z.literal(14),
   chapterVisits: z.record(z.string(), chapterVisitSchema),
   visitRecords: z.array(visitRecordSchema),
   /** The unfinished practice exam, if any. */
@@ -232,8 +232,8 @@ export const learnerDataSchema = z.object({
   tutorSessions: z.array(tutorSessionSchema),
   /** AI corrections the learner chose to practice, oldest first. Never counted as answers, mistakes or mastery. */
   savedCorrections: z.array(savedCorrectionSchema),
-  /** Flashcards the learner imported, oldest first. Their reviews are in wordReviews like any other word's. */
-  ownCards: z.array(ownCardSchema),
+  /** Flashcards the learner imported or removed, as records that only grow; read them with ownCards(). Reviews are in wordReviews like any other word's. */
+  cardRecords: z.array(cardRecordSchema),
   /** When a backup file was last downloaded. null means never. */
   lastBackupAt: isoDateTime.nullable(),
   /**
@@ -247,7 +247,7 @@ export type LearnerData = z.infer<typeof learnerDataSchema>
 /** A brand-new learner: no visits, no quizzes, no attempts, no flashcard or drill reviews. */
 export function emptyLearnerData(): LearnerData {
   return {
-    schemaVersion: 13,
+    schemaVersion: 14,
     visitRecords: [],
     chapterVisits: {},
     activeSession: null,
@@ -262,7 +262,7 @@ export function emptyLearnerData(): LearnerData {
     drillSummaries: {},
     tutorSessions: [],
     savedCorrections: [],
-    ownCards: [],
+    cardRecords: [],
     lastBackupAt: null,
   }
 }

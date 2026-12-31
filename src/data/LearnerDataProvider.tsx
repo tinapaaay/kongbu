@@ -121,10 +121,10 @@ export function LearnerDataProvider({ repository, now = systemNow, children }: L
         const updated = await run(() => repository.markBackedUp(at))
         return { fileName: backupFileName(at), text: createBackup(updated, at) }
       },
-      mergeRecords: async (next: LearnerData) => {
+      restoreBackup: async (next: LearnerData) => {
         let saved = true
         await run(async () => {
-          try { return await repository.mergeRecords(next) }
+          try { return await repository.restoreBackup(next) }
           catch (error) { saved = false; throw error }
         })
         if (saved) setLoadProblem(null)

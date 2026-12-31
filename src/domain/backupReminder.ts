@@ -1,4 +1,5 @@
 import type { LearnerData } from './learnerData'
+import { ownCards } from './words/ownCards'
 
 /** A backup older than this many days gets a reminder. */
 export const BACKUP_REMINDER_DAYS = 7
@@ -9,7 +10,7 @@ export type BackupReminder = { kind: 'never' } | { kind: 'stale'; days: number }
 
 type ReminderData = Pick<
   LearnerData,
-  'attempts' | 'wordReviews' | 'drillReviews' | 'tutorSessions' | 'savedCorrections' | 'ownCards' | 'lastBackupAt' | 'backupReminderSnoozedUntil'
+  'attempts' | 'wordReviews' | 'drillReviews' | 'tutorSessions' | 'savedCorrections' | 'cardRecords' | 'lastBackupAt' | 'backupReminderSnoozedUntil'
 >
 
 /** True once there is study worth losing: a quiz answer, a flashcard or drill review, an AI reply you wrote, a correction you kept, or a card you imported. */
@@ -19,7 +20,7 @@ export function hasProgressToKeep(data: ReminderData): boolean {
     data.wordReviews.length > 0 ||
     data.drillReviews.length > 0 ||
     data.savedCorrections.length > 0 ||
-    data.ownCards.length > 0 ||
+    ownCards(data).length > 0 ||
     data.tutorSessions.some((s) => s.turns.some((t) => t.user !== null))
   )
 }

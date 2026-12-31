@@ -129,3 +129,11 @@ Review follow-ups (2026-11-21, PR #12):
 ## December 2026 integration
 
 The implementation now upgrades version 11 to 12, preserving all earlier migrations. Exam, practice and mock-test slots stay local. Cloud scope remains completed chapter quizzes, attempts and visits. Mock results, flashcard/drill history, AI conversations and saved corrections remain local and can be moved by explicit backup import. Import adds missing IDs and keeps existing local copies of editable records; summary snapshots use the newer review timestamp. Optional cloud code loads separately to preserve the main download budget. Hosted validation is still pending.
+
+## Own flashcards (2026-12-30)
+
+Imported flashcards sync too. They were the first data a learner can remove, which an append-only cloud can't express by
+deleting. So saved-data version 14 stores a record for each card added and each card removed, and the current cards are
+worked out from them. A removal names one exact card record rather than a word: records can then be combined in any order,
+with no clock to compare, and a word imported again after a removal is a new record that stays. The cost is that removed
+cards leave two small records behind. Flashcard reviews still stay on each device.

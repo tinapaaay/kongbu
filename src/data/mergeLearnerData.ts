@@ -1,4 +1,5 @@
 import type { LearnerData } from '../domain/learnerData'
+import { restoreCards } from '../domain/words/ownCards'
 
 /** Payloads are immutable. Only a server receipt may be attached to an existing record. */
 function union<T extends { id: string; serverReceivedAt?: string }>(local: T[], incoming: T[]): T[] {
@@ -48,10 +49,28 @@ export function mergeLearnerData(local: LearnerData, incoming: LearnerData): Lea
     // These editable records are device-local. An existing local copy wins on backup import.
     tutorSessions: union(local.tutorSessions, incoming.tutorSessions),
     savedCorrections: union(local.savedCorrections, incoming.savedCorrections),
-    ownCards: union(local.ownCards, incoming.ownCards),
+    cardRecords: union(local.cardRecords, incoming.cardRecords),
     visitRecords: union(local.visitRecords, incoming.visitRecords),
     sessions,
     attempts: union(local.attempts, incoming.attempts),
     activeSession: active && !sessions.some((session) => session.id === active.id) ? active : null,
+  }
+}
+
+/**
+ * Adds what is missing from a backup file. The backup may come from another account, so its server receipts prove
+ * nothing here: without them, sync sends the records again, and the server keeps the first copy of any it has.
+ */
+export function restoreLearnerData(local: LearnerData, backup: LearnerData): LearnerData {
+  const unsent = <T extends { serverReceivedAt?: string }>(records: T[]) => records.map(({ serverReceivedAt: _receipt, ...record }) => record as T)
+  return {
+    ...mergeLearnerData(local, {
+      ...backup,
+      sessions: unsent(backup.sessions),
+      attempts: unsent(backup.attempts),
+      visitRecords: unsent(backup.visitRecords),
+      cardRecords: [],
+    }),
+    cardRecords: restoreCards(local.cardRecords, backup.cardRecords),
   }
 }

@@ -28,10 +28,10 @@ export interface LearnerDataContextValue {
   editSavedCorrection(id: string, wording: { corrected: string; explanationEn: string }): Promise<void>
   removeSavedCorrection(id: string): Promise<void>
   /** Adds imported flashcards, keeping any already saved. Returns false if they couldn't be saved. */
-  addOwnCards(cards: OwnCard[]): Promise<boolean>
+  addOwnCards(cards: Omit<OwnCard, 'id'>[]): Promise<boolean>
   removeOwnCard(id: string): Promise<void>
   /** Marks the backup time and returns the backup file's name and contents. */
-  mergeRecords(data: LearnerData): Promise<boolean>
+  restoreBackup(data: LearnerData): Promise<boolean>
   exportBackup(): Promise<{ fileName: string; text: string }>
   /** "Remind me later": hides the Dashboard's backup reminder for a few days. */
   snoozeBackupReminder(): Promise<void>

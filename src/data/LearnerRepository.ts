@@ -50,11 +50,14 @@ export interface LearnerRepository {
   /** Saves the learner's wording for a kept correction. Changes nothing if it was removed meanwhile. */
   editSavedCorrection(id: string, wording: { corrected: string; explanationEn: string }, now: Date): Promise<LearnerData>
   removeSavedCorrection(id: string): Promise<LearnerData>
-  /** Adds imported flashcards. A card whose id is already saved is kept as it is, never replaced. */
-  addOwnCards(cards: OwnCard[]): Promise<LearnerData>
+  /** Adds imported flashcards. A word that is already here is kept as it is, never replaced. */
+  addOwnCards(cards: Omit<OwnCard, 'id'>[]): Promise<LearnerData>
   /** Removes one imported card. Its past reviews stay saved, and count again if it is imported again. */
   removeOwnCard(id: string): Promise<LearnerData>
+  /** Combines records from this learner's account with the ones here. */
   mergeRecords(data: LearnerData): Promise<LearnerData>
+  /** Adds what is missing here from a checked backup file. Nothing here is replaced or removed. */
+  restoreBackup(data: LearnerData): Promise<LearnerData>
   forgetAll(): Promise<LearnerData>
   markBackedUp(now: Date): Promise<LearnerData>
   /** Hides the Dashboard's backup reminder until the given time. */

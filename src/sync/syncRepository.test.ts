@@ -1,5 +1,6 @@
 import { describe, expect, it, vi } from 'vitest'
 import { emptyLearnerData, type LearnerData } from '../domain/learnerData'
+import { ownCards } from '../domain/words/ownCards'
 import { makeAttempt, makeSession } from '../domain/testFixtures'
 import { createLocalStorageRepository } from '../data/localStorageRepository'
 import { MemoryStorage } from '../data/storage'
@@ -15,6 +16,7 @@ function server() {
     const remote = mergeLearnerData(users.get(user) ?? emptyLearnerData(), {
       ...pending, activeSession: null,
       attempts: pending.attempts.map(stamp), sessions: pending.sessions.map(stamp), visitRecords: pending.visitRecords.map(stamp),
+      cardRecords: pending.cardRecords.map(stamp),
     })
     users.set(user, remote)
     return remote
@@ -206,4 +208,62 @@ it('keeps modern unfinished practice and study reviews local during a cloud exch
   expect(data.practiceSession?.id).toBe('study-local')
   expect(data.wordReviews).toHaveLength(1)
   expect(data.drillReviews).toHaveLength(1)
+})
+
+describe('own flashcards', () => {
+  const added = (ko: string, en: string, addedAt = '2026-12-01T03:00:00.000Z') => ({ ko, en, addedAt })
+  const words = async (d: ReturnType<typeof device>) => ownCards((await d.repository.load()).data).map((c) => `${c.ko}=${c.en}`)
+
+  it('copies cards both ways, and a card removed on one device goes from the other and stays gone', async () => {
+    const cloud = server()
+    const mac = device(cloud); const phone = device(cloud)
+    await mac.repository.addOwnCards([added('톱', 'saw'), added('못', 'nail')])
+    await phone.repository.addOwnCards([added('망치', 'hammer', '2026-12-02T03:00:00.000Z')])
+    mac.setUser('learner'); await mac.sync()
+    phone.setUser('learner'); await phone.sync(); await mac.sync()
+    expect(await words(mac)).toEqual(['톱=saw', '못=nail', '망치=hammer'])
+    expect(await words(phone)).toEqual(await words(mac))
+
+    await phone.repository.removeOwnCard('mine:톱'); await phone.sync(); await mac.sync(); await phone.sync()
+    expect(await words(mac)).toEqual(['못=nail', '망치=hammer'])
+    expect(await words(phone)).toEqual(await words(mac))
+    expect(mac.getStatus()).toMatchObject({ state: 'synced', pending: 0 })
+
+    await mac.repository.addOwnCards([added('톱', 'hand saw', '2026-12-03T03:00:00.000Z')]); await mac.sync(); await phone.sync()
+    expect(await words(phone)).toEqual(['못=nail', '망치=hammer', '톱=hand saw'])
+  })
+
+  it('ends with the same cards on both devices after offline changes to the same word', async () => {
+    const cloud = server()
+    const mac = device(cloud); const phone = device(cloud)
+    await mac.repository.addOwnCards([added('톱', 'saw')])
+    mac.setUser('learner'); await mac.sync(); phone.setUser('learner'); await phone.sync()
+    cloud.offline(true)
+    await mac.repository.removeOwnCard('mine:톱')
+    await phone.repository.removeOwnCard('mine:톱')
+    await phone.repository.addOwnCards([added('톱', 'hand saw', '2026-12-03T03:00:00.000Z')])
+    await mac.sync(); await phone.sync()
+    cloud.offline(false)
+    await mac.sync(); await phone.sync(); await mac.sync()
+    expect(await words(mac)).toEqual(['톱=hand saw'])
+    expect(await words(phone)).toEqual(['톱=hand saw'])
+  })
+
+  it('sends records restored from another account’s backup, which already carry that account’s receipts', async () => {
+    const cloud = server()
+    const old = device(cloud)
+    await old.repository.addOwnCards([added('톱', 'saw')])
+    await old.repository.submitSession(session('quiz'), [attempt('quiz')])
+    old.setUser('learner-a'); await old.sync()
+    const backup = (await old.repository.load()).data
+    expect(backup.attempts[0].serverReceivedAt).toBeDefined()
+
+    const fresh = device(cloud)
+    fresh.setUser('learner-b'); await fresh.sync()
+    await fresh.repository.restoreBackup(backup); await fresh.sync()
+    expect(cloud.users.get('learner-b')?.attempts).toHaveLength(1)
+    expect(cloud.users.get('learner-b')?.sessions).toHaveLength(1)
+    expect(ownCards(cloud.users.get('learner-b')!)).toHaveLength(1)
+    expect(fresh.getStatus()).toMatchObject({ state: 'synced', pending: 0 })
+  })
 })
