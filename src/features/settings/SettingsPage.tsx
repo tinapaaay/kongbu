@@ -101,7 +101,7 @@ export function SettingsPage({ download = downloadTextFile, now = systemNow }: S
 
   return (
     <>
-      <PageHeader title="Settings" />
+      <PageHeader title="설정" lang="ko" gloss="Settings" />
       <div className={styles.explainer}>
         <p className={styles.strong}>Your progress is saved on this device first, with optional account sync.</p>
         <p>
@@ -225,7 +225,7 @@ export function SettingsPage({ download = downloadTextFile, now = systemNow }: S
         <h2 id="about-heading" className={styles.panelTitle}>
           About Kongbu
         </h2>
-        <p className={styles.meta}>
+        <p className={styles.body}>
           Kongbu (<span lang="ko">공부</span>, “study”) is an unofficial review app for the EPS-TOPIK, based on the
           Standard Korean Language Textbook. It is not made by or affiliated with HRD Korea, and its practice questions
           are original, not real exam questions.

@@ -44,7 +44,7 @@ export function CorrectionsPage() {
 
   return (
     <>
-      <PageHeader title="Saved corrections" eyebrow="Practice" />
+      <PageHeader title="저장한 교정" lang="ko" gloss="Saved corrections" eyebrow="Practice" />
       <p className={styles.intro}>
         Corrections you saved from AI practice. They are AI suggestions and can be wrong. Try each one again, then compare.
         Kongbu doesn’t mark your answer, and nothing here changes your mistakes or chapter mastery.

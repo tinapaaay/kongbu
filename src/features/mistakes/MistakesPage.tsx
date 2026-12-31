@@ -15,6 +15,8 @@ import {
   type ConceptStats,
   type MissedQuestion,
 } from '../../domain/progress/mistakes'
+import { reviewWaiting } from '../../domain/review/reviewWaiting'
+import { PracticeTabs } from '../../practice/PracticeTabs'
 import { PillToggle } from '../../practice/PillToggle'
 import { PracticeConceptButton } from '../../practice/PracticeConceptButton'
 import { TutorLink } from '../../practice/TutorLink'
@@ -68,15 +70,35 @@ export function MistakesPage() {
   const openCount = open.length
   const openConcepts = new Set(open.map((m) => m.attempt.conceptId)).size
   const fixedCount = matching.length - openCount
+  const waiting = reviewWaiting(data, now)
 
   return (
     <>
-      <PageHeader title="Mistakes" eyebrow="Review" />
+      <PageHeader title="틀린 문제" lang="ko" gloss="Mistakes" eyebrow="Practice" />
+      <PracticeTabs current="mistakes" />
 
       {data.savedCorrections.length > 0 && (
         <p className={styles.correctionsLink}>
           <Link to="/practice/corrections" className={links.go}>Practice saved AI corrections ({data.savedCorrections.length})</Link>
         </p>
+      )}
+
+      {waiting.concepts + waiting.due > 0 && (
+        <section className={styles.start} aria-labelledby="smart-review-heading">
+          <div>
+            <h2 id="smart-review-heading" className={styles.startTitle}>
+              Smart review
+            </h2>
+            <p>
+              {waiting.concepts > 0
+                ? 'One short session on your open mistakes from every chapter, plus any words and forms that are due.'
+                : 'One short session on the words and forms that are due, from every chapter.'}
+            </p>
+          </div>
+          <Link to="/practice/review" className={buttons.primary}>
+            Start smart review
+          </Link>
+        </section>
       )}
 
       {allMistakes.length === 0 ? (
@@ -92,20 +114,6 @@ export function MistakesPage() {
         </Notice>
       ) : (
         <>
-          {allMistakes.some((m) => m.status === 'open') && (
-            <section className={styles.start} aria-labelledby="smart-review-heading">
-              <div>
-                <h2 id="smart-review-heading" className={styles.startTitle}>
-                  Smart review
-                </h2>
-                <p>One short session on your open mistakes from every chapter, plus any words and forms that are due.</p>
-              </div>
-              <Link to="/practice/review" className={buttons.primary}>
-                Start smart review
-              </Link>
-            </section>
-          )}
-
           {/* The number says a list is filtered even while the filters are folded away. */}
           <button
             type="button"

@@ -2,6 +2,8 @@ import type { ReactNode } from 'react'
 
 export interface NavItem {
   to: string
+  /** Addresses that belong to this section, besides `to` and what is under it. */
+  section?: string[]
   label: string
   /** Shorter label for the phone tab bar. */
   shortLabel: string
@@ -46,10 +48,11 @@ export const navItems: NavItem[] = [
     ),
   },
   {
-    // Named for what it holds today. Phase 3 adds flashcards and review here and can rename it then.
+    // Mistakes, Smart review and Mock test. Mistakes opens first: PracticeTabs links the rest.
     to: '/practice/mistakes',
-    label: 'Mistakes',
-    shortLabel: 'Mistakes',
+    section: ['/practice', '/mock'],
+    label: 'Practice',
+    shortLabel: 'Practice',
     icon: (
       <svg {...iconProps}>
         <rect x="5" y="3" width="14" height="18" rx="2" />
@@ -69,3 +72,9 @@ export const navItems: NavItem[] = [
     ),
   },
 ]
+
+/** True when an address is in a nav item's section: `/mock` and `/practice/cards` are both in Practice. */
+export function isInSection(item: NavItem, pathname: string): boolean {
+  if (item.to === '/') return pathname === '/'
+  return (item.section ?? [item.to]).some((path) => pathname === path || pathname.startsWith(`${path}/`))
+}

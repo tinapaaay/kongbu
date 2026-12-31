@@ -35,7 +35,7 @@ function learnerWithMistakes() {
 async function openMistakes(path = '/practice/mistakes', storage = learnerWithMistakes()) {
   const user = userEvent.setup()
   renderApp(path, { storage })
-  await screen.findByRole('heading', { level: 1, name: 'Mistakes' })
+  await screen.findByRole('heading', { level: 1, name: '틀린 문제 Mistakes' })
   return { user }
 }
 
@@ -86,6 +86,14 @@ describe('Mistake Review: list', () => {
     await openMistakes('/practice/mistakes', storageWith({ attempts }))
     expect(screen.queryByRole('link', { name: 'Start smart review' })).not.toBeInTheDocument()
     expect(screen.getByText(/No open mistakes here/)).toBeInTheDocument()
+  })
+
+  it('offers a smart review for words that are due, even with no mistakes', async () => {
+    const word = { id: 'w1', cardId: 'ch11.빗자루', chapterId: 'ch11', result: 'again' as const, reviewedAt: daysAgo(3) }
+    await openMistakes('/practice/mistakes', storageWith({ wordReviews: [word] }))
+    expect(screen.getByRole('link', { name: 'Start smart review' })).toBeInTheDocument()
+    expect(screen.getByText(/words and forms that are due, from every chapter/)).toBeInTheDocument()
+    expect(screen.getByText(/No mistakes yet/)).toBeInTheDocument()
   })
 
   it('hides your answer, the correct answer and the explanation until asked for', async () => {
@@ -164,7 +172,7 @@ describe('Mistake Review: list', () => {
     const storage = learnerWithMistakes()
     const user = userEvent.setup()
     renderApp('/practice/mistakes', { storage })
-    await screen.findByRole('heading', { level: 1, name: 'Mistakes' })
+    await screen.findByRole('heading', { level: 1, name: '틀린 문제 Mistakes' })
     await user.click(within(screen.getByRole('region', { name: '-(으)ㄹ게요' })).getByRole('button', { name: /^Practice:/ }))
 
     expect(await screen.findByRole('heading', { level: 1, name: "Review: I'll (promise or offer)" })).toBeInTheDocument()

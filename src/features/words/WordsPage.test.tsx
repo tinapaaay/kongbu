@@ -242,7 +242,7 @@ describe('Word practice on the chapter page and Dashboard', () => {
 
   it('the Dashboard leaves the box out for someone who never used flashcards or drills', async () => {
     renderApp('/')
-    await screen.findByRole('heading', { level: 1, name: '오늘의 공부' })
+    await screen.findByRole('heading', { level: 1, name: "오늘의 공부 Today's study" })
     expect(screen.queryByRole('region', { name: 'Due for review' })).not.toBeInTheDocument()
   })
 })
