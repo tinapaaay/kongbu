@@ -1,5 +1,6 @@
 import type { LearnerData } from '../domain/learnerData'
 import { SaveError, type LearnerRepository } from '../data/LearnerRepository'
+import { withoutReceipts } from '../data/mergeLearnerData'
 import type { StorageLike } from '../data/storage'
 
 /** What the cloud returned, plus how many stored rows this app version couldn't read. */
@@ -186,6 +187,16 @@ export function createSyncRepository(local: LearnerRepository, transport: SyncTr
       await repository.forgetAll()
       storage?.removeItem(OWNER_KEY)
       emit({ state: 'signed-out', pending: 0 })
+    },
+    /**
+     * After the account was deleted: keeps this device's progress, but no longer tied to that account. Receipts from
+     * it are dropped, so a new account receives every record instead of treating them as already sent.
+     */
+    async releaseAccount() {
+      if (userId) throw new Error('Sign out before releasing this device’s account.')
+      const { data, problem } = await local.load()
+      if (!problem) await repository.replaceAll(withoutReceipts(data))
+      storage?.removeItem(OWNER_KEY)
     },
     getStatus: () => status,
     subscribe(listener: () => void) { statusListeners.add(listener); return () => { statusListeners.delete(listener) } },

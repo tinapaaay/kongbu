@@ -1,6 +1,8 @@
 import { useEffect, useId, useRef, useState, type FormEvent } from 'react'
 import { useLocation } from 'react-router'
 import { MIN_PASSWORD_LENGTH } from './authMessages'
+import { CreateAccount } from './CreateAccount'
+import { DeleteAccount } from './DeleteAccount'
 import { useCloud } from './cloudContext'
 import buttons from '../components/buttons.module.css'
 import styles from '../features/settings/SettingsPage.module.css'
@@ -23,13 +25,14 @@ export function SyncSettings() {
   const [code, setCode] = useState('')
   /** The address a code was sent to. Set means the form asks for the code next. */
   const [sentTo, setSentTo] = useState<string | null>(null)
+  const [creating, setCreating] = useState(false)
   const [busy, setBusy] = useState(false)
   const [message, setMessage] = useState('')
   const [error, setError] = useState('')
-  async function run(action: () => Promise<void>, success: string) {
+  async function run(action: () => Promise<void>, success?: string) {
     if (busy) return
     setBusy(true); setError(''); setMessage('')
-    try { await action(); setMessage(success) }
+    try { await action(); if (success !== undefined) setMessage(success) }
     catch (cause) { setError(cause instanceof Error ? cause.message : 'Please try again.') }
     finally { setBusy(false) }
   }
@@ -47,6 +50,13 @@ export function SyncSettings() {
     else if (passwordWasOpen.current) openPasswordRef.current?.focus()
     passwordWasOpen.current = settingPassword
   }, [settingPassword])
+  const openCreateRef = useRef<HTMLButtonElement>(null)
+  const createWasOpen = useRef(false)
+  useEffect(() => {
+    // Back to the button that opened the form, unless a message about the new account is what to read next.
+    if (!creating && createWasOpen.current && !message) openCreateRef.current?.focus()
+    createWasOpen.current = creating
+  }, [creating, message])
   const codeRef = useRef<HTMLInputElement>(null)
   const codeWasOpen = useRef(false)
   useEffect(() => {
@@ -71,6 +81,18 @@ export function SyncSettings() {
       setCode('')
     }, cloud.emailCodes ? `We emailed a sign-in code to ${address}. Enter it below.`
       : `We emailed a sign-in link to ${address}. Open it in this browser, then set a password here for your other devices.`)
+  }
+  function createAccount(address: string, chosen: string) {
+    void run(async () => {
+      if (await cloud.createAccount(address, chosen) === 'signed-in') setMessage('Account created. Syncing your progress.')
+      else {
+        // Worded for both cases on purpose: it must not reveal whether the address already has an account.
+        setMessage(`Check ${address}. If it’s new to Kongbu, we emailed a ${cloud.emailCodes ? 'code' : 'link'} to confirm it. If you already have an account, sign in instead.`)
+        if (cloud.emailCodes) setSentTo(address)
+      }
+      setEmail(address)
+      setCreating(false)
+    })
   }
   function closePassword() { setSettingPassword(false); setNewPassword(''); setRepeated('') }
   function savePassword(event: FormEvent) {
@@ -122,7 +144,8 @@ export function SyncSettings() {
           <p className={styles.meta}>To sign in on another device, such as your iPhone, set a password here first. Then use it there with the same email.</p>
           <button ref={openPasswordRef} type="button" className={buttons.secondary} disabled={busy} onClick={() => { setMessage(''); setError(''); setSettingPassword(true) }}>Set or change password</button>
         </>}
-        <p className={styles.meta}>This browser keeps your progress after sign-out. To clear it, sign out, then choose “Forget this device’s progress”.</p>
+        <p className={styles.meta}>This browser keeps your progress after sign-out. To clear it, sign out, then choose “Forget this device’s progress” in Settings.</p>
+        <DeleteAccount busy={busy} onDelete={() => run(cloud.deleteAccount, 'Account deleted, with everything synced to it. Your progress is still on this device.')} />
       </> : sentTo ? <form onSubmit={verify} className={styles.form}>
         <p className={styles.meta}>Enter the code from the email sent to {sentTo}. Type it here, in the app you want to sync.</p>
         <div className={styles.field}>
@@ -134,7 +157,8 @@ export function SyncSettings() {
           <button type="submit" className={buttons.primary} disabled={busy}>{busy ? 'Checking…' : 'Sign in'}</button>
           <button type="button" className={buttons.secondary} disabled={busy} onClick={() => { setSentTo(null); setMessage(''); setError('') }}>Use a different email</button>
         </div>
-      </form> : <form onSubmit={signIn} className={styles.form}>
+      </form> : creating ? <CreateAccount busy={busy} initialEmail={email} onCreate={createAccount} onCancel={() => { setMessage(''); setError(''); setCreating(false) }} />
+      : <form onSubmit={signIn} className={styles.form}>
         <dl className={styles.scope}>
           <div>
             <dt className={styles.label}>Syncs</dt>
@@ -145,7 +169,11 @@ export function SyncSettings() {
             <dd>Unfinished quizzes, mock results, flashcard and drill reviews, AI chats, and saved corrections. Use a backup to move these.</dd>
           </div>
         </dl>
-        <p className={styles.body}><strong>First time here?</strong> Enter your email, then choose “Email me a sign-in {cloud.emailCodes ? 'code' : 'link'}”. You can set a password after you sign in.</p>
+        {cloud.google && <button type="button" className={buttons.secondary} disabled={busy} onClick={() => void run(cloud.signInWithGoogle)}>Continue with Google</button>}
+        {cloud.signUp ? <>
+          <p className={styles.body}><strong>First time here?</strong> Create an account with your email{cloud.google ? ', or continue with Google' : ''}.</p>
+          <button ref={openCreateRef} type="button" className={buttons.secondary} disabled={busy} onClick={() => { setMessage(''); setError(''); setCreating(true) }}>Create an account</button>
+        </> : <p className={styles.body}><strong>First time here?</strong> Enter your email, then choose “Email me a sign-in {cloud.emailCodes ? 'code' : 'link'}”. You can set a password after you sign in.</p>}
         <div className={styles.field}>
           <label htmlFor={`${id}-email`} className={styles.label}>Email address</label>
           <input id={`${id}-email`} ref={emailField} className={styles.email} type="email" autoComplete="username" required value={email} onChange={(event) => setEmail(event.target.value)} />

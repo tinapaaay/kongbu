@@ -170,6 +170,26 @@ describe('durable sync queue', () => {
     expect(cloud.users.get('learner-a')?.sessions.map((s) => s.id)).toEqual(['private'])
   })
 
+  it('releases a deleted account: progress stays here, and the next account receives all of it', async () => {
+    const cloud = server()
+    const d = device(cloud)
+    d.setUser('deleted'); await d.sync()
+    await d.repository.submitSession(session('kept'), [attempt('kept')])
+    await d.repository.recordChapterVisit('ch11', new Date('2026-12-31T01:00:00Z'))
+    await d.repository.addOwnCards([{ ko: '망치', en: 'hammer', addedAt: '2026-12-31T01:00:00Z' }])
+    await d.sync()
+    await expect(d.releaseAccount()).rejects.toThrow(/Sign out/)
+    d.setUser(null)
+    await d.releaseAccount()
+    const { data } = await d.repository.load()
+    expect([data.sessions.length, data.attempts.length, data.visitRecords.length, data.cardRecords.length]).toEqual([1, 1, 1, 1])
+    expect(d.storage.getItem(OWNER_KEY)).toBeNull()
+    d.setUser('new'); await d.sync()
+    expect(d.getStatus()).toMatchObject({ state: 'synced', pending: 0 })
+    const stored = cloud.users.get('new')!
+    expect([stored.sessions.length, stored.attempts.length, stored.visitRecords.length, stored.cardRecords.length]).toEqual([1, 1, 1, 1])
+  })
+
   it('keeps edits made during an exchange queued for the next pass', async () => {
     const cloud = server()
     let release!: () => void

@@ -2,6 +2,7 @@ import { SyncIndicator } from '../sync/SyncIndicator'
 import { useEffect, useRef } from 'react'
 import { Link, NavLink, Outlet, useLocation, useNavigationType } from 'react-router'
 import { ContentBoundary } from '../components/ContentBoundary'
+import { useCloud } from '../sync/cloudContext'
 import { navItems } from './navItems'
 import { StorageNotice } from './StorageNotice'
 import styles from './AppLayout.module.css'
@@ -11,6 +12,7 @@ import styles from './AppLayout.module.css'
  * page content, and bottom tab bar (phone). CSS decides which nav is visible.
  */
 export function AppLayout() {
+  const cloud = useCloud()
   const mainRef = useRef<HTMLElement>(null)
   const { pathname, hash, key } = useLocation()
   const navigationType = useNavigationType()
@@ -66,6 +68,7 @@ export function AppLayout() {
             </NavLink>
           ))}
         </nav>
+        {cloud.configured && <Link to="/account" className={`${styles.topLink} ${styles.account}`}>{cloud.email ? 'Account' : 'Sign in'}</Link>}
       </header>
 
       <main id="main" ref={mainRef} tabIndex={-1} className={styles.main}>
