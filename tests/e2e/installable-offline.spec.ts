@@ -47,6 +47,7 @@ test('listening works offline in a chapter never opened before', async ({ page, 
   const { spoken } = await speech()
 
   // Answering offline shows the same lines that were read aloud.
-  await page.locator('fieldset').getByRole('button', { name: /[가-힣]/ }).first().click()
+  await page.locator('fieldset label').first().click()
+  await page.getByRole('button', { name: 'Submit answer' }).click()
   await expect(page.getByText(spoken[0])).toBeVisible()
 })

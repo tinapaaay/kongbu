@@ -3,10 +3,11 @@ import { Link, useLocation, useParams } from 'react-router'
 import buttons from '../../components/buttons.module.css'
 import { NotFoundPage } from '../../components/NotFoundPage'
 import { useDocumentTitle } from '../../components/useDocumentTitle'
-import { getChapterByNumber, type ChoiceId, type ListeningItem } from '../../content'
+import { getChapterByNumber, type ListeningItem } from '../../content'
 import { useChapterContent } from '../../content/useChapterContent'
 import { parseChapterNumber } from '../../domain/chapterNumber'
 import { shuffle } from '../../domain/random'
+import { AnswerChoices } from '../../practice/AnswerChoices'
 import { HowItWorks } from '../../practice/HowItWorks'
 import drill from '../../practice/practiceScreen.module.css'
 import { stopSpeaking } from '../../practice/speech'
@@ -14,8 +15,6 @@ import { PlayButton } from './PlayButton'
 import { SpeedToggle } from './SpeedToggle'
 import { useListeningSpeed } from './useListeningSpeed'
 import styles from './ListeningPage.module.css'
-
-const MARKERS = ['①', '②', '③', '④']
 
 /** How an item was answered: by ear, with the script open, or without hearing or reading it. */
 type AnsweredBy = 'listening' | 'script' | 'neither'
@@ -45,7 +44,10 @@ function ListeningSession({ chapterNumber, titleKo, items }: { chapterNumber: nu
   const [index, setIndex] = useState(0)
   // Each item's choices in a shuffled order, fixed for this visit, so the answer's position teaches nothing.
   const [orders] = useState(() => new Map(items.map((i) => [i.id, shuffle(i.choices)])))
-  const [picked, setPicked] = useState<ChoiceId | null>(null)
+  /** Chosen, not submitted yet. */
+  const [selected, setSelected] = useState<string | null>(null)
+  /** The submitted answer. */
+  const [picked, setPicked] = useState<string | null>(null)
   const [scriptOpen, setScriptOpen] = useState(false)
   const [heard, setHeard] = useState(false)
   const [results, setResults] = useState<Result[]>([])
@@ -56,7 +58,7 @@ function ListeningSession({ chapterNumber, titleKo, items }: { chapterNumber: nu
   const choices = item ? orders.get(item.id)! : []
   const exitTo = `/learn/${chapterNumber}#listening`
 
-  function choose(id: ChoiceId) {
+  function submit(id: string) {
     if (!item || picked !== null) return
     setPicked(id)
     setResults((r) => [...r, { correct: id === item.correctChoiceId, by: scriptOpen ? 'script' : heard ? 'listening' : 'neither' }])
@@ -65,6 +67,7 @@ function ListeningSession({ chapterNumber, titleKo, items }: { chapterNumber: nu
   function next() {
     stopSpeaking()
     setIndex((i) => i + 1)
+    setSelected(null)
     setPicked(null)
     setScriptOpen(false)
     setHeard(false)
@@ -73,20 +76,6 @@ function ListeningSession({ chapterNumber, titleKo, items }: { chapterNumber: nu
   useEffect(() => {
     if (picked !== null) nextRef.current?.focus()
   }, [picked])
-
-  // Keys: 1–4 choose an answer; Enter (on Next) continues.
-  useEffect(() => {
-    function onKeyDown(event: KeyboardEvent) {
-      if (!item || picked !== null || event.altKey || event.ctrlKey || event.metaKey) return
-      const n = Number(event.key)
-      if (n >= 1 && n <= 4) {
-        event.preventDefault()
-        choose(choices[n - 1].id)
-      }
-    }
-    window.addEventListener('keydown', onKeyDown)
-    return () => window.removeEventListener('keydown', onKeyDown)
-  })
 
   const answered = picked !== null
   const showScript = answered || scriptOpen
@@ -113,7 +102,8 @@ function ListeningSession({ chapterNumber, titleKo, items }: { chapterNumber: nu
               title="How listening works"
               steps={[
                 { text: 'Press Play to hear the Korean. Play it as often as you like, at Slow or Normal speed.' },
-                { text: 'Choose your answer. The script appears after you answer.', keys: ['1–4'] },
+                { text: 'Choose your answer. You can change it until you submit.', keys: ['1–4'] },
+                { text: 'Submit it to see the result and the script.', keys: ['Enter'] },
                 { text: 'Can’t listen right now? Read the script instead. Those answers are counted separately.' },
                 { text: 'Go on to the next one.', keys: ['Enter'] },
               ]}
@@ -132,24 +122,15 @@ function ListeningSession({ chapterNumber, titleKo, items }: { chapterNumber: nu
                 <SpeedToggle speed={speed} onChange={setSpeed} />
               </div>
 
-              <div className={drill.choices}>
-                {choices.map((choice, i) => {
-                  const isAnswer = choice.id === item.correctChoiceId
-                  const state = !answered ? 'open' : isAnswer ? 'correct' : choice.id === picked ? 'incorrect' : 'other'
-                  return (
-                    <button key={choice.id} type="button" className={drill[state]} disabled={answered} onClick={() => choose(choice.id)}>
-                      <span className={drill.marker} aria-hidden="true">
-                        {MARKERS[i]}
-                      </span>
-                      <span lang="ko" className={drill.form}>
-                        {choice.text}
-                      </span>
-                      {state === 'correct' && <span className={drill.tag}> {picked === choice.id ? 'Correct' : 'Correct answer'}</span>}
-                      {state === 'incorrect' && <span className={drill.tag}> Your answer</span>}
-                    </button>
-                  )
-                })}
-              </div>
+              <AnswerChoices
+                key={`answers-${item.id}`}
+                choices={choices.map((c) => ({ value: c.id, text: c.text }))}
+                correct={item.correctChoiceId}
+                selected={selected}
+                submitted={picked}
+                onSelect={setSelected}
+                onSubmit={submit}
+              />
 
               {!showScript && (
                 <p className={styles.assist}>

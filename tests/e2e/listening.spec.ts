@@ -20,7 +20,8 @@ test('listening opens from Chapter 16, passes WCAG 2.1 AA checks, and leaves sav
   await page.getByRole('button', { name: 'Read the script instead' }).click()
   await expect(page.getByRole('heading', { name: /Script/ })).toBeVisible()
   // The four choices are the card's only buttons named in Korean.
-  await page.locator('fieldset').getByRole('button', { name: /[가-힣]/ }).first().click()
+  await page.locator('fieldset label').first().click()
+  await page.getByRole('button', { name: 'Submit answer' }).click()
   await expect(page.getByRole('button', { name: 'Next' })).toBeFocused()
   await check()
 

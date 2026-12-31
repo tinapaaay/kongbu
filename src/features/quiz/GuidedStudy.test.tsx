@@ -29,7 +29,7 @@ describe('Study with tutor', () => {
     renderApp('/learn/11', { storage })
     const user = userEvent.setup()
     await user.click((await screen.findAllByRole('button', { name: 'Study with tutor' }))[0])
-    await screen.findByRole('button', { name: 'Check answer' })
+    await screen.findByRole('button', { name: 'Submit answer' })
     const saved = readSaved(storage).practiceSession!
     expect(saved.type).toBe('guided-study')
     expect(saved.questionIds).toHaveLength(10)
@@ -43,14 +43,14 @@ describe('Study with tutor', () => {
     const user = userEvent.setup()
     const question = byId.get(study.questionIds[0])!
     const wrong = question.choices.find((c) => c.id !== question.correctChoiceId)!
-    expect(await screen.findByRole('button', { name: 'Check answer' })).toBeDisabled()
+    expect(await screen.findByRole('button', { name: 'Submit answer' })).toBeDisabled()
     expect(screen.queryByText(question.explanation)).not.toBeInTheDocument()
     expect(screen.getByRole('button', { name: 'Question 2, not checked' })).toBeDisabled()
     await user.keyboard('{ArrowRight}')
     expect(screen.getByRole('group')).toHaveAccessibleName(/^1\./)
     await user.click(screen.getByRole('radio', { name: wrong.text }))
     expect(screen.queryByText(question.explanation)).not.toBeInTheDocument()
-    await user.click(screen.getByRole('button', { name: 'Check answer' }))
+    await user.click(screen.getByRole('button', { name: 'Submit answer' }))
     const feedback = screen.getByRole('region', { name: 'Answer feedback' })
     expect(feedback).toHaveTextContent('Not quite')
     expect(feedback).toHaveTextContent(question.explanation)
@@ -71,12 +71,12 @@ describe('Study with tutor', () => {
     const storage = storageWith(unfinished(study))
     renderApp(`/quiz/${study.id}`, { storage })
     const user = userEvent.setup()
-    await screen.findByRole('button', { name: 'Check answer' })
+    await screen.findByRole('button', { name: 'Submit answer' })
     for (let i = 0; i < study.questionIds.length; i++) {
       const question = byId.get(study.questionIds[i])!
       const choice = question.choices.find((c) => i === 0 ? c.id !== question.correctChoiceId : c.id === question.correctChoiceId)!
       await user.click(within(screen.getByRole('group')).getByRole('radio', { name: choice.text }))
-      await user.click(screen.getByRole('button', { name: 'Check answer' }))
+      await user.click(screen.getByRole('button', { name: 'Submit answer' }))
       expect(screen.getByRole('region', { name: 'Answer feedback' })).toHaveTextContent(i === 0 ? 'Not quite.' : 'Right.')
       if (i < study.questionIds.length - 1) await user.click(screen.getByRole('button', { name: 'Next question →' }))
     }
@@ -118,7 +118,7 @@ describe('Study with tutor', () => {
     const card = await screen.findByRole('region', { name: /Practice exam/ })
     expect(within(card).getByRole('button', { name: /Resume practice exam/ })).toBeInTheDocument()
     await user.click(within(card).getByRole('button', { name: 'Study with tutor' }))
-    await screen.findByRole('button', { name: 'Check answer' })
+    await screen.findByRole('button', { name: 'Submit answer' })
     const saved = readSaved(storage)
     expect(saved.practiceSession?.type).toBe('guided-study')
     expect(saved.activeSession).toEqual(half)
