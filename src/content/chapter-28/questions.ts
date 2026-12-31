@@ -185,4 +185,18 @@ export const chapter28Questions: Question[] = [
     choices: ['정월대보름은 음력 8월에 있습니다.', '사람들은 저녁에 달을 보러 갑니다.', '사람들은 땅콩을 안 먹습니다.', '정월대보름은 여름에 있습니다.'], correctChoiceId: 'b',
     explanation: '보름달을 보러 나갑니다 means people go out to see the full moon. The day is in the first lunar month, in winter.',
   }),
+  make({
+    id: 'ch28-q027', conceptId: 'culture.korean-traditional-holidays', format: 'sentence-completion', difficulty: 1,
+    prompt: PROMPTS.blank,
+    context: { kind: 'sentence', text: '추석에는 가족들이 모여서 (          )을 만들어 먹어요.' },
+    choices: ['송편', '떡국', '삼계탕', '미역국'], correctChoiceId: 'a',
+    explanation: '송편 are rice cakes for Chuseok. 떡국 is for Seollal and 미역국 for birthdays.',
+  }),
+  make({
+    id: 'ch28-q028', conceptId: 'culture.korean-traditional-holidays', format: 'reading', difficulty: 2,
+    prompt: PROMPTS.readMatch,
+    context: { kind: 'passage', text: '추석 밤에 룸메이트와 같이 공원에 갔습니다. 크고 둥근 보름달을 봤습니다. 룸메이트는 달을 보고 소원을 빌었습니다. 저도 가족의 건강을 빌었습니다.' },
+    choices: ['저는 혼자 공원에 갔습니다.', '두 사람 모두 소원을 빌었습니다.', '룸메이트만 소원을 빌었습니다.', '달을 볼 수 없었습니다.'], correctChoiceId: 'b',
+    explanation: '저도 가족의 건강을 빌었습니다: the writer made a wish too. 소원을 빌다 is to make a wish.',
+  }),
 ]

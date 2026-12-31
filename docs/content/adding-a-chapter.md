@@ -14,7 +14,7 @@ Chapters are found by folder. To add Chapter 7, create `src/content/chapter-07/`
 Use two digits in the folder name (`chapter-07`) so folders sort in chapter order. Then:
 
 1. Write `docs/content/chapter-07-review.md` after the review. Update the README's existing chapter list and counts (the "Status" list, `src/content` list and drill total), not a new line at the bottom.
-2. Run `npm run verify`. It fails if a concept has fewer than two questions, a chapter has fewer than 20, a drilled grammar point has fewer than 8 drills, a lesson has no role-play, or the chapter ended up in the main app file.
+2. Run `npm run verify`. It fails if a concept has fewer than two questions (write at least three: a mistake can be fixed by two other questions on the same concept), a chapter has fewer than 20, a drilled grammar point has fewer than 8 drills, a lesson has no role-play, or the chapter ended up in the main app file.
 
 ## Workflow: one chapter per branch, always from the latest main
 

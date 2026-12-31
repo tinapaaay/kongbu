@@ -188,4 +188,42 @@ export const chapter8Questions: Question[] = [
     choices: ['Use 반말 because they are younger', 'Call them only by their name', 'Use polite speech until you are close', 'Speak only English'], correctChoiceId: 'c',
     explanation: 'With someone you have just met, use polite speech even if they are younger. Many workplaces use it with everyone.',
   }),
+  q({
+    id: 'ch8-q027', conceptId: 'vocabulary.honorific-nouns', format: 'vocabulary', difficulty: 1,
+    prompt: 'Which is the respectful word for 나이 (age)?',
+    choices: ['연세', '성함', '댁', '이름'], correctChoiceId: 'a',
+    explanation: '연세 is age (honorific). 성함 is the respectful word for name and 댁 for house.',
+  }),
+  q({
+    id: 'ch8-q028', conceptId: 'vocabulary.honorific-nouns', format: 'vocabulary', difficulty: 2,
+    prompt: 'Which pair has the same meaning in plain and respectful speech?',
+    choices: ['이름 – 연세', '집 – 댁', '나이 – 성함', '집 – 성함'], correctChoiceId: 'b',
+    explanation: '집 and 댁 both mean house. 이름 goes with 성함 and 나이 goes with 연세.',
+  }),
+  q({
+    id: 'ch8-q029', conceptId: 'vocabulary.home-and-food-words', format: 'sentence-completion', difficulty: 1,
+    prompt: 'Choose the word that fits the sentence.',
+    context: { kind: 'sentence', text: '점심에 (          )을 먹어요.' },
+    choices: ['창문', '마당', '비빔밥', '방'], correctChoiceId: 'c',
+    explanation: '먹어요 needs something to eat: 비빔밥. 창문 is window, 마당 is yard and 방 is room.',
+  }),
+  q({
+    id: 'ch8-q030', conceptId: 'vocabulary.home-and-food-words', format: 'sentence-completion', difficulty: 1,
+    prompt: 'Choose the word that fits the sentence.',
+    context: { kind: 'sentence', text: '창문을 (          ).' },
+    choices: ['먹어요', '마셔요', '읽어요', '닦아요'], correctChoiceId: 'd',
+    explanation: 'You wipe a window: 창문을 닦다 becomes 창문을 닦아요.',
+  }),
+  q({
+    id: 'ch8-q031', conceptId: 'culture.honorifics-banmal', format: 'reading', difficulty: 2,
+    prompt: 'How do many Korean children speak to their own parents?',
+    choices: ['In 반말, because they are close', 'In the formal style used in news reports', 'By using their parents’ first names', 'Only in the polite style used with customers'], correctChoiceId: 'a',
+    explanation: 'Many children speak 반말 to their parents. It shows closeness, not disrespect.',
+  }),
+  q({
+    id: 'ch8-q032', conceptId: 'culture.honorifics-banmal', format: 'reading', difficulty: 2,
+    prompt: 'A coworker says 말 편하게 하세요. What does it mean?',
+    choices: ['Please speak more loudly', 'You may speak casually with me', 'Please stop talking', 'Please talk only about work'], correctChoiceId: 'b',
+    explanation: '편하게 means comfortably. A coworker says this to suggest using 반말.',
+  }),
 ]

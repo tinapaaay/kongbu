@@ -47,3 +47,7 @@ Checked on 22 December 2026, with every part of `npm run verify` run separately:
 - Safari/iPhone projects are emulation. Sound on a real iPhone remains unchecked.
 
 The lesson page repeated a React key when two word groups shared the title 함께 익힐 말 (Chapters 20 and 21). `LessonContent.tsx` now includes the concept ID in the key.
+
+## Questions added 31 December 2026
+
+2 more questions, `ch21-q027` to `ch21-q028`, two each for `culture.medical-system`. It had only two questions, so a mistake on one could not be fixed by two other questions on the same concept. All are original, written by Claude from this chapter's lesson and marked `draft`; no Korean teacher has checked them.

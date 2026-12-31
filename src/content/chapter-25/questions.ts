@@ -184,4 +184,18 @@ export const chapter25Questions: Question[] = [
     choices: ['라흐만 씨는 어제 상담센터에 찾아갔습니다.', '라흐만 씨는 전화로 상담을 받았습니다.', '라흐만 씨는 한국어로 이야기했습니다.', '라흐만 씨는 걱정이 없었습니다.'], correctChoiceId: 'b',
     explanation: '전화했습니다 tells you he called. He spoke Bengali (벵골어), not Korean, and he was worried about work.',
   }),
+  make({
+    id: 'ch25-q027', conceptId: 'culture.foreign-worker-counseling', format: 'dialogue-completion', difficulty: 2,
+    prompt: PROMPTS.blank,
+    context: { kind: 'dialogue', text: '가: 회사에 문제가 있어요. 그런데 저는 한국어를 잘 못해요.\n나: (          )' },
+    choices: ['우체국에 가 보세요.', '약국에 물어보세요.', '외국인력상담센터에 전화해 보세요.', '은행에서 번호표를 뽑으세요.'], correctChoiceId: 'c',
+    explanation: 'The counseling center (외국인력상담센터) helps with work problems by phone in many languages.',
+  }),
+  make({
+    id: 'ch25-q028', conceptId: 'culture.foreign-worker-counseling', format: 'reading', difficulty: 2,
+    prompt: PROMPTS.readMatch,
+    context: { kind: 'passage', text: '티엔 씨는 외국인력상담센터에 전화했습니다. 회사 일과 한국 생활을 물어봤습니다. 상담원이 베트남어로 이야기해서 편했습니다. 다음에도 또 전화하려고 합니다.' },
+    choices: ['센터에 직접 찾아갔습니다.', '한국어로 상담했습니다.', '다시 전화하지 않으려고 합니다.', '한국 생활도 물어봤습니다.'], correctChoiceId: 'd',
+    explanation: '회사 일과 한국 생활을 물어봤습니다: Tien asked about work and about life in Korea, by phone and in Vietnamese.',
+  }),
 ]

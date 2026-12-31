@@ -185,4 +185,18 @@ export const chapter35Questions: Question[] = [
     choices: ['자동차하고 전자 제품이 유명해요.', '저는 한국에서 살고 싶어요.', '한국은 겨울에 추워요.', '한국어 공부가 재미있어요.'], correctChoiceId: 'a',
     explanation: 'The question asks about industries. Cars and electronics are two that Korea is known for.',
   }),
+  make({
+    id: 'ch35-q027', conceptId: 'culture.industry-structure', format: 'dialogue-completion', difficulty: 2,
+    prompt: PROMPTS.blank,
+    context: { kind: 'dialogue', text: '가: 어떤 회사에서 일하세요?\n나: 휴대폰 부품을 만드는 회사예요. (          )' },
+    choices: ['농업이에요.', '어업이에요.', '제조업이에요.', '임업이에요.'], correctChoiceId: 'c',
+    explanation: '제조업 is manufacturing, making things in factories. 농업 is farming, 어업 fishing and 임업 forestry.',
+  }),
+  make({
+    id: 'ch35-q028', conceptId: 'culture.industry-structure', format: 'reading', difficulty: 2,
+    prompt: PROMPTS.readMatch,
+    context: { kind: 'passage', text: '옛날에는 한국에 농사를 짓는 사람이 많았습니다. 지금은 공장이나 회사에서 일하는 사람이 더 많습니다. 하지만 농업은 지금도 중요합니다. 우리가 매일 먹는 음식을 만들기 때문입니다.' },
+    choices: ['지금은 농사를 짓는 사람이 더 많습니다.', '옛날에는 농사를 안 지었습니다.', '농업은 이제 필요 없습니다.', '농업은 지금도 중요합니다.'], correctChoiceId: 'd',
+    explanation: 'Fewer people farm now, but 농업은 지금도 중요합니다 because it gives us food every day.',
+  }),
 ]

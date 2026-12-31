@@ -184,4 +184,17 @@ export const chapter40Questions: Question[] = [
     choices: ['안 쓰는 기계와 불을 끄세요.', '에어컨을 켜고 창문을 여세요.', '밤에도 불을 켜 놓으세요.', '온도를 많이 낮추세요.'], correctChoiceId: 'a',
     explanation: 'Turning off machines and lights that are not in use saves energy.',
   }),
+  make({
+    id: 'ch40-q027', conceptId: 'culture.ecofriendly-energy', format: 'vocabulary', difficulty: 1,
+    prompt: '바람으로 만드는 에너지는 무엇입니까?',
+    choices: ['풍력', '태양광', '수력', '지열'], correctChoiceId: 'a',
+    explanation: '풍력 is wind energy. 태양광 comes from sunlight, 수력 from water and 지열 from heat inside the Earth.',
+  }),
+  make({
+    id: 'ch40-q028', conceptId: 'culture.ecofriendly-energy', format: 'reading', difficulty: 2,
+    prompt: PROMPTS.readMatch,
+    context: { kind: 'passage', text: '우리 회사는 이제 종이컵을 쓰지 않습니다. 직원들은 자기 컵을 가지고 옵니다. 마지막에 퇴근하는 사람은 불을 모두 끕니다. 그래서 쓰레기와 전기 요금이 줄었습니다.' },
+    choices: ['회사에서 종이컵을 씁니다.', '전기 요금이 줄었습니다.', '퇴근할 때 불을 켜 놓습니다.', '쓰레기가 더 많아졌습니다.'], correctChoiceId: 'b',
+    explanation: '쓰레기와 전기 요금이 줄었습니다: both the trash and the electricity bill went down.',
+  }),
 ]

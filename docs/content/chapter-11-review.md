@@ -65,3 +65,7 @@ Each drill gives a dictionary form and an ending, and asks for the right form. T
 **Words.** Drills use only verbs from this chapter's word lists or from earlier chapters (먹다, 마시다, 오다, 가다, 읽다, 배우다).
 
 **Points worth a teacher's check.** 버리어야, 마시어야, and 배우어야 (forms that aren't contracted) are grammatical but rare, so none appears as a choice.
+
+## Questions added 31 December 2026
+
+8 more questions, `ch11-q023` to `ch11-q030`, two each for `vocabulary.laundry`, `vocabulary.cooking`, `grammar.s-irregular`, `culture.waste-separation`. Each had only two questions, so a mistake on one could not be fixed by two other questions on the same concept. All are original, written by Claude from this chapter's lesson and marked `draft`; no Korean teacher has checked them.

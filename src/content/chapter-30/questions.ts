@@ -184,4 +184,18 @@ export const chapter30Questions: Question[] = [
     choices: ['고향 친구들은 드라마를 싫어합니다.', '고향 친구들은 한국 음식을 좋아합니다.', '고향에는 한국 식당이 없습니다.', '고향 친구들은 배우입니다.'], correctChoiceId: 'b',
     explanation: '배우가 먹는 음식도 좋아합니다 means they also like the food the actors eat, and there are now many Korean restaurants.',
   }),
+  make({
+    id: 'ch30-q027', conceptId: 'culture.hallyu-culture', format: 'dialogue-completion', difficulty: 2,
+    prompt: PROMPTS.blank,
+    context: { kind: 'dialogue', text: '가: 한국어 공부를 왜 시작했어요?\n나: (          )' },
+    choices: ['한국 노래를 좋아해서 시작했어요.', '한국어 책이 무거워요.', '내일 시험이 있어요.', '한국어 수업은 두 시에 끝나요.'], correctChoiceId: 'a',
+    explanation: '왜 asks for a reason, and -아/어서 gives it. Many fans first meet Korean through songs or dramas.',
+  }),
+  make({
+    id: 'ch30-q028', conceptId: 'culture.hallyu-culture', format: 'reading', difficulty: 2,
+    prompt: PROMPTS.readMatch,
+    context: { kind: 'passage', text: '주말에 동료들과 야구장에 갔습니다. 저는 야구를 잘 모르지만 같이 응원 노래를 불렀습니다. 치킨도 먹었습니다. 정말 재미있어서 다음 달에 또 갈 겁니다.' },
+    choices: ['저는 야구를 잘 압니다.', '다음 달에 다시 야구장에 갈 겁니다.', '응원 노래를 안 불렀습니다.', '혼자 야구를 봤습니다.'], correctChoiceId: 'b',
+    explanation: '다음 달에 또 갈 겁니다: the writer plans to go again next month.',
+  }),
 ]

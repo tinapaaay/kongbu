@@ -64,3 +64,7 @@ Existing IDs were checked first; none collide. Keys: a 7, b 7, c 6, d 6.
 8 draft items (keys a d b c b c d a), covering every concept in the chapter, read by the device’s Korean voice. The scripts are original and were compared with the book’s p.79 listening items and dialogues so as not to repeat them. They use only grammar taught through Chapter 3. Written by Claude; no human Korean teacher has checked them.
 
 For the teacher: l007 asks for a fact about Busan from the culture note, so it tests more than hearing. Check that is fair at this level.
+
+## Questions added 31 December 2026
+
+2 more questions, `ch3-q027` to `ch3-q028`, two each for `culture.korean-cities`. It had only two questions, so a mistake on one could not be fixed by two other questions on the same concept. All are original, written by Claude from this chapter's lesson and marked `draft`; no Korean teacher has checked them.

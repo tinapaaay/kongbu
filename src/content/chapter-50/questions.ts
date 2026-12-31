@@ -184,4 +184,18 @@ export const chapter50Questions: Question[] = [
     choices: ['빨리 119에 신고하세요.', '사진을 찍으세요.', '나무를 심으세요.', '내일 신고하세요.'], correctChoiceId: 'a',
     explanation: 'If you see a fire on a mountain, call 119 right away.',
   }),
+  make({
+    id: 'ch50-q027', conceptId: 'culture.forest-resources', format: 'dialogue-completion', difficulty: 2,
+    prompt: PROMPTS.blank,
+    context: { kind: 'dialogue', text: '가: 산에서 담배를 피워도 돼요?\n나: 아니요, (          )' },
+    choices: ['산불이 날 수 있어요.', '나무를 심어야 해요.', '산이 너무 높아요.', '공기가 깨끗해요.'], correctChoiceId: 'a',
+    explanation: '산불 is a forest fire. Never smoke or light a fire on a mountain.',
+  }),
+  make({
+    id: 'ch50-q028', conceptId: 'culture.forest-resources', format: 'reading', difficulty: 2,
+    prompt: PROMPTS.readMatch,
+    context: { kind: 'passage', text: '한국에는 산이 많습니다. 옛날에는 나무가 없는 산이 많았지만 사람들이 오랫동안 나무를 심었습니다. 지금은 산이 푸릅니다. 주말에는 등산하는 사람도 많습니다.' },
+    choices: ['한국에는 산이 거의 없습니다.', '사람들이 산에 나무를 심었습니다.', '옛날 산에는 나무가 아주 많았습니다.', '주말에는 산에 사람이 없습니다.'], correctChoiceId: 'b',
+    explanation: '사람들이 오랫동안 나무를 심었습니다: people planted trees for many years, so the mountains are green now.',
+  }),
 ]

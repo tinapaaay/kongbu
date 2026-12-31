@@ -185,4 +185,18 @@ export const chapter31Questions: Question[] = [
     choices: ['반장님은 저에게 반말을 하십니다.', '저는 후배에게도 존댓말을 합니다.', '저는 회사에서 제일 어립니다.', '저는 후배에게 반말을 합니다.'], correctChoiceId: 'b',
     explanation: '후배에게도 means “to junior coworkers too.” The writer uses 존댓말 with everyone.',
   }),
+  make({
+    id: 'ch31-q027', conceptId: 'culture.workplace-language', format: 'dialogue-completion', difficulty: 2,
+    prompt: PROMPTS.blank,
+    context: { kind: 'dialogue', text: '가: 그분은 저보다 먼저 회사에 들어왔어요. 어떻게 불러요?\n나: 보통 “(          )”이라고 불러요.' },
+    choices: ['후배님', '손님', '선배님', '아드님'], correctChoiceId: 'c',
+    explanation: 'Someone who joined before you is a 선배, so say 선배님. 후배 is someone who joined later.',
+  }),
+  make({
+    id: 'ch31-q028', conceptId: 'culture.workplace-language', format: 'reading', difficulty: 2,
+    prompt: PROMPTS.readMatch,
+    context: { kind: 'passage', text: '저는 처음에 팀장님을 “민호 씨”라고 불렀습니다. 선배가 “윗사람에게는 ‘씨’를 쓰지 마세요.”라고 말했습니다. 그래서 팀장님께 사과했습니다. 지금은 “팀장님”이라고 부릅니다.' },
+    choices: ['지금도 “민호 씨”라고 부릅니다.', '팀장님이 저에게 사과했습니다.', '선배는 아무 말도 하지 않았습니다.', '지금은 “팀장님”이라고 부릅니다.'], correctChoiceId: 'd',
+    explanation: 'Don’t use 씨 for someone above you. The writer now uses the title, 팀장님.',
+  }),
 ]

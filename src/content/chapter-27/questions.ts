@@ -184,4 +184,18 @@ export const chapter27Questions: Question[] = [
     choices: ['오늘 회사에 갔습니다.', '오늘은 국경일입니다.', '국기를 안 달았습니다.', '아침에 행사를 봤습니다.'], correctChoiceId: 'b',
     explanation: '개천절 is one of Korea’s national holidays (국경일). The flag went up in the morning, and the event was in the afternoon.',
   }),
+  make({
+    id: 'ch27-q027', conceptId: 'culture.special-days-in-korea', format: 'dialogue-completion', difficulty: 2,
+    prompt: PROMPTS.blank,
+    context: { kind: 'dialogue', text: '가: 토요일에 동료 결혼식에 가요. 뭘 준비해야 돼요?\n나: (          )' },
+    choices: ['조의금을 봉투에 넣어 가세요.', '미역국을 끓여 가세요.', '축의금을 봉투에 넣어 가세요.', '국기를 가지고 가세요.'], correctChoiceId: 'c',
+    explanation: '축의금 is gift money for a wedding. 조의금 is for a funeral.',
+  }),
+  make({
+    id: 'ch27-q028', conceptId: 'culture.special-days-in-korea', format: 'reading', difficulty: 2,
+    prompt: PROMPTS.readMatch,
+    context: { kind: 'passage', text: '지난 토요일에 반장님 딸의 돌잔치에 갔습니다. 돌은 아기의 첫 번째 생일입니다. 가족과 친구들이 많이 왔습니다. 저는 아기 옷을 선물했습니다.' },
+    choices: ['반장님이 결혼했습니다.', '돈을 선물했습니다.', '가족만 왔습니다.', '아기의 생일을 축하했습니다.'], correctChoiceId: 'd',
+    explanation: '돌 is a baby’s first birthday, and 돌잔치 is the party for it.',
+  }),
 ]

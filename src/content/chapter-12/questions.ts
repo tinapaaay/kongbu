@@ -364,4 +364,18 @@ export const chapter12Questions: Question[] = [
     explanation:
       'You can wave a taxi down on the street or call one with an app. Busy express-bus routes run late at night, only big cities have a metro, and a 마을버스 stays inside one neighborhood.',
   }),
+  q({
+    id: 'ch12-q027', conceptId: 'culture.public-transport', format: 'dialogue-completion', difficulty: 2,
+    prompt: PROMPTS.blank,
+    context: { kind: 'dialogue', text: '가: 서울에서 부산까지 뭐가 제일 빨라요?\n나: (          )가 제일 빨라요.' },
+    choices: ['KTX', '무궁화호', '시내버스', '고속버스'], correctChoiceId: 'a',
+    explanation: 'KTX is the bullet train, about two and a half hours to Busan. 무궁화호 is a slower train, and a 시내버스 stays in the city.',
+  }),
+  q({
+    id: 'ch12-q028', conceptId: 'culture.public-transport', format: 'reading', difficulty: 2,
+    prompt: PROMPTS.readMatch,
+    context: { kind: 'passage', text: '내일 친구하고 대전에 가요. 표는 어제 앱으로 샀어요. 고속버스는 아침 아홉 시에 출발해요. 두 시간쯤 걸려요.' },
+    choices: ['기차로 대전에 가요.', '버스표를 벌써 샀어요.', '내일 혼자 가요.', '아홉 시에 대전에 도착해요.'], correctChoiceId: 'b',
+    explanation: '표는 어제 앱으로 샀어요: the ticket is already bought. The bus leaves at nine and arrives at about eleven.',
+  }),
 ]

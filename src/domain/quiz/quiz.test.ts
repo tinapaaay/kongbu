@@ -93,8 +93,9 @@ describe('buildChapterSession', () => {
   })
 
   it('prefers unseen questions over ones already answered correctly', () => {
-    const seen = chapter11.slice(0, 12)
-    const unseen = chapter11.slice(12).map((q) => q.id)
+    // Ten unseen questions that cover every concept, so none has to be swapped for coverage.
+    const unseen = chapter11.slice(12, 22).map((q) => q.id)
+    const seen = chapter11.filter((q) => !unseen.includes(q.id))
     const attempts = seen.map((q) => makeAttempt({ questionId: q.id, conceptId: q.conceptId, isCorrect: true }))
     expect(build({ attempts }).questionIds.sort()).toEqual(unseen.sort())
   })

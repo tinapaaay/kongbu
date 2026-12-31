@@ -184,4 +184,18 @@ export const chapter52Questions: Question[] = [
     choices: ['닭을 사 오세요.', '한 시간 동안 만드세요.', '먼저 채소를 사세요.', '몇 분만 데우면 돼요.'], correctChoiceId: 'd',
     explanation: '다 된 음식 is a ready meal, so you only heat it for a few minutes.',
   }),
+  make({
+    id: 'ch52-q027', conceptId: 'culture.k-food', format: 'dialogue-completion', difficulty: 2,
+    prompt: PROMPTS.blank,
+    context: { kind: 'dialogue', text: '가: 이 만두를 먹어도 될까요? 소비 기한이 지난주까지예요.\n나: (          )' },
+    choices: ['먹지 말고 버리세요.', '맛있게 드세요.', '다음 주에 드세요.', '동생에게 주세요.'], correctChoiceId: 'a',
+    explanation: '소비 기한 is the last day you can eat food safely. It has passed, so throw the food away.',
+  }),
+  make({
+    id: 'ch52-q028', conceptId: 'culture.k-food', format: 'reading', difficulty: 2,
+    prompt: PROMPTS.readMatch,
+    context: { kind: 'passage', text: '한국 만두는 여러 나라에서 인기가 많습니다. 나라마다 좋아하는 맛이 달라서 만두에 넣는 재료도 다릅니다. 고기를 안 먹는 사람을 위해서 채소만 넣은 만두도 있습니다.' },
+    choices: ['한국 만두는 한국에서만 팝니다.', '고기가 없는 만두도 있습니다.', '모든 만두에 고기가 들어갑니다.', '만두의 맛은 모두 같습니다.'], correctChoiceId: 'b',
+    explanation: '채소만 넣은 만두 has only vegetables in it, so it has no meat.',
+  }),
 ]

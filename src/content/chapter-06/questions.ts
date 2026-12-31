@@ -189,4 +189,41 @@ export const chapter6Questions: Question[] = [
     choices: ['eaten alone at your desk', 'skipped to finish early', 'eaten after 3 PM', 'a group meal with colleagues'], correctChoiceId: 'd',
     explanation: 'Colleagues usually eat lunch together, often from noon to 1 PM, in a company cafeteria or a nearby restaurant.',
   }),
+  q({
+    id: 'ch6-q027', conceptId: 'vocabulary.clock-minutes', format: 'vocabulary', difficulty: 2,
+    prompt: 'Which one is 3:10?',
+    choices: ['세 시 십 분', '삼 시 십 분', '세 시 열 분', '삼 시 열 분'], correctChoiceId: 'a',
+    explanation: 'Hours use 하나, 둘, 셋 (세 시) and minutes use 일, 이, 삼 (십 분).',
+  }),
+  q({
+    id: 'ch6-q028', conceptId: 'vocabulary.clock-minutes', format: 'vocabulary', difficulty: 1,
+    prompt: 'What time is 다섯 시 오십 분?',
+    choices: ['5:15', '5:50', '4:50', '5:05'], correctChoiceId: 'b',
+    explanation: '다섯 시 is five o’clock and 오십 is 50, so it is 5:50. Fifteen would be 십오.',
+  }),
+  q({
+    id: 'ch6-q029', conceptId: 'vocabulary.workplace-spots', format: 'dialogue-completion', difficulty: 1,
+    prompt: PROMPTS.blank,
+    context: { kind: 'dialogue', text: '가: 어디에 가요?\n나: (          )에 가요. 과자를 사요.' },
+    choices: ['휴게실', '공원', '매점', '화장실'], correctChoiceId: 'c',
+    explanation: 'You buy snacks at the 매점, the snack bar. 휴게실 is a room for resting.',
+  }),
+  q({
+    id: 'ch6-q030', conceptId: 'vocabulary.workplace-spots', format: 'vocabulary', difficulty: 1,
+    prompt: 'Which word means park?',
+    choices: ['매점', '휴게실', '회사', '공원'], correctChoiceId: 'd',
+    explanation: '공원 is park. 매점 is a snack bar, 휴게실 is a lounge and 회사 is a company.',
+  }),
+  q({
+    id: 'ch6-q031', conceptId: 'culture.office-workday', format: 'reading', difficulty: 1,
+    prompt: 'What is a 구내식당?',
+    choices: ['A cafeteria inside the company', 'A restaurant in a train station', 'A shop that sells uniforms', 'A room for meetings'], correctChoiceId: 'a',
+    explanation: 'Many workers eat lunch together in the 구내식당, the company cafeteria.',
+  }),
+  q({
+    id: 'ch6-q032', conceptId: 'culture.office-workday', format: 'reading', difficulty: 2,
+    prompt: 'What do people often say just before they start lunch together?',
+    choices: ['잘 먹었습니다', '잘 먹겠습니다', '안녕히 가세요', '처음 뵙겠습니다'], correctChoiceId: 'b',
+    explanation: '잘 먹겠습니다 comes before the meal. 잘 먹었습니다 comes after it.',
+  }),
 ]

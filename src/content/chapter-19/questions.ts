@@ -1,5 +1,5 @@
 import type { Question } from '../schemas'
-import { questionMaker } from '../questionBuilder'
+import { PROMPTS, questionMaker } from '../questionBuilder'
 const make = questionMaker('ch19')
 
 /** Original draft content; pending Korean teacher review. */
@@ -475,5 +475,19 @@ make({
   ],
   correctChoiceId: 'b',
   explanation: '떡국 is traditionally shared at Lunar New Year; 삼계탕 is associated with summer 복날.'
-})
+}),
+  make({
+    id: 'ch19-q027', conceptId: 'culture.special-occasion-food', format: 'sentence-completion', difficulty: 1,
+    prompt: PROMPTS.blank,
+    context: { kind: 'sentence', text: '한국 사람들은 여름 복날에 (          )을 많이 먹어요. 닭고기 음식이에요.' },
+    choices: ['미역국', '떡국', '삼계탕', '김밥'], correctChoiceId: 'c',
+    explanation: '삼계탕 is chicken soup eaten on 복날, the hottest days of summer. 떡국 is for Lunar New Year.',
+  }),
+  make({
+    id: 'ch19-q028', conceptId: 'culture.special-occasion-food', format: 'reading', difficulty: 2,
+    prompt: PROMPTS.readMatch,
+    context: { kind: 'passage', text: '오늘은 제 생일이에요. 아침에 룸메이트가 미역국을 끓여 줬어요. 소고기도 넣어서 맛있었어요. 정말 고마웠어요.' },
+    choices: ['제가 미역국을 끓였어요.', '오늘은 룸메이트 생일이에요.', '미역국에 고기가 없었어요.', '룸메이트가 미역국을 만들었어요.'], correctChoiceId: 'd',
+    explanation: '룸메이트가 미역국을 끓여 줬어요: the roommate made birthday soup for the writer, with beef in it.',
+  }),
 ]

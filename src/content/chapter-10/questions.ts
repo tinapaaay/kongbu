@@ -186,4 +186,29 @@ export const chapter10Questions: Question[] = [
     choices: ['to close', 'to be messy', 'to put in', 'to hold'], correctChoiceId: 'd',
     explanation: '들다 is to hold. 닫다 is to close and 넣다 to put in.',
   }),
+  q({
+    id: 'ch10-q027', conceptId: 'vocabulary.fruit-and-shop-words', format: 'vocabulary', difficulty: 1,
+    prompt: 'Which one is not a fruit?',
+    choices: ['상자', '수박', '딸기', '오렌지'], correctChoiceId: 'a',
+    explanation: '상자 is a box. 수박 is watermelon, 딸기 is strawberry and 오렌지 is orange.',
+  }),
+  q({
+    id: 'ch10-q028', conceptId: 'vocabulary.fruit-and-shop-words', format: 'dialogue-completion', difficulty: 1,
+    prompt: PROMPTS.blank,
+    context: { kind: 'dialogue', text: '가: 수박이 얼마예요?\n나: 만 (          )이에요.' },
+    choices: ['분', '원', '월', '층'], correctChoiceId: 'b',
+    explanation: '얼마예요? asks the price, and Korean prices are in 원: 만 원 is 10,000 won.',
+  }),
+  q({
+    id: 'ch10-q029', conceptId: 'culture.unmanned-stores', format: 'reading', difficulty: 1,
+    prompt: 'The screen in a store says 셀프 계산. What should you do?',
+    choices: ['Wait for a clerk to come', 'Show your ID at the door', 'Pay by yourself at the machine', 'Ask for your money back'], correctChoiceId: 'c',
+    explanation: '셀프 is self and 계산 is paying, so you scan your items and pay by yourself.',
+  }),
+  q({
+    id: 'ch10-q030', conceptId: 'culture.unmanned-stores', format: 'reading', difficulty: 2,
+    prompt: 'Why can you use an unmanned store even with little Korean?',
+    choices: ['A clerk speaks every language', 'Every item has the same price', 'You order by phone first', 'The screen shows pictures and prices'], correctChoiceId: 'd',
+    explanation: 'There is no clerk to talk to. You follow the pictures and prices on the screen.',
+  }),
 ]

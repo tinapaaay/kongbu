@@ -184,4 +184,17 @@ export const chapter55Questions: Question[] = [
     choices: ['색깔은 뜻이 없습니다.', '빨간색 표지는 조심하라는 뜻입니다.', '노란색 표지는 해도 되는 일입니다.', '파란색 표지는 해야 하는 일입니다.'], correctChoiceId: 'd',
     explanation: '파란색은 꼭 해야 하는 일을 알려 줍니다: blue signs show what you must do.',
   }),
+  make({
+    id: 'ch55-q027', conceptId: 'culture.mandatory-signs', format: 'vocabulary', difficulty: 1,
+    prompt: '‘안전모를 착용하시오’와 뜻이 같은 것을 고르십시오.',
+    choices: ['안전모를 벗으세요.', '안전모를 쓰지 마세요.', '안전모를 쓰세요.', '안전모를 사세요.'], correctChoiceId: 'c',
+    explanation: '착용하다 is a formal word for wearing, and -(으)시오 is the order used on signs. In speech: 안전모를 쓰세요.',
+  }),
+  make({
+    id: 'ch55-q028', conceptId: 'culture.mandatory-signs', format: 'reading', difficulty: 2,
+    prompt: PROMPTS.readMatch,
+    context: { kind: 'passage', text: '계단 옆에 ‘손잡이를 사용하시오’라는 파란색 표지가 있습니다. 어제 한 동료가 손잡이를 잡지 않고 내려가다가 넘어졌습니다. 다행히 많이 다치지 않았습니다. 이제는 모두 손잡이를 잡습니다.' },
+    choices: ['표지는 빨간색입니다.', '동료는 손잡이를 잡고 있었습니다.', '동료가 많이 다쳤습니다.', '지금은 모두 손잡이를 잡습니다.'], correctChoiceId: 'd',
+    explanation: '이제는 모두 손잡이를 잡습니다: now everyone uses the handrail, as the blue sign says.',
+  }),
 ]

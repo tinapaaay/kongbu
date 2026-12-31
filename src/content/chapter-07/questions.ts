@@ -189,4 +189,43 @@ export const chapter7Questions: Question[] = [
     choices: ['Three months of rain in summer', 'Four clear seasons in a year', 'About three cold days, then four milder days, in winter', 'Four hot days, then three cool days, in fall'], correctChoiceId: 'c',
     explanation: '삼 is three and 사 is four: 한 (cold) and 온 (warm). It describes winter weeks with about three cold days and four milder ones.',
   }),
+  q({
+    id: 'ch7-q027', conceptId: 'vocabulary.describing-words', format: 'vocabulary', difficulty: 1,
+    prompt: 'You can’t answer any question on the test. How is the test?',
+    choices: ['쉬워요', '차가워요', '어려워요', '뜨거워요'], correctChoiceId: 'c',
+    explanation: '어렵다 is difficult: 어려워요. 쉬워요 is the opposite, easy.',
+  }),
+  q({
+    id: 'ch7-q028', conceptId: 'vocabulary.describing-words', format: 'sentence-completion', difficulty: 1,
+    prompt: 'Choose the word that fits the sentence.',
+    context: { kind: 'sentence', text: '아이스크림은 (          ).' },
+    choices: ['뜨거워요', '어려워요', '쉬워요', '차가워요'], correctChoiceId: 'd',
+    explanation: 'Ice cream is cold to touch, so use 차갑다: 차가워요.',
+  }),
+  q({
+    id: 'ch7-q029', conceptId: 'vocabulary.degree-words', format: 'sentence-completion', difficulty: 1,
+    prompt: 'Choose the word that fits the sentence.',
+    context: { kind: 'sentence', text: '오늘은 비가 (          ) 와요.' },
+    choices: ['많이', '별로', '언제', '어디'], correctChoiceId: 'a',
+    explanation: '많이 means a lot: 비가 많이 와요 (it rains a lot). 별로 needs a negative such as 안.',
+  }),
+  q({
+    id: 'ch7-q030', conceptId: 'vocabulary.degree-words', format: 'dialogue-completion', difficulty: 2,
+    prompt: PROMPTS.blank,
+    context: { kind: 'dialogue', text: '가: 영어가 어려워요?\n나: 아니요, 별로 (          ).' },
+    choices: ['어려워요', '안 어려워요', '많이 어려워요', '너무 어려워요'], correctChoiceId: 'b',
+    explanation: '별로 goes with a negative: 별로 안 어려워요 (it isn’t really difficult).',
+  }),
+  q({
+    id: 'ch7-q031', conceptId: 'culture.korean-seasons', format: 'reading', difficulty: 1,
+    prompt: 'When do cherry blossoms usually fill Korea’s parks?',
+    choices: ['In August', 'In October', 'In April', 'In January'], correctChoiceId: 'c',
+    explanation: 'Cherry blossoms come in spring, around April. Fall has colorful leaves instead.',
+  }),
+  q({
+    id: 'ch7-q032', conceptId: 'culture.korean-seasons', format: 'reading', difficulty: 2,
+    prompt: 'The news says 미세먼지 is high today. What do many people do?',
+    choices: ['Take an umbrella', 'Put on thick gloves', 'Take off their shoes', 'Wear a mask outside'], correctChoiceId: 'd',
+    explanation: '미세먼지 is fine dust in the air, most common in spring. A mask helps when the level is high.',
+  }),
 ]

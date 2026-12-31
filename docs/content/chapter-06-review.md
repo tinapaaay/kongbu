@@ -72,3 +72,7 @@ Existing IDs were checked first; none collide (`grammar.eseo-kkaji` already exis
 - **Lesson example and listening item ch6-l004:** 어제 밤에 → 어젯밤에, the standard word for “last night”.
 
 Statuses are unchanged. See [what this read covered](teacher-review.md#ai-proofread-29-december-2026).
+
+## Questions added 31 December 2026
+
+6 more questions, `ch6-q027` to `ch6-q032`, two each for `vocabulary.clock-minutes`, `vocabulary.workplace-spots`, `culture.office-workday`. Each had only two questions, so a mistake on one could not be fixed by two other questions on the same concept. All are original, written by Claude from this chapter's lesson and marked `draft`; no Korean teacher has checked them.

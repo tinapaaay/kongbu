@@ -184,4 +184,18 @@ export const chapter37Questions: Question[] = [
     choices: ['냉장고에 음식을 넣으세요.', '새 옷을 사세요.', '냉장고를 많이 여세요.', '서비스 센터에 전화해 보세요.'], correctChoiceId: 'd',
     explanation: 'When an appliance breaks, you call the service center.',
   }),
+  make({
+    id: 'ch37-q027', conceptId: 'culture.home-appliances', format: 'dialogue-completion', difficulty: 2,
+    prompt: PROMPTS.blank,
+    context: { kind: 'dialogue', text: '가: 밖에서도 집에 있는 에어컨을 켤 수 있어요?\n나: 네, (          )' },
+    choices: ['창문을 열면 돼요.', '집에 가서 켜면 돼요.', '휴대폰으로 켜면 돼요.', '에어컨을 끄면 돼요.'], correctChoiceId: 'c',
+    explanation: 'Many new appliances are smart, so you can turn them on with your phone from outside.',
+  }),
+  make({
+    id: 'ch37-q028', conceptId: 'culture.home-appliances', format: 'reading', difficulty: 2,
+    prompt: PROMPTS.readMatch,
+    context: { kind: 'passage', text: '기숙사 방에는 냉장고와 에어컨이 있습니다. 그래서 따로 사지 않아도 됩니다. 전자레인지는 없어서 제가 하나 샀습니다. 영수증과 설명서는 서랍에 잘 보관했습니다.' },
+    choices: ['냉장고를 샀습니다.', '영수증을 버렸습니다.', '방에 에어컨이 없습니다.', '전자레인지를 샀습니다.'], correctChoiceId: 'd',
+    explanation: '전자레인지는 없어서 제가 하나 샀습니다: only the microwave was missing.',
+  }),
 ]

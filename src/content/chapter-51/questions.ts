@@ -184,4 +184,18 @@ export const chapter51Questions: Question[] = [
     choices: ['그럼 제주도에 가 보세요.', '그럼 명동에 가 보세요.', '그럼 경복궁에 가 보세요.', '그럼 부산 바다에 가 보세요.'], correctChoiceId: 'a',
     explanation: 'Hallasan, the highest mountain in South Korea, is on Jeju Island.',
   }),
+  make({
+    id: 'ch51-q027', conceptId: 'culture.tourist-spots', format: 'dialogue-completion', difficulty: 1,
+    prompt: PROMPTS.blank,
+    context: { kind: 'dialogue', text: '가: 이 도시의 지도가 필요한데 어디에서 받을 수 있어요?\n나: (          )' },
+    choices: ['세탁소에 맡기면 돼요.', '저는 지도를 잘 못 봐요.', '관광 안내소에 가면 무료로 줘요.', '어제 사진을 많이 찍었어요.'], correctChoiceId: 'c',
+    explanation: '어디에서 asks where. A tourist office (관광 안내소) often has free maps.',
+  }),
+  make({
+    id: 'ch51-q028', conceptId: 'culture.tourist-spots', format: 'reading', difficulty: 3,
+    prompt: PROMPTS.readMatch,
+    context: { kind: 'passage', text: '지난 주말에 경주로 여행을 갔다 왔습니다. 불국사와 석굴암을 구경했는데 단풍이 들어서 정말 아름다웠습니다. 사람이 많을 것 같아서 기차표는 한 달 전에 예매했습니다.' },
+    choices: ['경주에서 바다를 구경했습니다.', '기차표를 사지 못했습니다.', '여름에 여행을 했습니다.', '가을에 경주에 갔습니다.'], correctChoiceId: 'd',
+    explanation: '단풍 is autumn leaves, so the trip was in fall.',
+  }),
 ]

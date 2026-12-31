@@ -43,3 +43,7 @@ Checked on 29 December 2026 on Linux, with the parts of `npm run verify` run sep
 - Lint, typecheck, design checks, production build, chapter download limits, secret scan and tutor dry run passed. The first download is 156.4 KB of its 165 KB budget.
 - 676 unit/component tests, 129 app browser tests and 2 sync browser tests passed.
 - Sound on a real iPhone remains unchecked.
+
+## Questions added 31 December 2026
+
+2 more questions, `ch40-q027` to `ch40-q028`, two each for `culture.ecofriendly-energy`. It had only two questions, so a mistake on one could not be fixed by two other questions on the same concept. All are original, written by Claude from this chapter's lesson and marked `draft`; no Korean teacher has checked them.

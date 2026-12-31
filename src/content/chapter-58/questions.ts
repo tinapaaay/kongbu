@@ -184,4 +184,18 @@ export const chapter58Questions: Question[] = [
     choices: ['계약서를 받아서 보관해야 합니다.', '계약서는 회사만 가지고 있습니다.', '읽지 않고 서명해도 됩니다.', '통역은 부탁할 수 없습니다.'], correctChoiceId: 'a',
     explanation: '한 부를 받아서 잘 보관해야 합니다: get a copy and keep it.',
   }),
+  make({
+    id: 'ch58-q027', conceptId: 'culture.standard-labor-contract', format: 'dialogue-completion', difficulty: 2,
+    prompt: PROMPTS.blank,
+    context: { kind: 'dialogue', text: '가: 기숙사비를 제가 내야 하는지 어떻게 알 수 있어요?\n나: (          )' },
+    choices: ['근로 계약서를 확인해 보세요.', '기숙사를 청소해 보세요.', '월급을 많이 받으세요.', '다음 달에 이사하세요.'], correctChoiceId: 'a',
+    explanation: 'The contract must show how much of the housing cost you pay.',
+  }),
+  make({
+    id: 'ch58-q028', conceptId: 'culture.standard-labor-contract', format: 'reading', difficulty: 2,
+    prompt: PROMPTS.readMatch,
+    context: { kind: 'passage', text: '제 계약 기간은 일 년이고 처음 세 달은 수습 기간입니다. 하루에 여덟 시간 일하고 한 시간 쉽니다. 월급은 매달 십 일에 받습니다. 토요일과 일요일에는 일하지 않습니다.' },
+    choices: ['수습 기간이 일 년입니다.', '일주일에 이틀 쉽니다.', '월급은 매주 받습니다.', '하루에 세 시간 쉽니다.'], correctChoiceId: 'b',
+    explanation: '토요일과 일요일에는 일하지 않습니다: two days off each week. 수습 기간 is the probationary period.',
+  }),
 ]

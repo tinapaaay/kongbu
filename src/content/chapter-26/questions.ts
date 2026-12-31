@@ -184,4 +184,18 @@ export const chapter26Questions: Question[] = [
     choices: ['제가 먼저 밥을 먹었습니다.', '과장님이 먼저 식사를 시작하셨습니다.', '저는 밥을 먹고 바로 집에 갔습니다.', '우리는 식당에서 저녁을 먹었습니다.'], correctChoiceId: 'b',
     explanation: '과장님이 먼저 숟가락을 드셨습니다: the manager started first. The writer finished early but stayed in the seat.',
   }),
+  make({
+    id: 'ch26-q027', conceptId: 'culture.dining-etiquette', format: 'dialogue-completion', difficulty: 2,
+    prompt: PROMPTS.blank,
+    context: { kind: 'dialogue', text: '가: 저는 다 먹었어요. 먼저 일어나도 돼요?\n나: 할아버지께서 아직 드시고 계세요. (          )' },
+    choices: ['조금만 더 기다리세요.', '지금 바로 나가세요.', '그릇을 들고 드세요.', '크게 노래하세요.'], correctChoiceId: 'a',
+    explanation: 'If you finish first, stay in your seat until the oldest person is done.',
+  }),
+  make({
+    id: 'ch26-q028', conceptId: 'culture.dining-etiquette', format: 'sentence-completion', difficulty: 1,
+    prompt: PROMPTS.blank,
+    context: { kind: 'sentence', text: '한국에서는 보통 국을 (          )으로 먹어요.' },
+    choices: ['젓가락', '숟가락', '손', '컵'], correctChoiceId: 'b',
+    explanation: 'The spoon (숟가락) is for soup and rice. Chopsticks (젓가락) are for side dishes.',
+  }),
 ]

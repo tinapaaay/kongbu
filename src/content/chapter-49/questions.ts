@@ -184,4 +184,18 @@ export const chapter49Questions: Question[] = [
     choices: ['담당자에게 연락해야 합니다.', '전선을 손으로 치웁니다.', '다른 사람들을 부릅니다.', '끊어진 전선은 안전합니다.'], correctChoiceId: 'a',
     explanation: '담당자에게 바로 연락하세요: call the person in charge right away.',
   }),
+  make({
+    id: 'ch49-q027', conceptId: 'culture.connecting-wires', format: 'dialogue-completion', difficulty: 2,
+    prompt: PROMPTS.blank,
+    context: { kind: 'dialogue', text: '가: 젖은 손으로 스위치를 만져도 돼요?\n나: 안 돼요. (          )' },
+    choices: ['손이 깨끗해져요.', '불이 밝아져요.', '감전될 수 있어요.', '스위치가 예뻐요.'], correctChoiceId: 'c',
+    explanation: '감전 is an electric shock. Water carries electricity, so keep your hands dry.',
+  }),
+  make({
+    id: 'ch49-q028', conceptId: 'culture.connecting-wires', format: 'reading', difficulty: 2,
+    prompt: PROMPTS.readMatch,
+    context: { kind: 'passage', text: '어제 공장 전등이 갑자기 꺼졌습니다. 우리는 전선을 만지지 않고 전기 기사님을 불렀습니다. 기사님은 먼저 전원을 끄고 오래된 전선을 바꿨습니다.' },
+    choices: ['우리가 전선을 고쳤습니다.', '전원을 켜고 전선을 바꿨습니다.', '전등은 처음부터 꺼져 있었습니다.', '기사님이 전선을 바꿨습니다.'], correctChoiceId: 'd',
+    explanation: 'The electrician (전기 기사) cut the power first and then changed the old wire.',
+  }),
 ]

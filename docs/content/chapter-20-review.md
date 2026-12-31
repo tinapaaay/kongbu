@@ -53,3 +53,7 @@ Check naturalness and beginner difficulty of all examples, contexts, and distrac
 - Existing non-fatal warnings: Fast Refresh export warning in SpeedToggle.tsx and Vite’s large main-chunk warning. No budgets were raised.
 
 Listening validation: `CI=1 npm run verify` passed on 22 December 2026: 518 unit/component tests; 161 browser tests passed, 16 platform-specific skips. All 8 items were answered in the browser using “Read the script instead”; the sound itself was not listened to, on a computer or a real iPhone.
+
+## Questions added 31 December 2026
+
+2 more questions, `ch20-q027` to `ch20-q028`, two each for `culture.delivery-apps`. It had only two questions, so a mistake on one could not be fixed by two other questions on the same concept. All are original, written by Claude from this chapter's lesson and marked `draft`; no Korean teacher has checked them.

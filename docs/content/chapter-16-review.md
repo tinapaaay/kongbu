@@ -47,3 +47,7 @@ Chapter 16 also has original form drills in `src/content/chapter-16/drills.ts`, 
 - **Lesson example for -지만:** 휴가 was translated as “a holiday”. It now says “on vacation”, as in the Chapter 17 word list.
 
 Statuses are unchanged. See [what this read covered](teacher-review.md#ai-proofread-29-december-2026).
+
+## Questions added 31 December 2026
+
+2 more questions, `ch16-q027` to `ch16-q028`, two each for `culture.housing-in-korea`. It had only two questions, so a mistake on one could not be fixed by two other questions on the same concept. All are original, written by Claude from this chapter's lesson and marked `draft`; no Korean teacher has checked them.

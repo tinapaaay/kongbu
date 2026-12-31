@@ -184,4 +184,18 @@ export const chapter59Questions: Question[] = [
     choices: ['예약 없이 가는 것이 좋습니다.', '서류는 나중에 냅니다.', '1345에서는 물어볼 수 없습니다.', '인터넷으로 예약할 수 있습니다.'], correctChoiceId: 'd',
     explanation: '하이코리아 홈페이지에서 날짜와 시간을 고르면 됩니다: you book on the website.',
   }),
+  make({
+    id: 'ch59-q027', conceptId: 'culture.residence-card', format: 'dialogue-completion', difficulty: 2,
+    prompt: PROMPTS.blank,
+    context: { kind: 'dialogue', text: '가: 다른 동네로 이사했어요. 뭘 해야 돼요?\n나: (          )' },
+    choices: ['등록증을 버려야 돼요.', '한국어 시험을 다시 봐야 돼요.', '바뀐 주소를 신고해야 돼요.', '고향에 갔다 와야 돼요.'], correctChoiceId: 'c',
+    explanation: 'If you move, you must report your new address. You can ask how by calling 1345.',
+  }),
+  make({
+    id: 'ch59-q028', conceptId: 'culture.residence-card', format: 'reading', difficulty: 2,
+    prompt: PROMPTS.readMatch,
+    context: { kind: 'passage', text: '한국에 온 지 두 달이 되었습니다. 어제 외국인 등록을 신청했습니다. 신청서와 여권, 사진, 집 계약서를 냈습니다. 등록증은 몇 주 후에 받을 수 있다고 합니다.' },
+    choices: ['사진은 내지 않았습니다.', '한국에 온 지 일 년이 되었습니다.', '등록증을 어제 받았습니다.', '등록증을 아직 받지 못했습니다.'], correctChoiceId: 'd',
+    explanation: '몇 주 후에 받을 수 있다고 합니다: the card will be ready in a few weeks.',
+  }),
 ]

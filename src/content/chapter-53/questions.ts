@@ -184,4 +184,18 @@ export const chapter53Questions: Question[] = [
     choices: ['음료수는 마셔도 됩니다.', '사진을 찍을 수 있습니다.', '물건을 만져 볼 수 있습니다.', '아이들은 뛰어도 됩니다.'], correctChoiceId: 'b',
     explanation: '사진은 찍어도 되지만 플래시는 끄세요: photos are okay without a flash.',
   }),
+  make({
+    id: 'ch53-q027', conceptId: 'culture.more-prohibition-signs', format: 'dialogue-completion', difficulty: 1,
+    prompt: PROMPTS.blank,
+    context: { kind: 'dialogue', text: '가: 노란색 삼각형 표지는 무슨 뜻이에요?\n나: (          )' },
+    choices: ['들어가라는 뜻이에요.', '뛰어가라는 뜻이에요.', '조심하라는 뜻이에요.', '사진을 찍으라는 뜻이에요.'], correctChoiceId: 'c',
+    explanation: 'A yellow triangle means be careful. A red circle with a line means don’t.',
+  }),
+  make({
+    id: 'ch53-q028', conceptId: 'culture.more-prohibition-signs', format: 'reading', difficulty: 2,
+    prompt: PROMPTS.readMatch,
+    context: { kind: 'passage', text: '공원 입구에 표지가 두 개 있습니다. 하나는 ‘수영 금지’이고 다른 하나는 ‘애견 금지’입니다. 저는 강아지와 산책하고 싶어서 다른 공원으로 갔습니다.' },
+    choices: ['이 공원에서 수영할 수 있습니다.', '입구에 표지가 없습니다.', '저는 강아지와 이 공원에 들어갔습니다.', '이 공원에는 개를 데리고 갈 수 없습니다.'], correctChoiceId: 'd',
+    explanation: '애견 금지 means no dogs, so the writer went to a different park.',
+  }),
 ]

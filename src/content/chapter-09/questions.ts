@@ -187,4 +187,16 @@ export const chapter9Questions: Question[] = [
     choices: ['Show your passport', 'Pay by card or phone, then wait for your number', 'Tell the cook your name', 'Wait for a server to write the order'], correctChoiceId: 'b',
     explanation: 'At a kiosk you choose the food and how many, pay by card or phone, and wait for your order number.',
   }),
+  q({
+    id: 'ch9-q027', conceptId: 'culture.korean-meals', format: 'reading', difficulty: 1,
+    prompt: 'At a Korean meal, which food does each person have in their own bowl?',
+    choices: ['Kimchi', 'Seasoned vegetables', 'Rice', 'All the side dishes'], correctChoiceId: 'c',
+    explanation: 'Everyone has their own rice. The side dishes sit in the middle and are shared.',
+  }),
+  q({
+    id: 'ch9-q028', conceptId: 'culture.korean-meals', format: 'reading', difficulty: 2,
+    prompt: 'A restaurant has a corner marked 셀프 (self). What can you do there?',
+    choices: ['Wash your own bowl', 'Cook your own rice', 'Take photos of yourself', 'Take more side dishes yourself'], correctChoiceId: 'd',
+    explanation: 'At the 셀프 corner you refill side dishes yourself, usually for free.',
+  }),
 ]

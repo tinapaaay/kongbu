@@ -49,3 +49,7 @@ Checked on 23 December 2026 on Linux, with the parts of `npm run verify` run sep
 - The failure is the Chapter 11 test “a quiz can be taken with the keyboard alone.” It is intermittent and not caused by this chapter: repeated 15 times each, it failed 5 times on `main` and 4 times on this branch.
 - WebKit was not available, so the Safari and iPhone Safari projects have not been run on this chapter. A pull request’s GitHub check runs them.
 - Sound on a real iPhone remains unchecked.
+
+## Questions added 31 December 2026
+
+2 more questions, `ch26-q027` to `ch26-q028`, two each for `culture.dining-etiquette`. It had only two questions, so a mistake on one could not be fixed by two other questions on the same concept. All are original, written by Claude from this chapter's lesson and marked `draft`; no Korean teacher has checked them.

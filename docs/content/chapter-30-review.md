@@ -48,3 +48,7 @@ Checked on 23 December 2026 on Linux, with the parts of `npm run verify` run sep
 - Browser tests ran in Chromium only: the full Chrome set, plus the phone-width, accessibility and listening files at iPhone size. 105 passed and 2 were skipped.
 - WebKit was not available, so the Safari and iPhone Safari projects have not been run on this chapter. A pull request’s GitHub check runs them.
 - Sound on a real iPhone remains unchecked.
+
+## Questions added 31 December 2026
+
+2 more questions, `ch30-q027` to `ch30-q028`, two each for `culture.hallyu-culture`. It had only two questions, so a mistake on one could not be fixed by two other questions on the same concept. All are original, written by Claude from this chapter's lesson and marked `draft`; no Korean teacher has checked them.

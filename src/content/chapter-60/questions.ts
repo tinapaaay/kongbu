@@ -184,4 +184,17 @@ export const chapter60Questions: Question[] = [
     choices: ['다치면 병원에 가지 않아도 됩니다.', '영수증은 버려도 됩니다.', '서류를 잘 모아 두어야 합니다.', '의사에게 말하면 안 됩니다.'], correctChoiceId: 'c',
     explanation: '진단서와 영수증은 버리지 말고 모아 두세요: keep the papers.',
   }),
+  make({
+    id: 'ch60-q027', conceptId: 'culture.insurance-for-workers', format: 'vocabulary', difficulty: 1,
+    prompt: '일하다가 다쳤을 때 도움을 받는 보험은 무엇입니까?',
+    choices: ['산재보험', '국민연금', '고용보험', '귀국비용보험'], correctChoiceId: 'a',
+    explanation: '산재보험 is industrial accident insurance, and the employer pays for it. 귀국비용보험 is for the trip home.',
+  }),
+  make({
+    id: 'ch60-q028', conceptId: 'culture.insurance-for-workers', format: 'reading', difficulty: 2,
+    prompt: PROMPTS.readMatch,
+    context: { kind: 'passage', text: '저는 다음 달에 고향으로 돌아갑니다. 그래서 1350에 전화해서 보험금에 대해 물어봤습니다. 상담원이 필요한 서류를 알려 줬습니다. 한국을 떠나기 전에 신청하려고 합니다.' },
+    choices: ['벌써 고향에 돌아갔습니다.', '떠나기 전에 보험금을 신청할 겁니다.', '필요한 서류가 없습니다.', '한국에서 계속 일할 겁니다.'], correctChoiceId: 'b',
+    explanation: '한국을 떠나기 전에 신청하려고 합니다: the writer will make the claim before leaving.',
+  }),
 ]

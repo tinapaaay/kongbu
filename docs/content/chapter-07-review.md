@@ -65,3 +65,7 @@ Existing IDs were checked first; none collide (Chapter 11 already has `grammar.s
 - **q014:** two answers were right. 많이 안 추워요 (“not very cold”) is as natural as 별로 안 추워요, and 정말 안 추워요 also works. The prompt now asks for the word that means “not really,” so only 별로 fits.
 
 Statuses are unchanged. See [what this read covered](teacher-review.md#ai-proofread-29-december-2026).
+
+## Questions added 31 December 2026
+
+6 more questions, `ch7-q027` to `ch7-q032`, two each for `vocabulary.describing-words`, `vocabulary.degree-words`, `culture.korean-seasons`. Each had only two questions, so a mistake on one could not be fixed by two other questions on the same concept. All are original, written by Claude from this chapter's lesson and marked `draft`; no Korean teacher has checked them.

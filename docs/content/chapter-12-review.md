@@ -45,3 +45,7 @@ Chapter 12 also has original form drills in `src/content/chapter-12/drills.ts`, 
 8 draft drills for (으)로 (means): 3 nouns ending in another consonant, 2 in ㄹ and 3 in a vowel. 볼펜 and 연필 come from Chapter 2. Each wrong form is the other form of the pair, a spacing mistake, or a spelling mistake. All are original, written by Claude and marked `draft`; no Korean teacher has checked them.
 
 **For the teacher.** 버스러 and similar forms copy -(으)러 (Chapter 25), which sounds close. Check that they read as fair mistakes.
+
+## Questions added 31 December 2026
+
+2 more questions, `ch12-q027` to `ch12-q028`, two each for `culture.public-transport`. It had only two questions, so a mistake on one could not be fixed by two other questions on the same concept. All are original, written by Claude from this chapter's lesson and marked `draft`; no Korean teacher has checked them.

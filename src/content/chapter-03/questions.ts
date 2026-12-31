@@ -194,4 +194,16 @@ export const chapter3Questions: Question[] = [
     choices: ['세종', '부산', '대구', '서울'], correctChoiceId: 'a',
     explanation: 'Sejong was built as an administrative city, and ministries such as education and employment and labour moved there. Seoul is still the capital.',
   }),
+  q({
+    id: 'ch3-q027', conceptId: 'culture.korean-cities', format: 'reading', difficulty: 1,
+    prompt: 'Which city has Korea’s main international airport?',
+    choices: ['대전', '광주', '인천', '대구'], correctChoiceId: 'c',
+    explanation: 'Most international travellers arrive at Incheon International Airport, west of Seoul.',
+  }),
+  q({
+    id: 'ch3-q028', conceptId: 'culture.korean-cities', format: 'reading', difficulty: 1,
+    prompt: 'Which city is Korea’s second largest, with a big port on the southeast coast?',
+    choices: ['서울', '세종', '대전', '부산'], correctChoiceId: 'd',
+    explanation: 'Busan is the second-largest city, known for its container port and beaches. Seoul is the largest.',
+  }),
 ]

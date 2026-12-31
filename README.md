@@ -123,62 +123,62 @@ All eight steps pass in the browser tests: open the dashboard, select Chapter 11
 
 **Known limits:**
 
-- The 22 Chapter 11 questions are marked `ai-reviewed` after an AI-assisted review against Book 1, pages 150–159, authorized by the product owner. The quiz shows “Reviewed by AI · not teacher-checked”; `approved` is reserved for a subsequent human review. See the [per-question review](docs/content/chapter-11-review.md) for changes, answer rationales, and limits.
+- The 22 Chapter 11 questions are marked `ai-reviewed` after an AI-assisted review against Book 1, pages 150–159, authorized by the product owner. The quiz shows “Reviewed by AI · not teacher-checked”; `approved` is reserved for a subsequent human review. See the [per-question review](docs/content/chapter-11-review.md) for changes, answer rationales, and limits. 8 questions added on 31 December 2026 are `draft`.
 - If the same quiz is open in two tabs, the tab that saves last keeps its answers for that quiz. Submitted quizzes are never lost.
 - Progress is stored per browser. Optional Supabase sync shares completed chapter quizzes, answers, visits, your own flashcards, and flashcard and drill reviews; see [setup](docs/SUPABASE-SETUP.md). Other study data moves through backups.
-- The 26 Chapter 12 questions (Public Transportation) are marked `ai-reviewed` after an AI-assisted review against Book 1, pages 160–169. Ten were rewritten or edited, mostly so they no longer mirror the book's own test items. See the [Chapter 12 review](docs/content/chapter-12-review.md).
-- The 24 Chapter 1 questions (Self Introduction) are marked `ai-reviewed` after an AI-assisted review against Book 1, pages 50–59. They use only the grammar Chapter 1 teaches (입니다/입니까?, 은/는). Its 16 drills and 8 listening items are `draft`. See the [Chapter 1 review](docs/content/chapter-01-review.md).
-- The 26 Chapter 2 questions, 16 noun-predicate drills and 8 listening items (Daily Necessities) are marked `draft`. They were written by Codex and revised by Claude. Vocabulary pairs match Book 1 pp.61/64 exactly; teaching content is original. See the [Chapter 2 review](docs/content/chapter-02-review.md).
-- The 26 Chapter 3 questions, 10 drills and 8 listening items (Locations and Places) are marked `draft`, written by Claude. Vocabulary pairs match Book 1 pp.71/74 exactly; teaching content is original. See the [Chapter 3 review](docs/content/chapter-03-review.md).
-- The 26 Chapter 4 questions, 18 drills and 8 listening items (Actions and Objects) are marked `draft`, written by Claude. Vocabulary pairs match Book 1 pp.81/84 exactly; teaching content is original. See the [Chapter 4 review](docs/content/chapter-04-review.md).
+- The 26 Chapter 12 questions (Public Transportation) are marked `ai-reviewed` after an AI-assisted review against Book 1, pages 160–169. Ten were rewritten or edited, mostly so they no longer mirror the book's own test items. See the [Chapter 12 review](docs/content/chapter-12-review.md). 2 questions added on 31 December 2026 are `draft`.
+- The 24 Chapter 1 questions (Self Introduction) are marked `ai-reviewed` after an AI-assisted review against Book 1, pages 50–59. They use only the grammar Chapter 1 teaches (입니다/입니까?, 은/는). Its 16 drills and 8 listening items are `draft`. See the [Chapter 1 review](docs/content/chapter-01-review.md). 2 questions added on 31 December 2026 are `draft`.
+- The 30 Chapter 2 questions, 16 noun-predicate drills and 8 listening items (Daily Necessities) are marked `draft`. They were written by Codex and revised by Claude. Vocabulary pairs match Book 1 pp.61/64 exactly; teaching content is original. See the [Chapter 2 review](docs/content/chapter-02-review.md).
+- The 28 Chapter 3 questions, 10 drills and 8 listening items (Locations and Places) are marked `draft`, written by Claude. Vocabulary pairs match Book 1 pp.71/74 exactly; teaching content is original. See the [Chapter 3 review](docs/content/chapter-03-review.md).
+- The 28 Chapter 4 questions, 18 drills and 8 listening items (Actions and Objects) are marked `draft`, written by Claude. Vocabulary pairs match Book 1 pp.81/84 exactly; teaching content is original. See the [Chapter 4 review](docs/content/chapter-04-review.md).
 - The 26 Chapter 13 questions (Weekend Activities) are marked `ai-reviewed` after an AI-assisted review against Book 1, pages 170–179. See the [Chapter 13 review](docs/content/chapter-13-review.md).
 - The 26 Chapter 14 questions (Getting Directions) are marked `ai-reviewed` after an AI-assisted review against Book 1, pages 180–189. See the [Chapter 14 review](docs/content/chapter-14-review.md).
 - The 27 Chapter 15 questions (Clothing) are marked `ai-reviewed` after an AI-assisted review against Book 1, pages 190–199. See the [Chapter 15 review](docs/content/chapter-15-review.md).
-- The 26 Chapter 16 questions (Finding a House) are marked `ai-reviewed` after an AI-assisted review against Book 1, pages 200–209. See the [Chapter 16 review](docs/content/chapter-16-review.md).
+- The 26 Chapter 16 questions (Finding a House) are marked `ai-reviewed` after an AI-assisted review against Book 1, pages 200–209. See the [Chapter 16 review](docs/content/chapter-16-review.md). 2 questions added on 31 December 2026 are `draft`.
 - The 26 Chapter 17 questions (Vacation) are marked `ai-reviewed` after an AI-assisted review against Book 1, pages 210–219. See the [Chapter 17 review](docs/content/chapter-17-review.md).
-- The 26 Chapter 18 questions and 20 form drills (Hobbies) are still marked `draft`. They were written by Codex and revised by Claude against Book 1, pages 220–229. See the [Chapter 18 review](docs/content/chapter-18-review.md).
-- The 26 Chapter 19 questions, 16 form drills and 8 listening items (Cooking) are marked `draft`, authored against Book 1, pages 230–239. See the [Chapter 19 review](docs/content/chapter-19-review.md).
-- The 26 Chapter 20 questions, 16 form drills and 8 listening items (The Internet and Smartphones) are marked `draft`, authored against Book 1, pages 240–249. See the [Chapter 20 review](docs/content/chapter-20-review.md).
-- The 26 Chapter 21 questions, 16 form drills and 8 listening items (Hospital) are marked `draft`, authored against Book 1, pages 250–259. See the [Chapter 21 review](docs/content/chapter-21-review.md).
-- The 26 Chapter 22 questions, 16 form drills and 8 listening items (Pharmacy) are marked `draft`, authored against Book 1, pages 260–269. See the [Chapter 22 review](docs/content/chapter-22-review.md).
-- The 26 Chapter 23 questions, 18 form drills and 8 listening items (Post Office) are marked `draft`, authored against Book 1, pages 270–279. See the [Chapter 23 review](docs/content/chapter-23-review.md).
-- The 26 Chapter 24 questions, 16 form drills and 8 listening items (Bank) are marked `draft`, authored against Book 1, pages 280–289. See the [Chapter 24 review](docs/content/chapter-24-review.md).
-- The 26 Chapter 25 questions, 16 form drills and 8 listening items (Foreign Workers Support Center) are marked `draft`, authored against Book 1, pages 290–299. See the [Chapter 25 review](docs/content/chapter-25-review.md).
-- The 26 Chapter 26 questions, 16 form drills and 8 listening items (Korean Housing Culture and Food Culture) are marked `draft`, authored against Book 1, pages 300–309. See the [Chapter 26 review](docs/content/chapter-26-review.md).
-- The 26 Chapter 27 questions, 16 form drills and 8 listening items (Korean Commemorative Days) are marked `draft`, authored against Book 1, pages 310–319. See the [Chapter 27 review](docs/content/chapter-27-review.md).
-- The 26 Chapter 28 questions, 16 form drills and 8 listening items (Korean Traditional Holidays) are marked `draft`, authored against Book 1, pages 320–329. See the [Chapter 28 review](docs/content/chapter-28-review.md).
-- The 26 Chapter 29 questions, 16 form drills and 8 listening items (Korean Etiquette) are marked `draft`, authored against Book 1, pages 330–339. See the [Chapter 29 review](docs/content/chapter-29-review.md).
-- The 26 Chapter 30 questions, 16 form drills and 8 listening items (Korean Popular Culture) are marked `draft`, authored against Book 1, pages 340–349. See the [Chapter 30 review](docs/content/chapter-30-review.md).
-- The 26 Chapter 31 questions, 16 form drills and 8 listening items (Attire and Work Attitude, the first chapter of Book 2) are marked `draft`, authored against Book 2, pages 16–25. See the [Chapter 31 review](docs/content/chapter-31-review.md).
-- The 26 Chapter 32 questions, 16 form drills and 8 listening items (Use of Company Facilities) are marked `draft`, authored against Book 2, pages 26–35. See the [Chapter 32 review](docs/content/chapter-32-review.md).
-- The 26 Chapter 33 questions, 16 form drills and 8 listening items (Colleague Relationships) are marked `draft`, authored against Book 2, pages 36–45. See the [Chapter 33 review](docs/content/chapter-33-review.md).
-- The 26 Chapter 34 questions, 16 form drills and 8 listening items (Sexual Harassment and Assault Prevention) are marked `draft`, authored against Book 2, pages 46–55. See the [Chapter 34 review](docs/content/chapter-34-review.md).
-- The 26 Chapter 35 questions, 16 form drills and 8 listening items (Workplace Management) are marked `draft`, authored against Book 2, pages 56–65. See the [Chapter 35 review](docs/content/chapter-35-review.md).
-- The 26 Chapter 36 questions, 16 form drills and 8 listening items (Shipment Management) are marked `draft`, authored against Book 2, pages 66–75. See the [Chapter 36 review](docs/content/chapter-36-review.md).
-- The 26 Chapter 37 questions, 16 form drills and 8 listening items (Machine Processing) are marked `draft`, authored against Book 2, pages 76–85. See the [Chapter 37 review](docs/content/chapter-37-review.md).
-- The 26 Chapter 38 questions, 16 form drills and 8 listening items (Machine Assembly) are marked `draft`, authored against Book 2, pages 86–95. See the [Chapter 38 review](docs/content/chapter-38-review.md).
-- The 26 Chapter 39 questions, 16 form drills and 8 listening items (Metal Processing) are marked `draft`, authored against Book 2, pages 96–105. See the [Chapter 39 review](docs/content/chapter-39-review.md).
-- The 26 Chapter 40 questions, 16 form drills and 8 listening items (Plastic and Rubber Molding) are marked `draft`, authored against Book 2, pages 106–115. See the [Chapter 40 review](docs/content/chapter-40-review.md).
-- The 26 Chapter 41 questions, 16 form drills and 8 listening items (Textile Manufacturing) are marked `draft`, authored against Book 2, pages 116–125. See the [Chapter 41 review](docs/content/chapter-41-review.md).
-- The 26 Chapter 42 questions, 16 form drills and 8 listening items (Furniture Making) are marked `draft`, authored against Book 2, pages 126–135. See the [Chapter 42 review](docs/content/chapter-42-review.md).
-- The 26 Chapter 43 questions, 16 form drills and 8 listening items (Building Construction) are marked `draft`, authored against Book 2, pages 136–145. See the [Chapter 43 review](docs/content/chapter-43-review.md).
-- The 26 Chapter 44 questions, 16 form drills and 8 listening items (Civil Engineering) are marked `draft`, authored against Book 2, pages 146–155. See the [Chapter 44 review](docs/content/chapter-44-review.md).
-- The 26 Chapter 45 questions, 16 form drills and 8 listening items (Crop Cultivation) are marked `draft`, authored against Book 2, pages 156–165. See the [Chapter 45 review](docs/content/chapter-45-review.md).
-- The 26 Chapter 46 questions, 16 form drills and 8 listening items (Livestock Management) are marked `draft`, authored against Book 2, pages 166–175. See the [Chapter 46 review](docs/content/chapter-46-review.md).
-- The 26 Chapter 47 questions, 16 form drills and 8 listening items (Coastal Fishery and Aquaculture) are marked `draft`, authored against Book 2, pages 176–185. See the [Chapter 47 review](docs/content/chapter-47-review.md).
-- The 26 Chapter 48 questions, 16 form drills and 8 listening items (Ship Hull Construction) are marked `draft`, authored against Book 2, pages 186–195. See the [Chapter 48 review](docs/content/chapter-48-review.md).
-- The 26 Chapter 49 questions, 16 form drills and 8 listening items (Mineral Resource Development and Production) are marked `draft`, authored against Book 2, pages 196–205. See the [Chapter 49 review](docs/content/chapter-49-review.md).
-- The 26 Chapter 50 questions, 16 form drills and 8 listening items (Forest Resource Management) are marked `draft`, authored against Book 2, pages 206–215. See the [Chapter 50 review](docs/content/chapter-50-review.md).
-- The 26 Chapter 51 questions, 16 form drills and 8 listening items (Accommodation Services) are marked `draft`, authored against Book 2, pages 216–225. See the [Chapter 51 review](docs/content/chapter-51-review.md).
-- The 26 Chapter 52 questions, 16 form drills and 8 listening items (Food Preparation) are marked `draft`, authored against Book 2, pages 226–235. See the [Chapter 52 review](docs/content/chapter-52-review.md).
-- The 26 Chapter 53 questions, 16 form drills and 8 listening items (Industrial Safety and Health Signs) are marked `draft`, authored against Book 2, pages 236–245. See the [Chapter 53 review](docs/content/chapter-53-review.md).
-- The 26 Chapter 54 questions, 16 form drills and 8 listening items (Industrial Safety and Health Regulations) are marked `draft`, authored against Book 2, pages 246–255. See the [Chapter 54 review](docs/content/chapter-54-review.md).
-- The 26 Chapter 55 questions, 16 form drills and 8 listening items (Industrial Safety and Hygiene Equipment) are marked `draft`, authored against Book 2, pages 256–265. See the [Chapter 55 review](docs/content/chapter-55-review.md).
-- The 26 Chapter 56 questions, 16 form drills and 8 listening items (Industrial Accidents and First Aid) are marked `draft`, authored against Book 2, pages 266–275. See the [Chapter 56 review](docs/content/chapter-56-review.md).
-- The 26 Chapter 57 questions, 16 form drills and 8 listening items (Employment Permit System) are marked `draft`, authored against Book 2, pages 276–285. See the [Chapter 57 review](docs/content/chapter-57-review.md).
-- The 26 Chapter 58 questions, 16 form drills and 8 listening items (Labor Standards Act) are marked `draft`, authored against Book 2, pages 286–295. See the [Chapter 58 review](docs/content/chapter-58-review.md).
-- The 26 Chapter 59 questions, 16 form drills and 8 listening items (Immigration Act) are marked `draft`, authored against Book 2, pages 296–305. See the [Chapter 59 review](docs/content/chapter-59-review.md).
-- The 26 Chapter 60 questions, 16 form drills and 8 listening items (Employment Insurance) are marked `draft`, authored against Book 2, pages 306–315. See the [Chapter 60 review](docs/content/chapter-60-review.md).
+- The 28 Chapter 18 questions and 20 form drills (Hobbies) are still marked `draft`. They were written by Codex and revised by Claude against Book 1, pages 220–229. See the [Chapter 18 review](docs/content/chapter-18-review.md).
+- The 28 Chapter 19 questions, 16 form drills and 8 listening items (Cooking) are marked `draft`, authored against Book 1, pages 230–239. See the [Chapter 19 review](docs/content/chapter-19-review.md).
+- The 28 Chapter 20 questions, 16 form drills and 8 listening items (The Internet and Smartphones) are marked `draft`, authored against Book 1, pages 240–249. See the [Chapter 20 review](docs/content/chapter-20-review.md).
+- The 28 Chapter 21 questions, 16 form drills and 8 listening items (Hospital) are marked `draft`, authored against Book 1, pages 250–259. See the [Chapter 21 review](docs/content/chapter-21-review.md).
+- The 28 Chapter 22 questions, 16 form drills and 8 listening items (Pharmacy) are marked `draft`, authored against Book 1, pages 260–269. See the [Chapter 22 review](docs/content/chapter-22-review.md).
+- The 28 Chapter 23 questions, 18 form drills and 8 listening items (Post Office) are marked `draft`, authored against Book 1, pages 270–279. See the [Chapter 23 review](docs/content/chapter-23-review.md).
+- The 28 Chapter 24 questions, 16 form drills and 8 listening items (Bank) are marked `draft`, authored against Book 1, pages 280–289. See the [Chapter 24 review](docs/content/chapter-24-review.md).
+- The 28 Chapter 25 questions, 16 form drills and 8 listening items (Foreign Workers Support Center) are marked `draft`, authored against Book 1, pages 290–299. See the [Chapter 25 review](docs/content/chapter-25-review.md).
+- The 28 Chapter 26 questions, 16 form drills and 8 listening items (Korean Housing Culture and Food Culture) are marked `draft`, authored against Book 1, pages 300–309. See the [Chapter 26 review](docs/content/chapter-26-review.md).
+- The 28 Chapter 27 questions, 16 form drills and 8 listening items (Korean Commemorative Days) are marked `draft`, authored against Book 1, pages 310–319. See the [Chapter 27 review](docs/content/chapter-27-review.md).
+- The 28 Chapter 28 questions, 16 form drills and 8 listening items (Korean Traditional Holidays) are marked `draft`, authored against Book 1, pages 320–329. See the [Chapter 28 review](docs/content/chapter-28-review.md).
+- The 28 Chapter 29 questions, 16 form drills and 8 listening items (Korean Etiquette) are marked `draft`, authored against Book 1, pages 330–339. See the [Chapter 29 review](docs/content/chapter-29-review.md).
+- The 28 Chapter 30 questions, 16 form drills and 8 listening items (Korean Popular Culture) are marked `draft`, authored against Book 1, pages 340–349. See the [Chapter 30 review](docs/content/chapter-30-review.md).
+- The 28 Chapter 31 questions, 16 form drills and 8 listening items (Attire and Work Attitude, the first chapter of Book 2) are marked `draft`, authored against Book 2, pages 16–25. See the [Chapter 31 review](docs/content/chapter-31-review.md).
+- The 28 Chapter 32 questions, 16 form drills and 8 listening items (Use of Company Facilities) are marked `draft`, authored against Book 2, pages 26–35. See the [Chapter 32 review](docs/content/chapter-32-review.md).
+- The 28 Chapter 33 questions, 16 form drills and 8 listening items (Colleague Relationships) are marked `draft`, authored against Book 2, pages 36–45. See the [Chapter 33 review](docs/content/chapter-33-review.md).
+- The 28 Chapter 34 questions, 16 form drills and 8 listening items (Sexual Harassment and Assault Prevention) are marked `draft`, authored against Book 2, pages 46–55. See the [Chapter 34 review](docs/content/chapter-34-review.md).
+- The 28 Chapter 35 questions, 16 form drills and 8 listening items (Workplace Management) are marked `draft`, authored against Book 2, pages 56–65. See the [Chapter 35 review](docs/content/chapter-35-review.md).
+- The 28 Chapter 36 questions, 16 form drills and 8 listening items (Shipment Management) are marked `draft`, authored against Book 2, pages 66–75. See the [Chapter 36 review](docs/content/chapter-36-review.md).
+- The 28 Chapter 37 questions, 16 form drills and 8 listening items (Machine Processing) are marked `draft`, authored against Book 2, pages 76–85. See the [Chapter 37 review](docs/content/chapter-37-review.md).
+- The 28 Chapter 38 questions, 16 form drills and 8 listening items (Machine Assembly) are marked `draft`, authored against Book 2, pages 86–95. See the [Chapter 38 review](docs/content/chapter-38-review.md).
+- The 28 Chapter 39 questions, 16 form drills and 8 listening items (Metal Processing) are marked `draft`, authored against Book 2, pages 96–105. See the [Chapter 39 review](docs/content/chapter-39-review.md).
+- The 28 Chapter 40 questions, 16 form drills and 8 listening items (Plastic and Rubber Molding) are marked `draft`, authored against Book 2, pages 106–115. See the [Chapter 40 review](docs/content/chapter-40-review.md).
+- The 28 Chapter 41 questions, 16 form drills and 8 listening items (Textile Manufacturing) are marked `draft`, authored against Book 2, pages 116–125. See the [Chapter 41 review](docs/content/chapter-41-review.md).
+- The 28 Chapter 42 questions, 16 form drills and 8 listening items (Furniture Making) are marked `draft`, authored against Book 2, pages 126–135. See the [Chapter 42 review](docs/content/chapter-42-review.md).
+- The 28 Chapter 43 questions, 16 form drills and 8 listening items (Building Construction) are marked `draft`, authored against Book 2, pages 136–145. See the [Chapter 43 review](docs/content/chapter-43-review.md).
+- The 28 Chapter 44 questions, 16 form drills and 8 listening items (Civil Engineering) are marked `draft`, authored against Book 2, pages 146–155. See the [Chapter 44 review](docs/content/chapter-44-review.md).
+- The 28 Chapter 45 questions, 16 form drills and 8 listening items (Crop Cultivation) are marked `draft`, authored against Book 2, pages 156–165. See the [Chapter 45 review](docs/content/chapter-45-review.md).
+- The 28 Chapter 46 questions, 16 form drills and 8 listening items (Livestock Management) are marked `draft`, authored against Book 2, pages 166–175. See the [Chapter 46 review](docs/content/chapter-46-review.md).
+- The 28 Chapter 47 questions, 16 form drills and 8 listening items (Coastal Fishery and Aquaculture) are marked `draft`, authored against Book 2, pages 176–185. See the [Chapter 47 review](docs/content/chapter-47-review.md).
+- The 28 Chapter 48 questions, 16 form drills and 8 listening items (Ship Hull Construction) are marked `draft`, authored against Book 2, pages 186–195. See the [Chapter 48 review](docs/content/chapter-48-review.md).
+- The 28 Chapter 49 questions, 16 form drills and 8 listening items (Mineral Resource Development and Production) are marked `draft`, authored against Book 2, pages 196–205. See the [Chapter 49 review](docs/content/chapter-49-review.md).
+- The 28 Chapter 50 questions, 16 form drills and 8 listening items (Forest Resource Management) are marked `draft`, authored against Book 2, pages 206–215. See the [Chapter 50 review](docs/content/chapter-50-review.md).
+- The 28 Chapter 51 questions, 16 form drills and 8 listening items (Accommodation Services) are marked `draft`, authored against Book 2, pages 216–225. See the [Chapter 51 review](docs/content/chapter-51-review.md).
+- The 28 Chapter 52 questions, 16 form drills and 8 listening items (Food Preparation) are marked `draft`, authored against Book 2, pages 226–235. See the [Chapter 52 review](docs/content/chapter-52-review.md).
+- The 28 Chapter 53 questions, 16 form drills and 8 listening items (Industrial Safety and Health Signs) are marked `draft`, authored against Book 2, pages 236–245. See the [Chapter 53 review](docs/content/chapter-53-review.md).
+- The 28 Chapter 54 questions, 16 form drills and 8 listening items (Industrial Safety and Health Regulations) are marked `draft`, authored against Book 2, pages 246–255. See the [Chapter 54 review](docs/content/chapter-54-review.md).
+- The 28 Chapter 55 questions, 16 form drills and 8 listening items (Industrial Safety and Hygiene Equipment) are marked `draft`, authored against Book 2, pages 256–265. See the [Chapter 55 review](docs/content/chapter-55-review.md).
+- The 28 Chapter 56 questions, 16 form drills and 8 listening items (Industrial Accidents and First Aid) are marked `draft`, authored against Book 2, pages 266–275. See the [Chapter 56 review](docs/content/chapter-56-review.md).
+- The 28 Chapter 57 questions, 16 form drills and 8 listening items (Employment Permit System) are marked `draft`, authored against Book 2, pages 276–285. See the [Chapter 57 review](docs/content/chapter-57-review.md).
+- The 28 Chapter 58 questions, 16 form drills and 8 listening items (Labor Standards Act) are marked `draft`, authored against Book 2, pages 286–295. See the [Chapter 58 review](docs/content/chapter-58-review.md).
+- The 28 Chapter 59 questions, 16 form drills and 8 listening items (Immigration Act) are marked `draft`, authored against Book 2, pages 296–305. See the [Chapter 59 review](docs/content/chapter-59-review.md).
+- The 28 Chapter 60 questions, 16 form drills and 8 listening items (Employment Insurance) are marked `draft`, authored against Book 2, pages 306–315. See the [Chapter 60 review](docs/content/chapter-60-review.md).
 - All 60 chapters have content.
 
 **Later phases: done and left:**
@@ -234,54 +234,54 @@ docs/             Plan, decision records (ADR-002 to ADR-004), and design refere
 All study material lives in `src/content/`, and screens read it only through `src/content/index.ts`.
 
 - `chapters.ts`: all 60 chapters from both books' contents pages.
-- `chapter-01/`: the lesson, 6 concepts, 24 original practice questions that use only Chapter 1 grammar, 16 draft drills and 8 draft listening items.
-- `chapter-02/`: the draft lesson, 7 concepts, 26 original questions, 16 noun-predicate drills and 8 listening items using grammar taught through Chapter 2.
-- `chapter-03/`: the draft lesson, 7 concepts, 26 original questions, 8 listening items and 10 drills for 이/가 있어요, 없어요, using grammar taught through Chapter 3.
-- `chapter-04/`: the draft lesson, 6 concepts, 26 original questions, 8 listening items and 18 drills for -아요/어요 and 을/를, using grammar taught through Chapter 4.
-- `chapter-11/`: the lesson (vocabulary, grammar, culture), 8 concepts, and 22 original practice questions. Household words are split into laundry, cleaning, and cooking, so one right answer about brooms can't fix a laundry mistake.
-- `chapter-12/`: the lesson, 8 concepts, and 26 original practice questions, at least two per concept, so a mistake can be fixed by a different question. `(으)로` and `~에서 ~까지` are separate concepts, even though the book teaches them on one page.
-- `chapter-19/`: the draft Cooking lesson, 5 concepts, 26 original questions, 16 form drills, and a role-play preset.
-- `chapter-20/`: the draft Internet and Smartphones lesson, 5 concepts, 26 original questions, 16 form drills, and a role-play preset.
-- `chapter-21/`: the draft Hospital lesson, 5 concepts, 26 original questions, 16 form drills, 8 listening items, and a role-play preset.
-- `chapter-22/`: the draft Pharmacy lesson, 5 concepts, 26 original questions, 16 form drills, 8 listening items, and a role-play preset.
-- `chapter-23/`: the draft Post Office lesson, 5 concepts, 26 original questions, 18 form drills, 8 listening items, and a role-play preset.
-- `chapter-24/`: the draft Bank lesson, 5 concepts, 26 original questions, 16 form drills, 8 listening items, and a role-play preset.
-- `chapter-25/`: the draft Foreign Workers Support Center lesson, 5 concepts, 26 original questions, 16 form drills, 8 listening items, and a role-play preset.
-- `chapter-26/`: the draft Korean Housing and Food Culture lesson, 5 concepts, 26 original questions, 16 form drills, 8 listening items, and a role-play preset.
-- `chapter-27/`: the draft Korean Commemorative Days lesson, 5 concepts, 26 original questions, 16 form drills, 8 listening items, and a role-play preset.
-- `chapter-28/`: the draft Korean Traditional Holidays lesson, 5 concepts, 26 original questions, 16 form drills, 8 listening items, and a role-play preset.
-- `chapter-29/`: the draft Korean Etiquette lesson, 5 concepts, 26 original questions, 16 form drills, 8 listening items, and a role-play preset.
-- `chapter-30/`: the draft Korean Popular Culture lesson, 5 concepts, 26 original questions, 16 form drills, 8 listening items, and a role-play preset.
-- `chapter-31/`: the draft Attire and Work Attitude lesson, 5 concepts, 26 original questions, 16 form drills, 8 listening items, and a role-play preset.
-- `chapter-32/`: the draft Use of Company Facilities lesson, 5 concepts, 26 original questions, 16 form drills, 8 listening items, and a role-play preset.
-- `chapter-33/`: the draft Colleague Relationships lesson, 5 concepts, 26 original questions, 16 form drills, 8 listening items, and a role-play preset.
-- `chapter-34/`: the draft Sexual Harassment and Assault Prevention lesson, 5 concepts, 26 original questions, 16 form drills, 8 listening items, and a role-play preset.
-- `chapter-35/`: the draft Workplace Management lesson, 5 concepts, 26 original questions, 16 form drills, 8 listening items, and a role-play preset.
-- `chapter-36/`: the draft Shipment Management lesson, 5 concepts, 26 original questions, 16 form drills, 8 listening items, and a role-play preset.
-- `chapter-37/`: the draft Machine Processing lesson, 5 concepts, 26 original questions, 16 form drills, 8 listening items, and a role-play preset.
-- `chapter-38/`: the draft Machine Assembly lesson, 5 concepts, 26 original questions, 16 form drills, 8 listening items, and a role-play preset.
-- `chapter-39/`: the draft Metal Processing lesson, 5 concepts, 26 original questions, 16 form drills, 8 listening items, and a role-play preset.
-- `chapter-40/`: the draft Plastic and Rubber Molding lesson, 5 concepts, 26 original questions, 16 form drills, 8 listening items, and a role-play preset.
-- `chapter-41/`: the draft Textile Manufacturing lesson, 5 concepts, 26 original questions, 16 form drills, 8 listening items, and a role-play preset.
-- `chapter-42/`: the draft Furniture Making lesson, 5 concepts, 26 original questions, 16 form drills, 8 listening items, and a role-play preset.
-- `chapter-43/`: the draft Building Construction lesson, 5 concepts, 26 original questions, 16 form drills, 8 listening items, and a role-play preset.
-- `chapter-44/`: the draft Civil Engineering lesson, 5 concepts, 26 original questions, 16 form drills, 8 listening items, and a role-play preset.
-- `chapter-45/`: the draft Crop Cultivation lesson, 5 concepts, 26 original questions, 16 form drills, 8 listening items, and a role-play preset.
-- `chapter-46/`: the draft Livestock Management lesson, 5 concepts, 26 original questions, 16 form drills, 8 listening items, and a role-play preset.
-- `chapter-47/`: the draft Coastal Fishery and Aquaculture lesson, 5 concepts, 26 original questions, 16 form drills, 8 listening items, and a role-play preset.
-- `chapter-48/`: the draft Ship Hull Construction lesson, 5 concepts, 26 original questions, 16 form drills, 8 listening items, and a role-play preset.
-- `chapter-49/`: the draft Mineral Resource Development and Production lesson, 5 concepts, 26 original questions, 16 form drills, 8 listening items, and a role-play preset.
-- `chapter-50/`: the draft Forest Resource Management lesson, 5 concepts, 26 original questions, 16 form drills, 8 listening items, and a role-play preset.
-- `chapter-51/`: the draft Accommodation Services lesson, 5 concepts, 26 original questions, 16 form drills, 8 listening items, and a role-play preset.
-- `chapter-52/`: the draft Food Preparation lesson, 5 concepts, 26 original questions, 16 form drills, 8 listening items, and a role-play preset.
-- `chapter-53/`: the draft Industrial Safety and Health Signs lesson, 5 concepts, 26 original questions, 16 form drills, 8 listening items, and a role-play preset.
-- `chapter-54/`: the draft Industrial Safety and Health Regulations lesson, 5 concepts, 26 original questions, 16 form drills, 8 listening items, and a role-play preset.
-- `chapter-55/`: the draft Industrial Safety and Hygiene Equipment lesson, 5 concepts, 26 original questions, 16 form drills, 8 listening items, and a role-play preset.
-- `chapter-56/`: the draft Industrial Accidents and First Aid lesson, 5 concepts, 26 original questions, 16 form drills, 8 listening items, and a role-play preset.
-- `chapter-57/`: the draft Employment Permit System lesson, 5 concepts, 26 original questions, 16 form drills, 8 listening items, and a role-play preset.
-- `chapter-58/`: the draft Labor Standards Act lesson, 5 concepts, 26 original questions, 16 form drills, 8 listening items, and a role-play preset.
-- `chapter-59/`: the draft Immigration Act lesson, 5 concepts, 26 original questions, 16 form drills, 8 listening items, and a role-play preset.
-- `chapter-60/`: the draft Employment Insurance lesson, 5 concepts, 26 original questions, 16 form drills, 8 listening items, and a role-play preset.
+- `chapter-01/`: the lesson, 6 concepts, 26 original practice questions that use only Chapter 1 grammar, 16 draft drills and 8 draft listening items.
+- `chapter-02/`: the draft lesson, 7 concepts, 30 original questions, 16 noun-predicate drills and 8 listening items using grammar taught through Chapter 2.
+- `chapter-03/`: the draft lesson, 7 concepts, 28 original questions, 8 listening items and 10 drills for 이/가 있어요, 없어요, using grammar taught through Chapter 3.
+- `chapter-04/`: the draft lesson, 6 concepts, 28 original questions, 8 listening items and 18 drills for -아요/어요 and 을/를, using grammar taught through Chapter 4.
+- `chapter-11/`: the lesson (vocabulary, grammar, culture), 8 concepts, and 30 original practice questions. Household words are split into laundry, cleaning, and cooking, so one right answer about brooms can't fix a laundry mistake.
+- `chapter-12/`: the lesson, 8 concepts, and 28 original practice questions, at least two per concept, so a mistake can be fixed by a different question. `(으)로` and `~에서 ~까지` are separate concepts, even though the book teaches them on one page.
+- `chapter-19/`: the draft Cooking lesson, 5 concepts, 28 original questions, 16 form drills, and a role-play preset.
+- `chapter-20/`: the draft Internet and Smartphones lesson, 5 concepts, 28 original questions, 16 form drills, and a role-play preset.
+- `chapter-21/`: the draft Hospital lesson, 5 concepts, 28 original questions, 16 form drills, 8 listening items, and a role-play preset.
+- `chapter-22/`: the draft Pharmacy lesson, 5 concepts, 28 original questions, 16 form drills, 8 listening items, and a role-play preset.
+- `chapter-23/`: the draft Post Office lesson, 5 concepts, 28 original questions, 18 form drills, 8 listening items, and a role-play preset.
+- `chapter-24/`: the draft Bank lesson, 5 concepts, 28 original questions, 16 form drills, 8 listening items, and a role-play preset.
+- `chapter-25/`: the draft Foreign Workers Support Center lesson, 5 concepts, 28 original questions, 16 form drills, 8 listening items, and a role-play preset.
+- `chapter-26/`: the draft Korean Housing and Food Culture lesson, 5 concepts, 28 original questions, 16 form drills, 8 listening items, and a role-play preset.
+- `chapter-27/`: the draft Korean Commemorative Days lesson, 5 concepts, 28 original questions, 16 form drills, 8 listening items, and a role-play preset.
+- `chapter-28/`: the draft Korean Traditional Holidays lesson, 5 concepts, 28 original questions, 16 form drills, 8 listening items, and a role-play preset.
+- `chapter-29/`: the draft Korean Etiquette lesson, 5 concepts, 28 original questions, 16 form drills, 8 listening items, and a role-play preset.
+- `chapter-30/`: the draft Korean Popular Culture lesson, 5 concepts, 28 original questions, 16 form drills, 8 listening items, and a role-play preset.
+- `chapter-31/`: the draft Attire and Work Attitude lesson, 5 concepts, 28 original questions, 16 form drills, 8 listening items, and a role-play preset.
+- `chapter-32/`: the draft Use of Company Facilities lesson, 5 concepts, 28 original questions, 16 form drills, 8 listening items, and a role-play preset.
+- `chapter-33/`: the draft Colleague Relationships lesson, 5 concepts, 28 original questions, 16 form drills, 8 listening items, and a role-play preset.
+- `chapter-34/`: the draft Sexual Harassment and Assault Prevention lesson, 5 concepts, 28 original questions, 16 form drills, 8 listening items, and a role-play preset.
+- `chapter-35/`: the draft Workplace Management lesson, 5 concepts, 28 original questions, 16 form drills, 8 listening items, and a role-play preset.
+- `chapter-36/`: the draft Shipment Management lesson, 5 concepts, 28 original questions, 16 form drills, 8 listening items, and a role-play preset.
+- `chapter-37/`: the draft Machine Processing lesson, 5 concepts, 28 original questions, 16 form drills, 8 listening items, and a role-play preset.
+- `chapter-38/`: the draft Machine Assembly lesson, 5 concepts, 28 original questions, 16 form drills, 8 listening items, and a role-play preset.
+- `chapter-39/`: the draft Metal Processing lesson, 5 concepts, 28 original questions, 16 form drills, 8 listening items, and a role-play preset.
+- `chapter-40/`: the draft Plastic and Rubber Molding lesson, 5 concepts, 28 original questions, 16 form drills, 8 listening items, and a role-play preset.
+- `chapter-41/`: the draft Textile Manufacturing lesson, 5 concepts, 28 original questions, 16 form drills, 8 listening items, and a role-play preset.
+- `chapter-42/`: the draft Furniture Making lesson, 5 concepts, 28 original questions, 16 form drills, 8 listening items, and a role-play preset.
+- `chapter-43/`: the draft Building Construction lesson, 5 concepts, 28 original questions, 16 form drills, 8 listening items, and a role-play preset.
+- `chapter-44/`: the draft Civil Engineering lesson, 5 concepts, 28 original questions, 16 form drills, 8 listening items, and a role-play preset.
+- `chapter-45/`: the draft Crop Cultivation lesson, 5 concepts, 28 original questions, 16 form drills, 8 listening items, and a role-play preset.
+- `chapter-46/`: the draft Livestock Management lesson, 5 concepts, 28 original questions, 16 form drills, 8 listening items, and a role-play preset.
+- `chapter-47/`: the draft Coastal Fishery and Aquaculture lesson, 5 concepts, 28 original questions, 16 form drills, 8 listening items, and a role-play preset.
+- `chapter-48/`: the draft Ship Hull Construction lesson, 5 concepts, 28 original questions, 16 form drills, 8 listening items, and a role-play preset.
+- `chapter-49/`: the draft Mineral Resource Development and Production lesson, 5 concepts, 28 original questions, 16 form drills, 8 listening items, and a role-play preset.
+- `chapter-50/`: the draft Forest Resource Management lesson, 5 concepts, 28 original questions, 16 form drills, 8 listening items, and a role-play preset.
+- `chapter-51/`: the draft Accommodation Services lesson, 5 concepts, 28 original questions, 16 form drills, 8 listening items, and a role-play preset.
+- `chapter-52/`: the draft Food Preparation lesson, 5 concepts, 28 original questions, 16 form drills, 8 listening items, and a role-play preset.
+- `chapter-53/`: the draft Industrial Safety and Health Signs lesson, 5 concepts, 28 original questions, 16 form drills, 8 listening items, and a role-play preset.
+- `chapter-54/`: the draft Industrial Safety and Health Regulations lesson, 5 concepts, 28 original questions, 16 form drills, 8 listening items, and a role-play preset.
+- `chapter-55/`: the draft Industrial Safety and Hygiene Equipment lesson, 5 concepts, 28 original questions, 16 form drills, 8 listening items, and a role-play preset.
+- `chapter-56/`: the draft Industrial Accidents and First Aid lesson, 5 concepts, 28 original questions, 16 form drills, 8 listening items, and a role-play preset.
+- `chapter-57/`: the draft Employment Permit System lesson, 5 concepts, 28 original questions, 16 form drills, 8 listening items, and a role-play preset.
+- `chapter-58/`: the draft Labor Standards Act lesson, 5 concepts, 28 original questions, 16 form drills, 8 listening items, and a role-play preset.
+- `chapter-59/`: the draft Immigration Act lesson, 5 concepts, 28 original questions, 16 form drills, 8 listening items, and a role-play preset.
+- `chapter-60/`: the draft Employment Insurance lesson, 5 concepts, 28 original questions, 16 form drills, 8 listening items, and a role-play preset.
 - `schemas.ts`: the rules every chapter, concept, question, and lesson must follow.
 - **What loads when:** chapter titles and concept names load with the app. Each chapter's lesson and questions (`chapter-11/index.ts`) are a separate file, downloaded the first time a screen needs them through `loadChapterContent()` or `useChapterContent()`. The app also downloads your current chapter in the background, so it keeps working if the connection drops after the app opens. `index.ts` finds chapters by their `chapter-NN/` folders, so adding a folder is all it takes: see [Adding a chapter](docs/content/adding-a-chapter.md), which also has the concept ID naming rule and the branch workflow for chapter authors.
 - `questionBuilder.ts`: the shared `questionMaker()` and standard instructions that every chapter's `questions.ts` uses.

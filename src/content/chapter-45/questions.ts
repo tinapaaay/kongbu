@@ -184,4 +184,18 @@ export const chapter45Questions: Question[] = [
     choices: ['적은 사람으로 농사를 지을 수 있어요.', '농작물이 필요 없어요.', '컴퓨터를 안 써도 돼요.', '더 많은 사람이 필요해요.'], correctChoiceId: 'a',
     explanation: 'Sensors and computers do part of the work, so fewer people are needed.',
   }),
+  make({
+    id: 'ch45-q027', conceptId: 'culture.smart-farm', format: 'dialogue-completion', difficulty: 2,
+    prompt: PROMPTS.blank,
+    context: { kind: 'dialogue', text: '가: 물은 누가 줘요?\n나: 스마트팜이라서 (          )' },
+    choices: ['아무도 안 줘요.', '물이 필요 없어요.', '기계가 자동으로 줘요.', '하루 종일 손으로 줘요.'], correctChoiceId: 'c',
+    explanation: 'In a smart farm, sensors and machines look after watering automatically: 자동으로.',
+  }),
+  make({
+    id: 'ch45-q028', conceptId: 'culture.smart-farm', format: 'reading', difficulty: 2,
+    prompt: PROMPTS.readMatch,
+    context: { kind: 'passage', text: '저는 상추를 키우는 스마트팜에서 일합니다. 온도와 습도는 컴퓨터가 맞춰 줍니다. 저는 태블릿으로 상태를 확인하고 다 자란 상추를 손으로 땁니다. 다른 농장보다 물을 적게 씁니다.' },
+    choices: ['온도는 사람이 맞춥니다.', '이 농장은 딸기를 키웁니다.', '물을 다른 농장보다 많이 씁니다.', '상추는 사람이 땁니다.'], correctChoiceId: 'd',
+    explanation: '다 자란 상추를 손으로 땁니다: the worker picks the grown lettuce by hand.',
+  }),
 ]

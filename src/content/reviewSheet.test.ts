@@ -120,7 +120,8 @@ describe('combined teacher review', () => {
     expect(html).toContain('Draft questions await review')
     expect(html).toContain('await teacher approval')
     expect(reviewSheetHtml(draft)).not.toContain('AI check')
-    expect(reviewSheetHtml(input)).not.toContain('Draft questions')
+    const aiReviewed = { ...input, questions: questions.filter((q) => q.reviewStatus === 'ai-reviewed') }
+    expect(reviewSheetHtml(aiReviewed)).not.toContain('Draft questions')
     const approved = reviewSheetHtml({ ...input, questions: [{ ...questions[0], reviewStatus: 'approved' }] })
     expect(approved).toContain('already have teacher approval')
     expect(approved).not.toContain('await')
