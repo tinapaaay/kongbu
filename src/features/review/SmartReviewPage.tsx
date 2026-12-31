@@ -159,15 +159,12 @@ function ReviewSession({ build, now }: { build: () => ReviewItem[]; now: () => D
         {item ? (
           <>
             <HowItWorks
-              id="smart-review"
               title="How smart review works"
               steps={[
-                { text: 'It mixes questions from concepts you missed with words and forms due today, from every chapter you’ve studied.' },
-                { text: 'Each one says why it was chosen.' },
-                { text: 'Choose an answer. You can change it until you submit.', keys: ['1–4'] },
-                { text: 'Submit it to see the result.', keys: ['Enter'] },
+                { text: 'Mistakes, and words and forms due today, from every chapter.' },
+                { text: 'Choose an answer.', keys: ['1–4'] },
+                { text: 'Submit it.', keys: ['Enter'] },
                 { text: 'For a word, show the meaning, then choose Again or Got it.', keys: ['Space', '1', '2'] },
-                { text: 'Words and forms you miss come back before you finish. Every answer is saved as you go.' },
               ]}
             />
             <p className={screen.meta} aria-live="polite">

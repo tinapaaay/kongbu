@@ -47,11 +47,6 @@ export function MyCardsPage({ now = () => new Date() }: { now?: () => Date }) {
   return (
     <>
       <PageHeader title="내 단어 카드" lang="ko" gloss="My flashcards" eyebrow="Practice" />
-      <p className={styles.intro}>
-        Words of your own, studied on the same schedule as chapter words. They are saved in this browser and in your
-        backups. If you sign in to sync, the cards are copied to your other devices, but each device keeps its own review
-        progress.
-      </p>
 
       {cards.length > 0 && (
         <section className={styles.panel} aria-labelledby="study-heading">
@@ -191,8 +186,7 @@ function ImportPanel({ now }: { now: () => Date }) {
       ) : (
         <>
           <p>
-            Make a spreadsheet with two columns and save it as CSV. The first line must be <code>korean,english</code>, then
-            one word per line. Put a meaning that contains a comma in quotation marks.
+            Save a spreadsheet as CSV, laid out like this:
           </p>
           <pre className={styles.example} lang="ko">
             {CARD_FILE_EXAMPLE.trim()}

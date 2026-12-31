@@ -158,6 +158,7 @@ describe('Word practice (flashcards)', () => {
 
     it('is listed in How flashcards work', async () => {
       await openWords()
+      await userEvent.click(screen.getByRole('button', { name: 'How it works' }))
       expect(screen.getByText(/Hear the word/).closest('li')).toHaveTextContent('L')
     })
   })

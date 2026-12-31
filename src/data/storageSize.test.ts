@@ -25,9 +25,10 @@ describe('storage size', () => {
 })
 
 describe('storage use in Settings', () => {
-  it('shows a quiet line normally', async () => {
+  it('says nothing while there is plenty of room', async () => {
     renderApp('/settings')
-    expect(await screen.findByText(/Saved progress uses/)).toHaveTextContent(/Saved progress uses \d+ KB of the about 5\.0 MB this browser allows\./)
+    await screen.findByRole('heading', { name: 'Download backup' })
+    expect(screen.queryByText(/Saved progress uses/)).not.toBeInTheDocument()
     expect(screen.queryByText(/Storage is/)).not.toBeInTheDocument()
   })
 

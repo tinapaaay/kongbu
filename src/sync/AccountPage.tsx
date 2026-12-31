@@ -8,7 +8,6 @@ import styles from '../features/settings/SettingsPage.module.css'
 export function AccountPage() {
   return <>
     <PageHeader title="계정" lang="ko" gloss="Account" />
-    <p className={styles.explainer}>You don’t need an account to study. Signing in keeps the same progress on all your devices.</p>
     <SyncSettings />
     <p className={styles.section}><Link to="/settings" className={links.go}>Backups and other settings</Link></p>
   </>

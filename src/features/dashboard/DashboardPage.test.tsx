@@ -26,7 +26,7 @@ describe('Dashboard for a new learner', () => {
 
   it('shows honest empty states', async () => {
     await renderDashboard()
-    expect(within(section('To review')).getByText(/appear here after your first practice exam/)).toBeInTheDocument()
+    expect(within(section('To review')).getByText(/Concepts you miss will appear here/)).toBeInTheDocument()
     expect(within(section('Chapter progress')).getByText('Not started')).toBeInTheDocument()
     // Only chapters with content count; the rest are "coming later", found from the content folders, not a fixed number.
     const available = chapters.filter((c) => c.contentStatus === 'available').length

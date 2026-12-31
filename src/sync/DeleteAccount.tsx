@@ -18,7 +18,7 @@ export function DeleteAccount({ busy, onDelete }: { busy: boolean; onDelete: () 
   return <div role="group" aria-labelledby={`${id}-question`} aria-describedby={`${id}-details`} className={styles.confirm}>
     <p id={`${id}-question`} className={styles.strong}>Delete your account?</p>
     <p id={`${id}-details`} className={styles.body}>
-      This permanently deletes your sign-in and everything synced to it. It can’t be undone. Progress saved on this device stays here, and so does progress on your other devices.
+      This deletes everything synced to it and can’t be undone. Progress on your devices stays.
     </p>
     <div className={styles.row}>
       <button ref={cancelRef} type="button" className={buttons.secondary} disabled={busy} onClick={() => setConfirming(false)}>Cancel</button>

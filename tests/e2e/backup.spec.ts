@@ -25,7 +25,7 @@ test('a backup downloaded in one browser restores in another', async ({ browser,
   const other = await otherBrowser.newPage()
   await other.goto('/settings')
   await expectHeading(other, 'Settings')
-  await expect(other.getByText(/This browser has 0 quizzes and 0 answers saved/)).toBeVisible()
+  await expect(other.getByText(/0 quizzes · 0 answers/)).toBeVisible()
 
   await other.getByLabel('Backup file').setInputFiles(file)
   await expect(other.getByText('Add progress from this backup?')).toBeVisible()
@@ -50,5 +50,5 @@ test('a file that is not a backup is rejected without touching progress', async 
 
   await expect(page.getByRole('alert')).toContainText("isn't a Kongbu backup")
   await expect(page.getByRole('alert')).toContainText('not changed')
-  await expect(page.getByText(/This browser has 1 quiz and 10 answers saved/)).toBeVisible()
+  await expect(page.getByText(/1 quiz · 10 answers/)).toBeVisible()
 })

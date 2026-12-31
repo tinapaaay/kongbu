@@ -1,9 +1,4 @@
 /* DESIGN.md "Progress over time": one white box per question, in one column. */
-.intro {
-  max-width: 68ch;
-  margin-bottom: var(--spacing-lg);
-}
-
 .sections {
   display: grid;
   grid-template-columns: minmax(0, 1fr);

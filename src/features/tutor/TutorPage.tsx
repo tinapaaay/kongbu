@@ -120,7 +120,6 @@ function TutorWorkspace({ chapter, lesson, presets }: { chapter: Chapter; lesson
   return (
     <>
       <PageHeader title="AI 문법과 역할극" lang="ko" gloss="AI grammar & role-play" eyebrow={`Chapter ${chapter.number} · ${chapter.titleEn}`} />
-      {!session && <p className={styles.intro}>Practice one short turn at a time. Replies and corrections are AI suggestions, separate from your exam scores.</p>}
       <div className={`${links.group} ${styles.pageLinks}`}>
         <Link className={links.back} to={`/learn/${chapter.number}${focusPoint ? `#${studyAnchorId(focusPoint.conceptId)}` : ''}`}>Back to the lesson</Link>
         {data.savedCorrections.length > 0 && <Link className={links.go} to="/practice/corrections">Practice saved corrections ({data.savedCorrections.length})</Link>}
@@ -172,19 +171,22 @@ function TutorWorkspace({ chapter, lesson, presets }: { chapter: Chapter; lesson
           <label htmlFor="tutor-goal">Your role and goal</label>
           <textarea id="tutor-goal" lang="ko" value={settings.learnerGoal} maxLength={300} disabled={busy} onChange={(e) => { setScenarioId(CUSTOM); setSettings({ ...settings, learnerGoal: e.target.value }) }} />
         </>}
-        <p className={styles.passage}>Starting sends this chapter’s vocabulary and grammar, your settings, and this session’s messages to your tutor backend and Google Gemini. The hosted tutor runs on Cloudflare and temporarily caches AI replies with a 15-minute recovery window for duplicate sends. Conversations are saved in this browser and included in backups; so are corrections you choose to save for practice. Google may use free-tier conversations to improve its products. Avoid personal or confidential details.</p>
+        <p className={styles.passage}>Your messages go to Google Gemini, which may use them to improve its products. Don’t share personal details. AI replies can be wrong.</p>
         <div><button type="button" className={buttons.primary} disabled={busy || (needsCode && !accessCode.trim()) || !settings.agentRole.trim() || !settings.learnerGoal.trim()} onClick={send}>{busy ? 'Starting…' : 'Start AI practice'}</button></div>
-        <p className={styles.passage}>Uses a Gemini Free Tier project. The hosted allowance is 20 requests per UTC hour and 60 per UTC day. A full eight-reply session uses nine requests, including the opening. Failed AI calls count; recovered duplicate sends do not. Provider quota may run out sooner. Practice then waits instead of switching to a paid provider.</p>
+        <details>
+          <summary>Privacy and limits</summary>
+          <p className={styles.passage}>Starting sends this chapter’s vocabulary and grammar, your settings, and this session’s messages to your tutor backend and Google Gemini. The hosted tutor runs on Cloudflare and temporarily caches AI replies with a 15-minute recovery window for duplicate sends. Conversations are saved in this browser and included in backups; so are corrections you choose to save for practice. Google may use free-tier conversations to improve its products. Avoid personal or confidential details.</p>
+          <p className={styles.passage}>Uses a Gemini Free Tier project. The hosted allowance is 20 requests per UTC hour and 60 per UTC day. A full eight-reply session uses nine requests, including the opening. Failed AI calls count; recovered duplicate sends do not. Provider quota may run out sooner. Practice then waits instead of switching to a paid provider.</p>
+        </details>
       </section>}
       {session && <>
         <HowItWorks
-          id="ai-tutor"
           title="How AI practice works"
           steps={[
-            { text: 'Write a short reply in Korean. One or two sentences is enough.' },
+            { text: 'Reply in Korean. One or two sentences is enough.' },
             { text: 'Send it. Shift + Enter starts a new line.', keys: ['Enter'] },
-            { text: 'If something could be said better, a correction appears under your message.' },
-            { text: `After ${TUTOR_REPLY_LIMIT} replies, you see the mistakes you made most, with a tip for each.` },
+            { text: 'Corrections appear under your message.' },
+            { text: `After ${TUTOR_REPLY_LIMIT} replies, you see your most common mistakes.` },
           ]}
         />
         {/* DESIGN.md "AI tutor": the mode and progress pips, then the chat. */}

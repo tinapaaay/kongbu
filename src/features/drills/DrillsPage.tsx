@@ -187,19 +187,18 @@ function DrillSession({ chapterNumber, titleKo, conceptId, drills, now }: DrillS
         {drill ? (
           <>
             <HowItWorks
-              id="drills"
               title="How form drills work"
               steps={
                 mode === 'type' && canType
                   ? [
-                      { text: 'Type the form of the word in Korean, then submit it.', keys: ['Enter'] },
-                      { text: 'See what it means and the rule behind it. Forms you miss come back before you finish.' },
-                      { text: 'Go on to the next form.', keys: ['Enter'] },
+                      { text: 'Type the form, then submit it.', keys: ['Enter'] },
+                      { text: 'Forms you miss come back.' },
+                      { text: 'Go on.', keys: ['Enter'] },
                     ]
                   : [
-                      { text: 'Choose the right form of the word. You can change it until you submit.', keys: ['1–4'] },
-                      { text: 'Submit your answer to see what the form means and the rule behind it. Forms you miss come back before you finish.', keys: ['Enter'] },
-                      { text: 'Go on to the next form.', keys: ['Enter'] },
+                      { text: 'Choose the right form.', keys: ['1–4'] },
+                      { text: 'Submit it. Forms you miss come back.', keys: ['Enter'] },
+                      { text: 'Go on.', keys: ['Enter'] },
                     ]
               }
             />

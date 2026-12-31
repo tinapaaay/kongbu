@@ -118,15 +118,6 @@
   }
 }
 
-.rules {
-  display: grid;
-  gap: var(--spacing-xs);
-  max-width: 68ch;
-  margin: 0;
-  padding-left: var(--spacing-lg);
-  line-height: 1.5;
-}
-
 .problem {
   color: var(--color-error);
   font-weight: 700;

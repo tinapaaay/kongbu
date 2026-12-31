@@ -11,17 +11,15 @@ import styles from './PracticeExamCard.module.css'
 export function PracticeExamCard({ chapterId, progress }: { chapterId: string; progress: ChapterProgress }) {
   const exam = useStartPractice(chapterId)
   const study = useStartPractice(chapterId, 'guided-study')
-  const { problem, questionCount } = exam
+  const { problem } = exam
 
   return (
     <section className={styles.card} aria-labelledby="practice">
       <SectionHeader kind="reading" labelKo="연습 시험" labelEn="Practice exam" id="practice" />
 
       <p>
-        {QUIZ_SIZE} EPS-TOPIK-style questions, chosen from {questionCount} written for Kongbu, not real exam questions.
-        Answers and explanations appear after you submit.
+        {QUIZ_SIZE} original practice questions, not real exam questions.
       </p>
-      <p className={styles.meta}>Questions you missed before come back first.</p>
 
       {progress.latestScore && (
         <p className={styles.meta}>
@@ -48,12 +46,6 @@ export function PracticeExamCard({ chapterId, progress }: { chapterId: string; p
             ? `One study session is kept at a time. Finish Chapter ${getChapter(study.otherActive.chapterId)?.number}’s, or `
             : 'Finish your grammar quiz first, or '}
           <DiscardQuizButton session={study.otherActive} /> to study this chapter with the tutor.
-        </p>
-      )}
-      {!exam.otherActive && !study.otherActive && (
-        <p>
-          Want feedback after each answer? Study with tutor shows the right answer and the explanation as you go. It
-          uses Kongbu’s own explanations, not AI.
         </p>
       )}
 

@@ -39,7 +39,6 @@ export function ProgressPage({ now = () => new Date() }: { now?: () => Date }) {
   return (
     <>
       <PageHeader title="학습 기록" lang="ko" gloss="Progress over time" />
-      <p className={styles.intro}>Worked out only from the study saved in this browser. Weeks before you started are left out.</p>
 
       <div className={styles.sections}>
         <section className={styles.box} aria-labelledby="scores-heading">

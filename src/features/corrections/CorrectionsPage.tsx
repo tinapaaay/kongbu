@@ -45,14 +45,7 @@ export function CorrectionsPage() {
   return (
     <>
       <PageHeader title="저장한 교정" lang="ko" gloss="Saved corrections" eyebrow="Practice" />
-      <p className={styles.intro}>
-        Corrections you saved from AI practice. They are AI suggestions and can be wrong. Try each one again, then compare.
-        Kongbu doesn’t mark your answer, and nothing here changes your mistakes or chapter mastery.
-      </p>
-      <p className={styles.meta}>
-        Saved in this browser only and included in your backups. Practicing here sends nothing to the AI tutor, and what you
-        type to practice isn’t saved.
-      </p>
+      {items.length > 0 && <p className={styles.intro}>AI suggestions can be wrong. Try each one, then compare.</p>}
 
       {(items.length > 0 || removals > 0) && (
         <p ref={countRef} tabIndex={-1} role="status" className={styles.count}>
@@ -65,8 +58,7 @@ export function CorrectionsPage() {
         <Notice>
           <p>No saved corrections.</p>
           <p>
-            When the AI tutor suggests a better sentence, choose <strong>Save for practice</strong> under it. Nothing is saved
-            automatically.
+            In AI practice, choose <strong>Save for practice</strong> under a correction.
           </p>
           <p>
             <Link to="/learn" className={links.go}>Choose a chapter</Link>
