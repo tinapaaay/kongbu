@@ -7,8 +7,8 @@ import { chapterProgress } from '../../domain/progress/chapterProgress'
 import styles from './ChapterLibraryPage.module.css'
 
 const books = [
-  { volume: 1, label: 'Book 1', labelKo: '일상생활', range: '1–30' },
-  { volume: 2, label: 'Book 2', labelKo: '직장생활', range: '31–60' },
+  { volume: 1, label: 'Book 1', labelKo: '일상생활' },
+  { volume: 2, label: 'Book 2', labelKo: '직장생활' },
 ] as const
 
 /** All chapters in textbook order. The book tab lives in the URL (?book=2), so refresh keeps it. */
@@ -40,12 +40,11 @@ export function ChapterLibraryPage() {
         ))}
       </nav>
 
-      <p className={styles.meta}>
-        {book.label} covers chapters {book.range}.
-        {someComingLater && (
-          <> Content is added one chapter at a time; chapters marked &ldquo;Coming later&rdquo; show their textbook title only.</>
-        )}
-      </p>
+      {someComingLater && (
+        <p className={styles.meta}>
+          Content is added one chapter at a time; chapters marked &ldquo;Coming later&rdquo; show their textbook title only.
+        </p>
+      )}
 
       <p className={styles.meta}>
         Learning other words too? <Link to="/practice/cards">Import your own flashcards</Link>.

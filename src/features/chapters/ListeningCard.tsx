@@ -12,7 +12,7 @@ export function ListeningCard({ chapterNumber, items }: { chapterNumber: number;
         <span lang="ko">듣기</span> <span className={styles.english}>Listening</span>
       </h2>
       <p className={styles.description}>
-        Hear short Korean conversations and choose the answer. {items.length} items, played by your device’s Korean voice.
+        {items.length} items, played by your device’s Korean voice.
       </p>
       <div className={styles.action}>
         <Link to={`/learn/${chapterNumber}/listening`} className={buttons.secondary}>

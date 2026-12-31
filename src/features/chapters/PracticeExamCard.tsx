@@ -18,13 +18,10 @@ export function PracticeExamCard({ chapterId, progress }: { chapterId: string; p
       <SectionHeader kind="reading" labelKo="연습 시험" labelEn="Practice exam" id="practice" />
 
       <p>
-        {QUIZ_SIZE} original EPS-TOPIK-style questions, chosen from {questionCount} for this chapter. Answers and
-        explanations appear after you submit.
+        {QUIZ_SIZE} EPS-TOPIK-style questions, chosen from {questionCount} written for Kongbu, not real exam questions.
+        Answers and explanations appear after you submit.
       </p>
-      <p className={styles.meta}>
-        These are practice questions written for Kongbu, not real exam questions. Questions you missed before
-        come back first.
-      </p>
+      <p className={styles.meta}>Questions you missed before come back first.</p>
 
       {progress.latestScore && (
         <p className={styles.meta}>

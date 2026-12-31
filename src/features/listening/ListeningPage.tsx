@@ -104,7 +104,6 @@ function ListeningSession({ chapterNumber, titleKo, items }: { chapterNumber: nu
                 { text: 'Press Play to hear the Korean. Play it as often as you like, at Slow or Normal speed.' },
                 { text: 'Choose your answer. You can change it until you submit.', keys: ['1–4'] },
                 { text: 'Submit it to see the result and the script.', keys: ['Enter'] },
-                { text: 'Can’t listen right now? Read the script instead. Those answers are counted separately.' },
                 { text: 'Go on to the next one.', keys: ['Enter'] },
               ]}
             />
