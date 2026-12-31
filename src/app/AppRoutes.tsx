@@ -6,9 +6,11 @@ import { SmartReviewRoute } from './SmartReviewRoute'
 import { CorrectionsRoute } from './CorrectionsRoute'
 import { DrillsRoute } from './DrillsRoute'
 import { ListeningRoute } from './ListeningRoute'
+import { MistakesRoute } from './MistakesRoute'
 import { MockResultsRoute, MockRoute, MockSetupRoute } from './MockRoutes'
 import { MyCardsRoute, MyCardsStudyRoute } from './MyCardsRoute'
 import { ProgressRoute } from './ProgressRoute'
+import { SettingsRoute } from './SettingsRoute'
 import { TutorRoute } from './TutorRoute'
 import { WordsRoute } from './WordsRoute'
 import { DashboardPage } from '../features/dashboard/DashboardPage'
@@ -16,8 +18,6 @@ import { ChapterLibraryPage } from '../features/chapters/ChapterLibraryPage'
 import { ChapterPage } from '../features/chapters/ChapterPage'
 import { QuizPage } from '../features/quiz/QuizPage'
 import { ResultsPage } from '../features/results/ResultsPage'
-import { MistakesPage } from '../features/mistakes/MistakesPage'
-import { SettingsPage } from '../features/settings/SettingsPage'
 import { PrefetchChapters } from './PrefetchChapters'
 import { NotFoundPage } from '../components/NotFoundPage'
 
@@ -37,14 +37,14 @@ export function AppRoutes() {
         <Route path="learn/:chapterNumber" element={<ChapterPage />} />
         <Route path="learn/:chapterNumber/tutor" element={<TutorRoute />} />
         <Route path="practice" element={<Navigate to="/practice/mistakes" replace />} />
-        <Route path="practice/mistakes" element={<MistakesPage />} />
+        <Route path="practice/mistakes" element={<MistakesRoute />} />
         <Route path="practice/corrections" element={<CorrectionsRoute />} />
         <Route path="practice/cards" element={<MyCardsRoute />} />
         <Route path="quiz/:sessionId/results" element={<ResultsPage />} />
         <Route path="mock" element={<MockSetupRoute />} />
         <Route path="mock/:sessionId/results" element={<MockResultsRoute />} />
         <Route path="progress" element={<ProgressRoute />} />
-        <Route path="settings" element={<SettingsPage />} />
+        <Route path="settings" element={<SettingsRoute />} />
         <Route path="account" element={<AccountRoute />} />
         <Route path="*" element={<NotFoundPage />} />
       </Route>
