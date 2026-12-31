@@ -39,3 +39,9 @@ The other 16 (q002–q006, q008–q016, q022, q024) were checked and passed unch
 Chapter 12 also has original form drills in `src/content/chapter-12/drills.ts`, all marked `ai-reviewed`: 10 for -아서/어서 (reason). Each gives a dictionary form and an ending and asks for the right form. The wrong forms are mistakes learners really make: the wrong vowel (늦아서), a past form before -아서 (늦었어서, a common learner error), ㅡ not dropped (바쁘어서), and the old spelling 가까와서. Forms that are also correct are never used as wrong answers. (으)로 for "by" and 에서/까지 are particles that only attach to a noun, so they have no drills; their questions and "Practice this grammar" cover them.
 
 **Point worth a teacher's check.** Uncontracted forms like 마시어서 and 막히어서 are grammatical but rare, so none appears as a choice.
+
+## Particle drills (added 30 December 2026)
+
+8 draft drills for (으)로 (means): 3 nouns ending in another consonant, 2 in ㄹ and 3 in a vowel. 볼펜 and 연필 come from Chapter 2. Each wrong form is the other form of the pair, a spacing mistake, or a spelling mistake. All are original, written by Claude and marked `draft`; no Korean teacher has checked them.
+
+**For the teacher.** 버스러 and similar forms copy -(으)러 (Chapter 25), which sounds close. Check that they read as fair mistakes.

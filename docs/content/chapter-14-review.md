@@ -51,3 +51,9 @@ Chapter 14 also has original form drills in `src/content/chapter-14/drills.ts`, 
 - **Lesson example for (으)로:** 점심 먹고 식당으로 오세요 means “come after eating lunch”, not “come for lunch”. It is now 열두 시에 식당으로 오세요, “Come to the cafeteria at twelve.”
 
 Statuses are unchanged. See [what this read covered](teacher-review.md#ai-proofread-29-december-2026).
+
+## Particle drills (added 30 December 2026)
+
+8 draft drills for (으)로 (direction): 4 nouns ending in another consonant, 2 in ㄹ and 2 in a vowel. Each wrong form is the other form of the pair, a spacing mistake, or a spelling mistake. All are original, written by Claude and marked `draft`; no Korean teacher has checked them.
+
+**For the teacher.** 옥상으러 and similar forms copy -(으)러 (Chapter 25), which sounds close. Check that they read as fair mistakes.

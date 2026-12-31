@@ -35,3 +35,9 @@ The basic yes/no exchange (“…입니까? / 네, …입니다. / 아니요, �
 8 draft items (keys b a d c b a c d), covering every concept in the chapter, read by the device’s Korean voice. The scripts are original and were compared with the book’s p.59 listening items and dialogues so as not to repeat them. They use only grammar taught through Chapter 1. Written by Claude; no human Korean teacher has checked them.
 
 For the teacher: l002 (when the set phrases are said) and l006 (how to greet a teacher) have English choices. l007 adds the name 카말, which is not from the book.
+
+## Form drills (added 30 December 2026)
+
+16 draft drills: 8 for 입니다/입니까? and 8 for 은/는. Nouns come from the chapter’s word lists, plus the made-up name 민수. Each wrong form is the other form of the pair, a spacing mistake, or a spelling mistake. All are original, written by Claude and marked `draft`; no Korean teacher has checked them.
+
+**For the teacher.** 입니다 after a vowel is often said and written short in casual use (의삽니다). It is correct, so it is never offered as wrong. ‘No space’ answers (학생 입니다) are wrong in spelling rules but common in real writing: check that they read as fair.

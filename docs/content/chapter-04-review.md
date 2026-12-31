@@ -2,7 +2,7 @@
 
 - Date: 5 December 2026.
 - Author: Claude. No human Korean-teacher review or approval is claimed (teacher review starts with issue #11).
-- Status: all 26 questions and 10 drills are `draft`. Lessons and concepts have no review-status field; their draft status is recorded here and in source comments.
+- Status: all 26 questions and 18 drills are `draft`. Lessons and concepts have no review-status field; their draft status is recorded here and in source comments.
 - Source: the owner's read-only Book 1, printed/PDF pp.80–89. Word pages pp.81 and 84 were checked against rendered page images. No PDF, extracted text, images or audio is committed.
 - Branch: `content/chapter-04`, started from the latest `main` (saved-data version 9). No saved-data, tutor, worker or secret files changed.
 
@@ -33,7 +33,7 @@ Existing IDs were checked first; none collide (`vocabulary.cooking` and `vocabul
 
 10 drills for -아요/어요: ㅏ stems (자다, 가다), ㅗ stems (보다, 오다), other vowels (쉬다, 마시다), consonant-final stems (먹다, 읽다) and 하다 verbs (일하다, 공부하다). Wrong forms are real learner mistakes: the other ending (자어요, 보어요, 먹아요), no ending at all (마시요, 보요), 요 on the dictionary form (자다요), an unmerged or doubled vowel (자아요, 와아요), treating 하 as an ordinary syllable (일하요) and spelling by sound (머거요, 일거요).
 
-Forms that are uncontracted but still correct (보아요, 마시어요) are never offered as wrong. No drills for 을/를: it is a plain particle.
+Forms that are uncontracted but still correct (보아요, 마시어요) are never offered as wrong.
 
 ## Originality and level
 
@@ -64,3 +64,9 @@ Forms that are uncontracted but still correct (보아요, 마시어요) are neve
 8 draft items (keys c b a d c b d a), covering every concept in the chapter, read by the device’s Korean voice. The scripts are original and were compared with the book’s p.89 listening items and dialogues so as not to repeat them. They use only grammar taught through Chapter 4. Written by Claude; no human Korean teacher has checked them.
 
 For the teacher: l006 repeats 없어요 in two short sentences because 도 and 하고 are not taught yet. Check that it does not sound too stiff.
+
+## Particle drills (added 30 December 2026)
+
+8 draft drills for 을/를, on the chapter’s own nouns: 4 ending in a consonant and 4 in a vowel. 물 is included because ㄹ takes 을 here, unlike (으)로. Each wrong form is the other form of the pair, a spacing mistake, or a spelling mistake. All are original, written by Claude and marked `draft`; no Korean teacher has checked them.
+
+**For the teacher.** The short 우율 (for 우유를) is used in speech, so contractions are never offered as wrong.
