@@ -1,4 +1,5 @@
 import type { SavedCorrection } from '../domain/savedCorrections'
+import type { ProblemReport } from '../domain/problemReports'
 import type { OwnCard } from '../domain/words/ownCards'
 import type { TutorSession } from '../domain/tutor'
 import type { ActiveSession, Attempt, CompletedSession, DrillReview, LearnerData, MockResult, MockSession, WordReview } from '../domain/learnerData'
@@ -50,6 +51,9 @@ export interface LearnerRepository {
   /** Saves the learner's wording for a kept correction. Changes nothing if it was removed meanwhile. */
   editSavedCorrection(id: string, wording: { corrected: string; explanationEn: string }, now: Date): Promise<LearnerData>
   removeSavedCorrection(id: string): Promise<LearnerData>
+  /** Keeps a reported problem. A second report on the same item replaces the first. */
+  saveProblemReport(report: ProblemReport): Promise<LearnerData>
+  removeProblemReport(id: string): Promise<LearnerData>
   /** Adds imported flashcards. A word that is already here is kept as it is, never replaced. */
   addOwnCards(cards: Omit<OwnCard, 'id'>[]): Promise<LearnerData>
   /** Removes one imported card. Its past reviews stay saved, and count again if it is imported again. */

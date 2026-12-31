@@ -1,4 +1,5 @@
 import type { SavedCorrection } from '../domain/savedCorrections'
+import type { ProblemReport } from '../domain/problemReports'
 import type { OwnCard } from '../domain/words/ownCards'
 import type { TutorSession } from '../domain/tutor'
 import { createContext, useContext } from 'react'
@@ -27,6 +28,9 @@ export interface LearnerDataContextValue {
   saveCorrection(item: SavedCorrection): Promise<void>
   editSavedCorrection(id: string, wording: { corrected: string; explanationEn: string }): Promise<void>
   removeSavedCorrection(id: string): Promise<void>
+  /** Keeps a reported problem. A second report on the same item replaces the first. */
+  saveProblemReport(report: ProblemReport): Promise<void>
+  removeProblemReport(id: string): Promise<void>
   /** Adds imported flashcards, keeping any already saved. Returns false if they couldn't be saved. */
   addOwnCards(cards: Omit<OwnCard, 'id'>[]): Promise<boolean>
   removeOwnCard(id: string): Promise<void>

@@ -104,6 +104,12 @@ export function LearnerDataProvider({ repository, now = systemNow, children }: L
       removeSavedCorrection: async (id: string) => {
         await run(() => repository.removeSavedCorrection(id))
       },
+      saveProblemReport: async (report: Parameters<LearnerRepository['saveProblemReport']>[0]) => {
+        await run(() => repository.saveProblemReport(report))
+      },
+      removeProblemReport: async (id: string) => {
+        await run(() => repository.removeProblemReport(id))
+      },
       addOwnCards: async (cards: Parameters<LearnerRepository['addOwnCards']>[0]) => {
         let saved = true
         await run(async () => {

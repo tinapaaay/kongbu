@@ -12,6 +12,7 @@ import { checkTyped, tidyTyped, type TypedResult } from '../../domain/drills/typ
 import { defaultMakeId, shuffle } from '../../domain/random'
 import { buildReviewSession, cardStates, drillHistory, levelChanges, reviewStats } from '../../domain/words/spacedReview'
 import { AnswerChoices } from '../../practice/AnswerChoices'
+import { ReportProblem } from '../../practice/ReportProblem'
 import { HowItWorks } from '../../practice/HowItWorks'
 import { PillToggle } from '../../practice/PillToggle'
 import { SessionSummary } from '../../practice/SessionSummary'
@@ -288,6 +289,7 @@ function DrillSession({ chapterNumber, titleKo, conceptId, drills, now }: DrillS
                 </button>
               )}
             </div>
+            {answer !== null && <ReportProblem key={`${drill.id}-${turn}`} item={drill} />}
           </>
         ) : (
           <DrillsDone

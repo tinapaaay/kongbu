@@ -30,6 +30,8 @@ const SyncSettings = lazy(() => import('../../sync/SyncSettings').then((module) 
 
 const ForgetDevice = lazy(() => import('../../sync/ForgetDevice').then((module) => ({ default: module.ForgetDevice })))
 
+const ReportedProblems = lazy(() => import('./ReportedProblems').then((module) => ({ default: module.ReportedProblems })))
+
 const systemNow = () => new Date()
 
 export function SettingsPage({ download = downloadTextFile, now = systemNow }: SettingsPageProps) {
@@ -60,11 +62,12 @@ export function SettingsPage({ download = downloadTextFile, now = systemNow }: S
 
   // Read the clock once when the page opens, not on every render.
   const [openedAt] = useState(now)
+  const [hadReports] = useState(data.problemReports.length > 0)
 
   // The same rule as the Dashboard's reminder; Settings shows it even while the Dashboard's is snoozed.
   const reminder = backupReminder(data, openedAt)
   const syncRecords = [...data.sessions, ...data.attempts, ...data.visitRecords, ...data.cardRecords, ...data.wordReviews, ...data.drillReviews]
-  const localOnly = data.tutorSessions.length + data.savedCorrections.length + data.mockResults.length + Object.keys(data.wordSummaries).length + Object.keys(data.drillSummaries).length + [data.activeSession, data.practiceSession, data.mockSession].filter(Boolean).length
+  const localOnly = data.tutorSessions.length + data.savedCorrections.length + data.problemReports.length + data.mockResults.length + Object.keys(data.wordSummaries).length + Object.keys(data.drillSummaries).length + [data.activeSession, data.practiceSession, data.mockSession].filter(Boolean).length
   const deviceProgress = { records: syncRecords.length + localOnly, unsynced: syncRecords.filter((r) => !r.serverReceivedAt).length, localOnly }
 
   async function handleDownload() {
@@ -198,6 +201,9 @@ export function SettingsPage({ download = downloadTextFile, now = systemNow }: S
           )}
         </section>
       </div>
+
+      {/* Asked for only when there is something to list. Once shown, it stays, so removing the last one isn't a jump. */}
+      {hadReports && <Suspense fallback={null}><ReportedProblems /></Suspense>}
 
       {/* The id sits outside the lazy part, so the footer's "Sync settings" link always finds it. */}
       <div id="sync" tabIndex={-1} className={styles.section}>
