@@ -6,13 +6,13 @@ test('guided study checks one answer at a time and saves feedback across reloads
   await openChapter11FromDashboard(page)
   await page.getByRole('button', { name: 'Study with tutor', exact: true }).first().click()
   await expectHeading(page, 'Study with tutor')
-  await expect(page.getByRole('button', { name: 'Check answer' })).toBeDisabled()
+  await expect(page.getByRole('button', { name: 'Submit answer' })).toBeDisabled()
   await expect(page.getByRole('region', { name: 'Answer feedback' })).toHaveCount(0)
   await expect(page.getByRole('button', { name: 'Question 2, not checked' })).toBeDisabled()
 
   for (let i = 0; i < 10; i++) {
     await chooseAnswer(page, i % 4)
-    await page.getByRole('button', { name: 'Check answer' }).click()
+    await page.getByRole('button', { name: 'Submit answer' }).click()
     const feedback = page.getByRole('region', { name: 'Answer feedback' })
     await expect(feedback).toBeVisible()
     for (const radio of await currentQuestion(page).getByRole('radio').all()) await expect(radio).toBeDisabled()

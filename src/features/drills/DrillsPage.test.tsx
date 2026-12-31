@@ -32,10 +32,16 @@ function currentDrill() {
   return { drill: ch11.find((d) => d.base === base && d.ending === ending && (left > 0))!, left }
 }
 
-function formButton(text: string) {
+function formRadio(text: string) {
   // The name starts with the form (the ①–④ marker is hidden from screen readers), then any tag like "Correct".
   // Not followed by more Hangul, so 닦아야 돼요 never matches 닦아야 돼요요 or similar.
-  return within(drillBox()).getByRole('button', { name: new RegExp(`^${text}(?![가-힣])`) })
+  return within(drillBox()).getByRole('radio', { name: new RegExp(`^${text}(?![가-힣])`) })
+}
+
+/** Chooses a form, then submits it. */
+async function answerWith(user: ReturnType<typeof userEvent.setup>, text: string) {
+  await user.click(formRadio(text))
+  await user.click(screen.getByRole('button', { name: 'Submit answer' }))
 }
 
 function formsLeft() {
@@ -59,14 +65,14 @@ describe('Form drills', () => {
     const storage = await openDrills()
     expect(formsLeft()).toBe(`${NEW_WORDS_PER_SESSION} forms left`)
     const { drill } = currentDrill()
-    expect(within(drillBox()).getAllByRole('button')).toHaveLength(4)
+    expect(within(drillBox()).getAllByRole('radio')).toHaveLength(4)
 
-    await user.click(formButton(drill.answer))
+    await answerWith(user, drill.answer)
     expect(screen.getByRole('status')).toHaveTextContent('Right.')
     expect(screen.getByRole('status')).toHaveTextContent(drill.explanation)
     // The right form's meaning in English, so the drill teaches what it means.
     expect(screen.getByRole('status')).toHaveTextContent(`${drill.answer} ${drill.meaning}`)
-    expect(formButton(drill.answer)).toHaveTextContent('Correct')
+    expect(formRadio(drill.answer).closest('label')).toHaveTextContent('Correct')
     expect(readSaved(storage).drillReviews).toMatchObject([
       { drillId: drill.id, chapterId: 'ch11', conceptId: drill.conceptId, chosen: drill.answer, correct: true },
     ])
@@ -79,11 +85,11 @@ describe('Form drills', () => {
     const user = userEvent.setup()
     const storage = await openDrills()
     const { drill } = currentDrill()
-    await user.click(formButton(drill.wrong[0]))
+    await answerWith(user, drill.wrong[0])
 
     expect(screen.getByRole('status')).toHaveTextContent('Not quite')
-    expect(formButton(drill.wrong[0])).toHaveTextContent('Your answer')
-    expect(formButton(drill.answer)).toHaveTextContent('Correct answer')
+    expect(formRadio(drill.wrong[0]).closest('label')).toHaveTextContent('Your answer')
+    expect(formRadio(drill.answer).closest('label')).toHaveTextContent('Correct answer')
     expect(screen.getByRole('status')).toHaveTextContent(drill.meaning)
     expect(readSaved(storage).drillReviews).toMatchObject([{ drillId: drill.id, chosen: drill.wrong[0], correct: false }])
 
@@ -103,7 +109,7 @@ describe('Form drills', () => {
     const user = userEvent.setup()
     await openDrills(`/learn/11/drills?concept=grammar.s-irregular`)
     for (let i = 0; i < 100 && screen.queryByRole('group', { name: /\+|with/ }); i++) {
-      await user.click(formButton(currentDrill().drill.answer))
+      await answerWith(user, currentDrill().drill.answer)
       await user.click(screen.getByRole('button', { name: 'Next' }))
     }
     const done = screen.getByRole('region', { name: 'Done for today' })
@@ -111,12 +117,43 @@ describe('Form drills', () => {
     expect(within(done).getByRole('link', { name: 'Back to the chapter' })).toHaveAttribute('href', '/learn/11#drills')
   })
 
-  it('works from the keyboard: 1–4 choose', async () => {
+  it('lets you change your mind: nothing is saved or shown until you submit', async () => {
     const user = userEvent.setup()
     const storage = await openDrills()
+    const { drill } = currentDrill()
+    const submit = screen.getByRole('button', { name: 'Submit answer' })
+    expect(submit).toBeDisabled()
+
+    await user.click(formRadio(drill.wrong[0]))
+    await user.click(formRadio(drill.answer))
+    expect(formRadio(drill.answer)).toBeChecked()
+    expect(formRadio(drill.wrong[0])).not.toBeChecked()
+    expect(screen.queryByRole('status')).not.toBeInTheDocument()
+    expect(storage.getItem('hangul-lab:learner-data')).toBeNull()
+
+    await user.click(submit)
+    expect(readSaved(storage).drillReviews).toMatchObject([{ chosen: drill.answer, correct: true }])
+    expect(screen.queryByRole('button', { name: 'Submit answer' })).not.toBeInTheDocument()
+    expect(formRadio(drill.wrong[0])).toBeDisabled()
+
+    // The next form starts with nothing chosen.
+    await user.click(screen.getByRole('button', { name: 'Next' }))
+    expect(within(drillBox()).getAllByRole('radio').filter((r) => (r as HTMLInputElement).checked)).toHaveLength(0)
+  })
+
+  it('works from the keyboard: 1–4 choose, Enter submits, Enter again goes on', async () => {
+    const user = userEvent.setup()
+    const storage = await openDrills()
+    await user.keyboard('{Enter}')
     await user.keyboard('1')
+    await user.keyboard('2')
+    expect(within(drillBox()).getAllByRole('radio')[1]).toBeChecked()
+    expect(storage.getItem('hangul-lab:learner-data')).toBeNull()
+    await user.keyboard('{Enter}')
     expect(readSaved(storage).drillReviews).toHaveLength(1)
     expect(screen.getByRole('button', { name: 'Next' })).toHaveFocus()
+    await user.keyboard('{Enter}')
+    expect(screen.getByRole('button', { name: 'Submit answer' })).toBeDisabled()
   })
 })
 
@@ -135,7 +172,7 @@ describe('Form drills: typing the form (issue #23)', () => {
     const { drill } = currentDrill()
     expect(box()).toHaveAttribute('lang', 'ko')
     expect(box()).toHaveValue('')
-    expect(screen.getByRole('button', { name: 'Check' })).toBeDisabled()
+    expect(screen.getByRole('button', { name: 'Submit answer' })).toBeDisabled()
     // No answer in the label, the prompt or a placeholder.
     expect(document.body).not.toHaveTextContent(drill.answer)
     expect(box()).not.toHaveAttribute('placeholder')
@@ -147,7 +184,7 @@ describe('Form drills: typing the form (issue #23)', () => {
     const { drill } = currentDrill()
     expect(screen.queryByText(drill.explanation)).not.toBeInTheDocument()
     await user.type(box(), `  ${drill.answer} `)
-    await user.click(screen.getByRole('button', { name: 'Check' }))
+    await user.click(screen.getByRole('button', { name: 'Submit answer' }))
 
     const feedback = screen.getByRole('status')
     expect(feedback).toHaveTextContent('Right.')
@@ -201,12 +238,12 @@ describe('Form drills: typing the form (issue #23)', () => {
     fireEvent.compositionStart(box())
     fireEvent.change(box(), { target: { value: '닦' } })
     fireEvent.keyDown(box(), { key: 'Enter', keyCode: 229, isComposing: true })
-    fireEvent.click(screen.getByRole('button', { name: 'Check' }))
+    fireEvent.click(screen.getByRole('button', { name: 'Submit answer' }))
     expect(readSaved(storage).drillReviews).toHaveLength(0)
     expect(screen.queryByRole('status')).not.toBeInTheDocument()
 
     fireEvent.compositionEnd(box())
-    fireEvent.click(screen.getByRole('button', { name: 'Check' }))
+    fireEvent.click(screen.getByRole('button', { name: 'Submit answer' }))
     expect(await screen.findByRole('status')).toBeInTheDocument()
     expect(readSaved(storage).drillReviews).toHaveLength(1)
   })

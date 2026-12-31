@@ -27,7 +27,7 @@ function current() {
 }
 
 function choice(text: string) {
-  return within(card()).getByRole('button', { name: new RegExp(`^${text}`) })
+  return within(card()).getByRole('radio', { name: new RegExp(`^${text}`) })
 }
 
 function answerOf(item = current()) {
@@ -55,6 +55,7 @@ describe('Listening practice', () => {
     expect(screen.queryByText(item.script[0].ko)).not.toBeInTheDocument()
 
     await user.click(choice(answerOf(item)))
+    await user.click(screen.getByRole('button', { name: 'Submit answer' }))
     expect(screen.getByText('Right.')).toBeInTheDocument()
     expect(screen.getByText(item.script[0].ko)).toBeInTheDocument()
     expect(screen.getByText(item.scriptEn)).toBeInTheDocument()
@@ -71,6 +72,7 @@ describe('Listening practice', () => {
     expect(engine.speaking).toBe(true)
 
     await user.click(choice(answerOf()))
+    await user.click(screen.getByRole('button', { name: 'Submit answer' }))
     await user.click(screen.getByRole('button', { name: 'Next' }))
     expect(engine.speaking).toBe(false)
 
@@ -87,7 +89,7 @@ describe('Listening practice', () => {
     await user.click(screen.getByRole('button', { name: 'Play' }))
     expect(screen.getByRole('status')).toHaveTextContent('No Korean voice on this device')
     // Nothing is marked: all four choices are still open.
-    const choiceButtons = within(card()).getAllByRole('button', { name: /[가-힣]/ })
+    const choiceButtons = within(card()).getAllByRole('radio')
     expect(choiceButtons.filter((b) => !b.hasAttribute('disabled'))).toHaveLength(4)
 
     await user.click(screen.getByRole('button', { name: 'Read the script instead' }))
@@ -102,7 +104,7 @@ describe('Listening practice', () => {
     await user.click(screen.getByRole('button', { name: 'Play' }))
     act(() => engine.fail())
     expect(screen.getByRole('status')).toHaveTextContent('The sound didn’t play properly')
-    const choiceButtons = within(card()).getAllByRole('button', { name: /[가-힣]/ })
+    const choiceButtons = within(card()).getAllByRole('radio')
     expect(choiceButtons.filter((b) => !b.hasAttribute('disabled'))).toHaveLength(4)
     expect(screen.getByRole('button', { name: 'Read the script instead' })).toBeInTheDocument()
 
@@ -149,6 +151,7 @@ describe('Listening practice', () => {
       if (i !== 2) await user.click(screen.getByRole('button', { name: 'Play' }))
       if (i === 3) act(() => engine.fail())
       await user.click(choice(i === 1 ? wrongOf() : answerOf()))
+      await user.click(screen.getByRole('button', { name: 'Submit answer' }))
       await user.click(screen.getByRole('button', { name: i + 1 < ch16.length ? 'Next' : 'See results' }))
     }
 
@@ -183,11 +186,13 @@ describe('Listening practice', () => {
     localStorage.removeItem('kongbu:listening-speed')
   })
 
-  it('answers with keys 1–4', async () => {
+  it('chooses with keys 1–4 and submits with Enter', async () => {
     installFakeSpeech()
     const user = userEvent.setup()
     await openListening()
     await user.keyboard('1')
+    expect(screen.queryByRole('status')).not.toBeInTheDocument()
+    await user.keyboard('{Enter}')
     expect(screen.getByRole('status')).toHaveTextContent(/Right\.|Not quite\./)
   })
 
