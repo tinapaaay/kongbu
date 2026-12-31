@@ -84,7 +84,7 @@ export function MyCardsPage({ now = () => new Date() }: { now?: () => Date }) {
                   </span>{' '}
                   <span className={styles.en}>{card.en}</span>
                 </span>
-                <button type="button" className={buttons.textButton} aria-label={`Remove ${card.ko}`} onClick={() => setRemoving(card)}>
+                <button type="button" className={buttons.quiet} aria-label={`Remove ${card.ko}`} onClick={() => setRemoving(card)}>
                   Remove
                 </button>
               </li>

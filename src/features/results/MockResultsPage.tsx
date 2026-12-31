@@ -9,8 +9,8 @@ import { scoresByChapter } from '../../domain/mock/mockTest'
 import { percent } from '../../domain/progress/chapterProgress'
 import { conceptStats } from '../../domain/progress/mistakes'
 import { AnswerReview } from './AnswerReview'
+import links from '../../components/links.module.css'
 import styles from './ResultsPage.module.css'
-import own from './MockResultsPage.module.css'
 
 /** A submitted mock test: the score, how each chapter and concept went, and every answer with its explanation. */
 export function MockResultsPage() {
@@ -92,7 +92,7 @@ export function MockResultsPage() {
                 return (
                   <tr key={row.chapterId}>
                     <td>
-                      <Link to={`/learn/${chapter?.number}`} className={own.chapterLink}>
+                      <Link to={`/learn/${chapter?.number}`} className={links.go}>
                         <span className={styles.num}>{chapter?.number}</span> <span lang="ko">{chapter?.titleKo}</span>
                       </Link>
                     </td>

@@ -136,9 +136,21 @@
   color: var(--color-primary-strong);
   font-size: 14px;
   font-weight: 700;
-  text-decoration: underline;
-  text-underline-offset: 3px;
+  gap: var(--spacing-xs);
   cursor: pointer;
+}
+
+/* The same turning arrow as the other things that open in place. */
+.details summary::before {
+  content: '▸' / '';
+  color: var(--color-secondary);
+  font-size: 16px;
+  font-weight: 400;
+  transition: transform 120ms;
+}
+
+.details[open] summary::before {
+  transform: rotate(90deg);
 }
 
 .details summary:focus-visible {

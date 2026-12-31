@@ -11,6 +11,7 @@ import { chapterProgress, MASTERY_ACCURACY, MASTERY_MIN_QUESTIONS, percent } fro
 import { conceptStats, weakConcepts } from '../../domain/progress/mistakes'
 import { PracticeConceptButton } from '../../practice/PracticeConceptButton'
 import { AnswerReview } from './AnswerReview'
+import links from '../../components/links.module.css'
 import styles from './ResultsPage.module.css'
 
 export function ResultsPage() {
@@ -25,7 +26,7 @@ export function ResultsPage() {
         <Notice>
           <p>There are no results for this quiz in this browser.</p>
           <p>
-            <Link to="/">Go to the dashboard</Link>
+            <Link to="/" className={links.go}>Go to the dashboard</Link>
           </p>
         </Notice>
       </>

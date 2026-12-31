@@ -313,15 +313,6 @@
   line-height: 1.4;
 }
 
-.feedback a {
-  /* A flex link drops plain spaces between its parts (the same fix as the Dashboard's chapter link). */
-  gap: 0.3em;
-  color: var(--color-primary-strong);
-  min-height: var(--spacing-touch-target);
-  display: inline-flex;
-  align-items: center;
-}
-
 .choiceCorrect {
   border: 2px solid var(--color-success);
   background: var(--color-success-subtle);

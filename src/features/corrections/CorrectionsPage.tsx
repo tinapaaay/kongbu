@@ -7,6 +7,7 @@ import { getChapter } from '../../content'
 import { useLearnerData } from '../../data/learnerDataContext'
 import type { SavedCorrection } from '../../domain/savedCorrections'
 import { CorrectionCard } from './CorrectionCard'
+import links from '../../components/links.module.css'
 import styles from './CorrectionsPage.module.css'
 
 /**
@@ -68,7 +69,7 @@ export function CorrectionsPage() {
             automatically.
           </p>
           <p>
-            <Link to="/learn">Choose a chapter</Link>
+            <Link to="/learn" className={links.go}>Choose a chapter</Link>
           </p>
         </Notice>
       )}

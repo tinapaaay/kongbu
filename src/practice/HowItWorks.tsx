@@ -74,7 +74,7 @@ export function HowItWorks({ id, title, steps, done = false }: HowItWorksProps) 
       <div className={styles.reopenRow}>
         <button
           type="button"
-          className={styles.reopen}
+          className={buttons.quiet}
           onClick={() => {
             setReopened(true)
             setOpen(true)

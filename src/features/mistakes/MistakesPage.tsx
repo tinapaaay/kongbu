@@ -20,6 +20,7 @@ import { PracticeConceptButton } from '../../practice/PracticeConceptButton'
 import { TutorLink } from '../../practice/TutorLink'
 import { rangeStart, useMistakeFilters, type DateRange, type StatusView } from './useMistakeFilters'
 import styles from './MistakesPage.module.css'
+import links from '../../components/links.module.css'
 import { DiscardQuizButton } from '../../practice/DiscardQuizButton'
 
 const STATUS_OPTIONS = [
@@ -74,7 +75,7 @@ export function MistakesPage() {
 
       {data.savedCorrections.length > 0 && (
         <p className={styles.correctionsLink}>
-          <Link to="/practice/corrections">Practice saved AI corrections ({data.savedCorrections.length})</Link>
+          <Link to="/practice/corrections" className={links.go}>Practice saved AI corrections ({data.savedCorrections.length})</Link>
         </p>
       )}
 
@@ -86,7 +87,7 @@ export function MistakesPage() {
               : 'No mistakes recorded. Every answer in your practice exams so far was correct.'}
           </p>
           <p>
-            <Link to="/learn">Choose a chapter</Link>
+            <Link to="/learn" className={links.go}>Choose a chapter</Link>
           </p>
         </Notice>
       ) : (
@@ -204,7 +205,7 @@ export function MistakesPage() {
             <Notice>
               <p>Nothing matches these filters.</p>
               <p>
-                <button type="button" className={styles.linkButton} onClick={clear}>
+                <button type="button" className={`${buttons.quiet} ${styles.clear}`} onClick={clear}>
                   Clear filters
                 </button>
               </p>
@@ -289,11 +290,11 @@ function ConceptGroup({ group, stats, questionsById, startOpen }: ConceptGroupPr
           )}
           <div className={styles.studyLinks}>
             {chapter && concept && (
-              <Link to={`/learn/${chapter.number}#${studyAnchorId(conceptId)}`} className={styles.studyLink}>
+              <Link to={`/learn/${chapter.number}#${studyAnchorId(conceptId)}`} className={`${links.go} ${links.small}`}>
                 Study in Chapter {chapter.number} (p.{concept.textbookRef.page})
               </Link>
             )}
-            {open > 0 && <TutorLink conceptId={conceptId} className={styles.studyLink} />}
+            {open > 0 && <TutorLink conceptId={conceptId} className={`${links.go} ${links.small}`} />}
           </div>
           <ul className={styles.list}>
             {shown.map((missed) => (

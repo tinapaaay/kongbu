@@ -2,14 +2,6 @@
   margin-bottom: var(--spacing-md);
 }
 
-.correctionsLink a {
-  display: inline-flex;
-  align-items: center;
-  min-height: var(--spacing-touch-target);
-  color: var(--color-primary-strong);
-  font-weight: 700;
-}
-
 .filters {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
@@ -87,14 +79,9 @@
   font-family: var(--font-label);
 }
 
-.linkButton {
-  padding: 0;
-  border: 0;
-  background: none;
-  color: var(--color-primary-strong);
-  font: 700 16px/1.5 var(--font-ko);
-  text-decoration: underline;
-  cursor: pointer;
+/* Its words line up with the sentence above. */
+.clear {
+  margin-left: calc(-1 * var(--spacing-sm));
 }
 
 .groups {
@@ -193,13 +180,25 @@
   gap: 0 var(--spacing-lg);
 }
 
-.studyLink {
-  display: inline-flex;
-  align-items: center;
-  min-height: var(--spacing-touch-target);
-  color: var(--color-primary-strong);
-  font-size: 14px;
-  font-weight: 700;
+/* On phones each link is a full row, easy to reach with a thumb. */
+@media (max-width: 767px) {
+  .studyLinks {
+    display: grid;
+    margin: var(--spacing-sm) calc(-1 * var(--spacing-md)) 0;
+  }
+
+  .studyLinks > a {
+    justify-self: stretch;
+    justify-content: space-between;
+    min-height: 52px;
+    padding: 0 var(--spacing-md);
+    border-top: 1px solid var(--color-border);
+    font-size: 16px;
+  }
+
+  .studyLinks > a:focus-visible {
+    outline-offset: -3px;
+  }
 }
 
 .gloss {
@@ -212,10 +211,6 @@
   color: var(--color-secondary);
   font-size: 14px;
   line-height: 1.5;
-}
-
-.meta a {
-  color: var(--color-primary-strong);
 }
 
 .num {

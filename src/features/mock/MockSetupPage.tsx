@@ -121,7 +121,7 @@ export function MockSetupPage() {
             </div>
             <details className={styles.details}>
               <summary className={styles.summary}>Choose one by one</summary>
-              <button type="button" className={buttons.textButton} onClick={() => choose([])}>
+              <button type="button" className={`${buttons.quiet} ${styles.clear}`} onClick={() => choose([])}>
                 Clear
               </button>
               <fieldset className={styles.chapters}>

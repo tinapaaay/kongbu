@@ -17,6 +17,7 @@ import {
 } from '../../domain/progress/trends'
 import { PracticeConceptButton } from '../../practice/PracticeConceptButton'
 import { ColumnChart, type Column } from './ColumnChart'
+import links from '../../components/links.module.css'
 import styles from './ProgressPage.module.css'
 
 const LONGEST_SHOWN = 3
@@ -110,7 +111,7 @@ export function ProgressPage({ now = () => new Date() }: { now?: () => Date }) {
                   </li>
                 ))}
               </ul>
-              <Link to="/practice/mistakes" className={styles.link}>
+              <Link to="/practice/mistakes" className={`${links.row} ${links.foot}`}>
                 See all mistakes
               </Link>
             </>

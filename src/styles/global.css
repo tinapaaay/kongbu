@@ -38,6 +38,20 @@ html {
   overflow-wrap: break-word;
 }
 
+/* DESIGN.md "Links": inside a sentence, a thin underline clear of the letters. Standalone links use links.module.css. */
+a {
+  color: var(--color-primary-strong);
+  font-weight: 700;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 4px;
+}
+
+@media (hover: hover) {
+  a:hover {
+    text-decoration-thickness: 2px;
+  }
+}
+
 p,
 h1,
 h2,
