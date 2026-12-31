@@ -493,10 +493,10 @@ Each milestone ends with something you can run and understand.
 
 ### Later phases
 
-- [ ] **Phase 2: Sync across devices.** Supabase, import/export, question management, multi-device history
+- [x] **Phase 2: Sync across devices.** Supabase, import/export, question management, multi-device history
   - [x] Import/export (backup file)
   - [x] Supabase and multi-device history ([#12](https://github.com/tinapaaay/kongbu/pull/12))
-  - [ ] Question management
+  - [x] Question management: decided to keep it in the repository, not in the app ([ADR-005](ADR-005-question-management.md))
 - [x] **Phase 3: Flashcards and smart review.** Flashcards, spaced repetition, Smart Review, Targeted Review
   - [x] Flashcards and spaced repetition
   - [x] Targeted Review
