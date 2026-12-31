@@ -56,9 +56,12 @@
   font-weight: 400;
 }
 
-/* The link is 44px tall for touch; the negative margin keeps the row from growing. */
-.titleLink {
-  margin: -9px 0;
+/* 44px tall for touch on one line; the negative margin keeps the row from growing. Padding, not a fixed height, so a
+   title on two lines never runs into its English. */
+.table .titleLink {
+  min-height: 0;
+  padding: 10px 0;
+  margin: -10px 0;
 }
 
 .gloss {

@@ -11,10 +11,12 @@ export interface GuideStep {
 interface HowItWorksProps {
   title: string
   steps: GuideStep[]
+  /** In a study screen's top bar: the steps drop down over the page instead of pushing it down. */
+  inBar?: boolean
 }
 
 /** DESIGN.md "How it works": the screen speaks for itself, so the guide stays closed until someone asks for it. */
-export function HowItWorks({ title, steps }: HowItWorksProps) {
+export function HowItWorks({ title, steps, inBar = false }: HowItWorksProps) {
   const [open, setOpen] = useState(false)
   const boxRef = useRef<HTMLElement>(null)
   const openRef = useRef<HTMLButtonElement>(null)
@@ -30,7 +32,7 @@ export function HowItWorks({ title, steps }: HowItWorksProps) {
 
   if (!open) {
     return (
-      <div className={styles.reopenRow}>
+      <div className={inBar ? styles.barButton : styles.reopenRow}>
         <button
           ref={openRef}
           type="button"
@@ -44,7 +46,7 @@ export function HowItWorks({ title, steps }: HowItWorksProps) {
   }
 
   return (
-    <section ref={boxRef} tabIndex={-1} className={styles.box} aria-labelledby={headingId}>
+    <section ref={boxRef} tabIndex={-1} className={inBar ? `${styles.box} ${styles.dropdown}` : styles.box} aria-labelledby={headingId} onKeyDown={(event) => event.key === 'Escape' && setOpen(false)}>
       <h2 id={headingId} className={styles.title}>
         {title}
       </h2>

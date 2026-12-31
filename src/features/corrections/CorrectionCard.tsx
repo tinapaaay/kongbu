@@ -132,7 +132,7 @@ export function CorrectionCard({ item, onRemove }: { item: SavedCorrection; onRe
           {chapter && sourceIsSaved(item, data.tutorSessions) ? (
             <Link to={`/learn/${chapter.number}/tutor?session=${encodeURIComponent(item.source.sessionId)}`}>See the conversation</Link>
           ) : (
-            'The conversation is no longer saved. This copy still works.'
+            'The conversation is no longer saved.'
           )}
         </p>
         <button type="button" className={buttons.danger} onClick={onRemove}>

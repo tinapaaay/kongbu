@@ -91,8 +91,8 @@ export function MistakesPage() {
             </h2>
             <p>
               {waiting.concepts > 0
-                ? 'One short session on your open mistakes from every chapter, plus any words and forms that are due.'
-                : 'One short session on the words and forms that are due, from every chapter.'}
+                ? 'Your open mistakes, plus words and forms due today.'
+                : 'Words and forms due today, from every chapter.'}
             </p>
           </div>
           <Link to="/practice/review" className={buttons.primary}>
@@ -202,8 +202,7 @@ export function MistakesPage() {
                 <strong>{fixedCount}</strong> fixed
               </p>
               <p className={styles.meta}>
-                A mistake is fixed when, in a later quiz, you get the same question right, or {FIXED_BY_OTHER_QUESTIONS}{' '}
-                different questions on its concept.
+                Fixed by getting it right later, or {FIXED_BY_OTHER_QUESTIONS} others on its concept.
               </p>
             </div>
             <PillToggle label="Show" options={STATUS_OPTIONS} value={filters.status} onChange={(status) => update({ status })} />

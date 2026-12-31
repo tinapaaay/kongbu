@@ -100,7 +100,7 @@ describe('Saved corrections', () => {
     const orphan = { ...grammar, conceptId: 'grammar.no-longer-here' }
     renderApp('/practice/corrections', { storage: storageWith({ savedCorrections: [orphan] }) })
     const item = await card(orphan.original)
-    expect(item).toHaveTextContent('The conversation is no longer saved. This copy still works.')
+    expect(item).toHaveTextContent('The conversation is no longer saved.')
     expect(item).toHaveTextContent('Chapter 16 · Role-play')
     await user.click(within(item).getByRole('button', { name: 'Show the suggestion' }))
     expect(item).toHaveTextContent(`Other: ${orphan.pattern}`)

@@ -147,7 +147,6 @@ export function MockResultsPage() {
         <h2 id="review-heading" className={styles.sectionTitle}>
           Answers and explanations
         </h2>
-        <p className={styles.meta}>Wrong and skipped answers are open. Select any question to show or hide it.</p>
         <ol className={styles.reviewList}>
           {attempts.map((attempt, i) => (
             <li key={attempt.id}>

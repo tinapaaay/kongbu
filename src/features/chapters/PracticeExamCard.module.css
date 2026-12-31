@@ -34,3 +34,15 @@
   flex-wrap: wrap;
   gap: var(--spacing-sm);
 }
+
+/* The card's own gap already spaces its label. */
+.card > :first-child {
+  margin-bottom: 0;
+}
+
+@media (max-width: 767px) {
+  .actions > button,
+  .actions > a {
+    flex: 1 1 100%;
+  }
+}

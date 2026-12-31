@@ -1,4 +1,4 @@
-/* DESIGN.md "Progress over time": one white box per question, in one column. */
+/* DESIGN.md "Progress over time": one white box per question; two columns on a wide screen. */
 .sections {
   display: grid;
   grid-template-columns: minmax(0, 1fr);
@@ -69,5 +69,27 @@
   .box {
     --row-inset: var(--spacing-md);
     padding: var(--spacing-md);
+  }
+}
+
+/* The button stays on the right on every row, however long the concept's name is. */
+.withButton {
+  flex-wrap: nowrap;
+}
+
+.withButton > :last-child {
+  flex: none;
+}
+
+@media (min-width: 1024px) {
+  .sections {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    grid-template-rows: auto 1fr;
+    align-items: start;
+    max-width: none;
+  }
+
+  .sections > :nth-child(2) {
+    grid-area: 1 / 2 / span 2;
   }
 }

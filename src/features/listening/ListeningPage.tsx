@@ -91,6 +91,18 @@ function ListeningSession({ chapterNumber, titleKo, items }: { chapterNumber: nu
           <span className={drill.num}>{chapterNumber}</span> <span lang="ko">{titleKo}</span>
           <span className={drill.barSub}> · Listening</span>
         </p>
+        {item && (
+          <HowItWorks
+            inBar
+            title="How listening works"
+            steps={[
+              { text: 'Play the Korean as often as you like.' },
+              { text: 'Choose an answer.', keys: ['1–4'] },
+              { text: 'Submit it.', keys: ['Enter'] },
+              { text: 'Go on.', keys: ['Enter'] },
+            ]}
+          />
+        )}
       </header>
 
       <main id="main" className={drill.main}>
@@ -98,15 +110,6 @@ function ListeningSession({ chapterNumber, titleKo, items }: { chapterNumber: nu
 
         {item ? (
           <>
-            <HowItWorks
-              title="How listening works"
-              steps={[
-                { text: 'Play the Korean as often as you like.' },
-                { text: 'Choose an answer.', keys: ['1–4'] },
-                { text: 'Submit it.', keys: ['Enter'] },
-                { text: 'Go on.', keys: ['Enter'] },
-              ]}
-            />
             <p className={drill.meta}>
               <span className={drill.num}>{index + 1}</span> of <span className={drill.num}>{items.length}</span>
             </p>

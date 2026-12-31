@@ -244,7 +244,7 @@ function SmartReviewRow({ data, today }: { data: Parameters<typeof chapterProgre
     <div className={styles.smart}>
       <p className={styles.meta}>
         <span className={styles.num}>{weak}</span> weak {plural(weak, 'concept')} and <span className={styles.num}>{due}</span> due{' '}
-        {plural(due, 'word or form', 'words and forms')}, in one short session across chapters.
+        {plural(due, 'word or form', 'words and forms')}
       </p>
       <Link to="/practice/review" className={buttons.secondary}>
         Start smart review
@@ -359,7 +359,7 @@ function describeStep(step: NextStep) {
       return {
         label: 'Next step',
         title: `Review ${concept?.label ?? 'your mistakes'}`,
-        detail: `${step.openConcepts} ${step.openConcepts === 1 ? 'concept has' : 'concepts have'} open mistakes. Reviewing them now helps them stick.`,
+        detail: `${step.openConcepts} ${step.openConcepts === 1 ? 'concept has' : 'concepts have'} open mistakes`,
         action: 'Review mistakes',
         to: '/practice/mistakes',
       }
@@ -464,7 +464,7 @@ function BackupReminderPanel({ now }: { now: Date }) {
         Back up your progress
       </h2>
       <p className={styles.backupText}>
-        {backupReminderText(reminder)} Your progress is saved only in this browser.
+        {backupReminderText(reminder)}
       </p>
       <div className={styles.backupActions}>
         <button type="button" className={buttons.secondary} onClick={() => void download()}>

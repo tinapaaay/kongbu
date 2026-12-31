@@ -150,29 +150,24 @@ export function QuizPlayer({ initial }: { initial: ActiveSession }) {
           <span className={styles.num}>{chapter?.number}</span> <span lang="ko">{chapter?.titleKo}</span>
           <span className={styles.barSub}> · {kind}</span>
         </p>
+        <HowItWorks
+          inBar
+          title={guided ? 'How Study with tutor works' : 'How a quiz works'}
+          steps={
+            guided
+              ? [{ text: 'Choose an answer.', keys: ['1–4'] }, { text: 'Submit it to see the right answer and why.' }]
+              : [
+                  { text: 'Choose an answer.', keys: ['1–4'] },
+                  { text: 'Move between questions.', keys: ['←', '→'] },
+                  { text: 'Submit to see the answers.' },
+                ]
+          }
+        />
       </header>
 
       <main id="main" className={styles.main}>
         <StorageNotice />
-        <h1 className={guided ? styles.studyTitle : styles.visuallyHidden}>{kind}</h1>
-        {guided ? (
-          <HowItWorks
-            title="How Study with tutor works"
-            steps={[
-              { text: 'Choose an answer.', keys: ['1–4'] },
-              { text: 'Submit it to see the right answer and why.' },
-            ]}
-          />
-        ) : (
-          <HowItWorks
-            title="How a quiz works"
-            steps={[
-              { text: 'Choose an answer.', keys: ['1–4'] },
-              { text: 'Move between questions.', keys: ['←', '→'] },
-              { text: 'Submit to see the answers.' },
-            ]}
-          />
-        )}
+        <h1 className={styles.visuallyHidden}>{kind}</h1>
 
         <div className={styles.progressRow}>
           <nav aria-label="Questions">
@@ -240,7 +235,7 @@ export function QuizPlayer({ initial }: { initial: ActiveSession }) {
             {!revealed ? (
               <button type="button" className={buttons.primary} onClick={checkAnswer} disabled={!selected}>Submit answer</button>
             ) : index < total - 1 ? (
-              <button type="button" className={buttons.primary} onClick={() => move({ type: 'next' })}>Next question →</button>
+              <button type="button" className={buttons.primary} onClick={() => move({ type: 'next' })}>Next →</button>
             ) : (
               <button type="button" className={buttons.primary} onClick={submit} disabled={!allChecked || submitting}>Finish study</button>
             )}

@@ -88,7 +88,7 @@ describe('Settings: restore', () => {
     expect(await screen.findByRole('status')).toHaveTextContent('Progress restored: 1 quiz and 2 answers')
     expect(screen.getByText(/Progress restored/)).toHaveFocus()
     expect(savedData(storage).attempts).toHaveLength(2)
-    expect(screen.getByText(/^Last backup/).previousElementSibling).toHaveTextContent('1 quiz · 2 answers')
+    expect(screen.getByText(/^Includes AI chats/).previousElementSibling).toHaveTextContent('1 quiz · 2 answers')
   })
 
   it('changes nothing when cancelled', async () => {

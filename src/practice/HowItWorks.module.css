@@ -1,4 +1,4 @@
-/* DESIGN.md "How it works": a white box at the top of a study screen, shown once; key caps for keyboard users. */
+/* DESIGN.md "How it works": a white box, opened from a quiet button; key caps for keyboard users. */
 .box {
   display: grid;
   gap: var(--spacing-md);
@@ -64,3 +64,20 @@
   margin-bottom: var(--spacing-sm);
 }
 
+
+/* In a study screen's sticky top bar, which is what the dropdown hangs from. */
+.barButton {
+  flex: none;
+  margin-left: auto;
+}
+
+.dropdown {
+  position: absolute;
+  top: 100%;
+  right: var(--spacing-md);
+  width: min(420px, calc(100vw - 2 * var(--spacing-md)));
+  max-height: calc(100dvh - 96px);
+  overflow-y: auto;
+  margin: var(--spacing-sm) 0 0;
+  box-shadow: 0 8px 24px rgb(0 0 0 / 16%);
+}
