@@ -1,4 +1,4 @@
-/* Shared by form drills and listening (DESIGN.md "Form drills", "Listening"): the quiz's distraction-free frame and its answer-choice rows, with feedback right away. */
+/* Shared by form drills and listening (DESIGN.md "Form drills", "Listening"): the quiz's distraction-free frame and its answer-choice rows, with feedback after each answer is submitted. */
 .bar {
   position: sticky;
   top: 0;
@@ -106,9 +106,11 @@
 }
 
 .open,
+.selected,
 .correct,
 .incorrect,
 .other {
+  position: relative;
   display: flex;
   align-items: center;
   gap: var(--spacing-md);
@@ -123,8 +125,30 @@
   border: 1px solid var(--color-outline);
 }
 
-.open {
+.open,
+.selected {
   cursor: pointer;
+}
+
+/* Chosen but not submitted: the same look as a chosen answer in a quiz. */
+.selected {
+  background: var(--color-primary-subtle);
+  color: var(--color-primary-strong);
+  border: 2px solid var(--color-primary-strong);
+}
+
+/* The radio stays in the page for keyboards and screen readers; the row shows its state. */
+.radio {
+  position: absolute;
+  opacity: 0;
+  width: 1px;
+  height: 1px;
+}
+
+.open:has(.radio:focus-visible),
+.selected:has(.radio:focus-visible) {
+  outline: 3px solid var(--color-primary-strong);
+  outline-offset: 2px;
 }
 
 @media (hover: hover) {
@@ -291,7 +315,7 @@
   margin-bottom: 0;
 }
 
-/* DESIGN.md "Typed answer": one Korean text box shaped like an answer-choice row, with Check beside it. */
+/* DESIGN.md "Typed answer": one Korean text box shaped like an answer-choice row, with Submit answer beside it. */
 .typed {
   /* The prompt above is floated; clearing it puts the form on its own full-width line. */
   clear: both;

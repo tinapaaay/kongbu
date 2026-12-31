@@ -5,13 +5,14 @@ import { formatDate } from '../../components/formatDate'
 import { useDocumentTitle } from '../../components/useDocumentTitle'
 import { getChapter, getConcept, hasContent, loadChapterContent, studyAnchorId } from '../../content'
 import { useLearnerData } from '../../data/learnerDataContext'
-import { CHOICE_MARKERS, keepBlanksTogether } from '../../domain/quiz/playableQuestion'
+import { keepBlanksTogether } from '../../domain/quiz/playableQuestion'
 import { scoreSession } from '../../domain/quiz/scoreSession'
 import { defaultMakeId } from '../../domain/random'
 import { buildSmartReview, smartReviewChapterIds, type ReviewItem } from '../../domain/review/smartReview'
 import { smartReviewSessionId } from '../../domain/review/smartReviewId'
 import { cardsForLesson, localDay } from '../../domain/words/spacedReview'
 import { ownWordCards } from '../../domain/words/ownCards'
+import { AnswerChoices } from '../../practice/AnswerChoices'
 import { HowItWorks } from '../../practice/HowItWorks'
 import screen from '../../practice/practiceScreen.module.css'
 import { SpeakButton } from '../../practice/SpeakButton'
@@ -23,7 +24,7 @@ const GRADE_DELAY_MS = 300
 
 /**
  * Smart Review: open mistakes, weak concepts, and due words and forms from every chapter, in one short session.
- * Each answer is saved the moment it is given, by the same rules as everywhere else, so leaving halfway loses nothing.
+ * Each answer is saved the moment it is submitted, by the same rules as everywhere else, so leaving halfway loses nothing.
  */
 export function SmartReviewPage({ now = () => new Date() }: { now?: () => Date }) {
   useDocumentTitle('Smart review')
@@ -94,7 +95,7 @@ function ReviewSession({ build, now }: { build: () => ReviewItem[]; now: () => D
     itemRef.current?.focus()
   }
 
-  async function choose(value: string) {
+  async function submit(value: string) {
     if (!item || item.kind === 'word' || picked !== null) return
     const at = now()
     const saved =
@@ -163,7 +164,8 @@ function ReviewSession({ build, now }: { build: () => ReviewItem[]; now: () => D
               steps={[
                 { text: 'It mixes questions from concepts you missed with words and forms due today, from every chapter you’ve studied.' },
                 { text: 'Each one says why it was chosen.' },
-                { text: 'Choose an answer to see the result right away.', keys: ['1–4'] },
+                { text: 'Choose an answer. You can change it until you submit.', keys: ['1–4'] },
+                { text: 'Submit it to see the result.', keys: ['Enter'] },
                 { text: 'For a word, show the meaning, then choose Again or Got it.', keys: ['Space', '1', '2'] },
                 { text: 'Words and forms you miss come back before you finish. Every answer is saved as you go.' },
               ]}
@@ -178,7 +180,7 @@ function ReviewSession({ build, now }: { build: () => ReviewItem[]; now: () => D
               {item.kind === 'word' ? (
                 <WordItem key={turn} item={item} saving={saving} onGrade={(result) => void grade(result)} />
               ) : (
-                <ChoiceItem key={turn} item={item} picked={picked} saving={saving} onChoose={(value) => void choose(value)} />
+                <ChoiceItem key={turn} item={item} picked={picked} saving={saving} onSubmit={(value) => void submit(value)} />
               )}
             </div>
             {picked !== null && item.kind !== 'word' && (
@@ -220,29 +222,17 @@ type ChoiceItemProps = {
   item: Exclude<ReviewItem, { kind: 'word' }>
   picked: string | null
   saving: boolean
-  onChoose: (value: string) => void
+  onSubmit: (value: string) => void
 }
 
-/** A question or a form: four answer rows, with the result shown as soon as one is chosen. */
-function ChoiceItem({ item, picked, saving, onChoose }: ChoiceItemProps) {
-  const answer = answerOf(item)
+/** A question or a form: four answer rows, with the result shown once an answer is submitted. */
+function ChoiceItem({ item, picked, saving, onSubmit }: ChoiceItemProps) {
+  /** Chosen, not submitted yet. */
+  const [selected, setSelected] = useState<string | null>(null)
   const rows =
     item.kind === 'question'
       ? item.choiceOrder.map((id) => ({ value: id as string, text: item.question.choices.find((c) => c.id === id)!.text }))
       : item.forms.map((form) => ({ value: form, text: form }))
-
-  // Keys: 1–4 choose; Enter (on Next) continues.
-  useEffect(() => {
-    function onKeyDown(event: KeyboardEvent) {
-      if (picked !== null || event.altKey || event.ctrlKey || event.metaKey) return
-      const row = rows[Number(event.key) - 1]
-      if (!row) return
-      event.preventDefault()
-      onChoose(row.value)
-    }
-    window.addEventListener('keydown', onKeyDown)
-    return () => window.removeEventListener('keydown', onKeyDown)
-  })
 
   return (
     <fieldset className={screen.drill}>
@@ -277,23 +267,7 @@ function ChoiceItem({ item, picked, saving, onChoose }: ChoiceItemProps) {
           {item.drill.reviewStatus === 'draft' && <p className={screen.draft}>Draft form · not yet reviewed</p>}
         </>
       )}
-      <div className={screen.choices}>
-        {rows.map((row, i) => {
-          const state = picked === null ? 'open' : row.value === answer ? 'correct' : row.value === picked ? 'incorrect' : 'other'
-          return (
-            <button key={row.value} type="button" className={screen[state]} disabled={picked !== null || saving} onClick={() => onChoose(row.value)}>
-              <span className={screen.marker} aria-hidden="true">
-                {CHOICE_MARKERS[i]}
-              </span>
-              <span lang="ko" className={screen.form}>
-                {row.text}
-              </span>
-              {state === 'correct' && <span className={screen.tag}> {picked === row.value ? 'Correct' : 'Correct answer'}</span>}
-              {state === 'incorrect' && <span className={screen.tag}> Your answer</span>}
-            </button>
-          )
-        })}
-      </div>
+      <AnswerChoices choices={rows} correct={answerOf(item)} selected={selected} submitted={picked} busy={saving} onSelect={setSelected} onSubmit={onSubmit} />
     </fieldset>
   )
 }

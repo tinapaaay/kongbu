@@ -11,13 +11,12 @@ import { mixGrammar } from '../../domain/drills/mixGrammar'
 import { checkTyped, tidyTyped, type TypedResult } from '../../domain/drills/typedAnswer'
 import { defaultMakeId, shuffle } from '../../domain/random'
 import { buildReviewSession, cardStates, drillHistory, levelChanges, reviewStats } from '../../domain/words/spacedReview'
+import { AnswerChoices } from '../../practice/AnswerChoices'
 import { HowItWorks } from '../../practice/HowItWorks'
 import { PillToggle } from '../../practice/PillToggle'
 import { SessionSummary } from '../../practice/SessionSummary'
 import links from '../../components/links.module.css'
 import styles from '../../practice/practiceScreen.module.css'
-
-const MARKERS = ['①', '②', '③', '④']
 
 type DrillMode = 'choose' | 'type'
 /*
@@ -51,7 +50,7 @@ type Answer =
   | { mode: 'type'; text: string; correct: boolean; result: TypedResult }
 
 /**
- * Form drills: change a word into the right form, with the rule shown right after each answer.
+ * Form drills: change a word into the right form, with the rule shown after each answer is submitted.
  * Due drills come first, then up to ten new ones, taking turns between grammar points. `?concept=` limits it to one grammar point.
  */
 export function DrillsPage({ now = () => new Date() }: { now?: () => Date }) {
@@ -98,6 +97,8 @@ function DrillSession({ chapterNumber, titleKo, conceptId, drills, now }: DrillS
   // Each drill's four forms in a shuffled order, fixed for this visit, so the answer's position teaches nothing.
   const [orders] = useState(() => new Map(drills.map((d) => [d.id, shuffle([d.answer, ...d.wrong])])))
   const [answer, setAnswer] = useState<Answer | null>(null)
+  /** Chosen, not submitted yet. */
+  const [selected, setSelected] = useState<string | null>(null)
   // Counts drills shown, so a missed drill coming round again gets a fresh, empty text box.
   const [turn, setTurn] = useState(0)
   const [mode, setMode] = useDrillMode()
@@ -148,7 +149,7 @@ function DrillSession({ chapterNumber, titleKo, conceptId, drills, now }: DrillS
   function check(typed: string) {
     if (!drill) return
     const text = tidyTyped(typed)
-    // A blank answer is never checked (or marked wrong): the Check button stays off until something is typed.
+    // A blank answer is never checked (or marked wrong): the Submit button stays off until something is typed.
     if (text === '') return
     const result = checkTyped(drill, text)
     void record({ mode: 'type', text, correct: result.kind === 'right', result })
@@ -159,6 +160,7 @@ function DrillSession({ chapterNumber, titleKo, conceptId, drills, now }: DrillS
     // A missed form goes to the back of the line and comes round again before you finish.
     setQueue((q) => (answer.correct ? q.slice(1) : [...q.slice(1), q[0]]))
     setAnswer(null)
+    setSelected(null)
     setTurn((t) => t + 1)
   }
 
@@ -166,20 +168,6 @@ function DrillSession({ chapterNumber, titleKo, conceptId, drills, now }: DrillS
   useEffect(() => {
     if (answer !== null) nextRef.current?.focus()
   }, [answer])
-
-  // Keys: 1–4 choose a form; Enter (on Next) continues. In Type mode the digits are left to the text box.
-  useEffect(() => {
-    function onKeyDown(event: KeyboardEvent) {
-      if (!drill || answer !== null || typing || event.altKey || event.ctrlKey || event.metaKey) return
-      const n = Number(event.key)
-      if (n >= 1 && n <= 4) {
-        event.preventDefault()
-        void choose(forms[n - 1])
-      }
-    }
-    window.addEventListener('keydown', onKeyDown)
-    return () => window.removeEventListener('keydown', onKeyDown)
-  })
 
   return (
     <>
@@ -204,13 +192,13 @@ function DrillSession({ chapterNumber, titleKo, conceptId, drills, now }: DrillS
               steps={
                 mode === 'type' && canType
                   ? [
-                      { text: 'Type the form of the word in Korean, then check it.', keys: ['Enter'] },
+                      { text: 'Type the form of the word in Korean, then submit it.', keys: ['Enter'] },
                       { text: 'See what it means and the rule behind it. Forms you miss come back before you finish.' },
                       { text: 'Go on to the next form.', keys: ['Enter'] },
                     ]
                   : [
-                      { text: 'Choose the right form of the word.', keys: ['1–4'] },
-                      { text: 'See what it means and the rule behind it. Forms you miss come back before you finish.' },
+                      { text: 'Choose the right form of the word. You can change it until you submit.', keys: ['1–4'] },
+                      { text: 'Submit your answer to see what the form means and the rule behind it. Forms you miss come back before you finish.', keys: ['Enter'] },
                       { text: 'Go on to the next form.', keys: ['Enter'] },
                     ]
               }
@@ -257,32 +245,15 @@ function DrillSession({ chapterNumber, titleKo, conceptId, drills, now }: DrillS
                   onCheck={check}
                 />
               ) : (
-              <div className={styles.choices}>
-                {forms.map((form, i) => {
-                  const isAnswer = form === drill.answer
-                  const state =
-                    picked === null ? 'open' : isAnswer ? 'correct' : form === picked ? 'incorrect' : 'other'
-                  return (
-                    <button
-                      key={form}
-                      type="button"
-                      className={styles[state]}
-                      disabled={picked !== null || saving}
-                      onClick={() => void choose(form)}
-                    >
-                      <span className={styles.marker} aria-hidden="true">
-                        {MARKERS[i]}
-                      </span>
-                      <span lang="ko" className={styles.form}>
-                        {form}
-                      </span>
-                      {/* The space keeps screen readers from running the form and the tag together. */}
-                      {state === 'correct' && <span className={styles.tag}> {picked === form ? 'Correct' : 'Correct answer'}</span>}
-                      {state === 'incorrect' && <span className={styles.tag}> Your answer</span>}
-                    </button>
-                  )
-                })}
-              </div>
+                <AnswerChoices
+                  choices={forms.map((form) => ({ value: form, text: form }))}
+                  correct={drill.answer}
+                  selected={selected}
+                  submitted={picked}
+                  busy={saving}
+                  onSelect={setSelected}
+                  onSubmit={choose}
+                />
               )}
             </fieldset>
 
@@ -343,9 +314,9 @@ function resultLine(answer: Answer, drill: Drill): string {
 }
 
 /**
- * The Korean text box for Type mode, with its Check button.
+ * The Korean text box for Type mode, with its Submit button.
  * A Korean keyboard builds each syllable in steps (ㄷ, 다, 닦) and the text isn't final until that composition ends.
- * So Enter during composition never checks, and Check reads the box's own value at that moment, not an older copy.
+ * So Enter during composition never submits, and Submit reads the box's own value at that moment, not an older copy.
  */
 function TypedAnswer({
   answered,
@@ -414,7 +385,7 @@ function TypedAnswer({
         />
         {!answered && (
           <button type="submit" className={buttons.primary} disabled={blank || busy}>
-            Check
+            Submit answer
           </button>
         )}
       </div>

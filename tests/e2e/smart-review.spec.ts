@@ -17,7 +17,13 @@ test('Smart Review brings back missed questions, says why, and keeps each answer
     expect(results.violations.map((v) => `${v.id}: ${v.help}`)).toEqual([])
   }
   await check()
-  await page.getByRole('group').getByRole('button').first().click()
+  // A first choice can be changed; it counts only when submitted.
+  await page.getByRole('group').locator('label').first().click()
+  await page.getByRole('group').locator('label').nth(1).click()
+  await expect(page.getByRole('radio').nth(1)).toBeChecked()
+  await expect(page.getByRole('button', { name: 'Next' })).toHaveCount(0)
+  await check()
+  await page.getByRole('button', { name: 'Submit answer' }).click()
   await expect(page.getByRole('button', { name: 'Next' })).toBeFocused()
   await check()
 

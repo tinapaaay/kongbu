@@ -108,7 +108,7 @@ export function HowItWorks({ id, title, steps, done = false }: HowItWorksProps) 
         ))}
       </ol>
       <div>
-        {/* Secondary: the screen's own action (Show meaning, Check answer) stays the one primary button. */}
+        {/* Secondary: the screen's own action (Show meaning, Submit answer) stays the one primary button. */}
         <button type="button" className={buttons.secondary} onClick={close}>
           Close
         </button>
