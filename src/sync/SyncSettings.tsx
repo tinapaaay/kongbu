@@ -91,7 +91,7 @@ export function SyncSettings() {
   }
   return <section ref={sectionRef} className={styles.panel} aria-labelledby={`${id}-heading`}>
     <h2 id={`${id}-heading`} className={styles.panelTitle}>Sync across devices</h2>
-    {!cloud.configured ? <p className={styles.meta}>Cloud sync is not set up yet. Your progress is saved in this browser. Use a backup to move it to another device.</p>
+    {!cloud.configured ? <p className={styles.meta}>Cloud sync is not set up yet.</p>
       : cloud.email ? <>
         <p className={styles.meta}>Signed in as {cloud.email}</p>
         <p role="status" className={styles.meta}>{cloud.status.state === 'synced' ? 'Chapter quizzes, answers, and visits synced.'

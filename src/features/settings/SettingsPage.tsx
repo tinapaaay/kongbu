@@ -169,7 +169,7 @@ export function SettingsPage({ download = downloadTextFile, now = systemNow }: S
               </p>
               <p className={styles.meta}>
                 This browser's current {count(data.attempts.length, 'answer', 'answers')}
-                {data.savedCorrections.length > 0 && ` and ${count(data.savedCorrections.length, 'saved AI correction', 'saved AI corrections')}`} will be kept. Missing records from the backup are added once.
+                {data.savedCorrections.length > 0 && ` and ${count(data.savedCorrections.length, 'saved AI correction', 'saved AI corrections')}`} will be kept.
               </p>
               <div className={styles.row}>
                 <button ref={cancelRestoreRef} type="button" className={buttons.secondary} onClick={() => setRestore({ step: 'idle' })}>
