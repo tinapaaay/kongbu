@@ -1,6 +1,7 @@
 import { Navigate, Route, Routes } from 'react-router'
 import { AppLayout } from './AppLayout'
 import { QuizLayout } from './QuizLayout'
+import { AccountRoute } from './AccountRoute'
 import { SmartReviewRoute } from './SmartReviewRoute'
 import { CorrectionsRoute } from './CorrectionsRoute'
 import { DrillsRoute } from './DrillsRoute'
@@ -44,6 +45,7 @@ export function AppRoutes() {
         <Route path="mock/:sessionId/results" element={<MockResultsRoute />} />
         <Route path="progress" element={<ProgressRoute />} />
         <Route path="settings" element={<SettingsPage />} />
+        <Route path="account" element={<AccountRoute />} />
         <Route path="*" element={<NotFoundPage />} />
       </Route>
       <Route path="quiz/:sessionId" element={<QuizLayout />}>

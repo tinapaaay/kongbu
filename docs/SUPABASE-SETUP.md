@@ -39,7 +39,32 @@ The browser profile is bound to the first learner who syncs. Signing out keeps l
 To hand the browser to someone else (for example a shared computer), sign out, then choose
 **Forget this device's progress** in Settings. It deletes this browser's records and its link to
 the account; progress already synced stays in the account. The confirm step warns if any records
-haven't synced yet. There is no account deletion UI yet.
+haven't synced yet.
+
+## Accounts for other learners
+
+The top bar's **Sign in** link opens the Account page. Creating accounts there is off until the owner
+switches it on. Do these steps yourself in your Supabase and Google accounts, and never share keys or passwords.
+
+1. **Email (needed for Create account).** Built-in email reaches only members of the project's Supabase team, so set up
+   custom SMTP under Authentication → Emails. Under Authentication → Sign In / Providers, keep **Allow new
+   users to sign up** and **Confirm email** on. With Confirm email off, anyone could register an address they don't own,
+   and the form would show which addresses already have accounts. Then set the Actions variable
+   `VITE_SUPABASE_SIGN_UP` to `true` and run the deploy again.
+2. **Google (no emails to send).** In Google Cloud, create an OAuth client of type *Web application*. Copy the callback
+   address shown on Supabase's Google provider page into its authorized redirect URIs, then enter the client's ID and
+   secret on that Supabase page. The secret belongs only there. Then set the Actions variable `VITE_SUPABASE_GOOGLE`
+   to `true` and run the deploy again. Google returns to `/settings`, which is already in the redirect allow list.
+   Check it on a real iPhone: the Home Screen app keeps its own storage, so confirm that app, not Safari, ends up signed in.
+
+**Hiding a button is not a lock.** These variables only change what the app shows. To stop new accounts, turn off
+**Allow new users to sign up** in Supabase.
+
+**Delete account** calls the database function `delete_my_account` (`202612310001_delete_account.sql`). It takes no input
+and deletes only the signed-in learner; their synced records go with it. Progress on the device stays, no longer tied to
+any account, so a new account receives all of it. Another device that was signed in keeps its own copy and its
+sync stops with an error; sign out there, then use **Forget this device's progress** before signing in with a new account.
+Supabase's security check warns that signed-in users can run this function. That is intended.
 
 ## Data and security
 
@@ -93,13 +118,14 @@ Before enabling production sync, verify with the actual configured project:
   Home Screen app, and confirm that app (not Safari) is the one signed in.
 - A wrong password shows an error and keeps the form open.
 - Confirm sign-out retains local data, and switching accounts is blocked in an already bound profile.
+- Two test accounts: delete one, and confirm its records are gone and the other account still has all of its own.
 - Built-in email sending allows only a few sign-in emails per hour. That is enough for one learner;
   set up custom SMTP (Authentication → Emails) before inviting others.
 - A free project pauses after about a week with no activity. The app keeps working offline and
   sync shows that it needs attention; resume the project in the dashboard to continue.
 
-Hosted authentication, SQL migration application, and live cross-device checks remain pending
-until the owner provisions a project. Keep issue #5 open until those checks pass.
+The hosted project exists, and its migrations through `202612310001_delete_account.sql` are applied (31 December 2026).
+The checks above on real devices are still to do. Keep issue #5 open until they pass.
 
 API behavior follows the official [email code sign-in](https://supabase.com/docs/guides/auth/auth-email-passwordless), [password sign-in](https://supabase.com/docs/guides/auth/passwords), [verifyOtp](https://supabase.com/docs/reference/javascript/auth-verifyotp),
 [insert-on-conflict](https://supabase.com/docs/reference/javascript/upsert), and

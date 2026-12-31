@@ -162,3 +162,56 @@ test('a password set after an emailed link signs in on a second device', async (
     await expect(b.getByText('Signed in as learner@example.test')).toBeVisible()
   } finally { await laptop.close(); await phone.close() }
 })
+
+test('a new learner creates an account, signs in and deletes it, keeping progress on the device', async ({ page }, testInfo) => {
+  const headers = { 'access-control-allow-origin': '*', 'access-control-allow-headers': '*', 'access-control-allow-methods': '*', 'content-type': 'application/json' }
+  let password: string | null = null
+  let deleted = 0
+  const session = { access_token: 'e30.eyJzdWIiOiJ4In0.x', refresh_token: 'refresh', token_type: 'bearer', expires_in: 3600, user }
+  await page.route('https://kongbu-test.supabase.co/**', async (route) => {
+    const request = route.request()
+    const { pathname } = new URL(request.url())
+    if (request.method() === 'OPTIONS') return route.fulfill({ status: 200, headers })
+    if (pathname.endsWith('/signup')) {
+      password = request.postDataJSON().password
+      return route.fulfill({ json: { ...user, identities: [] }, headers })
+    }
+    if (pathname.endsWith('/token')) {
+      if (request.postDataJSON().password !== password) return route.fulfill({ status: 400, json: { code: 'invalid_credentials' }, headers })
+      return route.fulfill({ json: session, headers })
+    }
+    if (pathname.endsWith('/rpc/delete_my_account')) { deleted++; return route.fulfill({ status: 204, headers }) }
+    if (pathname.startsWith('/auth/')) return route.fulfill({ json: user, headers })
+    return request.method() === 'POST' ? route.fulfill({ status: 201, body: '', headers }) : route.fulfill({ json: [], headers })
+  })
+  await page.goto('/learn/11')
+  await expect.poll(() => page.evaluate(() => JSON.parse(localStorage.getItem('hangul-lab:learner-data') ?? 'null')?.visitRecords.length)).toBe(1)
+  await page.getByRole('link', { name: 'Sign in', exact: true }).click()
+  await expect(page).toHaveURL(/\/account$/)
+  await expect(page.getByRole('button', { name: 'Continue with Google' })).toBeVisible()
+  await page.screenshot({ path: testInfo.outputPath('account-signed-out.png'), fullPage: true })
+  await page.getByRole('button', { name: 'Create an account' }).click()
+  await page.getByLabel('Email address').fill('learner@example.test')
+  await page.getByLabel('New password').fill('made up words')
+  await page.screenshot({ path: testInfo.outputPath('account-create.png'), fullPage: true })
+  await page.getByRole('button', { name: 'Create account' }).click()
+  await expect(page.getByText(/If you already have an account, sign in instead/)).toBeVisible()
+  await page.getByLabel('Password', { exact: true }).fill('made up words')
+  await page.getByRole('button', { name: 'Sign in', exact: true }).click()
+  await expect(page.getByText('Signed in as learner@example.test')).toBeVisible()
+  await expect(page.getByRole('link', { name: 'Account', exact: true })).toBeVisible()
+  await page.getByRole('button', { name: 'Delete account' }).click()
+  await page.screenshot({ path: testInfo.outputPath('account-delete.png'), fullPage: true })
+  expect(deleted).toBe(0)
+  await page.getByRole('button', { name: 'Delete account for good' }).click()
+  await expect(page.getByText(/Account deleted, with everything synced to it/)).toBeVisible()
+  expect(deleted).toBe(1)
+  await expect(page.getByRole('link', { name: 'Sign in', exact: true })).toBeVisible()
+  const left = await page.evaluate(() => ({
+    owner: localStorage.getItem('kongbu:sync-owner'), token: localStorage.getItem('sb-kongbu-test-auth-token'),
+    visits: JSON.parse(localStorage.getItem('hangul-lab:learner-data')!).visitRecords,
+  }))
+  expect(left).toMatchObject({ owner: null, token: null })
+  expect(left.visits).toHaveLength(1)
+  expect(left.visits[0].serverReceivedAt).toBeUndefined()
+})

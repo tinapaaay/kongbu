@@ -52,6 +52,34 @@ for (const table of ['learner_quizzes', 'learner_attempts', 'learner_visits', 'l
   })
 }
 
+it('deletes only the signed-in learner’s own account, with all its records', async () => {
+  const tables = ['learner_quizzes', 'learner_attempts', 'learner_visits', 'learner_cards']
+  const rowsOf = async (user: string) => {
+    const counts = await Promise.all(tables.map((table) => db.query<{ n: number }>(`select count(*)::int as n from public.${table} where user_id = $1`, [user])))
+    return counts.map(({ rows }) => rows[0].n)
+  }
+  const carol = '00000000-0000-0000-0000-000000000003'
+  await db.exec(`reset role; insert into auth.users values ('${carol}');`)
+  for (const table of tables) await db.query(`insert into public.${table} (user_id,id,payload) values ($1,'one','{"id":"one"}')`, [carol])
+  const others = [await rowsOf(alice), await rowsOf(bob)]
+  expect(others.flat().every((n) => n > 0)).toBe(true)
+
+  await db.exec(`set role anon; set request.jwt.claim.sub = '';`)
+  await expect(db.exec('select public.delete_my_account()')).rejects.toThrow(/permission denied/)
+  await db.exec('set role authenticated;')
+  await expect(db.exec('select public.delete_my_account()')).rejects.toThrow(/Sign in first/)
+  await db.exec(`set request.jwt.claim.sub = '${carol}';`)
+  await expect(db.exec(`select public.delete_my_account('${alice}')`)).rejects.toThrow(/does not exist/)
+  await db.exec('select public.delete_my_account()')
+  // A retry after a lost reply is harmless.
+  await db.exec('select public.delete_my_account()')
+
+  await db.exec('reset role;')
+  expect(await rowsOf(carol)).toEqual([0, 0, 0, 0])
+  expect([await rowsOf(alice), await rowsOf(bob)]).toEqual(others)
+  expect((await db.query<{ id: string }>('select id from auth.users order by id')).rows.map((r) => r.id)).toEqual([alice, bob])
+})
+
 it('every table has an index for "rows received since", so incremental downloads stay fast', async () => {
   const { rows } = await db.query<{ tablename: string; indexdef: string }>(
     `select tablename, indexdef from pg_indexes where schemaname = 'public' and indexdef like '%(user_id, received_at, id)%' order by tablename`)

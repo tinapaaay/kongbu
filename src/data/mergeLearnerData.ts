@@ -57,20 +57,22 @@ export function mergeLearnerData(local: LearnerData, incoming: LearnerData): Lea
   }
 }
 
+/** The same progress as if no server had received it yet, so the next account's sync sends all of it. */
+export function withoutReceipts(data: LearnerData): LearnerData {
+  const unsent = <T extends { serverReceivedAt?: string }>(records: T[]) => records.map(({ serverReceivedAt: _receipt, ...record }) => record as T)
+  return {
+    ...data, sessions: unsent(data.sessions), attempts: unsent(data.attempts),
+    visitRecords: unsent(data.visitRecords), cardRecords: unsent(data.cardRecords),
+  }
+}
+
 /**
  * Adds what is missing from a backup file. The backup may come from another account, so its server receipts prove
  * nothing here: without them, sync sends the records again, and the server keeps the first copy of any it has.
  */
 export function restoreLearnerData(local: LearnerData, backup: LearnerData): LearnerData {
-  const unsent = <T extends { serverReceivedAt?: string }>(records: T[]) => records.map(({ serverReceivedAt: _receipt, ...record }) => record as T)
   return {
-    ...mergeLearnerData(local, {
-      ...backup,
-      sessions: unsent(backup.sessions),
-      attempts: unsent(backup.attempts),
-      visitRecords: unsent(backup.visitRecords),
-      cardRecords: [],
-    }),
+    ...mergeLearnerData(local, { ...withoutReceipts(backup), cardRecords: [] }),
     cardRecords: restoreCards(local.cardRecords, backup.cardRecords),
   }
 }

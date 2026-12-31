@@ -7,7 +7,7 @@ export default defineConfig({
   webServer: {
     command: 'npm run build && npx vite preview --port 4175 --strictPort',
     url: 'http://localhost:4175', timeout: 120_000,
-    env: { VITE_SUPABASE_URL: 'https://kongbu-test.supabase.co', VITE_SUPABASE_ANON_KEY: 'sb_publishable_kongbu_test_public_key' },
+    env: { VITE_SUPABASE_URL: 'https://kongbu-test.supabase.co', VITE_SUPABASE_ANON_KEY: 'sb_publishable_kongbu_test_public_key', VITE_SUPABASE_SIGN_UP: 'true', VITE_SUPABASE_GOOGLE: 'true' },
   },
   projects: [
     { name: 'chrome-desktop', use: { ...devices['Desktop Chrome'] } },

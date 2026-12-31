@@ -12,6 +12,7 @@ const BY_CODE: Record<string, string> = {
   email_address_not_authorized: 'Kongbu can’t send email to that address yet. Use the address that owns this Kongbu setup.',
   otp_expired: 'That sign-in email has expired or was already used. Ask for a new one.',
   weak_password: 'Choose a stronger password: make it longer, or add numbers and symbols.',
+  signup_disabled: 'New accounts are closed right now. You can keep studying without one.',
   same_password: 'That’s already your password. You can use it on your other devices.',
   reauthentication_needed: 'To change your password, sign out, sign in again with a new sign-in email, then set it.',
 }
@@ -21,9 +22,9 @@ export function authMessage(problem: AuthProblem, fallback: string): string {
   return (problem.code && BY_CODE[problem.code]) || fallback
 }
 
-/** An emailed link that failed comes back with the reason after the `#`. Returns what to tell the learner, or null. */
+/** An emailed link or Google sign-in that failed comes back with the reason after the `#`. Returns what to tell the learner, or null. */
 export function linkProblem(hash: string): string | null {
   const values = new URLSearchParams(hash.replace(/^#/, ''))
   if (!values.has('error') && !values.has('error_code')) return null
-  return authMessage({ code: values.get('error_code') ?? undefined }, 'That sign-in link didn’t work. Ask for a new one.')
+  return authMessage({ code: values.get('error_code') ?? undefined }, 'That sign-in didn’t work. Try again, or ask for a new sign-in email.')
 }

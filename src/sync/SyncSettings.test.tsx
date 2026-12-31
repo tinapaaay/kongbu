@@ -7,12 +7,14 @@ import { CloudContext, useCloud, type CloudContextValue } from './cloudContext'
 import { ForgetDevice, type DeviceProgress } from './ForgetDevice'
 import { SyncSettings } from './SyncSettings'
 
+const defaults: CloudContextValue = {
+  configured: true, emailCodes: true, signUp: false, google: false, linkProblem: null, openedFromLink: false, email: null, status: { state: 'signed-out', pending: 0 },
+  signInWithPassword: async () => {}, setPassword: async () => {}, createAccount: async () => 'check-email', signInWithGoogle: async () => {}, deleteAccount: async () => {},
+  signIn: async () => {}, verifyCode: async () => {}, signOut: async () => {}, sync: async () => {}, forgetDevice: async () => {},
+}
 function show(overrides: Partial<CloudContextValue> = {}, progress: DeviceProgress = { records: 0, unsynced: 0 }) {
   const signIn = vi.fn(async () => {})
-  render(<MemoryRouter><CloudContext.Provider value={{
-    configured: true, emailCodes: true, linkProblem: null, openedFromLink: false, email: null, status: { state: 'signed-out', pending: 0 },
-    signInWithPassword: async () => {}, setPassword: async () => {}, signIn, verifyCode: async () => {}, signOut: async () => {}, sync: async () => {}, forgetDevice: async () => {}, ...overrides,
-  }}><SyncSettings /><ForgetDevice progress={progress} /></CloudContext.Provider></MemoryRouter>)
+  render(<MemoryRouter><CloudContext.Provider value={{ ...defaults, signIn, ...overrides }}><SyncSettings /><ForgetDevice progress={progress} /></CloudContext.Provider></MemoryRouter>)
   return signIn
 }
 it('sends a code only after an explicit email submission, then asks for the code', async () => {
@@ -160,4 +162,60 @@ it('keeps the password form open when saving fails', async () => {
   await userEvent.type(screen.getByLabelText('New password again'), 'password1{Enter}')
   expect(await screen.findByRole('alert')).toHaveTextContent('stronger')
   expect(screen.getByLabelText('New password')).toBeVisible()
+})
+
+it('offers account creation and Google only when each is switched on', async () => {
+  const { unmount } = render(<MemoryRouter><CloudContext.Provider value={defaults}><SyncSettings /></CloudContext.Provider></MemoryRouter>)
+  expect(screen.queryByRole('button', { name: 'Create an account' })).not.toBeInTheDocument()
+  expect(screen.queryByRole('button', { name: 'Continue with Google' })).not.toBeInTheDocument()
+  unmount()
+  const signInWithGoogle = vi.fn(async () => {})
+  show({ google: true, signInWithGoogle })
+  expect(screen.queryByRole('button', { name: 'Create an account' })).not.toBeInTheDocument()
+  await userEvent.click(screen.getByRole('button', { name: 'Continue with Google' }))
+  expect(signInWithGoogle).toHaveBeenCalledOnce()
+})
+it('creates an account, and its answer never says whether the address already has one', async () => {
+  const createAccount = vi.fn(async () => 'check-email' as const)
+  show({ emailCodes: false, signUp: true, createAccount })
+  await userEvent.click(screen.getByRole('button', { name: 'Create an account' }))
+  expect(screen.getByLabelText('Email address')).toHaveFocus()
+  await userEvent.type(screen.getByLabelText('Email address'), ' new@example.test ')
+  await userEvent.type(screen.getByLabelText('New password'), 'made up words')
+  await userEvent.click(screen.getByRole('button', { name: 'Create account' }))
+  expect(createAccount).toHaveBeenCalledWith('new@example.test', 'made up words')
+  expect(await screen.findByRole('status')).toHaveTextContent('If it’s new to Kongbu, we emailed a link to confirm it. If you already have an account, sign in instead.')
+  expect(screen.getByRole('status')).toHaveFocus()
+  expect(screen.getByLabelText('Email address')).toHaveValue('new@example.test')
+})
+it('asks for the emailed code after creating an account when emails carry codes', async () => {
+  show({ signUp: true })
+  await userEvent.click(screen.getByRole('button', { name: 'Create an account' }))
+  await userEvent.type(screen.getByLabelText('Email address'), 'new@example.test')
+  await userEvent.type(screen.getByLabelText('New password'), 'made up words{Enter}')
+  expect(await screen.findByLabelText('Sign-in code')).toHaveFocus()
+})
+it('keeps the create form open with what was typed when it fails, and goes back on request', async () => {
+  show({ signUp: true, createAccount: async () => { throw new Error('Choose a stronger password') } })
+  await userEvent.click(screen.getByRole('button', { name: 'Create an account' }))
+  await userEvent.type(screen.getByLabelText('Email address'), 'new@example.test')
+  await userEvent.type(screen.getByLabelText('New password'), 'password1{Enter}')
+  expect(await screen.findByRole('alert')).toHaveTextContent('stronger')
+  expect(screen.getByLabelText('New password')).toHaveValue('password1')
+  await userEvent.click(screen.getByRole('button', { name: 'I already have an account' }))
+  expect(screen.queryByRole('alert')).not.toBeInTheDocument()
+  expect(screen.getByRole('button', { name: 'Create an account' })).toHaveFocus()
+})
+it('deletes the account only after a confirm step, and explains a failure', async () => {
+  const deleteAccount = vi.fn(async () => { throw new Error('Could not delete the account.') })
+  show({ ...signedIn, deleteAccount })
+  await userEvent.click(screen.getByRole('button', { name: 'Delete account' }))
+  expect(screen.getByRole('button', { name: 'Cancel' })).toHaveFocus()
+  await userEvent.keyboard('{Enter}')
+  expect(deleteAccount).not.toHaveBeenCalled()
+  expect(screen.getByRole('button', { name: 'Delete account' })).toHaveFocus()
+  await userEvent.click(screen.getByRole('button', { name: 'Delete account' }))
+  await userEvent.click(screen.getByRole('button', { name: 'Delete account for good' }))
+  expect(deleteAccount).toHaveBeenCalledOnce()
+  expect(await screen.findByRole('alert')).toHaveTextContent('Could not delete')
 })
