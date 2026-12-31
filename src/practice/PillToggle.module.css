@@ -10,7 +10,7 @@
 
 .on,
 .off {
-  min-height: calc(var(--spacing-touch-target) - 6px);
+  min-height: var(--spacing-touch-target);
   padding: 0 var(--spacing-md);
   border: 0;
   border-radius: var(--rounded-full);

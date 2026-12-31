@@ -22,9 +22,14 @@ const active: ActiveSession = {
 }
 
 describe('nextStep', () => {
-  it('sends a new learner to the baseline chapter, Chapter 11', () => {
+  it('suggests Chapter 1 to a new learner', () => {
     const step = nextStep(emptyLearnerData(), chapters, conceptIdsForChapter)
-    expect(step).toMatchObject({ kind: 'start-chapter', chapter: { number: 11 }, progress: { status: 'not-started' } })
+    expect(step).toMatchObject({ kind: 'start-chapter', chapter: { number: 1 }, progress: { status: 'not-started' }, newLearner: true })
+  })
+
+  it('stops calling it a suggestion once a chapter has been opened', () => {
+    const step = nextStep(data({ chapterVisits: { ch11: { firstAt: minutes(1), lastAt: minutes(1) } } }), chapters, conceptIdsForChapter)
+    expect(step).toMatchObject({ kind: 'start-chapter', chapter: { number: 11 }, newLearner: false })
   })
 
   it('puts an unfinished quiz first', () => {
@@ -67,6 +72,6 @@ describe('currentChapter', () => {
       },
     })
     expect(currentChapter(studied, twoAvailable).number).toBe(12)
-    expect(currentChapter(emptyLearnerData(), twoAvailable).number).toBe(11)
+    expect(currentChapter(emptyLearnerData(), twoAvailable).number).toBe(1)
   })
 })

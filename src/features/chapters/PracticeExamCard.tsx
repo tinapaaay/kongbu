@@ -51,7 +51,7 @@ export function PracticeExamCard({ chapterId, progress }: { chapterId: string; p
         </p>
       )}
       {!exam.otherActive && !study.otherActive && (
-        <p className={styles.meta}>
+        <p>
           Want feedback after each answer? Study with tutor shows the right answer and the explanation as you go. It
           uses Kongbu’s own explanations, not AI.
         </p>

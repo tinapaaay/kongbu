@@ -68,6 +68,11 @@
   line-height: 1.5;
 }
 
+/* Looks like a link in its line, but is a full touch target. */
+.scriptButton {
+  min-height: var(--spacing-touch-target);
+}
+
 .script {
   margin-top: var(--spacing-md);
   padding: var(--spacing-md) var(--spacing-lg);

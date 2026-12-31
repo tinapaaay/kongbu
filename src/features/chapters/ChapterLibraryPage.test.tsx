@@ -6,7 +6,7 @@ import { renderApp } from '../../test/renderApp'
 /** Renders the library and waits for saved progress to load. */
 async function renderAt(path: string) {
   renderApp(path)
-  await screen.findByRole('heading', { level: 1, name: 'Chapters' })
+  await screen.findByRole('heading', { level: 1, name: '단원 목록 Chapters' })
 }
 
 function rows() {

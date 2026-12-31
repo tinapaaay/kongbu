@@ -55,7 +55,7 @@ test('two devices converge after offline work, reload and a lost upload response
     disconnected.add(laptop); disconnected.add(phone)
     await laptop.setOffline(true); await phone.setOffline(true)
     for (const page of [a, b]) {
-      await page.getByRole('link', { name: 'Open Chapter 11' }).click()
+      await page.getByRole('link', { name: 'Open Chapter 1', exact: true }).click()
       await page.getByRole('button', { name: /Start practice exam|Take another practice exam/ }).first().click()
       await submitQuiz(page)
     }

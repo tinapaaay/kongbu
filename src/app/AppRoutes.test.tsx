@@ -15,12 +15,12 @@ function desktopNav() {
 
 describe('routes', () => {
   it.each([
-    ['/', '오늘의 공부'],
-    ['/learn', 'Chapters'],
+    ['/', "오늘의 공부 Today's study"],
+    ['/learn', '단원 목록 Chapters'],
     ['/learn/11', '집안일'],
-    ['/practice/mistakes', 'Mistakes'],
+    ['/practice/mistakes', '틀린 문제 Mistakes'],
     ['/quiz/test-session/results', 'Results not found'],
-    ['/settings', 'Settings'],
+    ['/settings', '설정 Settings'],
   ])('shows the right page at %s', async (path, name) => {
     renderApp(path)
     expect(await heading(name)).toBeInTheDocument()
@@ -28,7 +28,7 @@ describe('routes', () => {
 
   it('sends /practice to the mistakes page', async () => {
     renderApp('/practice')
-    expect(await heading('Mistakes')).toBeInTheDocument()
+    expect(await heading('틀린 문제 Mistakes')).toBeInTheDocument()
   })
 
   it.each(['/learn/0', '/learn/61', '/learn/abc', '/learn/11.5'])('treats %s as not found', async (path) => {
@@ -43,10 +43,10 @@ describe('routes', () => {
 
   it('sets the browser tab title for each page', async () => {
     renderApp('/learn')
-    await heading('Chapters')
+    await heading('단원 목록 Chapters')
     // The title is set just after the page appears, so wait for it instead of checking at once.
     // Checking immediately passed on a fast machine but could fail on a busy one (a "flaky" test).
-    await waitFor(() => expect(document.title).toBe('Chapters · Kongbu'))
+    await waitFor(() => expect(document.title).toBe('단원 목록 Chapters · Kongbu'))
   })
 })
 
@@ -59,32 +59,39 @@ describe('navigation', () => {
     expect(within(nav).getByRole('link', { name: 'Dashboard' })).not.toHaveAttribute('aria-current')
   })
 
-  it('names the mistakes tab for what it holds', async () => {
-    renderApp('/practice/mistakes')
-    await heading('Mistakes')
-    expect(within(desktopNav()).getByRole('link', { name: 'Mistakes' })).toHaveAttribute('aria-current', 'page')
+  it.each([
+    ['/practice/mistakes', '틀린 문제 Mistakes', 'Mistakes'],
+    ['/mock', '모의시험 Mock test', 'Mock test'],
+  ])('keeps Practice active at %s and links its other pages', async (path, title, tab) => {
+    renderApp(path)
+    await heading(title)
+    expect(within(desktopNav()).getByRole('link', { name: 'Practice' })).toHaveAttribute('aria-current', 'page')
+    expect(within(desktopNav()).getByRole('link', { name: 'Dashboard' })).not.toHaveAttribute('aria-current')
+    const tabs = within(screen.getByRole('navigation', { name: 'Practice' }))
+    expect(tabs.getAllByRole('link').map((l) => l.getAttribute('href'))).toEqual(['/practice/mistakes', '/mock'])
+    expect(tabs.getByRole('link', { name: tab })).toHaveAttribute('aria-current', 'page')
   })
 
   it('moves to a new page when a link is clicked', async () => {
     renderApp('/')
-    await heading('오늘의 공부')
+    await heading("오늘의 공부 Today's study")
     await userEvent.click(within(desktopNav()).getByRole('link', { name: 'Settings' }))
-    expect(await heading('Settings')).toBeInTheDocument()
+    expect(await heading('설정 Settings')).toBeInTheDocument()
   })
 
   it('leaves focus alone on first load, then moves it to new content after navigating', async () => {
     renderApp('/')
-    await heading('오늘의 공부')
+    await heading("오늘의 공부 Today's study")
     expect(document.activeElement).not.toBe(document.getElementById('main'))
 
     await userEvent.click(within(desktopNav()).getByRole('link', { name: 'Learn' }))
-    await heading('Chapters')
+    await heading('단원 목록 Chapters')
     expect(document.activeElement).toBe(document.getElementById('main'))
   })
 
   it('offers a skip link for keyboard users', async () => {
     renderApp('/')
-    await heading('오늘의 공부')
+    await heading("오늘의 공부 Today's study")
     expect(screen.getByRole('link', { name: 'Skip to content' })).toHaveAttribute('href', '#main')
   })
 

@@ -135,7 +135,7 @@ describe('Quiz player: submitting', () => {
     const dialog = await screen.findByRole('dialog', { name: 'Submit your quiz?' })
     await user.click(within(dialog).getByRole('button', { name: 'Submit anyway' }))
 
-    expect(await screen.findByRole('heading', { level: 1, name: 'Results' })).toBeInTheDocument()
+    expect(await screen.findByRole('heading', { level: 1, name: '결과 Results' })).toBeInTheDocument()
     expect(screen.getByRole('region', { name: 'Score' })).toHaveTextContent('7/ 1070%')
 
     const saved = readSaved(storage)
@@ -151,11 +151,11 @@ describe('Quiz player: submitting', () => {
     const { quiz, storage, user, view } = await openQuiz()
     await user.click(screen.getByRole('button', { name: 'Submit quiz' }))
     await user.click(within(await screen.findByRole('dialog')).getByRole('button', { name: 'Submit anyway' }))
-    await screen.findByRole('heading', { level: 1, name: 'Results' })
+    await screen.findByRole('heading', { level: 1, name: '결과 Results' })
     view.unmount()
 
     renderApp(`/quiz/${quiz.id}`, { storage })
-    expect(await screen.findByRole('heading', { level: 1, name: 'Results' })).toBeInTheDocument()
+    expect(await screen.findByRole('heading', { level: 1, name: '결과 Results' })).toBeInTheDocument()
   })
 })
 

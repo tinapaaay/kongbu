@@ -14,7 +14,7 @@ const NOW = new Date('2026-11-20T09:00:00.000Z')
 async function renderSettings(storage = new MemoryStorage()) {
   const download = vi.fn()
   renderApp('/settings', { storage, now: () => NOW, children: <SettingsPage download={download} now={() => NOW} /> })
-  await screen.findByRole('heading', { level: 1, name: 'Settings' })
+  await screen.findByRole('heading', { level: 1, name: '설정 Settings' })
   return { download, storage }
 }
 

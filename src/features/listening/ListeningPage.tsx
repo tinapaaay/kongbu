@@ -133,7 +133,7 @@ function ListeningSession({ chapterNumber, titleKo, items }: { chapterNumber: nu
 
               {!showScript && (
                 <p className={styles.assist}>
-                  <button type="button" className={buttons.textButton} onClick={() => setScriptOpen(true)}>
+                  <button type="button" className={`${buttons.textButton} ${styles.scriptButton}`} onClick={() => setScriptOpen(true)}>
                     Read the script instead
                   </button>{' '}
                   For when you can’t listen. Counted separately from listening.

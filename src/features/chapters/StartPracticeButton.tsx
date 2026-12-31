@@ -8,8 +8,8 @@ interface StartPracticeButtonProps {
   chapterId: string
   progress: ChapterProgress
   mode?: 'chapter-practice' | 'guided-study'
-  /** primary on light backgrounds; secondary (white) on the blue chapter banner. */
-  variant?: 'primary' | 'secondary'
+  /** primary and secondary on light backgrounds. On the blue chapter banner: secondary (white) for the main action, onBlue (outlined) beside it. */
+  variant?: 'primary' | 'secondary' | 'onBlue'
 }
 
 const answered = (s: ActiveSession) => `${Object.keys(s.answers).length}/${s.questionIds.length} answered`

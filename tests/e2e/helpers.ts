@@ -7,11 +7,12 @@ export async function expectHeading(page: Page, name: string | RegExp) {
   await expect(page.getByRole('heading', { level: 1, name })).toBeVisible()
 }
 
-/** Opens Chapter 11 from the dashboard, the way a learner would. */
+/** Opens Chapter 11 from the dashboard through Learn, the way a learner partway through the book would. */
 export async function openChapter11FromDashboard(page: Page) {
   await page.goto('/')
   await expectHeading(page, '오늘의 공부')
-  await page.getByRole('link', { name: 'Open Chapter 11' }).click()
+  await page.getByRole('link', { name: 'Choose your chapter' }).or(page.getByRole('link', { name: /^See all \d+ chapters$/ })).first().click()
+  await page.getByRole('link', { name: '집안일' }).click()
   await expectHeading(page, '집안일')
 }
 

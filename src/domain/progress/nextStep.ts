@@ -4,8 +4,8 @@ import { isSmartReview } from '../review/smartReviewId'
 import { chapterProgress, type ChapterProgress } from './chapterProgress'
 import { weakConcepts, type ConceptStats } from './mistakes'
 
-/** The PRD's starting point. Used until the learner has studied something else. */
-export const BASELINE_CHAPTER_NUMBER = 11
+/** Where a new learner starts: the beginning of the book. Used until they have studied something. */
+export const FIRST_CHAPTER_NUMBER = 1
 
 export type NextStep =
   | {
@@ -18,13 +18,19 @@ export type NextStep =
       alsoUnfinished?: { session: ActiveSession; chapter: Chapter }
     }
   | { kind: 'review-mistakes'; concept: ConceptStats; openConcepts: number }
-  | { kind: 'start-chapter'; chapter: Chapter; progress: ChapterProgress }
+  | {
+      kind: 'start-chapter'
+      chapter: Chapter
+      progress: ChapterProgress
+      /** Nothing studied yet, so the chapter is a suggestion rather than where they left off. */
+      newLearner: boolean
+    }
   | { kind: 'practice-chapter'; chapter: Chapter; progress: ChapterProgress }
   | { kind: 'chapter-mastered'; chapter: Chapter; progress: ChapterProgress }
 
 /**
  * The current chapter: the most recently visited or quizzed chapter that has content,
- * or the baseline chapter for a new learner. A Smart Review crosses chapters, so it never moves you to another one.
+ * or Chapter 1 for a new learner. A Smart Review crosses chapters, so it never moves you to another one.
  */
 export function currentChapter(data: LearnerData, chapters: Chapter[]): Chapter {
   const available = chapters.filter((c) => c.contentStatus === 'available')
@@ -35,7 +41,7 @@ export function currentChapter(data: LearnerData, chapters: Chapter[]): Chapter 
   }
   const recent = [...available].sort((a, b) => lastActivity(b).localeCompare(lastActivity(a)))[0]
   if (recent && lastActivity(recent)) return recent
-  return available.find((c) => c.number === BASELINE_CHAPTER_NUMBER) ?? available[0] ?? chapters[0]
+  return available.find((c) => c.number === FIRST_CHAPTER_NUMBER) ?? available[0] ?? chapters[0]
 }
 
 /**
@@ -71,5 +77,5 @@ export function nextStep(
   const progress = chapterProgress(chapter.id, data, conceptIdsFor(chapter.id))
   if (progress.status === 'mastered') return { kind: 'chapter-mastered', chapter, progress }
   if (progress.status === 'practiced') return { kind: 'practice-chapter', chapter, progress }
-  return { kind: 'start-chapter', chapter, progress }
+  return { kind: 'start-chapter', chapter, progress, newLearner: progress.status === 'not-started' }
 }

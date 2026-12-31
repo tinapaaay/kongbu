@@ -5,6 +5,7 @@ import { chapters, conceptIdsForChapter } from '../../content'
 import { useLearnerData } from '../../data/learnerDataContext'
 import { chapterProgress } from '../../domain/progress/chapterProgress'
 import links from '../../components/links.module.css'
+import tabs from '../../components/tabs.module.css'
 import styles from './ChapterLibraryPage.module.css'
 
 const books = [
@@ -23,15 +24,15 @@ export function ChapterLibraryPage() {
 
   return (
     <>
-      <PageHeader title="Chapters" eyebrow="Learn" />
+      <PageHeader title="단원 목록" lang="ko" gloss="Chapters" eyebrow="Learn" />
 
-      <nav aria-label="Textbook" className={styles.bookTabs}>
+      <nav aria-label="Textbook" className={tabs.tabs}>
         {books.map((b) => (
           <Link
             key={b.volume}
             to={b.volume === 1 ? '/learn' : '/learn?book=2'}
             aria-current={b.volume === volume ? 'page' : undefined}
-            className={b.volume === volume ? `${styles.bookTab} ${styles.bookTabActive}` : styles.bookTab}
+            className={b.volume === volume ? `${tabs.tab} ${tabs.active}` : tabs.tab}
           >
             {/* One wrapper span keeps the spaces; flex layout would drop them between separate pieces. */}
             <span>

@@ -10,7 +10,7 @@ const daysAgo = (n: number) => new Date(Date.now() - n * 86_400_000).toISOString
 
 async function open(data: Partial<LearnerData> = {}) {
   renderApp('/progress', { storage: storageWith(data) })
-  await screen.findByRole('heading', { level: 1, name: 'Progress over time' })
+  await screen.findByRole('heading', { level: 1, name: '학습 기록 Progress over time' })
 }
 const box = (name: string) => within(screen.getByRole('region', { name }))
 

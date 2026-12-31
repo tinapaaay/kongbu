@@ -45,7 +45,7 @@ export function MockResultsPage() {
 
   return (
     <>
-      <PageHeader title="Mock test results" eyebrow={formatDate(result.submittedAt)} />
+      <PageHeader title="모의시험 결과" lang="ko" gloss="Mock test results" eyebrow={formatDate(result.submittedAt)} />
 
       <div className={styles.top}>
         <section className={styles.score} aria-labelledby="score-heading">

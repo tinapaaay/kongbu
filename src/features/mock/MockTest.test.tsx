@@ -127,7 +127,7 @@ describe('Mock test: taking it', () => {
     await user.click(screen.getByRole('button', { name: 'Submit test' }))
     await user.click(within(screen.getByRole('dialog')).getByRole('button', { name: 'Submit anyway' }))
 
-    expect(await screen.findByRole('heading', { name: 'Mock test results' })).toBeInTheDocument()
+    expect(await screen.findByRole('heading', { name: '모의시험 결과 Mock test results' })).toBeInTheDocument()
     const saved = readSaved(storage)
     expect(saved.mockSession).toBeNull()
     expect(saved.mockResults).toHaveLength(1)

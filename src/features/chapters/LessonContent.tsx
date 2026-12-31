@@ -6,8 +6,15 @@ import { SpeakButton } from '../../practice/SpeakButton'
 import { GrammarPractice } from './GrammarPractice'
 import styles from './LessonContent.module.css'
 
+interface LessonContentProps {
+  lesson: Lesson
+  /** Whether the page has these study tiles below the lesson, so the jump bar only links to what is there. */
+  hasDrills: boolean
+  hasListening: boolean
+}
+
 /** The lesson body, in textbook order: vocabulary, grammar, and culture. */
-export function LessonContent({ lesson }: { lesson: Lesson }) {
+export function LessonContent({ lesson, hasDrills, hasListening }: LessonContentProps) {
   const { hash } = useLocation()
 
   // The lesson may arrive after the page has opened (it downloads on demand), so a link like
@@ -24,6 +31,8 @@ export function LessonContent({ lesson }: { lesson: Lesson }) {
     ...lesson.grammar.map((g, i) => ({ id: `grammar-${i + 1}`, label: g.pattern })),
     { id: 'culture', label: 'Culture' },
     { id: 'words', label: 'Word practice' },
+    ...(hasDrills ? [{ id: 'drills', label: 'Form drills' }] : []),
+    ...(hasListening ? [{ id: 'listening', label: 'Listening' }] : []),
     { id: 'practice', label: 'Practice exam' },
   ]
 

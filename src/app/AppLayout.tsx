@@ -1,8 +1,8 @@
 import { SyncIndicator } from '../sync/SyncIndicator'
 import { useEffect, useRef } from 'react'
-import { Link, NavLink, Outlet, useLocation, useNavigationType } from 'react-router'
+import { Link, Outlet, useLocation, useNavigationType } from 'react-router'
 import { ContentBoundary } from '../components/ContentBoundary'
-import { navItems } from './navItems'
+import { isInSection, navItems } from './navItems'
 import { StorageNotice } from './StorageNotice'
 import styles from './AppLayout.module.css'
 
@@ -56,14 +56,14 @@ export function AppLayout() {
         </Link>
         <nav aria-label="Main" className={styles.topNav}>
           {navItems.map((item) => (
-            <NavLink
+            <Link
               key={item.to}
               to={item.to}
-              end={item.to === '/'}
-              className={({ isActive }) => (isActive ? `${styles.topLink} ${styles.active}` : styles.topLink)}
+              aria-current={isInSection(item, pathname) ? 'page' : undefined}
+              className={isInSection(item, pathname) ? `${styles.topLink} ${styles.active}` : styles.topLink}
             >
               {item.label}
-            </NavLink>
+            </Link>
           ))}
         </nav>
       </header>
@@ -85,15 +85,15 @@ export function AppLayout() {
 
       <nav aria-label="Main" className={styles.tabBar}>
         {navItems.map((item) => (
-          <NavLink
+          <Link
             key={item.to}
             to={item.to}
-            end={item.to === '/'}
-            className={({ isActive }) => (isActive ? `${styles.tab} ${styles.tabActive}` : styles.tab)}
+            aria-current={isInSection(item, pathname) ? 'page' : undefined}
+            className={isInSection(item, pathname) ? `${styles.tab} ${styles.tabActive}` : styles.tab}
           >
             {item.icon}
             <span>{item.shortLabel}</span>
-          </NavLink>
+          </Link>
         ))}
       </nav>
     </div>

@@ -384,7 +384,7 @@ Implementation: `guided-study` is a session type in `src/domain/learnerData.ts`.
 
 ## Mock test
 
-A timed practice test across several chapters (issue #24), at `/mock` or from the Dashboard's **Mock test** box. It is practice in the style of a reading test, not an official EPS-TOPIK exam, and its questions are the app's own original ones.
+A timed practice test across several chapters (issue #24), at `/mock`, from **Practice** in the navigation or the Dashboard's **Mock test** box. It is practice in the style of a reading test, not an official EPS-TOPIK exam, and its questions are the app's own original ones.
 
 - **Choosing:** tick any chapters that have content (your studied chapters are ticked to start with). The test has 20 reading questions, shared evenly between the chosen chapters and, within each chapter, between its topics, with no question twice. If the chosen chapters have fewer than 20 questions, the screen says how many there are and starts nothing.
 - **Fixed once started:** the questions, their order and the order of each question's choices are saved when the test starts, so a reload shows exactly the same test.

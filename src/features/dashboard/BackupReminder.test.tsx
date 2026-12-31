@@ -12,7 +12,7 @@ const answered = { attempts: [makeAttempt({ questionId: 'ch11-q001', isCorrect: 
 
 async function renderDashboard(storage = storageWith({})) {
   renderApp('/', { storage })
-  await screen.findByRole('heading', { level: 1, name: '오늘의 공부' })
+  await screen.findByRole('heading', { level: 1, name: "오늘의 공부 Today's study" })
   return storage
 }
 

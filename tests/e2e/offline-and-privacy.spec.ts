@@ -12,8 +12,8 @@ test('core quizzes work with no internet connection and no AI', async ({ page, c
   // From here on, every network request fails.
   await context.setOffline(true)
 
-  await page.getByRole('link', { name: 'Open Chapter 11' }).click()
-  await expectHeading(page, '집안일')
+  await page.getByRole('link', { name: 'Open Chapter 1', exact: true }).click()
+  await expectHeading(page, '자기소개')
   await page.getByRole('button', { name: 'Start practice exam' }).first().click()
   await chooseAnswer(page, 0)
   await expect(currentQuestion(page)).toBeVisible()

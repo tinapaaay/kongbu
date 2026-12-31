@@ -81,7 +81,7 @@ describe('Study with tutor', () => {
       if (i < study.questionIds.length - 1) await user.click(screen.getByRole('button', { name: 'Next question →' }))
     }
     await user.click(screen.getByRole('button', { name: 'Finish study' }))
-    await screen.findByRole('heading', { name: 'Results', level: 1 })
+    await screen.findByRole('heading', { name: '결과 Results', level: 1 })
     const saved = readSaved(storage)
     expect(saved.practiceSession).toBeNull()
     expect(saved.sessions[0]).toMatchObject({ type: 'guided-study', correctCount: 9, totalCount: 10 })

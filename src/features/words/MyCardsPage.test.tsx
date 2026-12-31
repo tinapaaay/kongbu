@@ -11,7 +11,7 @@ const sawReview = { id: 'r1', cardId: saw.id, chapterId: 'mine' as const, result
 
 async function open(storage = storageWith({})) {
   renderApp('/practice/cards', { storage })
-  await screen.findByRole('heading', { level: 1, name: 'My flashcards' })
+  await screen.findByRole('heading', { level: 1, name: '내 단어 카드 My flashcards' })
   return storage
 }
 
