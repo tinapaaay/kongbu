@@ -160,7 +160,7 @@ export function QuizPlayer({ initial }: { initial: ActiveSession }) {
             title="How Study with tutor works"
             steps={[
               { text: 'Choose an answer.', keys: ['1–4'] },
-              { text: 'Check it to see the right answer and why. Your first answer is locked once checked. The explanations are Kongbu’s own, not AI.' },
+              { text: 'Submit it to see the right answer and why. You can change it until then. The explanations are Kongbu’s own, not AI.' },
               { text: 'Go on to the next question. Finish after the last one.' },
             ]}
           />
@@ -235,7 +235,7 @@ export function QuizPlayer({ initial }: { initial: ActiveSession }) {
           <div className={styles.controls}>
             <button type="button" className={buttons.secondary} onClick={() => move({ type: 'previous' })} disabled={index === 0}>← Previous</button>
             {!revealed ? (
-              <button type="button" className={buttons.primary} onClick={checkAnswer} disabled={!selected}>Check answer</button>
+              <button type="button" className={buttons.primary} onClick={checkAnswer} disabled={!selected}>Submit answer</button>
             ) : index < total - 1 ? (
               <button type="button" className={buttons.primary} onClick={() => move({ type: 'next' })}>Next question →</button>
             ) : (

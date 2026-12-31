@@ -22,7 +22,10 @@ async function open(storage: ReturnType<typeof storageWith>) {
   return storage
 }
 const left = () => screen.getByText(/^\d+$/, { selector: 'p[aria-live] span' }).textContent
-const pick = (user: ReturnType<typeof userEvent.setup>, text: string) => user.click(screen.getByText(text, { selector: 'button span' }))
+const pick = async (user: ReturnType<typeof userEvent.setup>, text: string) => {
+  await user.click(screen.getByText(text, { selector: 'label span' }))
+  await user.click(screen.getByRole('button', { name: 'Submit answer' }))
+}
 
 describe('Smart Review', () => {
   // Tests click faster than people; see WordsPage.test.tsx.
@@ -43,9 +46,12 @@ describe('Smart Review', () => {
     const storage = await open(storageWith({ attempts: [mistake], wordReviews: [dueWord], drillReviews: [dueForm] }))
     expect(left()).toBe('4')
 
-    // The missed question. Its answer is hidden until one is chosen.
+    // The missed question. Its answer is hidden until one is submitted, and a first choice can be changed.
     expect(screen.getByText(/you missed this question on 20 Nov 2026/)).toBeInTheDocument()
     expect(screen.queryByText(question.explanation)).not.toBeInTheDocument()
+    await user.click(screen.getByText(question.choices.find((c) => c.id !== question.correctChoiceId)!.text, { selector: 'label span' }))
+    expect(screen.queryByText(question.explanation)).not.toBeInTheDocument()
+    expect(readSaved(storage).attempts).toHaveLength(1)
     await pick(user, question.choices.find((c) => c.id === question.correctChoiceId)!.text)
     expect(await screen.findByText(question.explanation)).toBeInTheDocument()
     expect(screen.getByRole('button', { name: 'Next' })).toHaveFocus()
@@ -56,7 +62,7 @@ describe('Smart Review', () => {
 
     // Another question on the same concept.
     expect(screen.getByText(/you have 1 open mistake in/)).toBeInTheDocument()
-    await user.keyboard('1')
+    await user.keyboard('1{Enter}')
     await user.click(await screen.findByRole('button', { name: 'Next' }))
 
     // The form: a miss comes round again, after the word.

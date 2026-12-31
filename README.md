@@ -367,7 +367,7 @@ Then compare the main file's source map with a source-map viewer. Usual fixes: l
 
 ## Study with tutor (no AI required)
 
-Open a chapter and choose **Study with tutor**. It uses ten questions from the existing chapter bank, prioritizing missed material. Choose an answer, press **Check answer**, read the result and stored explanation, then move to the next question. A checked answer is locked; previous questions remain available for review. You can return directly to the relevant lesson section.
+Open a chapter and choose **Study with tutor**. It uses ten questions from the existing chapter bank, prioritizing missed material. Choose an answer, press **Submit answer**, read the result and stored explanation, then move to the next question. A checked answer is locked; previous questions remain available for review. You can return directly to the relevant lesson section.
 
 Answers and checked state save after every change, including across refreshes and backups. Finish all ten questions to save a first-answer study score and add mistakes to the existing tracker. Leaving early keeps the session resumable. A study session does not create or replace a practice-exam score; chapter mastery still requires a practice exam. The ordinary exam mode continues to hide explanations until submission.
 
@@ -380,7 +380,7 @@ Implementation: `guided-study` is a session type in `src/domain/learnerData.ts`.
 - Every answer and move is saved immediately, so a refresh returns to the same question.
 - Submit at any time. The confirmation lists unanswered questions, which count as incorrect.
 - Exit asks first and keeps the quiz to resume later.
-- In a practice exam or concept review, answers and explanations are never shown before submission. Study with tutor is the deliberate exception: it shows each one right after you check that answer, and checked answers are locked.
+- In a practice exam or concept review, answers and explanations are never shown before submission. Study with tutor is the deliberate exception: it shows each one right after you submit that answer, and submitted answers are locked.
 
 ## Mock test
 
@@ -408,23 +408,23 @@ A timed practice test across several chapters (issue #24), at `/mock` or from th
 ## Form drills
 
 - All 60 chapters have drills (991 in all). They show a **Form drills** tile next to Word practice, and each grammar box with more than one form to choose from has **Drill the forms**, including particles that change with the noun (은/는, 을/를, (으)로). Six grammar points never change (의, 에 for place and for time, 에서, 하고, 에서/까지), so they have no drills.
-- A drill shows a dictionary form plus an ending (닦다 + -아야/어야 되다) and four forms. Right after you answer, you see the result, the right form with its English meaning (닦아야 돼요 have to wipe), and the rule; a missed drill comes round again before you finish. Every drill must have a `meaning`, and `npm test` checks it.
+- A drill shows a dictionary form plus an ending (닦다 + -아야/어야 되다) and four forms. Choosing only selects, so you can change your mind until you press **Submit answer** (or Enter). Then you see the result, the right form with its English meaning (닦아야 돼요 have to wipe), and the rule; a missed drill comes round again before you finish. Every drill must have a `meaning`, and `npm test` checks it.
 - A session takes turns between the chapter's grammar points, so ten new drills never practice only one when there are more (`domain/drills/mixGrammar.ts`).
 - Drills use the same spaced review as flashcards, and the Dashboard's **Due for review** box lists both words and forms.
 - **Typing the form (Chapter 11 for now, issue #23).** A **Choose / Type** switch at the top of Form drills lets you type the form in Korean instead of picking it. The choice is remembered on this device (not in saved progress or backups). Drills that can't be typed yet are always shown as choices, and the switch only appears in chapters with typeable drills.
   - **What counts as right:** only the forms the drill lists: its answer plus `typed.also`, written by hand for each drill (for example 닦아야 되어요 beside 닦아야 돼요, or 마시어야 beside 마셔야). Nothing is guessed: no general rule can safely tell a harmless difference from a real mistake in Korean. A drill is typeable only once its alternatives have been decided, even when the list is empty (-(으)ㄹ게요 accepts only 게요).
   - **Tidied before checking:** Unicode NFC (so Hangul pasted as separate letters still matches), spaces at the ends, repeated spaces, and one final full stop. Nothing else.
   - **Spacing counts.** 닦아야돼요 is wrong, and the feedback says the letters are right but the spacing differs. Copulas, particles and 게요/께요 are checked exactly.
-  - **The Korean keyboard:** Enter while a syllable is still being built never checks, and Check reads the box's final text. A blank answer can't be checked.
+  - **The Korean keyboard:** Enter while a syllable is still being built never submits, and Submit answer reads the box's final text. A blank answer can't be submitted.
   - **Saving:** one review per drill shown, like a chosen answer, with `mode: 'typed'` and the tidied text. It feeds the same review schedule and never affects exam mastery. `mode` is an optional field, not a new saved-data version (ADR-004): if an older tab drops it, only the label "typed" is lost.
 - Drills live in `src/content/chapter-NN/drills.ts`, built with `drillMaker('chN')`. `npm test` checks them: four different forms, a grammar concept from the same chapter, and at least 8 drills per grammar point. Typed forms must be tidy Hangul, listed once, and never also listed as wrong.
 
 ## Listening practice
 
 - **Chapters 1–60, 8 draft items each (480 in all)** (issue #21). Each of those chapter pages shows a **듣기 Listening** tile; the screen is at `/learn/16/listening` and so on. Scripts are original and avoid the book's own listening items.
-- Press **Play** to hear an original Korean script read by your device's own Korean voice, then choose one of four answers. Speech starts only when you press it, only one clip plays at a time, and pressing Stop, moving on or leaving the screen stops it. In dialogues the man and the woman get two different Korean voices when the device has them (Macs and iPhones usually do); with only one voice, a slightly lower and higher pitch tells them apart.
+- Press **Play** to hear an original Korean script read by your device's own Korean voice, then choose one of four answers and press **Submit answer**; you can change your choice until then. Speech starts only when you press it, only one clip plays at a time, and pressing Stop, moving on or leaving the screen stops it. In dialogues the man and the woman get two different Korean voices when the device has them (Macs and iPhones usually do); with only one voice, a slightly lower and higher pitch tells them apart.
 - **Slow / Normal** beside Play sets the reading speed. Slow is for learning; Normal is closer to the exam. The choice is remembered on this device (not in your saved data or backups).
-- The script and its English stay hidden until you answer. **Read the script instead** is there for anyone who can't listen (no sound, hearing, a noisy place); those answers are reported separately at the end and never added to the listening score. The same goes for answers you give without hearing the sound (you never pressed Play, or it failed).
+- The script and its English stay hidden until you submit your answer. **Read the script instead** is there for anyone who can't listen (no sound, hearing, a noisy place); those answers are reported separately at the end and never added to the listening score. The same goes for answers you give without hearing the sound (you never pressed Play, or it failed).
 - With no Korean voice on the device, or if the voice fails partway, the screen says so and answers nothing for you; you can try again or read the script.
 - **Nothing is saved yet.** Listening doesn't change chapter progress, mastery, exam results or the saved-data version. A later step can add saved results with a new version.
 - **Offline and privacy:** items are part of their chapter's file. After one full visit to the app, every chapter's listening opens offline, even one you haven't opened yet (tested in Chromium with a stand-in voice). The sound also works offline if the device has a Korean voice installed; if not, you can still read the script. Sound comes from the device's own voice (ADR-003), so no text leaves the device and nothing is recorded or redistributed. Each item records this in `audio.source` and `audio.licence`.

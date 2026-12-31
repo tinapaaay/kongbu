@@ -188,7 +188,7 @@ describe('Practicing one grammar point', () => {
     const card = screen.getByRole('region', { name: /Practice exam/ })
     expect(card).toHaveTextContent('Finish your Chapter 11 exam, or Discard it to start this chapter’s.')
     await userEvent.click(within(card).getByRole('button', { name: 'Study with tutor' }))
-    await screen.findByRole('button', { name: 'Check answer' })
+    await screen.findByRole('button', { name: 'Submit answer' })
     const saved = readSaved(storage)
     expect(saved.practiceSession).toMatchObject({ type: 'guided-study', chapterId: 'ch18' })
     expect(saved.activeSession).toEqual(exam)
@@ -199,7 +199,7 @@ describe('Exam and study buttons (always in place, always naming their kind)', (
   it('with a Chapter 12 exam and Chapter 11 study unfinished, Chapter 11 says which is which', async () => {
     const storage = await renderChapter()
     await userEvent.click(screen.getAllByRole('button', { name: 'Study with tutor' })[0])
-    await screen.findByRole('button', { name: 'Check answer' })
+    await screen.findByRole('button', { name: 'Submit answer' })
     cleanup()
     renderApp('/learn/12', { storage })
     await userEvent.click((await screen.findAllByRole('button', { name: 'Start practice exam' }))[0])
