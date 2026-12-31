@@ -13,6 +13,7 @@ import { smartReviewSessionId } from '../../domain/review/smartReviewId'
 import { cardsForLesson, localDay } from '../../domain/words/spacedReview'
 import { ownCards, ownWordCards } from '../../domain/words/ownCards'
 import { AnswerChoices } from '../../practice/AnswerChoices'
+import { ReportProblem } from '../../practice/ReportProblem'
 import { HowItWorks } from '../../practice/HowItWorks'
 import screen from '../../practice/practiceScreen.module.css'
 import { SpeakButton } from '../../practice/SpeakButton'
@@ -189,6 +190,7 @@ function ReviewSession({ build, now }: { build: () => ReviewItem[]; now: () => D
                     Next
                   </button>
                 </div>
+                <ReportProblem key={`report-${turn}`} item={item.kind === 'question' ? item.question : item.drill} />
               </>
             )}
           </>

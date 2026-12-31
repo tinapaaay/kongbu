@@ -24,6 +24,9 @@ test('listening opens from Chapter 16, passes WCAG 2.1 AA checks, and leaves sav
   await page.getByRole('button', { name: 'Submit answer' }).click()
   await expect(page.getByRole('button', { name: 'Next' })).toBeFocused()
   await check()
+  await page.getByRole('button', { name: 'Report a problem' }).click()
+  await expect(page.getByLabel('What’s wrong?')).toBeFocused()
+  await check()
 
   // No horizontal scrolling on a phone.
   const overflow = await page.evaluate(() => document.documentElement.scrollWidth - document.documentElement.clientWidth)

@@ -1,6 +1,7 @@
 import { mergeLearnerData, restoreLearnerData } from './mergeLearnerData'
 import { addCards, removeCard } from '../domain/words/ownCards'
 import { savedCorrectionSchema, withEdit } from '../domain/savedCorrections'
+import { problemReportSchema } from '../domain/problemReports'
 import { tutorSessionSchema } from '../domain/tutor'
 import { emptyLearnerData, learnerDataSchema, slotFor, type LearnerData } from '../domain/learnerData'
 import { compactReviews } from '../domain/words/compaction'
@@ -262,6 +263,17 @@ export function createLocalStorageRepository(
       const current = latest()
       if (!current.savedCorrections.some((c) => c.id === id)) return current
       return write({ ...current, savedCorrections: current.savedCorrections.filter((c) => c.id !== id) })
+    },
+
+    async saveProblemReport(report) {
+      const checked = problemReportSchema.parse(report)
+      const current = latest()
+      return write({ ...current, problemReports: [...current.problemReports.filter((r) => r.id !== checked.id), checked] })
+    },
+
+    async removeProblemReport(id) {
+      const current = latest()
+      return write({ ...current, problemReports: current.problemReports.filter((r) => r.id !== id) })
     },
 
     async addOwnCards(cards) {

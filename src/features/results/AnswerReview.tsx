@@ -2,6 +2,7 @@ import { getConcept, type ChoiceId } from '../../content'
 import { useQuestionsById } from '../../content/useChapterContent'
 import type { Attempt } from '../../domain/learnerData'
 import { CHOICE_MARKERS, keepBlanksTogether } from '../../domain/quiz/playableQuestion'
+import { ReportProblem } from '../../practice/ReportProblem'
 import styles from './AnswerReview.module.css'
 
 
@@ -86,6 +87,7 @@ export function AnswerReview({ attempt, number, choiceOrder }: AnswerReviewProps
                 {attempt.durationMs !== undefined && ` · ${Math.max(1, Math.round(attempt.durationMs / 1000))}s on this question`}
               </p>
             </div>
+            <ReportProblem item={question} />
           </>
         )}
       </div>

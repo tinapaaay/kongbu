@@ -4,6 +4,7 @@ import buttons from '../../components/buttons.module.css'
 import { ConfirmDialog } from '../../components/ConfirmDialog'
 import { SectionHeader } from '../../components/SectionHeader'
 import { useDocumentTitle } from '../../components/useDocumentTitle'
+import { ReportProblem } from '../../practice/ReportProblem'
 import { HowItWorks } from '../../practice/HowItWorks'
 import { quizKindLabel } from '../../practice/quizKindLabel'
 import { getChapter, getConcept, studyAnchorId } from '../../content'
@@ -228,6 +229,7 @@ export function QuizPlayer({ initial }: { initial: ActiveSession }) {
                 Review <span lang="ko">{getConcept(question.conceptId)?.label ?? 'this'}</span> in the lesson
               </span>
             </Link>
+            <ReportProblem key={question.id} item={question} />
           </div>
         )}
 

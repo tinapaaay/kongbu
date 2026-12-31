@@ -8,6 +8,7 @@ import { useChapterContent } from '../../content/useChapterContent'
 import { parseChapterNumber } from '../../domain/chapterNumber'
 import { shuffle } from '../../domain/random'
 import { AnswerChoices } from '../../practice/AnswerChoices'
+import { ReportProblem } from '../../practice/ReportProblem'
 import { HowItWorks } from '../../practice/HowItWorks'
 import drill from '../../practice/practiceScreen.module.css'
 import { stopSpeaking } from '../../practice/speech'
@@ -168,6 +169,7 @@ function ListeningSession({ chapterNumber, titleKo, items }: { chapterNumber: nu
                 </button>
               )}
             </div>
+            {answered && <ReportProblem key={`report-${item.id}`} item={item} />}
           </>
         ) : (
           <ListeningDone results={results} exitTo={exitTo} again={`/learn/${chapterNumber}/listening`} />

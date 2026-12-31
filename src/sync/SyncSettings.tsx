@@ -146,7 +146,7 @@ export function SyncSettings() {
         </>}
         <details>
           <summary className={styles.label}>What syncs</summary>
-          <p className={styles.meta}>Chapter quizzes, answers, visits, your flashcards, and reviews. Unfinished quizzes, mock results, AI chats, and saved corrections stay on this device; a backup moves those.</p>
+          <p className={styles.meta}>Chapter quizzes, answers, visits, your flashcards, and reviews. Unfinished quizzes, mock results, AI chats, saved corrections, and reported problems stay on this device; a backup moves those.</p>
         </details>
         <DeleteAccount busy={busy} onDelete={() => run(cloud.deleteAccount, 'Account deleted, with everything synced to it. Your progress is still on this device.')} />
       </> : sentTo ? <form onSubmit={verify} className={styles.form}>
