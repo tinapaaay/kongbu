@@ -5,6 +5,7 @@ import { useLearnerData } from '../../data/learnerDataContext'
 import { findUnfinished } from '../../domain/learnerData'
 import { StorageNotice } from '../../app/StorageNotice'
 import { QuizPlayer } from './QuizPlayer'
+import links from '../../components/links.module.css'
 import styles from './QuizPage.module.css'
 
 /**
@@ -31,8 +32,8 @@ function QuizNotFound() {
       <h1 className={styles.missingTitle}>Quiz not found</h1>
       <Notice>
         <p>This quiz doesn't exist in this browser. It may have been started in another browser, or the link is wrong.</p>
-        <p>
-          <Link to="/">Go to the dashboard</Link> · <Link to="/learn/11">Open Chapter 11</Link>
+        <p className={links.group}>
+          <Link to="/" className={links.go}>Go to the dashboard</Link> <Link to="/learn/11" className={links.go}>Open Chapter 11</Link>
         </p>
       </Notice>
     </main>

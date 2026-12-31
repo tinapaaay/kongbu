@@ -6,6 +6,7 @@ import { getChapter, getConcept, studyAnchorId } from '../../content'
 import { useLearnerData } from '../../data/learnerDataContext'
 import { sourceIsSaved, type SavedCorrection } from '../../domain/savedCorrections'
 import { generalCategoryLabel } from '../../domain/tutor'
+import links from '../../components/links.module.css'
 import styles from './CorrectionsPage.module.css'
 
 type View = 'try' | 'compare' | 'edit'
@@ -99,7 +100,7 @@ export function CorrectionCard({ item, onRemove }: { item: SavedCorrection; onRe
             {concept ? 'Grammar point' : (generalCategoryLabel(item.conceptId) ?? 'Other')}: {concept?.label ?? item.pattern}
           </p>
           {concept && conceptChapter && (
-            <Link className={styles.link} to={`/learn/${conceptChapter.number}#${studyAnchorId(concept.id)}`}>
+            <Link className={links.go} to={`/learn/${conceptChapter.number}#${studyAnchorId(concept.id)}`}>
               Study this in Chapter {conceptChapter.number}
             </Link>
           )}

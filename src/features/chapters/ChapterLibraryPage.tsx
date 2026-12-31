@@ -4,6 +4,7 @@ import { StatusBadge } from '../../components/StatusBadge'
 import { chapters, conceptIdsForChapter } from '../../content'
 import { useLearnerData } from '../../data/learnerDataContext'
 import { chapterProgress } from '../../domain/progress/chapterProgress'
+import links from '../../components/links.module.css'
 import styles from './ChapterLibraryPage.module.css'
 
 const books = [
@@ -76,7 +77,7 @@ export function ChapterLibraryPage() {
                 <td className={styles.number}>{String(chapter.number).padStart(2, '0')}</td>
                 <td>
                   {available ? (
-                    <Link to={`/learn/${chapter.number}`} className={styles.titleLink} lang="ko">
+                    <Link to={`/learn/${chapter.number}`} className={`${links.go} ${styles.titleLink}`} lang="ko">
                       {chapter.titleKo}
                     </Link>
                   ) : (

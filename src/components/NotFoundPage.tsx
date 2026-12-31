@@ -1,5 +1,6 @@
 import { Link } from 'react-router'
 import { PageHeader } from './PageHeader'
+import links from './links.module.css'
 import { Notice } from './Notice'
 
 export function NotFoundPage() {
@@ -9,7 +10,7 @@ export function NotFoundPage() {
       <Notice>
         <p>This address doesn't match any page in Kongbu.</p>
         <p>
-          <Link to="/">Go to the dashboard</Link>
+          <Link to="/" className={links.go}>Go to the dashboard</Link>
         </p>
       </Notice>
     </>

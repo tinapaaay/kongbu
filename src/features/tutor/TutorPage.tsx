@@ -14,6 +14,7 @@ import { requestTutor } from '../../tutor/client'
 import { HowItWorks } from '../../practice/HowItWorks'
 import { SpeakButton } from '../../practice/SpeakButton'
 import { SaveCorrectionButton } from './SaveCorrectionButton'
+import links from '../../components/links.module.css'
 import styles from './TutorPage.module.css'
 
 export function TutorPage() {
@@ -21,7 +22,7 @@ export function TutorPage() {
   const chapter = number === null ? undefined : getChapterByNumber(number)
   const { lesson, roleplays = [] } = useChapterContent(chapter?.id ?? '')
   if (!chapter) return <NotFoundPage />
-  if (!lesson) return <Notice><p>This chapter needs lesson content before AI practice is available.</p><Link to="/learn">Choose an available chapter</Link></Notice>
+  if (!lesson) return <Notice><p>This chapter needs lesson content before AI practice is available.</p><Link to="/learn" className={links.go}>Choose an available chapter</Link></Notice>
   return <TutorWorkspace key={chapter.id} chapter={chapter} lesson={lesson} presets={roleplays} />
 }
 
@@ -120,8 +121,10 @@ function TutorWorkspace({ chapter, lesson, presets }: { chapter: Chapter; lesson
     <>
       <PageHeader title="AI grammar & role-play" gloss={`Chapter ${chapter.number} · ${chapter.titleKo}`} />
       {!session && <p className={styles.intro}>Practice one short turn at a time. Replies and corrections are AI suggestions, separate from your exam scores.</p>}
-      <Link className={styles.back} to={`/learn/${chapter.number}${focusPoint ? `#${studyAnchorId(focusPoint.conceptId)}` : ''}`}>Back to the lesson</Link>
-      {data.savedCorrections.length > 0 && <Link className={`${styles.back} ${styles.savedLink}`} to="/practice/corrections">Practice saved corrections ({data.savedCorrections.length})</Link>}
+      <div className={`${links.group} ${styles.pageLinks}`}>
+        <Link className={links.back} to={`/learn/${chapter.number}${focusPoint ? `#${studyAnchorId(focusPoint.conceptId)}` : ''}`}>Back to the lesson</Link>
+        {data.savedCorrections.length > 0 && <Link className={links.go} to="/practice/corrections">Practice saved corrections ({data.savedCorrections.length})</Link>}
+      </div>
       {needsCode && <div className={styles.history}>
         <label htmlFor="tutor-code">Private tutor code</label>
         <input id="tutor-code" type="password" autoComplete="off" spellCheck={false} maxLength={256} value={accessCode} disabled={busy} onChange={(e) => setAccessCode(e.target.value)} aria-describedby="tutor-code-note" />

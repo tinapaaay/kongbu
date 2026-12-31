@@ -7,6 +7,7 @@ import { REVIEW_SIZE } from '../../domain/quiz/buildSession'
 import { DiscardQuizButton } from '../../practice/DiscardQuizButton'
 import { PracticeConceptButton } from '../../practice/PracticeConceptButton'
 import { TutorLink } from '../../practice/TutorLink'
+import links from '../../components/links.module.css'
 import styles from './LessonContent.module.css'
 
 /**
@@ -53,7 +54,7 @@ export function GrammarPractice({ chapterId, conceptId }: { chapterId: string; c
           </>
         )}
       </p>
-      <TutorLink conceptId={conceptId} className={styles.tutorLink} />
+      <TutorLink conceptId={conceptId} className={`${links.go} ${links.small}`} />
     </div>
   )
 }

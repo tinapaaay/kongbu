@@ -17,6 +17,7 @@ import { OWN_CARDS } from '../../domain/words/ownCards'
 import { MOCK_MINUTES, MOCK_SIZE } from '../../domain/mock/mockTest'
 import { PracticeConceptButton } from '../../practice/PracticeConceptButton'
 import { quizKindLabel } from '../../practice/quizKindLabel'
+import links from '../../components/links.module.css'
 import styles from './DashboardPage.module.css'
 
 export function DashboardPage() {
@@ -56,7 +57,7 @@ export function DashboardPage() {
                 To review
               </h2>
               {hasQuizzes && (
-                <Link to="/practice/mistakes" className={styles.more}>
+                <Link to="/practice/mistakes" className={`${links.go} ${links.small}`}>
                   See all mistakes
                 </Link>
               )}
@@ -74,13 +75,15 @@ export function DashboardPage() {
                         <p className={styles.gloss}>{concept?.labelEn}</p>
                       </div>
                       <div className={styles.right}>
-                        <span className={styles.openPill}>{stat.openMistakes} open</span>
-                        <p className={styles.meta}>
-                          <span className={styles.num}>
-                            {stat.correct}/{stat.total}
-                          </span>{' '}
-                          correct
-                        </p>
+                        <div>
+                          <span className={styles.openPill}>{stat.openMistakes} open</span>
+                          <p className={styles.meta}>
+                            <span className={styles.num}>
+                              {stat.correct}/{stat.total}
+                            </span>{' '}
+                            correct
+                          </p>
+                        </div>
                         <PracticeConceptButton conceptId={stat.conceptId} />
                       </div>
                     </li>
@@ -134,7 +137,7 @@ export function DashboardPage() {
                 <span className={styles.num}>{totals.aiReplies}</span> {plural(totals.aiReplies, 'AI reply', 'AI replies')}
               </li>
             </ul>
-            <Link to="/progress" className={styles.chapterLink}>
+            <Link to="/progress" className={`${links.row} ${links.foot}`}>
               See progress over time
             </Link>
           </section>
@@ -145,12 +148,13 @@ export function DashboardPage() {
             <h2 id="progress-heading" className={styles.boxTitle}>
               Chapter progress
             </h2>
-            <div className={styles.listRow}>
-              <Link to={`/learn/${chapter.number}`} className={styles.chapterLink}>
-                <span className={styles.num}>{chapter.number}</span> <span lang="ko">{chapter.titleKo}</span>
-              </Link>
+            <Link to={`/learn/${chapter.number}`} className={links.row}>
+              <span className={`${styles.chapterRow} ${styles.num}`}>{chapter.number}</span>{' '}
+              <span className={`${styles.chapterRow} ${styles.chapterName}`} lang="ko">
+                {chapter.titleKo}
+              </span>{' '}
               <StatusBadge status={progress.status} />
-            </div>
+            </Link>
             {progress.latestScore && (
               <p className={styles.meta}>
                 Last exam{' '}
@@ -171,16 +175,14 @@ export function DashboardPage() {
               <span className={styles.num}>{counts.visited}</span> visited ·{' '}
               <span className={styles.num}>{counts['not-started']}</span> not started
             </p>
-            <p className={styles.meta}>
-              {chapters.length > available.length && (
-                <>
-                  <span className={styles.num}>{chapters.length - available.length}</span> more coming later.{' '}
-                </>
-              )}
-              <Link to="/learn" className={styles.inlineLink}>
-                See all {chapters.length} chapters
-              </Link>
-            </p>
+            {chapters.length > available.length && (
+              <p className={styles.meta}>
+                <span className={styles.num}>{chapters.length - available.length}</span> more coming later.
+              </p>
+            )}
+            <Link to="/learn" className={`${links.row} ${links.foot}`}>
+              See all {chapters.length} chapters
+            </Link>
           </section>
 
           <MockTestBox data={data} />
@@ -226,7 +228,7 @@ function MockTestBox({ data }: { data: Parameters<typeof chapterProgress>[1] }) 
             ? <>Last mock test <span className={styles.num}>{latest.correctCount}/{latest.totalCount}</span> ({percent({ correct: latest.correctCount, total: latest.totalCount })}%)</>
             : `${MOCK_SIZE} questions from several chapters in ${MOCK_MINUTES} minutes, against the clock.`}
       </p>
-      <Link to={data.mockSession ? `/mock/${data.mockSession.id}` : '/mock'} className={styles.chapterLink}>
+      <Link to={data.mockSession ? `/mock/${data.mockSession.id}` : '/mock'} className={`${buttons.secondary} ${styles.start}`}>
         {data.mockSession ? 'Resume mock test' : 'Start a mock test'}
       </Link>
     </section>
@@ -244,7 +246,7 @@ function SmartReviewRow({ data, today }: { data: Parameters<typeof chapterProgre
         <span className={styles.num}>{weak}</span> weak {plural(weak, 'concept')} and <span className={styles.num}>{due}</span> due{' '}
         {plural(due, 'word or form', 'words and forms')}, in one short session across chapters.
       </p>
-      <Link to="/practice/review" className={styles.chapterLink}>
+      <Link to="/practice/review" className={buttons.secondary}>
         Start smart review
       </Link>
     </div>
@@ -284,12 +286,12 @@ function DueForReview({ data, today }: { data: Parameters<typeof chapterProgress
               </span>
               <span className={styles.dueLinks}>
                 {words > 0 && (
-                  <Link to={`/learn/${chapter!.number}/words`} className={styles.chapterLink}>
+                  <Link to={`/learn/${chapter!.number}/words`} className={links.count}>
                     <span className={styles.num}>{words}</span> <span>{words === 1 ? 'word' : 'words'}</span>
                   </Link>
                 )}
                 {forms > 0 && (
-                  <Link to={`/learn/${chapter!.number}/drills`} className={styles.chapterLink}>
+                  <Link to={`/learn/${chapter!.number}/drills`} className={links.count}>
                     <span className={styles.num}>{forms}</span> <span>{forms === 1 ? 'form' : 'forms'}</span>
                   </Link>
                 )}
@@ -299,7 +301,7 @@ function DueForReview({ data, today }: { data: Parameters<typeof chapterProgress
           {own > 0 && (
             <li className={styles.listRow}>
               <span className={styles.strong}>My flashcards</span>
-              <Link to="/practice/cards/study" className={styles.chapterLink}>
+              <Link to="/practice/cards/study" className={links.count}>
                 <span className={styles.num}>{own}</span> <span>{plural(own, 'word')}</span>
               </Link>
             </li>
@@ -458,7 +460,7 @@ function BackupReminderPanel({ now }: { now: Date }) {
         <button type="button" className={buttons.secondary} onClick={() => void download()}>
           Download backup
         </button>
-        <button type="button" className={styles.backupLater} onClick={() => void later()}>
+        <button type="button" className={buttons.quiet} onClick={() => void later()}>
           Remind me later
         </button>
       </div>

@@ -3,6 +3,7 @@ import buttons from '../../components/buttons.module.css'
 import { useLearnerData } from '../../data/learnerDataContext'
 import { correctionFromTurn, correctionId } from '../../domain/savedCorrections'
 import type { TutorSession } from '../../domain/tutor'
+import links from '../../components/links.module.css'
 import styles from './TutorPage.module.css'
 
 /**
@@ -29,7 +30,7 @@ export function SaveCorrectionButton({ session, turnIndex }: { session: TutorSes
           : <span lang="ko">{correction.corrected}</span>
         </span>
       </button>
-      <span role="status">{saved && <Link to="/practice/corrections">See saved corrections</Link>}</span>
+      <span role="status">{saved && <Link to="/practice/corrections" className={links.go}>See saved corrections</Link>}</span>
     </div>
   )
 }

@@ -149,3 +149,8 @@
   white-space: nowrap;
   border: 0;
 }
+
+/* Its word lines up with the summary above. */
+.clear {
+  margin-left: calc(-1 * var(--spacing-sm));
+}

@@ -1,0 +1,115 @@
+/*
+  DESIGN.md "Links": how a link looks says what it does. A link inside a sentence needs no class (global.css).
+  The arrows are drawn with borders, not text, so they never join a link's name for screen readers.
+*/
+
+/* Opens another page, standing on its own. */
+.go,
+/* Returns to where you came from: the arrow leads. */
+.back,
+/* A whole row that opens a page. */
+.row,
+/* Opens a set, with the number in it: "3 forms". */
+.count {
+  min-height: var(--spacing-touch-target);
+  align-items: center;
+  color: var(--color-primary-strong);
+  font-weight: 700;
+  text-decoration: none;
+}
+
+.go,
+.back,
+.count {
+  display: inline-flex;
+  justify-self: start;
+  /* A flex link drops plain spaces between its parts ("3 forms"), so the gap puts them back. */
+  gap: 0.3em;
+}
+
+.go::after,
+.row::after,
+.count::after,
+.back::before {
+  content: '';
+  flex: none;
+  width: 8px;
+  height: 8px;
+  border: solid currentColor;
+  border-width: 2px 2px 0 0;
+  transform: rotate(45deg);
+}
+
+.go::after,
+.count::after {
+  /* A turned square is wider than its box; the margin keeps its tip inside the link. */
+  margin: 0 2px 0 1px;
+}
+
+.back::before {
+  margin: 0 1px 0 3px;
+  transform: rotate(-135deg);
+}
+
+.small {
+  font-size: 14px;
+}
+
+.row {
+  /* As wide as its box: --row-inset is the box's own side padding. */
+  --inset: var(--row-inset, var(--spacing-lg));
+  display: flex;
+  gap: var(--spacing-md);
+  min-height: 52px;
+  margin: 0 calc(-1 * var(--inset));
+  padding: var(--spacing-xs) var(--inset);
+}
+
+.row::after {
+  margin: 0 3px 0 auto;
+  color: var(--color-primary-strong);
+}
+
+/* The last line of a box, flush with its bottom edge. */
+.foot {
+  margin-bottom: calc(-1 * var(--inset));
+  border-top: 1px solid var(--color-border);
+  border-radius: 0 0 calc(var(--rounded-md) - 1px) calc(var(--rounded-md) - 1px);
+}
+
+/* Inside the row, so the box's edge never hides it. */
+.row:focus-visible {
+  outline-offset: -3px;
+}
+
+.count {
+  padding: 0 var(--spacing-md);
+  border-radius: var(--rounded-full);
+  background: var(--color-primary-subtle);
+}
+
+.count > span {
+  color: inherit;
+}
+
+/* Several links side by side. */
+.group {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0 var(--spacing-lg);
+}
+
+/* Hover only where there is a mouse, so a tap on a phone doesn't leave it highlighted. */
+@media (hover: hover) {
+  .go:hover,
+  .back:hover,
+  .count:hover {
+    text-decoration: underline;
+    text-decoration-thickness: 2px;
+    text-underline-offset: 4px;
+  }
+
+  .row:hover {
+    background: var(--color-neutral);
+  }
+}

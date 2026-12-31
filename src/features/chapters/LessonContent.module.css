@@ -329,20 +329,6 @@
   line-height: 1.5;
 }
 
-.tutorLink {
-  display: inline-flex;
-  align-items: center;
-  min-height: var(--spacing-touch-target);
-  color: var(--color-primary-strong);
-  font-size: 14px;
-  font-weight: 700;
-}
-
-.grammarPracticeNote a {
-  color: var(--color-primary-strong);
-  font-weight: 700;
-}
-
 .num {
   font-family: var(--font-label);
   font-weight: 700;

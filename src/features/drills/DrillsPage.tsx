@@ -15,6 +15,7 @@ import { AnswerChoices } from '../../practice/AnswerChoices'
 import { HowItWorks } from '../../practice/HowItWorks'
 import { PillToggle } from '../../practice/PillToggle'
 import { SessionSummary } from '../../practice/SessionSummary'
+import links from '../../components/links.module.css'
 import styles from '../../practice/practiceScreen.module.css'
 
 type DrillMode = 'choose' | 'type'
@@ -276,7 +277,7 @@ function DrillSession({ chapterNumber, titleKo, conceptId, drills, now }: DrillS
                 </p>
                 <p>{drill.explanation}</p>
                 <p>
-                  <Link to={`/learn/${chapterNumber}#${studyAnchorId(drill.conceptId)}`}>Study this grammar in the lesson</Link>
+                  <Link to={`/learn/${chapterNumber}#${studyAnchorId(drill.conceptId)}`} className={links.go}>Study this grammar in the lesson</Link>
                 </p>
               </div>
             )}

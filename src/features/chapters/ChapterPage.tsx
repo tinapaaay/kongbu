@@ -15,6 +15,7 @@ import { FormDrillCard } from './FormDrillCard'
 import { ListeningCard } from './ListeningCard'
 import { WordPracticeCard } from './WordPracticeCard'
 import styles from './ChapterPage.module.css'
+import links from '../../components/links.module.css'
 import buttons from '../../components/buttons.module.css'
 
 export function ChapterPage() {
@@ -60,8 +61,8 @@ export function ChapterPage() {
       ) : (
         <Notice>
           <p>Content for this chapter is coming later. Chapter 11 is available now.</p>
-          <p>
-            <Link to="/learn/11">Go to Chapter 11</Link> · <Link to="/learn">All chapters</Link>
+          <p className={links.group}>
+            <Link to="/learn/11" className={links.go}>Go to Chapter 11</Link> <Link to="/learn" className={links.go}>All chapters</Link>
           </p>
         </Notice>
       )}

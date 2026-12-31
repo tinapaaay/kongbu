@@ -376,9 +376,3 @@
   color: var(--color-error);
   font-weight: 700;
 }
-
-/* The lesson link after a drill, in the app's link color. */
-.feedback a {
-  color: var(--color-primary-strong);
-  font-weight: 700;
-}

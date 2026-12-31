@@ -70,17 +70,9 @@
   border-top: 1px solid var(--color-border);
 }
 
-.link {
-  display: inline-flex;
-  align-items: center;
-  justify-self: start;
-  min-height: var(--spacing-touch-target);
-  color: var(--color-primary-strong);
-  font-weight: 700;
-}
-
 @media (max-width: 767px) {
   .box {
+    --row-inset: var(--spacing-md);
     padding: var(--spacing-md);
   }
 }

@@ -25,6 +25,11 @@
     background: var(--color-primary-strong);
   }
 
+  .textButton:hover {
+    text-decoration-thickness: 2px;
+  }
+
+  .quiet:hover,
   .secondary:hover {
     background: var(--color-neutral);
   }
@@ -65,6 +70,19 @@
   color: var(--color-primary-strong);
   font: inherit;
   font-weight: 700;
-  text-decoration: underline;
+  text-decoration: underline 1px;
+  text-underline-offset: 4px;
+  cursor: pointer;
+}
+
+/* Puts something off, clears or closes it: no underline and no arrow, because it goes nowhere. */
+.quiet {
+  min-height: var(--spacing-touch-target);
+  padding: 0 var(--spacing-sm);
+  border: 0;
+  border-radius: var(--rounded-md);
+  background: transparent;
+  color: var(--color-primary-strong);
+  font: 700 14px/1.5 var(--font-ko);
   cursor: pointer;
 }

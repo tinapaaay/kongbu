@@ -15,6 +15,7 @@ import { toPlayableQuestion } from '../../domain/quiz/playableQuestion'
 import { QuestionCard } from './QuestionCard'
 import { quizReducer, unansweredQuestionIds, type QuizAction } from '../../domain/quiz/quizReducer'
 import { scoreSession } from '../../domain/quiz/scoreSession'
+import links from '../../components/links.module.css'
 import styles from './QuizPlayer.module.css'
 
 
@@ -226,7 +227,12 @@ export function QuizPlayer({ initial }: { initial: ActiveSession }) {
           <div ref={feedbackRef} tabIndex={-1} className={`${styles.feedback} ${selected === question.correctChoiceId ? styles.feedbackCorrect : styles.feedbackWrong}`} role="region" aria-label="Answer feedback">
             <h2 className={styles.feedbackTitle}>{selected === question.correctChoiceId ? 'Right.' : 'Not quite.'}</h2>
             <p>{question.explanation}</p>
-            <Link to={`/learn/${chapter?.number}#${studyAnchorId(question.conceptId)}`}>Review <span lang="ko">{getConcept(question.conceptId)?.label ?? 'this'}</span> in the lesson</Link>
+            <Link to={`/learn/${chapter?.number}#${studyAnchorId(question.conceptId)}`} className={links.go}>
+              {/* One wrapper span keeps the spaces; flex layout would drop them between separate pieces. */}
+              <span>
+                Review <span lang="ko">{getConcept(question.conceptId)?.label ?? 'this'}</span> in the lesson
+              </span>
+            </Link>
           </div>
         )}
 

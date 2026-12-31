@@ -16,6 +16,7 @@ import { AnswerChoices } from '../../practice/AnswerChoices'
 import { HowItWorks } from '../../practice/HowItWorks'
 import screen from '../../practice/practiceScreen.module.css'
 import { SpeakButton } from '../../practice/SpeakButton'
+import links from '../../components/links.module.css'
 import styles from './SmartReviewPage.module.css'
 
 /** As in Word practice: taps this soon after the meaning appears are ignored, so a double tap can't grade a card. */
@@ -290,7 +291,9 @@ function Feedback({ item, picked }: { item: ChoiceItemProps['item']; picked: str
       )}
       <p>{explanation}</p>
       <p>
-        <Link to={`/learn/${getChapter(chapterId)?.number}#${studyAnchorId(conceptId)}`}>Study this in Chapter {getChapter(chapterId)?.number}</Link>
+        <Link to={`/learn/${getChapter(chapterId)?.number}#${studyAnchorId(conceptId)}`} className={links.go}>
+          <span>Study this in Chapter {getChapter(chapterId)?.number}</span>
+        </Link>
       </p>
     </div>
   )

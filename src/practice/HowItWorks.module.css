@@ -64,22 +64,3 @@
   margin-bottom: var(--spacing-sm);
 }
 
-/* A quiet text button: it's there when wanted, not competing with the question. */
-.reopen {
-  min-height: var(--spacing-touch-target);
-  padding: 0 var(--spacing-sm);
-  border: 0;
-  border-radius: var(--rounded-md);
-  background: transparent;
-  color: var(--color-primary-strong);
-  font: 700 14px/1.5 var(--font-ko);
-  text-decoration: underline;
-  text-underline-offset: 3px;
-  cursor: pointer;
-}
-
-@media (hover: hover) {
-  .reopen:hover {
-    background: var(--color-neutral);
-  }
-}
