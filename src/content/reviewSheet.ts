@@ -40,7 +40,7 @@ export const TEACHER_CHECKS = [
   { key: 'korean_ok', label: 'Korean natural & correct?', hint: 'Spelling, spacing, particles' },
   { key: 'one_answer', label: 'One answer only?', hint: 'Wrong choices plausible but clearly wrong' },
   { key: 'explanation_ok', label: 'Explanation clear?', hint: 'Accurate and easy to follow' },
-  { key: 'level_ok', label: 'Level fits?', hint: 'EPS-TOPIK Book 1, this chapter' },
+  { key: 'level_ok', label: 'Level fits?', hint: 'Only what the textbook has taught by this chapter' },
 ] as const
 
 const FORMAT_LABELS: Record<Question['format'], string> = {
@@ -311,6 +311,19 @@ export function reviewSheetHtml(input: Sheet): string {
   .box { display: inline-block; width: 14px; height: 14px; border: 1.5px solid var(--color-on-surface); vertical-align: -2px; }
   .notes { border: 1px solid var(--color-border); min-height: 72px; padding: var(--spacing-xs) var(--spacing-sm); margin: var(--spacing-sm) 0; }
   .approve { margin: 0; }
+  /* On paper: checks and choices sit side by side, so two or more questions fit on a page. */
+  @media print {
+    body { padding: 0; }
+    .question { padding: var(--spacing-sm) var(--spacing-md); margin-bottom: var(--spacing-sm); }
+    .prompt { font-size: 16px; margin: var(--spacing-xs) 0; }
+    .context { font-size: 16px; line-height: 1.5; }
+    .choices { display: grid; grid-template-columns: 1fr 1fr; line-height: 1.5; }
+    .checks tbody { display: grid; grid-template-columns: 1fr 1fr; }
+    .checks tr { display: flex; }
+    .checks th { flex: 1; width: auto; }
+    .checks .hint { display: none; }
+    .notes { min-height: 48px; }
+  }
 </style>
 </head>
 <body>
@@ -324,7 +337,7 @@ export function reviewSheetHtml(input: Sheet): string {
       <li>The Korean is natural and correct, including spelling, spacing and particles.</li>
       <li>Exactly one choice is right, and the wrong ones are believable but clearly wrong.</li>
       <li>The explanation (in English) is accurate and easy to understand.</li>
-      <li>The level fits EPS-TOPIK Book 1 for the chapter shown.</li>
+      <li>Each question uses only what the textbook has taught by the chapter shown (Book 1: Chapters 1–30, Book 2: Chapters 31–60).</li>
       <li>The question does not copy a textbook or real exam question you recognize.</li>
     </ul>
     <p>Choice letters a–d are labels only: the app shuffles the choices, so explanations never say ①–④.</p>
