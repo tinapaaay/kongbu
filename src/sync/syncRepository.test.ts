@@ -16,7 +16,7 @@ function server() {
     const remote = mergeLearnerData(users.get(user) ?? emptyLearnerData(), {
       ...pending, activeSession: null,
       attempts: pending.attempts.map(stamp), sessions: pending.sessions.map(stamp), visitRecords: pending.visitRecords.map(stamp),
-      cardRecords: pending.cardRecords.map(stamp),
+      cardRecords: pending.cardRecords.map(stamp), wordReviews: pending.wordReviews.map(stamp), drillReviews: pending.drillReviews.map(stamp),
     })
     users.set(user, remote)
     return remote
@@ -207,7 +207,7 @@ describe('durable sync queue', () => {
   })
 })
 
-it('keeps modern unfinished practice and study reviews local during a cloud exchange', async () => {
+it('sends flashcard and drill reviews, and keeps unfinished practice and AI chats local during a cloud exchange', async () => {
   const cloud = server()
   const d = device(cloud)
   await d.repository.load()
@@ -220,14 +220,17 @@ it('keeps modern unfinished practice and study reviews local during a cloud exch
   const pending = cloud.exchange.mock.calls[0][1]
   expect(pending.practiceSession).toBeNull()
   expect(pending.mockSession).toBeNull()
-  expect(pending.wordReviews).toEqual([])
-  expect(pending.drillReviews).toEqual([])
+  expect(pending.wordReviews.map((r) => r.id)).toEqual(['word-local'])
+  expect(pending.drillReviews.map((r) => r.id)).toEqual(['drill-local'])
+  expect(pending.wordSummaries).toEqual({})
   expect(pending.tutorSessions).toEqual([])
   expect(pending.savedCorrections).toEqual([])
   const { data } = await d.repository.load()
   expect(data.practiceSession?.id).toBe('study-local')
   expect(data.wordReviews).toHaveLength(1)
   expect(data.drillReviews).toHaveLength(1)
+  expect([data.wordReviews[0], data.drillReviews[0]].every((r) => r.serverReceivedAt)).toBe(true)
+  expect(d.getStatus()).toMatchObject({ state: 'synced', pending: 0 })
 })
 
 describe('own flashcards', () => {

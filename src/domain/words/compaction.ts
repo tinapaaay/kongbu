@@ -13,12 +13,29 @@ import { cardStates, factsFromDrills, type ReviewFact, type ReviewSummary } from
 
 /** Facts newer than this many days stay as they are; older ones are folded into summaries. */
 export const KEEP_DAYS = 60
+/** On a device that syncs, an answer not sent yet is kept this long even after folding, so it can still be sent. */
+export const KEEP_UNSENT_DAYS = 180
 
-function fold<T>(
+type Sendable = { reviewedAt: string; serverReceivedAt?: string }
+
+/**
+ * Old answers that stay in the list although the summary already counts them (scheduling skips those, so nothing counts twice):
+ * - the one the server received last. Sync downloads only what is newer; without it, every sync would download everything again.
+ * - on a device that syncs, those not sent yet, up to KEEP_UNSENT_DAYS, so saved progress still can't grow without end.
+ */
+function keptForSync<T extends Sendable>(facts: readonly T[], unsentCutoff: string): Set<T> {
+  let newest: T | undefined
+  for (const f of facts) if (f.serverReceivedAt && f.serverReceivedAt > (newest?.serverReceivedAt ?? '')) newest = f
+  if (!newest) return new Set()
+  return new Set([newest, ...facts.filter((f) => !f.serverReceivedAt && f.reviewedAt >= unsentCutoff)])
+}
+
+function fold<T extends Sendable>(
   facts: readonly T[],
   summaries: Readonly<Record<string, ReviewSummary>>,
   toFact: (item: T) => ReviewFact,
   cutoff: string,
+  unsentCutoff: string,
 ): { facts: T[]; summaries: Record<string, ReviewSummary> } {
   const old = facts.filter((f) => toFact(f).reviewedAt < cutoff)
   if (old.length === 0) return { facts: [...facts], summaries: { ...summaries } }
@@ -28,7 +45,8 @@ function fold<T>(
   for (const [id, state] of states) {
     next[id] = { chapterId: state.chapterId, box: state.box, reviewCount: state.reviewCount, lastReviewedAt: state.lastReviewedAt }
   }
-  return { facts: facts.filter((f) => toFact(f).reviewedAt >= cutoff), summaries: next }
+  const kept = keptForSync(facts, unsentCutoff)
+  return { facts: facts.filter((f) => toFact(f).reviewedAt >= cutoff || kept.has(f)), summaries: next }
 }
 
 const wordFact = (r: WordReview): ReviewFact => r
@@ -39,12 +57,14 @@ const drillFact = (r: DrillReview): ReviewFact => factsFromDrills([r])[0]
  * when there is nothing to fold, so callers can skip a save.
  */
 export function compactReviews(data: LearnerData, now: Date, keepDays: number = KEEP_DAYS): LearnerData {
-  const cutoff = new Date(now.getTime() - keepDays * 86_400_000).toISOString()
+  const daysAgo = (days: number) => new Date(now.getTime() - days * 86_400_000).toISOString()
+  const cutoff = daysAgo(keepDays)
+  const unsentCutoff = daysAgo(KEEP_UNSENT_DAYS)
   const hasOld = (list: readonly { reviewedAt: string }[]) => list.some((r) => r.reviewedAt < cutoff)
   if (!hasOld(data.wordReviews) && !hasOld(data.drillReviews)) return data
 
-  const words = fold(data.wordReviews, data.wordSummaries, wordFact, cutoff)
-  const drills = fold(data.drillReviews, data.drillSummaries, drillFact, cutoff)
+  const words = fold(data.wordReviews, data.wordSummaries, wordFact, cutoff, unsentCutoff)
+  const drills = fold(data.drillReviews, data.drillSummaries, drillFact, cutoff, unsentCutoff)
   return {
     ...data,
     wordReviews: words.facts,

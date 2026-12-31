@@ -47,7 +47,7 @@ test('two devices converge after offline work, reload and a lost upload response
   const a = await laptop.newPage(); const b = await phone.newPage()
   try {
     await a.goto('/settings'); await b.goto('/settings')
-    for (const page of [a, b]) await expect(page.getByText('Chapter quizzes, answers, visits, and your own flashcards synced.')).toBeVisible()
+    for (const page of [a, b]) await expect(page.getByText('Chapter quizzes, answers, visits, flashcards, and reviews synced.')).toBeVisible()
     for (const page of [a, b]) {
       await page.getByRole('link', { name: /^(Dashboard|Home)$/ }).click()
       await page.waitForLoadState('networkidle')
@@ -77,12 +77,12 @@ test('two devices converge after offline work, reload and a lost upload response
     await laptop.setOffline(false)
     await expect(a.getByRole('status').filter({ hasText: 'Could not send progress' })).toBeVisible({ timeout: 20_000 })
     await a.reload()
-    await expect(a.getByText('Chapter quizzes, answers, visits, and your own flashcards synced.')).toBeVisible()
+    await expect(a.getByText('Chapter quizzes, answers, visits, flashcards, and reviews synced.')).toBeVisible()
     disconnected.delete(phone)
     await phone.setOffline(false)
-    await expect(b.getByText('Chapter quizzes, answers, visits, and your own flashcards synced.')).toBeVisible()
+    await expect(b.getByText('Chapter quizzes, answers, visits, flashcards, and reviews synced.')).toBeVisible()
     await a.getByRole('button', { name: 'Sync now', exact: true }).click()
-    await expect(a.getByText('Chapter quizzes, answers, visits, and your own flashcards synced.')).toBeVisible()
+    await expect(a.getByText('Chapter quizzes, answers, visits, flashcards, and reviews synced.')).toBeVisible()
     for (const [page, active] of [[a, activeA], [b, activeB]] as const) {
       await expect.poll(() => page.evaluate(() => JSON.parse(localStorage.getItem('hangul-lab:learner-data')!).sessions.length)).toBe(2)
       const saved = await page.evaluate(() => JSON.parse(localStorage.getItem('hangul-lab:learner-data')!))

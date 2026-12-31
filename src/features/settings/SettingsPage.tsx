@@ -63,8 +63,8 @@ export function SettingsPage({ download = downloadTextFile, now = systemNow }: S
 
   // The same rule as the Dashboard's reminder; Settings shows it even while the Dashboard's is snoozed.
   const reminder = backupReminder(data, openedAt)
-  const syncRecords = [...data.sessions, ...data.attempts, ...data.visitRecords, ...data.cardRecords]
-  const localOnly = data.wordReviews.length + data.drillReviews.length + data.tutorSessions.length + data.savedCorrections.length + data.mockResults.length + Object.keys(data.wordSummaries).length + Object.keys(data.drillSummaries).length + [data.activeSession, data.practiceSession, data.mockSession].filter(Boolean).length
+  const syncRecords = [...data.sessions, ...data.attempts, ...data.visitRecords, ...data.cardRecords, ...data.wordReviews, ...data.drillReviews]
+  const localOnly = data.tutorSessions.length + data.savedCorrections.length + data.mockResults.length + Object.keys(data.wordSummaries).length + Object.keys(data.drillSummaries).length + [data.activeSession, data.practiceSession, data.mockSession].filter(Boolean).length
   const deviceProgress = { records: syncRecords.length + localOnly, unsynced: syncRecords.filter((r) => !r.serverReceivedAt).length, localOnly }
 
   async function handleDownload() {

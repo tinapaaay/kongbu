@@ -24,7 +24,7 @@ beforeAll(async () => {
 }, 30_000)
 afterAll(async () => { await db.close() })
 
-for (const table of ['learner_quizzes', 'learner_attempts', 'learner_visits', 'learner_cards']) {
+for (const table of ['learner_quizzes', 'learner_attempts', 'learner_visits', 'learner_cards', 'learner_word_reviews', 'learner_drill_reviews']) {
   it(`${table}: isolates learners, rejects spoofing, and keeps duplicate records immutable`, async () => {
     await db.exec(`set role authenticated; set request.jwt.claim.sub = '${alice}';`)
     await db.query(`insert into public.${table} (user_id,id,payload) values ($1,'one','{"id":"one","answer":"first"}')`, [alice])
@@ -53,7 +53,7 @@ for (const table of ['learner_quizzes', 'learner_attempts', 'learner_visits', 'l
 }
 
 it('deletes only the signed-in learner’s own account, with all its records', async () => {
-  const tables = ['learner_quizzes', 'learner_attempts', 'learner_visits', 'learner_cards']
+  const tables = ['learner_quizzes', 'learner_attempts', 'learner_visits', 'learner_cards', 'learner_word_reviews', 'learner_drill_reviews']
   const rowsOf = async (user: string) => {
     const counts = await Promise.all(tables.map((table) => db.query<{ n: number }>(`select count(*)::int as n from public.${table} where user_id = $1`, [user])))
     return counts.map(({ rows }) => rows[0].n)
@@ -75,7 +75,7 @@ it('deletes only the signed-in learner’s own account, with all its records', a
   await db.exec('select public.delete_my_account()')
 
   await db.exec('reset role;')
-  expect(await rowsOf(carol)).toEqual([0, 0, 0, 0])
+  expect(await rowsOf(carol)).toEqual(tables.map(() => 0))
   expect([await rowsOf(alice), await rowsOf(bob)]).toEqual(others)
   expect((await db.query<{ id: string }>('select id from auth.users order by id')).rows.map((r) => r.id)).toEqual([alice, bob])
 })
@@ -83,5 +83,5 @@ it('deletes only the signed-in learner’s own account, with all its records', a
 it('every table has an index for "rows received since", so incremental downloads stay fast', async () => {
   const { rows } = await db.query<{ tablename: string; indexdef: string }>(
     `select tablename, indexdef from pg_indexes where schemaname = 'public' and indexdef like '%(user_id, received_at, id)%' order by tablename`)
-  expect(rows.map((r) => r.tablename)).toEqual(['learner_attempts', 'learner_cards', 'learner_quizzes', 'learner_visits'])
+  expect(rows.map((r) => r.tablename)).toEqual(['learner_attempts', 'learner_cards', 'learner_drill_reviews', 'learner_quizzes', 'learner_visits', 'learner_word_reviews'])
 })

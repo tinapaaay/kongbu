@@ -5,7 +5,7 @@ import type { StorageLike } from '../data/storage'
 
 /** What the cloud returned, plus how many stored rows this app version couldn't read. */
 export type ExchangeResult = LearnerData & { skipped?: number }
-export type RecordKey = 'sessions' | 'attempts' | 'visitRecords' | 'cardRecords'
+export type RecordKey = 'sessions' | 'attempts' | 'visitRecords' | 'cardRecords' | 'wordReviews' | 'drillReviews'
 /** Per kind of record: download only rows the server received at or after this time. Missing means everything. */
 export type SyncCursor = Partial<Record<RecordKey, string>>
 export interface SyncTransport {
@@ -27,7 +27,7 @@ export const OWNER_KEY = 'kongbu:sync-owner'
  * Rows already on this device are combined by ID, so reading one twice is harmless.
  */
 const CURSOR_OVERLAP_MS = 10 * 60_000
-const RECORD_KEYS: RecordKey[] = ['sessions', 'attempts', 'visitRecords', 'cardRecords']
+const RECORD_KEYS: RecordKey[] = ['sessions', 'attempts', 'visitRecords', 'cardRecords', 'wordReviews', 'drillReviews']
 
 /** Where to start the next download: the newest server receipt on this device, minus the overlap. */
 export function syncCursor(data: LearnerData): SyncCursor {
@@ -48,11 +48,13 @@ function pendingData(data: LearnerData): LearnerData {
     mockSession: null,
     tutorSessions: [],
     savedCorrections: [],
-    wordReviews: [], drillReviews: [], wordSummaries: {}, drillSummaries: {}, mockResults: [],
+    wordSummaries: {}, drillSummaries: {}, mockResults: [],
     attempts: data.attempts.filter((r) => !r.serverReceivedAt),
     sessions: data.sessions.filter((r) => !r.serverReceivedAt),
     visitRecords: data.visitRecords.filter((r) => !r.serverReceivedAt),
     cardRecords: data.cardRecords.filter((r) => !r.serverReceivedAt),
+    wordReviews: data.wordReviews.filter((r) => !r.serverReceivedAt),
+    drillReviews: data.drillReviews.filter((r) => !r.serverReceivedAt),
   }
 }
 

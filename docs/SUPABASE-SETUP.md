@@ -68,7 +68,8 @@ Supabase's security check warns that signed-in users can run this function. That
 
 ## Data and security
 
-Four append-only tables (`learner_quizzes`, `learner_attempts`, `learner_visits`, `learner_cards`) use a composite
+Six append-only tables (`learner_quizzes`, `learner_attempts`, `learner_visits`, `learner_cards`,
+`learner_word_reviews`, `learner_drill_reviews`) use a composite
 `(user_id, id)` primary key. RLS grants authenticated learners SELECT and INSERT only for their
 own user ID. Anonymous reads and all client UPDATE/DELETE operations are forbidden. INSERT
 column grants prevent clients from forging `received_at`. Duplicate inserts use ON CONFLICT
@@ -90,7 +91,15 @@ later visits that day only update the device's own "last visited" time.
 
 Your own flashcards are stored as one row per card added and one per card removed, never edited.
 A removal names the exact card it removes, so devices reach the same list without comparing clocks.
-**Add the `learner_cards` table before deploying an app version that uses it:** a sync that can't find
+
+Flashcard and drill answers are stored one row each. Every device folds answers older than about two months into a
+short summary per word or drill, so saved progress stays small, and the summary skips any answer it already counted.
+Two answers survive folding on a device that syncs: the one the server received last (it marks where the next download
+starts) and, for up to 180 days, any not sent yet. **Limits:** summaries themselves don't sync, so answers folded before
+the first sign-in stay on that device (a backup carries them). If a device comes back after more than two offline
+months, its answers to a word the other device has since folded don't change that word's schedule there.
+
+**Add each table before deploying an app version that uses it:** a sync that can't find
 a table stops with an error, and progress waits on the device until the table exists.
 
 Unfinished quizzes are never uploaded. Backup restore unions IDs, preserves current records,
@@ -112,7 +121,7 @@ Before enabling production sync, verify with the actual configured project:
 - Reload while offline with pending progress, then reconnect and confirm the queue drains.
 - Interrupt a response after upload and retry: the record and its original receipt must appear once.
 - Two different users: each can read only their own records; spoofing another `user_id` must fail.
-- Anonymous reads, client timestamp injection, UPDATE, and DELETE must fail on all four tables.
+- Anonymous reads, client timestamp injection, UPDATE, and DELETE must fail on all six tables.
 - On a computer, open the emailed link and set a password. An expired or reused link says so.
 - On an iPhone with Kongbu added to the Home Screen, sign in with that password in the
   Home Screen app, and confirm that app (not Safari) is the one signed in.
@@ -124,7 +133,7 @@ Before enabling production sync, verify with the actual configured project:
 - A free project pauses after about a week with no activity. The app keeps working offline and
   sync shows that it needs attention; resume the project in the dashboard to continue.
 
-The hosted project exists, and its migrations through `202612310001_delete_account.sql` are applied (31 December 2026).
+The hosted project exists, and its migrations through `202612310002_reviews.sql` are applied (31 December 2026).
 The checks above on real devices are still to do. Keep issue #5 open until they pass.
 
 API behavior follows the official [email code sign-in](https://supabase.com/docs/guides/auth/auth-email-passwordless), [password sign-in](https://supabase.com/docs/guides/auth/passwords), [verifyOtp](https://supabase.com/docs/reference/javascript/auth-verifyotp),
@@ -133,4 +142,4 @@ API behavior follows the official [email code sign-in](https://supabase.com/docs
 
 ## Current saved-data coverage
 
-Completed chapter quizzes, attempts, chapter visits and imported flashcards (saved-data version 14) sync. Exam, practice and mock-test slots, mock results, word/drill reviews and summaries, AI conversations and saved corrections remain local. Use backups to transfer them. Import preserves existing local copies by ID (including local edits) and adds missing records; it is not conflict resolution for independently edited conversations or corrections.
+Completed chapter quizzes, attempts, chapter visits, imported flashcards, and flashcard and drill reviews (saved-data version 15) sync. Exam, practice and mock-test slots, mock results, review summaries, AI conversations and saved corrections remain local. Use backups to transfer them. Import preserves existing local copies by ID (including local edits) and adds missing records; it is not conflict resolution for independently edited conversations or corrections.

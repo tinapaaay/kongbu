@@ -294,7 +294,8 @@ export function createLocalStorageRepository(
     async mergeRecords(data) {
       const checked = learnerDataSchema.parse(data)
       const current = latest()
-      const merged = mergeLearnerData(current, checked)
+      // A new device downloads every review ever made, so fold the old ones here too, before they fill the storage.
+      const merged = compactReviews(mergeLearnerData(current, checked), new Date())
       if (JSON.stringify(merged) === JSON.stringify(current)) return current
       return write(merged)
     },
