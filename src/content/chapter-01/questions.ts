@@ -324,4 +324,17 @@ export const chapter1Questions: Question[] = [
     explanation:
       '안녕하세요? works at any time of day, evening included. 안녕? is for friends, not teachers. To an older person you bow rather than wave, and 안녕하십니까? is not limited to the morning.',
   }),
+  q({
+    id: 'ch1-q025', conceptId: 'culture.greetings', format: 'dialogue-completion', difficulty: 1,
+    prompt: PROMPTS.blank,
+    context: { kind: 'dialogue', text: '가: 안녕하세요, 선생님?\n나: (          )' },
+    choices: ['네, 안녕하세요?', '안녕히 가세요.', '미안합니다.', '고맙습니다.'], correctChoiceId: 'a',
+    explanation: 'A teacher answers 안녕하세요? with the same greeting. 안녕히 가세요 is for saying goodbye.',
+  }),
+  q({
+    id: 'ch1-q026', conceptId: 'culture.greetings', format: 'reading', difficulty: 2,
+    prompt: 'You shake hands with a much older manager. What shows respect in Korea?',
+    choices: ['Patting the manager on the shoulder', 'Supporting your right arm with your left hand', 'Keeping your left hand in your pocket', 'Waving before you shake hands'], correctChoiceId: 'b',
+    explanation: 'With someone much older or more senior, support your right arm with your left hand as you shake.',
+  }),
 ]

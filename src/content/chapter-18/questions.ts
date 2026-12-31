@@ -170,4 +170,18 @@ export const chapter18Questions: Question[] = [
     choices: ['노래방', '한강공원', 'PC방', '경복궁'], correctChoiceId: 'b',
     explanation: 'The Hangang parks have bicycle paths along the river. A 노래방 is for singing, a PC방 is for computer games, and 경복궁 is a palace.',
   }),
+  q({
+    id: 'ch18-q027', conceptId: 'culture.leisure-in-korea', format: 'dialogue-completion', difficulty: 1,
+    prompt: PROMPTS.blank,
+    context: { kind: 'dialogue', text: '가: 비가 와요. 어디에 갈까요?\n나: (          )에 가요. 같이 노래해요.' },
+    choices: ['노래방', '한강공원', '산', '수영장'], correctChoiceId: 'a',
+    explanation: 'In a 노래방 you rent a room and sing with friends, so it is good on a rainy day.',
+  }),
+  q({
+    id: 'ch18-q028', conceptId: 'culture.leisure-in-korea', format: 'reading', difficulty: 2,
+    prompt: PROMPTS.readMatch,
+    context: { kind: 'passage', text: '저는 회사 등산 동호회에 다녀요. 토요일에 동료들하고 산에 가요. 산에서 같이 김밥도 먹어요. 동호회에서 친구를 많이 만났어요.' },
+    choices: ['혼자 산에 가요.', '회사 사람들하고 등산을 해요.', '월요일에 산에 가요.', '산에서 음식을 안 먹어요.'], correctChoiceId: 'b',
+    explanation: '동료들하고 산에 가요: they hike with coworkers from the company club, on Saturdays.',
+  }),
 ]

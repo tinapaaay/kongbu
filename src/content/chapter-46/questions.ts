@@ -184,4 +184,18 @@ export const chapter46Questions: Question[] = [
     choices: ['삼계탕은 돼지고기로 만듭니다.', '한국 사람들은 돼지고기를 안 먹습니다.', '삼겹살은 겨울에만 먹습니다.', '삼계탕은 여름에 많이 먹습니다.'], correctChoiceId: 'd',
     explanation: '여름에는 삼계탕을 많이 먹습니다: samgyetang is popular in summer.',
   }),
+  make({
+    id: 'ch46-q027', conceptId: 'culture.meat-consumption', format: 'dialogue-completion', difficulty: 2,
+    prompt: PROMPTS.blank,
+    context: { kind: 'dialogue', text: '가: 저는 돼지고기를 안 먹어요.\n나: (          )' },
+    choices: ['그럼 닭갈비를 먹을까요?', '그럼 삼겹살을 먹을까요?', '그럼 돼지갈비를 시킬까요?', '그럼 돼지고기를 더 드세요.'], correctChoiceId: 'a',
+    explanation: '닭갈비 is made with chicken. 삼겹살 and 돼지갈비 are both pork.',
+  }),
+  make({
+    id: 'ch46-q028', conceptId: 'culture.meat-consumption', format: 'reading', difficulty: 2,
+    prompt: PROMPTS.readMatch,
+    context: { kind: 'passage', text: '설날에 회사에서 한우 선물 세트를 받았습니다. 한우는 비싸서 자주 먹지 못합니다. 그래서 친구들을 불러서 같이 구워 먹었습니다. 모두 맛있다고 했습니다.' },
+    choices: ['친구에게 한우를 받았습니다.', '친구들과 한우를 먹었습니다.', '한우를 자주 먹습니다.', '한우를 혼자 다 먹었습니다.'], correctChoiceId: 'b',
+    explanation: '친구들을 불러서 같이 구워 먹었습니다: the writer shared the beef with friends. 한우 is often given as a gift.',
+  }),
 ]

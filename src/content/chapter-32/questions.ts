@@ -185,4 +185,18 @@ export const chapter32Questions: Question[] = [
     choices: ['음식에 이름을 써야 합니다.', '다른 사람의 음식을 먹어도 됩니다.', '이름이 없는 음식은 매일 버립니다.', '냉장고에 음식을 넣으면 안 됩니다.'], correctChoiceId: 'a',
     explanation: '이름과 날짜를 써 주세요 asks you to write your name and the date on your food.',
   }),
+  make({
+    id: 'ch32-q027', conceptId: 'culture.shared-facilities', format: 'dialogue-completion', difficulty: 1,
+    prompt: PROMPTS.blank,
+    context: { kind: 'dialogue', text: '가: 휴게실에서 영상을 봐도 돼요?\n나: 네, 하지만 (          )' },
+    choices: ['이어폰을 끼고 보세요.', '소리를 크게 하세요.', '소파에 누워서 보세요.', '탁자에 발을 올리세요.'], correctChoiceId: 'a',
+    explanation: 'Other people rest in the lounge too, so use earphones: 이어폰을 끼고 보세요.',
+  }),
+  make({
+    id: 'ch32-q028', conceptId: 'culture.shared-facilities', format: 'reading', difficulty: 2,
+    prompt: PROMPTS.readMatch,
+    context: { kind: 'passage', text: '기숙사 세탁실은 여러 사람이 같이 씁니다. 밤 열 시부터 아침 일곱 시까지는 세탁기를 돌리면 안 됩니다. 세탁이 끝나면 빨래를 바로 꺼내 주세요.' },
+    choices: ['밤 열한 시에 세탁기를 돌려도 됩니다.', '저녁 여덟 시에는 세탁기를 쓸 수 있습니다.', '빨래는 세탁기 안에 두면 됩니다.', '세탁실은 한 사람만 씁니다.'], correctChoiceId: 'b',
+    explanation: 'The machine is off limits from 10 PM to 7 AM, so 8 PM is fine.',
+  }),
 ]

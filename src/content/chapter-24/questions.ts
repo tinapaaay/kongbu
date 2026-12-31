@@ -184,4 +184,18 @@ export const chapter24Questions: Question[] = [
     choices: ['지훈 씨는 창구에서 계좌를 만들었습니다.', '지훈 씨는 스마트폰으로 돈을 보냈습니다.', '이 은행에는 창구가 많습니다.', '지훈 씨는 은행에 가서 돈을 찾았습니다.'], correctChoiceId: 'b',
     explanation: '인터넷전문은행 has no branches or counters, so he did everything on his smartphone.',
   }),
+  make({
+    id: 'ch24-q027', conceptId: 'culture.banks-in-korea', format: 'dialogue-completion', difficulty: 2,
+    prompt: PROMPTS.blank,
+    context: { kind: 'dialogue', text: '가: 회사에서 월급을 어떻게 받아요?\n나: (          ) 받아요.' },
+    choices: ['제 은행 계좌로', '번호표로', '여권으로', '우체국 창구에서'], correctChoiceId: 'a',
+    explanation: 'Most companies pay wages into your bank account: 은행 계좌로.',
+  }),
+  make({
+    id: 'ch24-q028', conceptId: 'culture.banks-in-korea', format: 'reading', difficulty: 2,
+    prompt: PROMPTS.readMatch,
+    context: { kind: 'passage', text: '지수 씨는 일요일에 돈을 찾고 싶었습니다. 그런데 은행이 문을 닫았습니다. 그래서 편의점 ATM에서 돈을 찾았습니다. 수수료가 조금 있었지만 빨랐습니다.' },
+    choices: ['돈을 찾지 못했습니다.', '창구에 안 가고 돈을 찾았습니다.', '일요일에 은행이 문을 열었습니다.', '수수료를 안 냈습니다.'], correctChoiceId: 'b',
+    explanation: 'The bank was closed, so Jisu used the ATM and paid a small fee (수수료).',
+  }),
 ]

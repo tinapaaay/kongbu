@@ -184,4 +184,17 @@ export const chapter54Questions: Question[] = [
     choices: ['비상구 앞에는 물건이 없어야 합니다.', '비상구 표지는 빨간색입니다.', '비상구는 불이 난 후에 찾습니다.', '비상구 앞에 물건을 정리해 둡니다.'], correctChoiceId: 'a',
     explanation: '비상구 앞에 물건을 두면 안 됩니다: keep the space in front of the exit clear.',
   }),
+  make({
+    id: 'ch54-q027', conceptId: 'culture.evacuation-signs', format: 'vocabulary', difficulty: 2,
+    prompt: '‘당기세요’라고 쓰여 있는 문은 어떻게 엽니까?',
+    choices: ['내 쪽으로 엽니다.', '앞으로 밉니다.', '옆으로 밉니다.', '위로 올립니다.'], correctChoiceId: 'a',
+    explanation: '당기세요 means pull, so the door opens toward you. 미세요 means push.',
+  }),
+  make({
+    id: 'ch54-q028', conceptId: 'culture.evacuation-signs', format: 'reading', difficulty: 2,
+    prompt: PROMPTS.readMatch,
+    context: { kind: 'passage', text: '오늘 회사에서 소방 훈련을 했습니다. 벨이 울려서 모두 계단으로 내려갔습니다. 젖은 수건으로 코와 입을 막고 몸을 낮췄습니다. 오 분 안에 모두 건물 밖으로 나왔습니다.' },
+    choices: ['모두 엘리베이터를 탔습니다.', '모두 계단으로 나왔습니다.', '회사에 진짜 불이 났습니다.', '모두 건물 안에서 기다렸습니다.'], correctChoiceId: 'b',
+    explanation: '계단으로 내려갔습니다: use the stairs, never the elevator. It was a drill (훈련), not a real fire.',
+  }),
 ]

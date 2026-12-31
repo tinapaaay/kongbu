@@ -184,4 +184,18 @@ export const chapter42Questions: Question[] = [
     choices: ['이사할 때 가져가기 쉬워요.', '설치하는 데 돈이 안 들어요.', '공간에 딱 맞아서 넓게 쓸 수 있어요.', '언제든지 쉽게 바꿀 수 있어요.'], correctChoiceId: 'c',
     explanation: 'Built-in furniture fits the space, so you can use the room well.',
   }),
+  make({
+    id: 'ch42-q027', conceptId: 'culture.built-in-furniture', format: 'dialogue-completion', difficulty: 2,
+    prompt: PROMPTS.blank,
+    context: { kind: 'dialogue', text: '가: 이 냉장고는 원래 있는 거예요?\n나: 네, 빌트인이에요. 그러니까 (          )' },
+    choices: ['새로 안 사도 돼요.', '이사할 때 가져가세요.', '하나 사 와야 돼요.', '다른 방으로 옮기세요.'], correctChoiceId: 'a',
+    explanation: 'A built-in fridge belongs to the home, so you don’t need to buy one, and you can’t take it with you.',
+  }),
+  make({
+    id: 'ch42-q028', conceptId: 'culture.built-in-furniture', format: 'reading', difficulty: 2,
+    prompt: PROMPTS.readMatch,
+    context: { kind: 'passage', text: '거실에 빌트인 책장을 설치했습니다. 벽에 고정해서 넘어지지 않습니다. 설치하는 데 돈이 많이 들었습니다. 나중에 이사하면 책장은 두고 가야 합니다.' },
+    choices: ['책장이 자주 넘어집니다.', '책장은 벽에 고정되어 있습니다.', '책장을 싸게 설치했습니다.', '이사할 때 책장을 가져갈 겁니다.'], correctChoiceId: 'b',
+    explanation: '벽에 고정해서 넘어지지 않습니다: it is fixed to the wall, so it doesn’t fall over.',
+  }),
 ]

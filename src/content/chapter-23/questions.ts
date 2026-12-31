@@ -183,4 +183,18 @@ export const chapter23Questions: Question[] = [
     choices: ['수진 씨는 배로 책을 보냈습니다.', '수진 씨는 우체국에서 통장을 만들었습니다.', '수진 씨는 오늘 책을 받았습니다.', '수진 씨는 은행에서 책을 샀습니다.'], correctChoiceId: 'b',
     explanation: 'Post offices also offer simple banking, so Sujin made a bank account there: 통장을 만들었습니다.',
   }),
+  make({
+    id: 'ch23-q027', conceptId: 'culture.postal-services', format: 'dialogue-completion', difficulty: 1,
+    prompt: PROMPTS.blank,
+    context: { kind: 'dialogue', text: '가: 고향에 소포를 빨리 보내고 싶어요.\n나: 그럼 (          )로 보내세요.' },
+    choices: ['배', '버스', 'EMS', '지하철'], correctChoiceId: 'c',
+    explanation: 'EMS is fast international mail. Sending by ship (배) takes much longer.',
+  }),
+  make({
+    id: 'ch23-q028', conceptId: 'culture.postal-services', format: 'reading', difficulty: 2,
+    prompt: PROMPTS.readMatch,
+    context: { kind: 'passage', text: '아밀 씨는 고향의 가족에게 옷과 책을 보냈습니다. EMS로 보내서 조금 비쌌지만 빨리 도착했습니다. 인터넷으로 매일 소포를 확인했습니다.' },
+    choices: ['소포를 배로 보냈습니다.', '가족에게 음식을 보냈습니다.', '소포를 확인하지 않았습니다.', '소포가 빨리 도착했습니다.'], correctChoiceId: 'd',
+    explanation: '조금 비쌌지만 빨리 도착했습니다: it cost a little more but arrived quickly.',
+  }),
 ]

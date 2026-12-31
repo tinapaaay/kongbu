@@ -91,3 +91,7 @@ Originality was compared with the supplied chapter, not every existing textbook 
 - Additional author checks confirmed all 57 global concept IDs are unique, all 46 new practice items are drafts, question keys are distributed 7/7/6/6, and no drill explanation repeats its complete answer.
 
 No validation rule was weakened. Empty-chapter checks already choose an unfilled chapter dynamically, so no test change was needed. No AI API calls were made; tutor browser tests use mocked responses. Saved-data schema version 7, the storage key, tutor code, worker code and secrets were not changed.
+
+## Questions added 31 December 2026
+
+2 more questions, `ch18-q027` to `ch18-q028`, two each for `culture.leisure-in-korea`. It had only two questions, so a mistake on one could not be fixed by two other questions on the same concept. All are original, written by Claude from this chapter's lesson and marked `draft`; no Korean teacher has checked them.

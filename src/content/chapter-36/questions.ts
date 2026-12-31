@@ -184,4 +184,17 @@ export const chapter36Questions: Question[] = [
     choices: ['석유를 많이 사 와요.', '바나나를 많이 키워요.', '반도체하고 자동차를 많이 팔아요.', '한국 물건은 비싸요.'], correctChoiceId: 'c',
     explanation: 'The question asks what Korea sells abroad. Semiconductors and cars are main exports.',
   }),
+  make({
+    id: 'ch36-q027', conceptId: 'culture.korean-trade', format: 'dialogue-completion', difficulty: 2,
+    prompt: PROMPTS.blank,
+    context: { kind: 'dialogue', text: '가: 이 상자는 왜 이렇게 튼튼하게 포장해요?\n나: (          )' },
+    choices: ['배로 오랫동안 가야 하기 때문이에요.', '오늘 버릴 상자이기 때문이에요.', '안에 아무것도 없기 때문이에요.', '포장 일이 재미없기 때문이에요.'], correctChoiceId: 'a',
+    explanation: 'Exports can travel for weeks by ship, so strong packing protects them.',
+  }),
+  make({
+    id: 'ch36-q028', conceptId: 'culture.korean-trade', format: 'vocabulary', difficulty: 1,
+    prompt: '다른 나라의 물건을 사서 들여오는 것은 무엇입니까?',
+    choices: ['수출', '수입', '생산', '포장'], correctChoiceId: 'b',
+    explanation: '수입 is importing. 수출, selling to other countries, is exporting.',
+  }),
 ]

@@ -309,4 +309,58 @@ export const chapter11Questions: Question[] = [
     explanation:
       'In most areas of Korea, eggshells (달걀 껍데기) are treated as general waste rather than food waste, matching the textbook\'s classification. Local disposal rules can differ, so check your local government\'s guidance. Cans and paper are recyclables, and old clothes go in a clothing bin.',
   }),
+  q({
+    id: 'ch11-q023', conceptId: 'vocabulary.laundry', format: 'sentence-completion', difficulty: 2,
+    prompt: PROMPTS.blank,
+    context: { kind: 'sentence', text: '세탁기를 다 돌렸어요. 이제 빨래를 (          ).' },
+    choices: ['널어요', '걷어요', '지어요', '만들어요'], correctChoiceId: 'a',
+    explanation: 'When the machine is done, you hang the wet laundry: 빨래를 널다. You take it down (걷다) after it dries.',
+  }),
+  q({
+    id: 'ch11-q024', conceptId: 'vocabulary.laundry', format: 'vocabulary', difficulty: 1,
+    prompt: '\'다리미\'와 관계있는 것을 고르십시오.',
+    choices: ['빨래를 널다', '옷을 다리다', '빨래를 걷다', '옷을 개다'], correctChoiceId: 'b',
+    explanation: 'A 다리미 is an iron, and 옷을 다리다 means to iron clothes. 옷을 개다 is to fold them.',
+  }),
+  q({
+    id: 'ch11-q025', conceptId: 'vocabulary.cooking', format: 'sentence-completion', difficulty: 1,
+    prompt: PROMPTS.blank,
+    context: { kind: 'sentence', text: '배가 고파요. 그래서 밥을 (          ).' },
+    choices: ['다려요', '개요', '해요', '널어요'], correctChoiceId: 'c',
+    explanation: '밥을 하다 means to cook rice. The other verbs are for clothes and laundry.',
+  }),
+  q({
+    id: 'ch11-q026', conceptId: 'vocabulary.cooking', format: 'vocabulary', difficulty: 1,
+    prompt: '다음 중 음식을 만들 때 쓰는 것을 고르십시오.',
+    choices: ['다리미', '빗자루', '세탁 세제', '냄비'], correctChoiceId: 'd',
+    explanation: '냄비 is a pot. 다리미 is an iron, 빗자루 is a broom and 세탁 세제 is laundry detergent.',
+  }),
+  q({
+    id: 'ch11-q027', conceptId: 'grammar.s-irregular', format: 'grammar', difficulty: 2,
+    prompt: PROMPTS.blank,
+    context: { kind: 'sentence', text: '제 친구가 요즘 시골에 집을 (          ).' },
+    choices: ['지어요', '짓어요', '짓아요', '지으어요'], correctChoiceId: 'a',
+    explanation: '짓다 (to build) drops its ㅅ before a vowel: 짓 + 어요 becomes 지어요.',
+  }),
+  q({
+    id: 'ch11-q028', conceptId: 'grammar.s-irregular', format: 'grammar', difficulty: 2,
+    prompt: PROMPTS.blank,
+    context: { kind: 'sentence', text: '저는 매일 손을 (          ).' },
+    choices: ['씨어요', '씻어요', '씻아요', '시어요'], correctChoiceId: 'b',
+    explanation: '씻다 is regular, so it keeps the ㅅ: 씻어요. Only some verbs, such as 짓다, drop it.',
+  }),
+  q({
+    id: 'ch11-q029', conceptId: 'culture.waste-separation', format: 'sentence-completion', difficulty: 2,
+    prompt: PROMPTS.blank,
+    context: { kind: 'sentence', text: '일반 쓰레기는 (          )에 버려요. 이것은 마트에 있어요.' },
+    choices: ['음식물 쓰레기통', '의류 수거함', '종량제 봉투', '종이 상자'], correctChoiceId: 'c',
+    explanation: 'General waste goes in the official paid bags, 종량제 봉투, sold at supermarkets and convenience stores.',
+  }),
+  q({
+    id: 'ch11-q030', conceptId: 'culture.waste-separation', format: 'dialogue-completion', difficulty: 2,
+    prompt: PROMPTS.blank,
+    context: { kind: 'dialogue', text: '가: 헌 옷은 어디에 버려요?\n나: (          )에 넣어 주세요.' },
+    choices: ['음식물 쓰레기통', '캔 수거함', '세탁기', '의류 수거함'], correctChoiceId: 'd',
+    explanation: 'Old clothes, shoes and bags go in a clothing collection bin: 의류 수거함.',
+  }),
 ]

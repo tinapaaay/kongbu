@@ -114,3 +114,7 @@ The saved-data schema remains version 7 and the storage key remains `hangul-lab:
 8 draft items (keys c a d b c a d b), covering every concept in the chapter, read by the device’s Korean voice. The scripts are original and were compared with the book’s p.69 listening items and dialogues so as not to repeat them. They use only grammar taught through Chapter 2. Written by Claude; no human Korean teacher has checked them.
 
 For the teacher: l007 uses 원 플러스 원, which is not in the word list; the choices are English. l006 and l008 have English choices so the listener must catch the owner.
+
+## Questions added 31 December 2026
+
+4 more questions, `ch2-q027` to `ch2-q030`, two each for `grammar.ieyo-yeyo`, `culture.shopping-savings-korea`. Each had only two questions, so a mistake on one could not be fixed by two other questions on the same concept. All are original, written by Claude from this chapter's lesson and marked `draft`; no Korean teacher has checked them.

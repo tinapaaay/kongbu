@@ -184,4 +184,18 @@ export const chapter38Questions: Question[] = [
     choices: ['저는 운전을 못해요.', '자동차가 고장 났어요.', '길에서 자주 볼 수 있어요.', '기름값이 비싸요.'], correctChoiceId: 'c',
     explanation: 'After 네, the reply should support that many people drive electric cars: you often see them on the road.',
   }),
+  make({
+    id: 'ch38-q027', conceptId: 'culture.automobile-industry', format: 'dialogue-completion', difficulty: 2,
+    prompt: PROMPTS.blank,
+    context: { kind: 'dialogue', text: '가: 전기차는 뭐가 좋아요?\n나: (          )' },
+    choices: ['매연이 안 나와요.', '기름을 많이 넣어야 해요.', '소리가 아주 커요.', '길에서 탈 수 없어요.'], correctChoiceId: 'a',
+    explanation: '매연 is exhaust smoke. An electric car runs on a battery, so it has none.',
+  }),
+  make({
+    id: 'ch38-q028', conceptId: 'culture.automobile-industry', format: 'reading', difficulty: 2,
+    prompt: PROMPTS.readMatch,
+    context: { kind: 'passage', text: '우리 회사는 자동차에 들어가는 볼트와 스프링을 만듭니다. 작은 부품이지만 하나라도 없으면 자동차를 만들 수 없습니다. 그래서 검사를 꼼꼼하게 합니다.' },
+    choices: ['이 회사는 자동차를 팝니다.', '이 회사는 자동차 부품을 만듭니다.', '부품을 검사하지 않습니다.', '작은 부품은 없어도 됩니다.'], correctChoiceId: 'b',
+    explanation: '볼트와 스프링 are car parts (부품). Many smaller companies make parts for the car makers.',
+  }),
 ]

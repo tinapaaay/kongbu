@@ -186,4 +186,41 @@ export const chapter5Questions: Question[] = [
     choices: ['It moves to the nearest Sunday', 'The government picks a new date each year', 'It is always the second Monday of May', 'It follows the lunar calendar'], correctChoiceId: 'd',
     explanation: 'Buddha’s Birthday is the 8th day of the 4th lunar month, so it lands on a different solar date each year, usually in May.',
   }),
+  q({
+    id: 'ch5-q027', conceptId: 'vocabulary.sino-korean-numbers', format: 'vocabulary', difficulty: 1,
+    prompt: 'How do you say 15?',
+    choices: ['오십', '일오', '십오', '이십오'], correctChoiceId: 'c',
+    explanation: 'Fifteen is ten and five: 십 (10) + 오 (5) = 십오. 오십 is fifty.',
+  }),
+  q({
+    id: 'ch5-q028', conceptId: 'vocabulary.sino-korean-numbers', format: 'vocabulary', difficulty: 2,
+    prompt: 'What number is 이십팔?',
+    choices: ['18', '82', '208', '28'], correctChoiceId: 'd',
+    explanation: '이십 is 20 and 팔 is 8, so 이십팔 is 28. 82 would be 팔십이.',
+  }),
+  q({
+    id: 'ch5-q029', conceptId: 'vocabulary.birthday-words', format: 'dialogue-completion', difficulty: 1,
+    prompt: PROMPTS.blank,
+    context: { kind: 'dialogue', text: '가: 생일이 (          )예요?\n나: 오월 십일이에요.' },
+    choices: ['언제', '어디', '누구', '얼마'], correctChoiceId: 'a',
+    explanation: 'The answer is a date, May 10, so the question asks when: 언제.',
+  }),
+  q({
+    id: 'ch5-q030', conceptId: 'vocabulary.birthday-words', format: 'vocabulary', difficulty: 1,
+    prompt: 'Which word means birthday?',
+    choices: ['친구', '생일', '휴일', '요일'], correctChoiceId: 'b',
+    explanation: '생일 is birthday. 친구 is friend, 휴일 is a day off and 요일 is a day of the week.',
+  }),
+  q({
+    id: 'ch5-q031', conceptId: 'culture.solar-lunar-calendar', format: 'reading', difficulty: 1,
+    prompt: 'Which of these holidays is on the same solar date every year?',
+    choices: ['Seollal', 'Chuseok', 'Christmas', 'Buddha’s Birthday'], correctChoiceId: 'c',
+    explanation: 'Christmas is always December 25. The other three follow the lunar calendar, so their solar dates move.',
+  }),
+  q({
+    id: 'ch5-q032', conceptId: 'culture.solar-lunar-calendar', format: 'reading', difficulty: 2,
+    prompt: 'Many Korean calendars print a second, smaller date under each day. What is it?',
+    choices: ['The date in another country', 'The number of days left in the year', 'The number of the week', 'The lunar date'], correctChoiceId: 'd',
+    explanation: 'The lunar calendar is still used for some holidays and birthdays, so many calendars print both dates.',
+  }),
 ]

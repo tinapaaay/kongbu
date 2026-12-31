@@ -184,4 +184,17 @@ export const chapter44Questions: Question[] = [
     choices: ['지금도 배로만 갈 수 있습니다.', '차로 한 시간이 걸립니다.', '섬에 가기가 편해졌습니다.', '섬에 오는 사람이 줄었습니다.'], correctChoiceId: 'c',
     explanation: 'The trip changed from an hour by boat to 15 minutes by car, so it is easier to reach the island.',
   }),
+  make({
+    id: 'ch44-q027', conceptId: 'culture.large-scale-projects', format: 'vocabulary', difficulty: 1,
+    prompt: '다음 중 토목 공사로 만드는 것이 아닌 것을 고르십시오.',
+    choices: ['옷장', '다리', '도로', '댐'], correctChoiceId: 'a',
+    explanation: 'Civil engineering (토목) builds roads, bridges and dams. A closet (옷장) is furniture.',
+  }),
+  make({
+    id: 'ch44-q028', conceptId: 'culture.large-scale-projects', format: 'reading', difficulty: 2,
+    prompt: PROMPTS.readMatch,
+    context: { kind: 'passage', text: '인천국제공항은 섬과 섬 사이의 바다를 메워서 만들었습니다. 2009년에는 공항과 송도를 연결하는 인천대교도 생겼습니다. 저는 한국에 온 날 버스를 타고 그 다리를 건넜습니다.' },
+    choices: ['공항은 산 위에 만들었습니다.', '인천대교는 공항과 송도를 연결합니다.', '저는 다리를 걸어서 건넜습니다.', '인천대교는 공항보다 먼저 생겼습니다.'], correctChoiceId: 'b',
+    explanation: '공항과 송도를 연결하는 인천대교: the bridge links the airport with Songdo.',
+  }),
 ]

@@ -74,3 +74,7 @@ Forms that are uncontracted but still correct (보았어요, 마시었어요) ar
 - **Lesson, -았/었- notes:** the notes said 갔어요 and 갓어요 sound alike. They don’t: 갔어요 is said [가써요]. The note now says so.
 
 Statuses are unchanged. See [what this read covered](teacher-review.md#ai-proofread-29-december-2026).
+
+## Questions added 31 December 2026
+
+6 more questions, `ch5-q027` to `ch5-q032`, two each for `vocabulary.sino-korean-numbers`, `vocabulary.birthday-words`, `culture.solar-lunar-calendar`. Each had only two questions, so a mistake on one could not be fixed by two other questions on the same concept. All are original, written by Claude from this chapter's lesson and marked `draft`; no Korean teacher has checked them.

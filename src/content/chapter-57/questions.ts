@@ -184,4 +184,18 @@ export const chapter57Questions: Question[] = [
     choices: ['외국인은 노동법과 관계가 없습니다.', '다치면 도움을 받을 수 있습니다.', '1350은 한국어로만 상담합니다.', '월급을 못 받으면 고향에 가야 합니다.'], correctChoiceId: 'b',
     explanation: '일하다가 다치면 도움을 받을 수 있습니다: you can get help if you are hurt at work.',
   }),
+  make({
+    id: 'ch57-q027', conceptId: 'culture.employment-permit-system', format: 'dialogue-completion', difficulty: 2,
+    prompt: PROMPTS.blank,
+    context: { kind: 'dialogue', text: '가: 고용허가제로 한국에서 일하고 싶어요. 먼저 뭘 해야 돼요?\n나: (          )' },
+    choices: ['모르는 사람에게 돈을 보내야 돼요.', '한국에서 집을 사야 돼요.', '한국어 시험을 봐야 돼요.', '먼저 한국에 놀러 가야 돼요.'], correctChoiceId: 'c',
+    explanation: 'The first step is the Korean test. Then come the skills test and interview, the contract and training.',
+  }),
+  make({
+    id: 'ch57-q028', conceptId: 'culture.employment-permit-system', format: 'reading', difficulty: 2,
+    prompt: PROMPTS.readMatch,
+    context: { kind: 'passage', text: '저는 한국어 시험에 합격했습니다. 지난달에 한국 회사와 근로 계약을 했습니다. 지금은 고향에서 교육을 받고 있습니다. 한국에 도착하면 다시 교육을 받을 겁니다.' },
+    choices: ['시험에 떨어졌습니다.', '아직 계약을 하지 않았습니다.', '한국에서는 교육을 받지 않습니다.', '아직 한국에 가지 않았습니다.'], correctChoiceId: 'd',
+    explanation: '지금은 고향에서 교육을 받고 있습니다: training is happening at home, before leaving for Korea.',
+  }),
 ]

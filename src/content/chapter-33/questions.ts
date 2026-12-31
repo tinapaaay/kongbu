@@ -185,4 +185,18 @@ export const chapter33Questions: Question[] = [
     choices: ['회식은 수요일에 합니다.', '회식은 점심시간에 합니다.', '회식은 회사 안에서 합니다.', '모든 사람이 꼭 와야 합니다.'], correctChoiceId: 'b',
     explanation: '저녁이 아니라 점심에 합니다 says this dinner is a lunch instead.',
   }),
+  make({
+    id: 'ch33-q027', conceptId: 'culture.company-dinner', format: 'dialogue-completion', difficulty: 2,
+    prompt: PROMPTS.blank,
+    context: { kind: 'dialogue', text: '가: 금요일 회식에 못 갈 것 같아요.\n나: 그럼 (          )' },
+    choices: ['아무 말도 하지 마세요.', '회식이 끝난 후에 말하세요.', '팀장님께 미리 말씀드리세요.', '술을 많이 드세요.'], correctChoiceId: 'c',
+    explanation: 'If you can’t go, tell your team early: 미리 말씀드리세요.',
+  }),
+  make({
+    id: 'ch33-q028', conceptId: 'culture.company-dinner', format: 'reading', difficulty: 2,
+    prompt: PROMPTS.readMatch,
+    context: { kind: 'passage', text: '어제 회식에서 고기를 먹고 볼링을 쳤습니다. 저는 술을 안 마셔서 주스를 마셨습니다. 동료들과 고향 음식과 취미에 대해서 이야기했습니다. 이제 동료들과 아주 친합니다.' },
+    choices: ['저는 술을 마셨습니다.', '일에 대해서만 이야기했습니다.', '밥만 먹고 집에 갔습니다.', '동료들과 사이가 좋습니다.'], correctChoiceId: 'd',
+    explanation: '친하다 means to be close, so they get along well: 사이가 좋습니다.',
+  }),
 ]

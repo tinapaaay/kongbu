@@ -67,3 +67,7 @@ Existing IDs were checked first; none collide (`grammar.go-itda-state` and `gram
 - **q019:** 의 made a second grammatical sentence (할아버지의 마당에 계세요, “is in Grandfather’s yard”). That choice is now 에, which cannot fit.
 
 Statuses are unchanged. See [what this read covered](teacher-review.md#ai-proofread-29-december-2026).
+
+## Questions added 31 December 2026
+
+6 more questions, `ch8-q027` to `ch8-q032`, two each for `vocabulary.honorific-nouns`, `vocabulary.home-and-food-words`, `culture.honorifics-banmal`. Each had only two questions, so a mistake on one could not be fixed by two other questions on the same concept. All are original, written by Claude from this chapter's lesson and marked `draft`; no Korean teacher has checked them.

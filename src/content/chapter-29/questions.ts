@@ -185,4 +185,18 @@ export const chapter29Questions: Question[] = [
     choices: ['저는 매일 노약자석에 앉습니다.', '할머니는 노약자석에 앉아도 됩니다.', '저는 나이가 많습니다.', '지하철에는 자리가 없습니다.'], correctChoiceId: 'b',
     explanation: '나이가 많은 사람 are older people, so a grandmother may sit there. The writer is young and does not.',
   }),
+  make({
+    id: 'ch29-q027', conceptId: 'culture.public-life-etiquette', format: 'dialogue-completion', difficulty: 1,
+    prompt: PROMPTS.blank,
+    context: { kind: 'dialogue', text: '가: 여기에서 담배를 피워도 돼요?\n나: 아니요, 여기는 금연 구역이에요. (          )' },
+    choices: ['창문을 열고 피우세요.', '화장실에서 피우세요.', '흡연 구역에서 피우세요.', '빨리 피우세요.'], correctChoiceId: 'c',
+    explanation: '금연 구역 is a non-smoking area. 흡연 구역 is the place where smoking is allowed.',
+  }),
+  make({
+    id: 'ch29-q028', conceptId: 'culture.public-life-etiquette', format: 'reading', difficulty: 2,
+    prompt: PROMPTS.readMatch,
+    context: { kind: 'passage', text: '아침에 버스에서 어떤 사람이 큰 소리로 전화했습니다. 다른 사람들이 모두 그 사람을 봤습니다. 그 사람은 “죄송합니다.” 하고 전화를 끊었습니다.' },
+    choices: ['버스는 아주 조용했습니다.', '그 사람은 계속 전화했습니다.', '다른 사람들도 전화했습니다.', '그 사람은 전화를 끊었습니다.'], correctChoiceId: 'd',
+    explanation: '전화를 끊었습니다 means hung up. Keep calls short and quiet on buses and subways.',
+  }),
 ]

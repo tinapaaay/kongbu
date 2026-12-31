@@ -1,4 +1,4 @@
-import { questionMaker } from '../questionBuilder'
+import { PROMPTS, questionMaker } from '../questionBuilder'
 import type { Question } from '../schemas'
 
 /** Original beginner practice. English cues avoid requiring later Korean grammar. All items are draft. */
@@ -175,5 +175,30 @@ export const chapter2Questions: Question[] = [
     prompt: 'You buy a used fan through a Korean neighbourhood second-hand app. How are most of these sales completed?',
     choices: ['The app ships it from its own warehouse', 'You meet the seller nearby and exchange it in person', 'It goes to the highest bidder in a nationwide auction', 'You collect it from a supermarket service desk'], correctChoiceId: 'b',
     explanation: 'Korea’s popular second-hand apps connect people who live in the same area, and most sales are a direct, face-to-face exchange. The app is not a warehouse, an auction house or a store pickup counter.',
+  }),
+  q({
+    id: 'ch2-q027', conceptId: 'grammar.ieyo-yeyo', format: 'dialogue-completion', difficulty: 1,
+    prompt: PROMPTS.blank,
+    context: { kind: 'dialogue', text: '가: 뭐예요?\n나: 가방(          ).' },
+    choices: ['예요', '이예요', '이에요', '에요'], correctChoiceId: 'c',
+    explanation: '가방 ends in a consonant, so it takes 이에요: 가방이에요. 예요 follows a vowel.',
+  }),
+  q({
+    id: 'ch2-q028', conceptId: 'grammar.ieyo-yeyo', format: 'grammar', difficulty: 2,
+    prompt: PROMPTS.correctSentence,
+    choices: ['의자이에요.', '책예요.', '책에요.', '의자예요.'], correctChoiceId: 'd',
+    explanation: '의자 ends in a vowel, so 의자예요 is right. 책 ends in a consonant and needs 책이에요.',
+  }),
+  q({
+    id: 'ch2-q029', conceptId: 'culture.shopping-savings-korea', format: 'reading', difficulty: 1,
+    prompt: 'A label says 2+1. How many do you get when you pay for two?',
+    choices: ['Three', 'Two', 'One', 'Four'], correctChoiceId: 'a',
+    explanation: '2+1 means you pay for two and take three. The numbers count items, not a percentage.',
+  }),
+  q({
+    id: 'ch2-q030', conceptId: 'culture.shopping-savings-korea', format: 'reading', difficulty: 1,
+    prompt: 'What is a 할인 쿠폰?',
+    choices: ['A receipt for returning an item', 'A coupon that can lower the price', 'A sign with the opening hours', 'A box for free delivery'], correctChoiceId: 'b',
+    explanation: '할인 is discount and 쿠폰 is coupon. Check its dates and conditions before you use it.',
   }),
 ]

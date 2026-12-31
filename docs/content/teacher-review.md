@@ -39,7 +39,7 @@ For each question:
 1. **Korean natural and correct?** Spelling, spacing and particles are right, and a Korean speaker would really say it.
 2. **One answer only?** Exactly one choice is right. The wrong choices are believable for a learner but clearly wrong. Grammar questions use learner mistakes as wrong choices on purpose; those should stay wrong.
 3. **Explanation clear?** The English explanation is accurate and easy to follow.
-4. **Level fits?** It uses only what EPS-TOPIK Book 1 has taught by that chapter.
+4. **Level fits?** It uses only what the textbook has taught by that chapter (Book 1: Chapters 1–30, Book 2: Chapters 31–60).
 5. **Original?** It is not a copy of a textbook or real exam question the teacher recognizes.
 
 Then they choose: approve as written, approve after a fix in their notes, or do not approve.

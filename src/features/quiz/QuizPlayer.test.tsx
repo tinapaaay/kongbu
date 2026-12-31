@@ -50,8 +50,11 @@ describe('Quiz player: answering', () => {
     expect(radios.map((r) => r.closest('label')!.textContent)).toEqual(
       expectedOrder.map((text, i) => `${['①', '②', '③', '④'][i]}${text}`),
     )
-    expect(screen.queryByText('Draft question · not yet reviewed')).not.toBeInTheDocument()
-    expect(screen.getByText('Reviewed by AI · not teacher-checked')).toBeInTheDocument()
+    // Chapter 11 has both kinds, so the label must match this question.
+    const labels = { draft: 'Draft question · not yet reviewed', 'ai-reviewed': 'Reviewed by AI · not teacher-checked' }
+    for (const [status, label] of Object.entries(labels)) {
+      expect(screen.queryAllByText(label)).toHaveLength(first.reviewStatus === status ? 1 : 0)
+    }
   })
 
   it('never shows the answer key or explanation before submitting', async () => {

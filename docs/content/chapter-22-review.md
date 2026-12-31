@@ -41,3 +41,7 @@ After merging Chapter 21 from `main`, every step passed again: 522 unit tests, 1
 8 draft items (keys c a b a d d c b), covering every concept in the chapter, read by the device’s Korean voice. The scripts are original and were compared with the book’s p.269 listening items and dialogues so as not to repeat them. They use only grammar taught through Chapter 22. Written by Claude; no human Korean teacher has checked them.
 
 For the teacher: l002 uses 약을 먹으면 졸리니까. Check that it sounds natural for a pharmacist. l003 says 손을 베였어요; the word list prints 손이 베이다.
+
+## Questions added 31 December 2026
+
+2 more questions, `ch22-q027` to `ch22-q028`, two each for `culture.buying-medicine`. It had only two questions, so a mistake on one could not be fixed by two other questions on the same concept. All are original, written by Claude from this chapter's lesson and marked `draft`; no Korean teacher has checked them.

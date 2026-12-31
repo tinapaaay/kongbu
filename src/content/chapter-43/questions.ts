@@ -184,4 +184,18 @@ export const chapter43Questions: Question[] = [
     choices: ['크레인 아래에서 쉬어도 됩니다.', '크레인은 땅을 팝니다.', '크레인 근처에서는 안전모를 써야 합니다.', '신호를 보지 않아도 됩니다.'], correctChoiceId: 'c',
     explanation: '크레인 근처에서 일할 때는 항상 안전모를 쓰고: always wear a safety helmet near a crane.',
   }),
+  make({
+    id: 'ch43-q027', conceptId: 'culture.heavy-machinery', format: 'dialogue-completion', difficulty: 2,
+    prompt: PROMPTS.blank,
+    context: { kind: 'dialogue', text: '가: 이 흙을 멀리 옮겨야 해요. 뭐가 필요해요?\n나: (          )' },
+    choices: ['롤러가 필요해요.', '굴착기가 필요해요.', '덤프트럭이 필요해요.', '그레이더가 필요해요.'], correctChoiceId: 'c',
+    explanation: 'A dump truck (덤프트럭) carries soil. 굴착기 digs, and 롤러 and 그레이더 make the ground flat.',
+  }),
+  make({
+    id: 'ch43-q028', conceptId: 'culture.heavy-machinery', format: 'reading', difficulty: 2,
+    prompt: PROMPTS.readMatch,
+    context: { kind: 'passage', text: '지게차가 짐을 실으면 운전하는 사람이 앞을 잘 볼 수 없습니다. 그래서 지게차 근처에서는 조심해야 합니다. 신호를 잘 보고, 면허가 없으면 절대 운전하지 마세요.' },
+    choices: ['지게차 앞에서는 안전합니다.', '신호는 보지 않아도 됩니다.', '누구나 지게차를 운전해도 됩니다.', '면허가 있는 사람만 지게차를 운전합니다.'], correctChoiceId: 'd',
+    explanation: '면허가 없으면 절대 운전하지 마세요: only people with a license may drive it.',
+  }),
 ]

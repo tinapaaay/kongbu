@@ -191,4 +191,18 @@ export const chapter21Questions: Question[] = [
     choices: ['치과', '안과', '정형외과', '피부과'], correctChoiceId: 'b',
     explanation: '안과 is the eye clinic (ophthalmology). 치과 is for teeth, 정형외과 for bones and joints, and 피부과 for skin.',
   }),
+  q({
+    id: 'ch21-q027', conceptId: 'culture.medical-system', format: 'dialogue-completion', difficulty: 1,
+    prompt: PROMPTS.blank,
+    context: { kind: 'dialogue', text: '가: 이가 너무 아파요.\n나: 그럼 (          )에 가세요.' },
+    choices: ['안과', '소아청소년과', '치과', '피부과'], correctChoiceId: 'c',
+    explanation: '이 is tooth, so you need a dentist: 치과. 안과 is for eyes and 피부과 for skin.',
+  }),
+  q({
+    id: 'ch21-q028', conceptId: 'culture.medical-system', format: 'reading', difficulty: 2,
+    prompt: PROMPTS.readMatch,
+    context: { kind: 'passage', text: '어제 배가 아파서 내과에 갔어요. 그런데 신분증이 없어서 집에 다시 갔다 왔어요. 그 후에 의사 선생님을 만나고 약도 받았어요.' },
+    choices: ['처음부터 신분증이 있었어요.', '눈이 아파서 병원에 갔어요.', '의사 선생님을 못 만났어요.', '병원에서 신분증이 필요했어요.'], correctChoiceId: 'd',
+    explanation: 'The writer went home to get an ID card, so the clinic needed it. Bring your ID or health insurance card.',
+  }),
 ]

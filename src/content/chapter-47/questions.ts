@@ -184,4 +184,18 @@ export const chapter47Questions: Question[] = [
     choices: ['구명조끼를 꼭 입어야 해요.', '수영복을 입어야 해요.', '한복을 입으면 돼요.', '아무것도 안 입어도 돼요.'], correctChoiceId: 'a',
     explanation: 'A life jacket keeps you safe if you fall into the water.',
   }),
+  make({
+    id: 'ch47-q027', conceptId: 'culture.aquaculture-industry', format: 'dialogue-completion', difficulty: 2,
+    prompt: PROMPTS.blank,
+    context: { kind: 'dialogue', text: '가: 한국은 왜 양식업을 많이 해요?\n나: (          )' },
+    choices: ['바다가 없어서 그래요.', '사람들이 해산물을 싫어해요.', '세 면이 바다라서 하기 좋아요.', '산에서만 할 수 있어요.'], correctChoiceId: 'c',
+    explanation: 'Korea has sea on three sides (세 면이 바다), which suits raising fish, shellfish and seaweed.',
+  }),
+  make({
+    id: 'ch47-q028', conceptId: 'culture.aquaculture-industry', format: 'reading', difficulty: 2,
+    prompt: PROMPTS.readMatch,
+    context: { kind: 'passage', text: '오늘 양식장에서 동료와 같이 새우의 상태를 확인했습니다. 갑자기 산소가 부족하다는 알림이 왔습니다. 저는 바로 반장님께 보고했습니다. 반장님이 산소 공급기를 고쳐서 새우는 괜찮습니다.' },
+    choices: ['저는 혼자 일했습니다.', '산소가 너무 많았습니다.', '반장님께 말하지 않았습니다.', '새우는 괜찮습니다.'], correctChoiceId: 'd',
+    explanation: 'The alert was about low oxygen (산소가 부족하다). It was reported and fixed quickly, so the shrimp are fine.',
+  }),
 ]

@@ -184,4 +184,18 @@ export const chapter48Questions: Question[] = [
     choices: ['바로 내려와서 반장님께 말하세요.', '괜찮으니까 계속 일하세요.', '위에서 뛰어 보세요.', '안전 로프를 푸세요.'], correctChoiceId: 'a',
     explanation: 'A shaking scaffold is dangerous. Come down and tell the person in charge.',
   }),
+  make({
+    id: 'ch48-q027', conceptId: 'culture.shipbuilding', format: 'dialogue-completion', difficulty: 2,
+    prompt: PROMPTS.blank,
+    context: { kind: 'dialogue', text: '가: 이 배는 무슨 배예요?\n나: (          )' },
+    choices: ['컨테이너를 싣는 배예요.', '거제에서 만들었어요.', '내일 완성돼요.', '아주 비싸요.'], correctChoiceId: 'a',
+    explanation: '무슨 배 asks what kind of ship it is: one that carries containers.',
+  }),
+  make({
+    id: 'ch48-q028', conceptId: 'culture.shipbuilding', format: 'reading', difficulty: 2,
+    prompt: PROMPTS.readMatch,
+    context: { kind: 'passage', text: '저는 조선소에서 페인트를 칠합니다. 좁은 곳에서 일할 때는 꼭 마스크를 씁니다. 냄새 때문에 머리가 아프면 바로 밖으로 나와서 반장님께 말합니다.' },
+    choices: ['저는 용접하는 일을 합니다.', '좁은 곳에서는 마스크를 씁니다.', '머리가 아파도 계속 일합니다.', '반장님께 말하지 않습니다.'], correctChoiceId: 'b',
+    explanation: '좁은 곳에서 일할 때는 꼭 마스크를 씁니다: always wear a mask when you paint in closed spaces.',
+  }),
 ]

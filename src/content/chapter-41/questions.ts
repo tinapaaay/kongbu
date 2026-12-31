@@ -184,4 +184,18 @@ export const chapter41Questions: Question[] = [
     choices: ['공장은 서울에 있습니다.', '공장에서 신발을 만듭니다.', '원단이 가볍고 빨리 마릅니다.', '원단을 한국에서만 팝니다.'], correctChoiceId: 'c',
     explanation: '이 원단은 가볍고 빨리 마릅니다: the fabric is light and dries quickly.',
   }),
+  make({
+    id: 'ch41-q027', conceptId: 'culture.textile-fashion', format: 'dialogue-completion', difficulty: 2,
+    prompt: PROMPTS.blank,
+    context: { kind: 'dialogue', text: '가: 이 운동복은 뭐가 좋아요?\n나: (          )' },
+    choices: ['빨면 작아져요.', '운동할 때는 못 입어요.', '땀이 나도 빨리 말라요.', '입으면 아주 무거워요.'], correctChoiceId: 'c',
+    explanation: 'Functional fabric for sports clothes dries quickly: 빨리 말라요.',
+  }),
+  make({
+    id: 'ch41-q028', conceptId: 'culture.textile-fashion', format: 'reading', difficulty: 2,
+    prompt: PROMPTS.readMatch,
+    context: { kind: 'passage', text: '내일은 친구 결혼식입니다. 저는 보통 편한 옷을 입지만 내일은 정장을 입으려고 합니다. 때와 장소에 맞는 옷을 입는 것이 좋다고 생각합니다.' },
+    choices: ['내일 편한 옷을 입을 겁니다.', '저는 매일 정장을 입습니다.', '내일 제가 결혼합니다.', '내일 정장을 입을 겁니다.'], correctChoiceId: 'd',
+    explanation: '내일은 정장을 입으려고 합니다: the writer plans to wear a suit to the wedding.',
+  }),
 ]

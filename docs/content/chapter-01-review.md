@@ -41,3 +41,7 @@ For the teacher: l002 (when the set phrases are said) and l006 (how to greet a t
 16 draft drills: 8 for 입니다/입니까? and 8 for 은/는. Nouns come from the chapter’s word lists, plus the made-up name 민수. Each wrong form is the other form of the pair, a spacing mistake, or a spelling mistake. All are original, written by Claude and marked `draft`; no Korean teacher has checked them.
 
 **For the teacher.** 입니다 after a vowel is often said and written short in casual use (의삽니다). It is correct, so it is never offered as wrong. ‘No space’ answers (학생 입니다) are wrong in spelling rules but common in real writing: check that they read as fair.
+
+## Questions added 31 December 2026
+
+2 more questions, `ch1-q025` to `ch1-q026`, two each for `culture.greetings`. It had only two questions, so a mistake on one could not be fixed by two other questions on the same concept. All are original, written by Claude from this chapter's lesson and marked `draft`; no Korean teacher has checked them.

@@ -488,4 +488,18 @@ make({
     text: '밤에 머리가 아팠습니다. 약국이 문을 닫아서 편의점에 갔습니다. 처방전은 없었지만 진통제를 샀습니다.'
   }
 }),
+  make({
+    id: 'ch22-q027', conceptId: 'culture.buying-medicine', format: 'dialogue-completion', difficulty: 1,
+    prompt: PROMPTS.blank,
+    context: { kind: 'dialogue', text: '가: 머리가 아파요. 그런데 약국이 문을 닫았어요.\n나: (          )에도 진통제가 있어요.' },
+    choices: ['편의점', '은행', '우체국', '세탁소'], correctChoiceId: 'a',
+    explanation: 'Convenience stores (편의점) sell a few basic medicines, such as pain relievers.',
+  }),
+  make({
+    id: 'ch22-q028', conceptId: 'culture.buying-medicine', format: 'reading', difficulty: 2,
+    prompt: PROMPTS.readMatch,
+    context: { kind: 'passage', text: '감기에 걸려서 병원에 갔습니다. 처방전을 받고 약국에서 약을 샀습니다. 약 봉투에 “하루 세 번, 식사 후에 드세요.”라고 쓰여 있습니다.' },
+    choices: ['약을 하루에 한 번 먹습니다.', '밥을 먹은 후에 약을 먹어야 합니다.', '병원에서 약을 샀습니다.', '처방전을 받지 않았습니다.'], correctChoiceId: 'b',
+    explanation: '식사 후에 드세요 means take it after meals, three times a day.',
+  }),
 ]

@@ -57,3 +57,7 @@ Existing IDs were checked first; none collide (`vocabulary.food-and-drink` is Ch
 ## Validation
 
 `CI=1 npm run verify`; see the commit for counts. Chapter 9 joins the phone-width and listening checks automatically. The library test now expects Chapter 9 linked and Chapter 10 (물건 구입) shown unlinked.
+
+## Questions added 31 December 2026
+
+2 more questions, `ch9-q027` to `ch9-q028`, two each for `culture.korean-meals`. It had only two questions, so a mistake on one could not be fixed by two other questions on the same concept. All are original, written by Claude from this chapter's lesson and marked `draft`; no Korean teacher has checked them.

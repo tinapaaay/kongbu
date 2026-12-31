@@ -47,3 +47,7 @@ Checked on 22 December 2026 on Linux, with the parts of `npm run verify` run sep
 - Browser tests ran in Chromium only: the full Chrome set, plus the phone-width, accessibility and listening files at iPhone size. 91 passed, 2 were skipped, and 1 failed: “a quiz can be taken with the keyboard alone,” which uses Chapter 11. It fails intermittently: 2 of 8 repeats here, and 4 of 16 on `main` without Chapter 24.
 - WebKit was not available, so the Safari and iPhone Safari projects have not been run on this chapter. The pull request’s GitHub check runs them.
 - Sound on a real iPhone remains unchecked.
+
+## Questions added 31 December 2026
+
+2 more questions, `ch24-q027` to `ch24-q028`, two each for `culture.banks-in-korea`. It had only two questions, so a mistake on one could not be fixed by two other questions on the same concept. All are original, written by Claude from this chapter's lesson and marked `draft`; no Korean teacher has checked them.

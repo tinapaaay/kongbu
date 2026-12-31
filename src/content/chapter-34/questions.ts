@@ -184,4 +184,18 @@ export const chapter34Questions: Question[] = [
     choices: ['회식 때 모두 술을 마셔야 합니다.', '옷에 대한 농담은 괜찮습니다.', '회사에는 신고할 수 없습니다.', '다른 사람의 몸에 대해 농담하면 안 됩니다.'], correctChoiceId: 'd',
     explanation: 'The text says that jokes about another person’s body or clothes are not allowed.',
   }),
+  make({
+    id: 'ch34-q027', conceptId: 'culture.workplace-harassment', format: 'dialogue-completion', difficulty: 2,
+    prompt: PROMPTS.blank,
+    context: { kind: 'dialogue', text: '가: 동료가 자꾸 제 몸에 대해서 농담해요. 싫다고 했는데 계속해요.\n나: (          )' },
+    choices: ['회사에 신고하세요. 제가 도와줄게요.', '농담이니까 그냥 참으세요.', '같이 농담하세요.', '아무에게도 말하지 마세요.'], correctChoiceId: 'a',
+    explanation: 'Comments about your body that you don’t want are harassment. You can report it, and it is not your fault.',
+  }),
+  make({
+    id: 'ch34-q028', conceptId: 'culture.workplace-harassment', format: 'reading', difficulty: 2,
+    prompt: PROMPTS.readMatch,
+    context: { kind: 'passage', text: '직장에서 불쾌한 일이 있으면 날짜와 장소를 써 두세요. 메시지도 지우지 마세요. 신고할 때 필요합니다. 외국인도 한국인과 똑같이 신고할 수 있습니다.' },
+    choices: ['메시지는 바로 지워야 합니다.', '메시지는 지우지 않는 것이 좋습니다.', '외국인은 신고할 수 없습니다.', '날짜는 쓰지 않아도 됩니다.'], correctChoiceId: 'b',
+    explanation: '메시지도 지우지 마세요: keep the messages, because they help when you report it.',
+  }),
 ]

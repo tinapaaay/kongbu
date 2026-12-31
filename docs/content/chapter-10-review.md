@@ -64,3 +64,7 @@ Existing IDs were checked first; none collide (`vocabulary.describing-words` is 
 - **Drill d015:** the explanation seemed to say 들어 is written the way it sounds. It now says that it sounds like [드러] but keeps the stem 들.
 
 Statuses are unchanged. See [what this read covered](teacher-review.md#ai-proofread-29-december-2026).
+
+## Questions added 31 December 2026
+
+4 more questions, `ch10-q027` to `ch10-q030`, two each for `vocabulary.fruit-and-shop-words`, `culture.unmanned-stores`. Each had only two questions, so a mistake on one could not be fixed by two other questions on the same concept. All are original, written by Claude from this chapter's lesson and marked `draft`; no Korean teacher has checked them.

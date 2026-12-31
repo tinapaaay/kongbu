@@ -348,4 +348,18 @@ export const chapter16Questions: Question[] = [
     explanation:
       'The officetel comes with a fridge and a washing machine (세탁기). The writer lives alone, there is a kitchen in the same room, and the officetel is near the company.',
   }),
+  q({
+    id: 'ch16-q027', conceptId: 'culture.housing-in-korea', format: 'sentence-completion', difficulty: 2,
+    prompt: PROMPTS.blank,
+    context: { kind: 'sentence', text: '이 집은 월세가 싸지만 집주인에게 먼저 (          )을 내야 돼요. 나중에 이 돈을 다시 받아요.' },
+    choices: ['벌금', '세금', '보증금', '용돈'], correctChoiceId: 'c',
+    explanation: '보증금 is the deposit you get back when you move out. Monthly rent, 월세, is not returned.',
+  }),
+  q({
+    id: 'ch16-q028', conceptId: 'culture.housing-in-korea', format: 'reading', difficulty: 2,
+    prompt: PROMPTS.readMatch,
+    context: { kind: 'passage', text: '우리 가족은 지난달에 아파트로 이사했어요. 아파트 안에 마트하고 학교가 있어요. 그래서 아이가 걸어서 학교에 가요. 주차장도 넓어요.' },
+    choices: ['아이가 버스로 학교에 가요.', '마트가 집에서 멀어요.', '주차장이 좁아요.', '학교가 집에서 가까워요.'], correctChoiceId: 'd',
+    explanation: 'The school is inside the apartment complex and the child walks there, so it is close.',
+  }),
 ]

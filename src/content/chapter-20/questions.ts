@@ -487,5 +487,19 @@ make({
     kind: 'passage',
     text: '배달 앱에 “조리 중”이라고 나와요. 식당에서 지금 음식을 만들고 있어요. 아직 배달은 시작하지 않았어요.'
   }
-})
+}),
+  make({
+    id: 'ch20-q027', conceptId: 'culture.delivery-apps', format: 'sentence-completion', difficulty: 1,
+    prompt: PROMPTS.blank,
+    context: { kind: 'sentence', text: '이 식당은 (          )가 좋아요. 사람들이 “정말 맛있어요.”라고 썼어요.' },
+    choices: ['리뷰', '주소', '전화번호', '날씨'], correctChoiceId: 'a',
+    explanation: 'People wrote that the food is good, and that is a review: 리뷰.',
+  }),
+  make({
+    id: 'ch20-q028', conceptId: 'culture.delivery-apps', format: 'reading', difficulty: 2,
+    prompt: PROMPTS.readMatch,
+    context: { kind: 'passage', text: '어제 저녁에 배달 앱으로 치킨을 시켰습니다. 쿠폰을 써서 이천 원 싸게 샀습니다. 음식은 사십 분 후에 왔습니다. 따뜻하고 맛있었습니다.' },
+    choices: ['식당에 가서 먹었습니다.', '쿠폰으로 더 싸게 주문했습니다.', '음식이 한 시간 후에 왔습니다.', '치킨이 차가웠습니다.'], correctChoiceId: 'b',
+    explanation: '쿠폰을 써서 이천 원 싸게 샀습니다: the coupon took 2,000 won off.',
+  }),
 ]

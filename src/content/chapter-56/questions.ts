@@ -184,4 +184,18 @@ export const chapter56Questions: Question[] = [
     choices: ['주소를 모르면 가까운 건물을 말합니다.', '외국인은 119에 전화할 수 없습니다.', '먼저 이름과 나이를 말해야 합니다.', '말이 끝나면 바로 전화를 끊습니다.'], correctChoiceId: 'a',
     explanation: '주소를 모르면 가까운 건물이나 가게 이름을 말하면 됩니다: name a building or shop nearby.',
   }),
+  make({
+    id: 'ch56-q027', conceptId: 'culture.emergency-signs', format: 'dialogue-completion', difficulty: 2,
+    prompt: PROMPTS.blank,
+    context: { kind: 'dialogue', text: '가: 사무실에 도둑이 들어온 것 같아요!\n나: (          )' },
+    choices: ['빨리 112에 신고하세요.', '빨리 1345에 전화하세요.', '구명 부이를 던지세요.', '들것을 가져오세요.'], correctChoiceId: 'a',
+    explanation: '112 is the police. 119 is for fires and medical emergencies, and 1345 is the immigration helpline.',
+  }),
+  make({
+    id: 'ch56-q028', conceptId: 'culture.emergency-signs', format: 'reading', difficulty: 2,
+    prompt: PROMPTS.readMatch,
+    context: { kind: 'passage', text: '강 옆에서 일하다가 동료가 물에 빠졌습니다. 저는 물에 들어가지 않고 구명 부이를 던졌습니다. 그리고 119에 전화해서 위치를 말했습니다. 동료는 다치지 않고 물에서 나왔습니다.' },
+    choices: ['저도 물에 들어갔습니다.', '저는 구명 부이를 던졌습니다.', '저는 전화하지 않았습니다.', '동료가 많이 다쳤습니다.'], correctChoiceId: 'b',
+    explanation: '구명 부이 is a lifebuoy. Throw it and call 119 instead of jumping in.',
+  }),
 ]

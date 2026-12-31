@@ -70,3 +70,7 @@ For the teacher: l006 repeats 없어요 in two short sentences because 도 and �
 8 draft drills for 을/를, on the chapter’s own nouns: 4 ending in a consonant and 4 in a vowel. 물 is included because ㄹ takes 을 here, unlike (으)로. Each wrong form is the other form of the pair, a spacing mistake, or a spelling mistake. All are original, written by Claude and marked `draft`; no Korean teacher has checked them.
 
 **For the teacher.** The short 우율 (for 우유를) is used in speech, so contractions are never offered as wrong.
+
+## Questions added 31 December 2026
+
+2 more questions, `ch4-q027` to `ch4-q028`, two each for `culture.floor-sitting`. It had only two questions, so a mistake on one could not be fixed by two other questions on the same concept. All are original, written by Claude from this chapter's lesson and marked `draft`; no Korean teacher has checked them.

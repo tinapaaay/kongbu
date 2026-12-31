@@ -184,4 +184,18 @@ export const chapter39Questions: Question[] = [
     choices: ['전원을 켜고 날을 바꿉니다.', '날은 느슨하게 끼웁니다.', '파손된 날을 쓰면 안 됩니다.', '새 날은 확인하지 않아도 됩니다.'], correctChoiceId: 'c',
     explanation: '파손된 날은 위험하니까 절대 사용하지 마세요: never use a damaged disc.',
   }),
+  make({
+    id: 'ch39-q027', conceptId: 'culture.grinder-safety', format: 'dialogue-completion', difficulty: 2,
+    prompt: PROMPTS.blank,
+    context: { kind: 'dialogue', text: '가: 그라인더에서 불꽃이 많이 나와요.\n나: 불이 날 수 있으니까 (          )' },
+    choices: ['종이를 옆에 쌓아 두세요.', '보안경을 벗으세요.', '소화기를 가까이에 두세요.', '안전 커버를 빼세요.'], correctChoiceId: 'c',
+    explanation: 'Sparks can start a fire. Clear the area and keep a fire extinguisher (소화기) close by.',
+  }),
+  make({
+    id: 'ch39-q028', conceptId: 'culture.grinder-safety', format: 'reading', difficulty: 2,
+    prompt: PROMPTS.readMatch,
+    context: { kind: 'passage', text: '그라인더는 교육을 받은 사람만 써야 합니다. 스위치를 끄고 플러그를 꽂으세요. 날이 걸리면 힘을 주면 안 됩니다. 바로 멈추세요.' },
+    choices: ['누구나 그라인더를 쓸 수 있습니다.', '스위치를 켜고 플러그를 꽂습니다.', '날이 걸리면 더 세게 눌러야 합니다.', '날이 걸리면 멈춰야 합니다.'], correctChoiceId: 'd',
+    explanation: '힘을 주면 안 됩니다. 바로 멈추세요: don’t force it, stop at once. A stuck disc can kick back.',
+  }),
 ]

@@ -46,3 +46,7 @@ Checked on 22 December 2026, with every part of `npm run verify` run separately:
 - Safari/iPhone projects are emulation. Sound on a real iPhone remains unchecked.
 
 After merging Chapter 22 from `main` (only the README conflicted), every step was run again and passed: 524 unit/component tests, 170 browser tests with 16 skips, and a 163.9 KB main file.
+
+## Questions added 31 December 2026
+
+2 more questions, `ch23-q027` to `ch23-q028`, two each for `culture.postal-services`. It had only two questions, so a mistake on one could not be fixed by two other questions on the same concept. All are original, written by Claude from this chapter's lesson and marked `draft`; no Korean teacher has checked them.

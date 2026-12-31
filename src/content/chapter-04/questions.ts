@@ -188,4 +188,16 @@ export const chapter4Questions: Question[] = [
     choices: ['Keep your shoes on until you sit down', 'Take off your shoes', 'Put slippers on over your shoes', 'Leave your shoes outside the building'], correctChoiceId: 'b',
     explanation: 'Koreans sit, and sometimes sleep, on the floor, so shoes come off in the entrance area just inside the door.',
   }),
+  q({
+    id: 'ch4-q027', conceptId: 'culture.floor-sitting', format: 'reading', difficulty: 1,
+    prompt: 'Where do people leave their shoes in a Korean home?',
+    choices: ['In the entrance area by the door', 'Under the low table', 'On the warm bedroom floor', 'On the kitchen counter'], correctChoiceId: 'a',
+    explanation: 'Shoes stay in the small, lower entrance area, because people sit and sometimes sleep on the floor.',
+  }),
+  q({
+    id: 'ch4-q028', conceptId: 'culture.floor-sitting', format: 'reading', difficulty: 2,
+    prompt: 'Why is the floor often the warmest place in a Korean home in winter?',
+    choices: ['The carpet is very thick', 'The heating is under the floor', 'The sun shines on it all day', 'Warm air blows down from the ceiling'], correctChoiceId: 'b',
+    explanation: 'Most apartments send hot water through pipes under the floor. This heating is called ondol.',
+  }),
 ]
