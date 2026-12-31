@@ -153,21 +153,24 @@ function ReviewSession({ build, now }: { build: () => ReviewItem[]; now: () => D
           <span aria-hidden="true">✕</span> Exit
         </Link>
         <p className={screen.barTitle}>Smart review</p>
+        {item && (
+          <HowItWorks
+            inBar
+            title="How smart review works"
+            steps={[
+              { text: 'Mistakes, and words and forms due today, from every chapter.' },
+              { text: 'Choose an answer.', keys: ['1–4'] },
+              { text: 'Submit it.', keys: ['Enter'] },
+              { text: 'For a word, show the meaning, then choose Again or Got it.', keys: ['Space', '1', '2'] },
+            ]}
+          />
+        )}
       </header>
 
       <main id="main" className={screen.main}>
         <h1 className={screen.visuallyHidden}>Smart review</h1>
         {item ? (
           <>
-            <HowItWorks
-              title="How smart review works"
-              steps={[
-                { text: 'Mistakes, and words and forms due today, from every chapter.' },
-                { text: 'Choose an answer.', keys: ['1–4'] },
-                { text: 'Submit it.', keys: ['Enter'] },
-                { text: 'For a word, show the meaning, then choose Again or Got it.', keys: ['Space', '1', '2'] },
-              ]}
-            />
             <p className={screen.meta} aria-live="polite">
               <span className={screen.num}>{queue.length}</span> left
             </p>

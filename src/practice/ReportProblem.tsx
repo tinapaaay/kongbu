@@ -34,7 +34,7 @@ export function ReportProblem({ item }: { item: ReportItem }) {
 
   if (Form) return <Form item={item} onClose={() => setForm(null)} />
   return (
-    <div>
+    <div style={{ marginLeft: 'calc(-1 * var(--spacing-sm))' }}>
       <button ref={buttonRef} type="button" className={buttons.quiet} onClick={() => void open()}>
         {reported ? '✓ Problem reported' : 'Report a problem'}
       </button>

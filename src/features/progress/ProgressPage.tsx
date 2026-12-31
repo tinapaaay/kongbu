@@ -81,7 +81,7 @@ export function ProgressPage({ now = () => new Date() }: { now?: () => Date }) {
             </p>
           ) : (
             <>
-              <p className={styles.meta}>Concepts with an open mistake at the end of each week. Fewer is better.</p>
+              <p className={styles.meta}>Concepts with open mistakes. Fewer is better.</p>
               <ColumnChart
                 label="Weak concepts by week"
                 nameHeading="Week"
@@ -97,7 +97,7 @@ export function ProgressPage({ now = () => new Date() }: { now?: () => Date }) {
               <h3 className={styles.subtitle}>Waiting longest</h3>
               <ul className={styles.list}>
                 {longest.slice(0, LONGEST_SHOWN).map(({ conceptId, since }) => (
-                  <li key={conceptId} className={styles.row}>
+                  <li key={conceptId} className={`${styles.row} ${styles.withButton}`}>
                     <span>
                       <span className={styles.strong} lang="ko">
                         {getConcept(conceptId)?.label ?? conceptId}
@@ -129,7 +129,6 @@ export function ProgressPage({ now = () => new Date() }: { now?: () => Date }) {
             </p>
           ) : (
             <>
-              <p className={styles.meta}>Days each week with a quiz, flashcards, form drills or an AI reply.</p>
               <ColumnChart
                 label="Study days by week"
                 nameHeading="Week"
@@ -160,8 +159,7 @@ function ScoreTrend({ exams, kind, empty }: { exams: ScorePoint[]; kind: 'practi
   return (
     <>
       <p className={styles.meta}>
-        {exams.length > shown.length ? `Your last ${shown.length} of ${exams.length} ${kind}s` : `Your ${exams.length} ${kind}s`}, oldest first
-        {isExam ? ', with the chapter number below each. Chapters differ, so a lower score isn’t always a step back.' : '.'}
+        {exams.length > shown.length ? `Your last ${shown.length} of ${exams.length} ${kind}s` : `Your ${exams.length} ${kind}s`}{isExam && ', by chapter'}
       </p>
       <ColumnChart
         label={isExam ? 'Practice exam scores' : 'Mock test scores'}

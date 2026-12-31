@@ -180,6 +180,25 @@ function DrillSession({ chapterNumber, titleKo, conceptId, drills, now }: DrillS
           <span className={styles.num}>{chapterNumber}</span> <span lang="ko">{titleKo}</span>
           <span className={styles.barSub}> · Form drills{concept && <> · <span lang="ko">{concept.label}</span></>}</span>
         </p>
+        {drill && (
+          <HowItWorks
+            inBar
+            title="How form drills work"
+            steps={
+              mode === 'type' && canType
+                ? [
+                    { text: 'Type the form, then submit it.', keys: ['Enter'] },
+                    { text: 'Forms you miss come back.' },
+                    { text: 'Go on.', keys: ['Enter'] },
+                  ]
+                : [
+                    { text: 'Choose the right form.', keys: ['1–4'] },
+                    { text: 'Submit it. Forms you miss come back.', keys: ['Enter'] },
+                    { text: 'Go on.', keys: ['Enter'] },
+                  ]
+            }
+          />
+        )}
       </header>
 
       <main id="main" className={styles.main}>
@@ -187,22 +206,6 @@ function DrillSession({ chapterNumber, titleKo, conceptId, drills, now }: DrillS
 
         {drill ? (
           <>
-            <HowItWorks
-              title="How form drills work"
-              steps={
-                mode === 'type' && canType
-                  ? [
-                      { text: 'Type the form, then submit it.', keys: ['Enter'] },
-                      { text: 'Forms you miss come back.' },
-                      { text: 'Go on.', keys: ['Enter'] },
-                    ]
-                  : [
-                      { text: 'Choose the right form.', keys: ['1–4'] },
-                      { text: 'Submit it. Forms you miss come back.', keys: ['Enter'] },
-                      { text: 'Go on.', keys: ['Enter'] },
-                    ]
-              }
-            />
             <div className={styles.metaRow}>
               <p className={styles.meta} aria-live="polite">
                 <span className={styles.num}>{queue.length}</span> {queue.length === 1 ? 'form' : 'forms'} left

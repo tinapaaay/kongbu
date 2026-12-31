@@ -35,7 +35,7 @@ export function StudyTile({ id, kind, labelKo, labelEn, description, stats, unit
       <ProgressMeter unit={unit} total={stats.total} learned={stats.learned} practicing={stats.practicing} />
       <Waiting stats={stats} plural={plural} />
       {stats.learned === 0 && stats.practicing > 0 && (
-        <p className={styles.description}>A {unit} counts as learned after you get it right on 3 different days.</p>
+        <p className={styles.description}>Learned means right on 3 different days.</p>
       )}
       <div className={styles.action}>
         <Link to={to} className={buttons.secondary}>

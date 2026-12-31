@@ -63,7 +63,7 @@ describe('Study with tutor', () => {
     view.unmount()
     renderApp(`/quiz/${study.id}`, { storage })
     expect(await screen.findByRole('region', { name: 'Answer feedback' })).toHaveTextContent(question.explanation)
-    expect(screen.getByRole('button', { name: 'Next question →' })).toBeEnabled()
+    expect(screen.getByRole('button', { name: 'Next →' })).toBeEnabled()
   })
 
   it('finishes with first-answer results and mistakes without creating an exam score', async () => {
@@ -78,7 +78,7 @@ describe('Study with tutor', () => {
       await user.click(within(screen.getByRole('group')).getByRole('radio', { name: choice.text }))
       await user.click(screen.getByRole('button', { name: 'Submit answer' }))
       expect(screen.getByRole('region', { name: 'Answer feedback' })).toHaveTextContent(i === 0 ? 'Not quite.' : 'Right.')
-      if (i < study.questionIds.length - 1) await user.click(screen.getByRole('button', { name: 'Next question →' }))
+      if (i < study.questionIds.length - 1) await user.click(screen.getByRole('button', { name: 'Next →' }))
     }
     await user.click(screen.getByRole('button', { name: 'Finish study' }))
     await screen.findByRole('heading', { name: '결과 Results', level: 1 })

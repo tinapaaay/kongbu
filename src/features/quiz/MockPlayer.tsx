@@ -166,7 +166,7 @@ export function MockPlayer({ initial, now = Date.now }: MockPlayerProps) {
         <StorageNotice />
         <h1 className={quiz.visuallyHidden}>Mock test</h1>
         <p className={`${quiz.meta} ${styles.rules}`}>
-          No feedback until you submit. The clock keeps running if you leave, and the test submits itself when time runs out.
+          The clock keeps running if you leave.
         </p>
 
         <div className={quiz.progressRow}>

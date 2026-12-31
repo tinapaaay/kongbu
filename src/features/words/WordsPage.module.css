@@ -13,6 +13,7 @@
 }
 
 .exit {
+  flex: none;
   display: inline-flex;
   align-items: center;
   gap: var(--spacing-sm);
@@ -32,6 +33,10 @@
 }
 
 .barTitle {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
   font-weight: 700;
 }
 

@@ -142,6 +142,17 @@ export function WordStudy({ title, exitTo, exitLabel, cards, now }: WordStudyPro
         <p className={styles.barTitle}>
           {title}
         </p>
+        {card && (
+          <HowItWorks
+            inBar
+            title="How flashcards work"
+            steps={[
+              { text: 'Hear the word.', keys: ['L'] },
+              { text: 'Show the meaning.', keys: ['Space'] },
+              { text: 'Again or Got it. Missed words come back.', keys: ['1', '2'] },
+            ]}
+          />
+        )}
       </header>
 
       <main id="main" className={styles.main}>
@@ -149,14 +160,6 @@ export function WordStudy({ title, exitTo, exitLabel, cards, now }: WordStudyPro
 
         {card ? (
           <>
-            <HowItWorks
-              title="How flashcards work"
-              steps={[
-                { text: 'Hear the word.', keys: ['L'] },
-                { text: 'Show the meaning.', keys: ['Space'] },
-                { text: 'Again or Got it. Missed words come back.', keys: ['1', '2'] },
-              ]}
-            />
             <div className={styles.topRow}>
               <p className={styles.meta} aria-live="polite">
                 <span className={styles.num}>{queue.length}</span> {queue.length === 1 ? 'card' : 'cards'} left

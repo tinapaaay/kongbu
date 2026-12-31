@@ -48,23 +48,25 @@ export function MyCardsPage({ now = () => new Date() }: { now?: () => Date }) {
     <>
       <PageHeader title="내 단어 카드" lang="ko" gloss="My flashcards" eyebrow="Practice" />
 
-      {cards.length > 0 && (
-        <section className={styles.panel} aria-labelledby="study-heading">
-          <h2 id="study-heading" className={styles.panelTitle}>
-            Study
-          </h2>
-          <ProgressMeter unit="card" total={stats.total} learned={stats.learned} practicing={stats.practicing} />
-          {toStudy > 0 ? (
-            <Link to="/practice/cards/study" className={buttons.primary}>
-              Study {cardCount(toStudy)}
-            </Link>
-          ) : (
-            <p className={styles.meta}>All caught up. Cards come back when it’s time.</p>
-          )}
-        </section>
-      )}
+      <div className={styles.columns}>
+        {cards.length > 0 && (
+          <section className={styles.panel} aria-labelledby="study-heading">
+            <h2 id="study-heading" className={styles.panelTitle}>
+              Study
+            </h2>
+            <ProgressMeter unit="card" total={stats.total} learned={stats.learned} practicing={stats.practicing} />
+            {toStudy > 0 ? (
+              <Link to="/practice/cards/study" className={buttons.primary}>
+                Study {cardCount(toStudy)}
+              </Link>
+            ) : (
+              <p className={styles.meta}>All caught up. Cards come back when it’s time.</p>
+            )}
+          </section>
+        )}
 
-      <ImportPanel now={now} />
+        <ImportPanel now={now} />
+      </div>
 
       {cards.length > 0 && (
         <section aria-labelledby="cards-heading">
@@ -116,7 +118,6 @@ function ImportPanel({ now }: { now: () => Date }) {
   const [state, setState] = useState<ImportState>({ step: 'choose' })
   const [saving, setSaving] = useState(false)
   const inputId = useId()
-  const hintId = useId()
   const confirmRef = useRef<HTMLParagraphElement>(null)
 
   const fail = (text: string, leftOut?: LeftOut[]) => setState({ step: 'choose', message: { kind: 'error', text: `${text} Nothing was added.` }, leftOut })
@@ -202,14 +203,10 @@ function ImportPanel({ now }: { now: () => Date }) {
               id={inputId}
               type="file"
               accept=".csv,.tsv,.txt,text/csv,text/tab-separated-values,text/plain"
-              aria-describedby={hintId}
               aria-invalid={state.message?.kind === 'error' ? true : undefined}
               onChange={(event) => void handleFile(event)}
               className={fileInput.file}
             />
-            <p id={hintId} className={styles.meta}>
-              The file is checked on this device before anything is added.
-            </p>
           </div>
         </>
       )}

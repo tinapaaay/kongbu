@@ -26,7 +26,7 @@ test('guided study checks one answer at a time and saves feedback across reloads
         expect(audit.violations.map((v) => v.id)).toEqual([])
       }
     }
-    if (i < 9) await page.getByRole('button', { name: 'Next question →' }).click()
+    if (i < 9) await page.getByRole('button', { name: 'Next →' }).click()
   }
   await page.getByRole('button', { name: 'Finish study' }).click()
   await expectHeading(page, 'Results')

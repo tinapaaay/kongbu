@@ -10,7 +10,7 @@ test('a backup downloaded in one browser restores in another', async ({ browser,
 
   await page.goto('/settings')
   await expectHeading(page, 'Settings')
-  await expect(page.getByText('Last backup: never')).toBeVisible()
+  await expect(page.getByText(/You haven't downloaded a backup yet/)).toBeVisible()
   const [download] = await Promise.all([
     page.waitForEvent('download'),
     page.getByRole('button', { name: 'Download backup' }).click(),

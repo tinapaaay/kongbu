@@ -128,7 +128,7 @@ export function SettingsPage({ download = downloadTextFile, now = systemNow }: S
             <strong>{count(data.attempts.length, 'answer', 'answers')}</strong>
           </p>
           <p className={styles.meta}>
-            Last backup: {data.lastBackupAt ? formatDate(data.lastBackupAt) : 'never'}. Includes AI chats, so keep the file private.
+            {!reminder && `Last backup: ${data.lastBackupAt ? formatDate(data.lastBackupAt) : 'never'}. `}Includes AI chats, so keep the file private.
           </p>
           {reminder && <p className={styles.reminder}>{backupReminderText(reminder)}</p>}
           <button type="button" className={buttons.primary} onClick={handleDownload}>

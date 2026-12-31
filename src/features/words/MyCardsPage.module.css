@@ -1,4 +1,12 @@
 /* DESIGN.md "My flashcards": white panels like Settings, a pale-blue confirm step, and a plain list of cards. */
+/* Side by side when there is room, one under the other on a phone. */
+.columns {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 420px), 1fr));
+  gap: 0 var(--spacing-lg);
+  align-items: start;
+}
+
 .panel {
   display: grid;
   /* minmax(0, 1fr): the file picker may shrink, so it never widens a phone page. */

@@ -92,7 +92,7 @@ describe('Mistake Review: list', () => {
     const word = { id: 'w1', cardId: 'ch11.빗자루', chapterId: 'ch11', result: 'again' as const, reviewedAt: daysAgo(3) }
     await openMistakes('/practice/mistakes', storageWith({ wordReviews: [word] }))
     expect(screen.getByRole('link', { name: 'Start smart review' })).toBeInTheDocument()
-    expect(screen.getByText(/words and forms that are due, from every chapter/)).toBeInTheDocument()
+    expect(screen.getByText(/Words and forms due today, from every chapter/)).toBeInTheDocument()
     expect(screen.getByText(/No mistakes yet/)).toBeInTheDocument()
   })
 
