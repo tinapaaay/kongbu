@@ -63,6 +63,7 @@ export function withoutReceipts(data: LearnerData): LearnerData {
   return {
     ...data, sessions: unsent(data.sessions), attempts: unsent(data.attempts),
     visitRecords: unsent(data.visitRecords), cardRecords: unsent(data.cardRecords),
+    wordReviews: unsent(data.wordReviews), drillReviews: unsent(data.drillReviews),
   }
 }
 

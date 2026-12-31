@@ -166,6 +166,8 @@ export const wordReviewSchema = z.object({
   chapterId: cardSourceSchema,
   result: z.enum(['again', 'got-it']),
   reviewedAt: isoDateTime,
+  /** When the learner's account received it. Missing means not sent yet (version 15). */
+  serverReceivedAt: isoDateTime.optional(),
 })
 export type WordReview = z.infer<typeof wordReviewSchema>
 
@@ -185,6 +187,8 @@ export const drillReviewSchema = z.object({
    * older tab drops it, only the word "typed" is lost; the answer, its result and the schedule stay the same.
    */
   mode: z.literal('typed').optional(),
+  /** When the learner's account received it. Missing means not sent yet (version 15). */
+  serverReceivedAt: isoDateTime.optional(),
 })
 export type DrillReview = z.infer<typeof drillReviewSchema>
 
@@ -207,7 +211,7 @@ export const visitRecordSchema = z.object({
 export type VisitRecord = z.infer<typeof visitRecordSchema>
 
 export const learnerDataSchema = z.object({
-  schemaVersion: z.literal(14),
+  schemaVersion: z.literal(15),
   chapterVisits: z.record(z.string(), chapterVisitSchema),
   visitRecords: z.array(visitRecordSchema),
   /** The unfinished practice exam, if any. */
@@ -247,7 +251,7 @@ export type LearnerData = z.infer<typeof learnerDataSchema>
 /** A brand-new learner: no visits, no quizzes, no attempts, no flashcard or drill reviews. */
 export function emptyLearnerData(): LearnerData {
   return {
-    schemaVersion: 14,
+    schemaVersion: 15,
     visitRecords: [],
     chapterVisits: {},
     activeSession: null,

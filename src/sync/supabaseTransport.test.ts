@@ -91,3 +91,16 @@ it('sends and reads own flashcards, added and removed, in their own table', asyn
   expect(result.cardRecords).toEqual(cardRecords.map((r) => ({ ...r, serverReceivedAt: '2026-11-21T10:00:00.123456Z' })))
   expect(result.skipped).toBe(0)
 })
+
+it('sends and reads flashcard and drill reviews, each in their own table', async () => {
+  const reviewedAt = '2026-12-01T03:00:00.000Z'
+  const word = { id: 'w1', cardId: 'ch11:개다', chapterId: 'ch11', result: 'got-it' as const, reviewedAt }
+  const drill = { id: 'd1', drillId: 'ch11-d001', chapterId: 'ch11', conceptId: 'grammar.eul-geyo', chosen: '할게요', correct: true, reviewedAt, mode: 'typed' as const }
+  const row = <T extends { id: string }>(payload: T) => [{ id: payload.id, payload, received_at: at }]
+  const client = fakeClient({ learner_word_reviews: row(word), learner_drill_reviews: row(drill) })
+  const result = await createSupabaseTransport(client).exchange('learner', { ...emptyLearnerData(), wordReviews: [word], drillReviews: [drill] })
+  const serverReceivedAt = '2026-11-21T10:00:00.123456Z'
+  expect(result.wordReviews).toEqual([{ ...word, serverReceivedAt }])
+  expect(result.drillReviews).toEqual([{ ...drill, serverReceivedAt }])
+  expect(result.skipped).toBe(0)
+})

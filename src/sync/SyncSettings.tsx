@@ -116,7 +116,7 @@ export function SyncSettings() {
     {!cloud.configured ? <p className={styles.meta}>Cloud sync is not set up yet.</p>
       : cloud.email ? <>
         <p className={styles.meta}>Signed in as {cloud.email}</p>
-        <p role="status" className={styles.meta}>{cloud.status.state === 'synced' ? 'Chapter quizzes, answers, visits, and your own flashcards synced.'
+        <p role="status" className={styles.meta}>{cloud.status.state === 'synced' ? 'Chapter quizzes, answers, visits, flashcards, and reviews synced.'
           : cloud.status.message ?? `${cloud.status.pending} records waiting to sync.`}</p>
         <div className={styles.row}>
           <button className={buttons.primary} disabled={busy || cloud.status.state === 'syncing'} onClick={() => void run(cloud.sync, '')}>Sync now</button>
@@ -146,7 +146,7 @@ export function SyncSettings() {
         </>}
         <details>
           <summary className={styles.label}>What syncs</summary>
-          <p className={styles.meta}>Chapter quizzes, answers, visits, and your flashcards. Unfinished quizzes, mock results, flashcard and drill reviews, AI chats, and saved corrections stay on this device; a backup moves those.</p>
+          <p className={styles.meta}>Chapter quizzes, answers, visits, your flashcards, and reviews. Unfinished quizzes, mock results, AI chats, and saved corrections stay on this device; a backup moves those.</p>
         </details>
         <DeleteAccount busy={busy} onDelete={() => run(cloud.deleteAccount, 'Account deleted, with everything synced to it. Your progress is still on this device.')} />
       </> : sentTo ? <form onSubmit={verify} className={styles.form}>
