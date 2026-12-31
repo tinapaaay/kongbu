@@ -57,7 +57,6 @@ export function SettingsPage({ download = downloadTextFile, now = systemNow }: S
   }, [restore.step])
   const [downloaded, setDownloaded] = useState(false)
   const fileInputId = useId()
-  const fileHintId = useId()
 
   // Read the clock once when the page opens, not on every render.
   const [openedAt] = useState(now)
@@ -103,19 +102,15 @@ export function SettingsPage({ download = downloadTextFile, now = systemNow }: S
     <>
       <PageHeader title="설정" lang="ko" gloss="Settings" />
       <div className={styles.explainer}>
-        <p className={styles.strong}>Your progress is saved on this device first, with optional account sync.</p>
-        <p>
-          Chrome and Safari keep separate copies, and Safari may delete a site's data after about 7 days without a
-          visit. Download a backup to keep your progress safe or to move it to another browser.
-        </p>
         {appleBrowserTab ? (
           <p>
-            <strong>On iPhone or iPad, use Kongbu from your Home Screen</strong> (Share → Add to Home Screen). Safari
-            doesn't clear the Home Screen app's progress. The app keeps its own copy, so download a backup here first and
-            restore it there.
+            <strong>Add Kongbu to your Home Screen</strong> (Share → Add to Home Screen) so Safari doesn't clear your
+            progress. Download a backup here first, then restore it there.
           </p>
+        ) : persisted ? (
+          <p>Your progress is saved in this browser.</p>
         ) : (
-          persisted && <p>This browser has agreed to keep your progress and won't clear it to free up space.</p>
+          <p>Your progress is saved in this browser. Safari may clear it after about 7 days without a visit, so keep a backup.</p>
         )}
         <StorageUse bytes={savedSizeBytes(data)} />
       </div>
@@ -125,19 +120,12 @@ export function SettingsPage({ download = downloadTextFile, now = systemNow }: S
           <h2 id="backup-heading" className={styles.panelTitle}>
             Download backup
           </h2>
-          <p className={styles.body}>
-            Saves all your progress as one file: quizzes, answers, flashcard and drill reviews, chapter visits, AI tutor conversations, saved corrections, and your own flashcards.
-          </p>
-          <p className={styles.meta}>The file can contain what you wrote to the tutor, so keep it private.</p>
           <p className={styles.meta}>
-            This browser has{' '}
-            <strong>{count(data.sessions.filter((s) => !isSmartReview(s)).length, 'quiz', 'quizzes')}</strong> and{' '}
-            <strong>{count(data.attempts.length, 'answer', 'answers')}</strong> saved
-            {/* The same total as the Forget step, which also counts visits, reviews, and other study data. */}
-            {deviceProgress.records > 0 && ` (${count(deviceProgress.records, 'record', 'records')} in all, with visits and other study data)`}.
+            <strong>{count(data.sessions.filter((s) => !isSmartReview(s)).length, 'quiz', 'quizzes')}</strong> ·{' '}
+            <strong>{count(data.attempts.length, 'answer', 'answers')}</strong>
           </p>
           <p className={styles.meta}>
-            Last backup: {data.lastBackupAt ? formatDate(data.lastBackupAt) : 'never'}
+            Last backup: {data.lastBackupAt ? formatDate(data.lastBackupAt) : 'never'}. Includes AI chats, so keep the file private.
           </p>
           {reminder && <p className={styles.reminder}>{backupReminderText(reminder)}</p>}
           <button type="button" className={buttons.primary} onClick={handleDownload}>
@@ -154,7 +142,7 @@ export function SettingsPage({ download = downloadTextFile, now = systemNow }: S
           <h2 id="restore-heading" className={styles.panelTitle}>
             Restore from backup
           </h2>
-          <p className={styles.body}>Adds missing records from the backup. Existing records and unfinished work on this device are kept.</p>
+          <p className={styles.body}>Adds what’s missing. Nothing here is replaced.</p>
 
           {restore.step === 'confirm' ? (
             <div role="group" aria-labelledby={`${fileInputId}-question`} aria-describedby={`${fileInputId}-details`} className={styles.confirm}>
@@ -190,14 +178,10 @@ export function SettingsPage({ download = downloadTextFile, now = systemNow }: S
                 ref={fileRef}
                 type="file"
                 accept="application/json,.json"
-                aria-describedby={fileHintId}
                 aria-invalid={restore.step === 'error' ? true : undefined}
                 onChange={handleFile}
                 className={fileInput.file}
               />
-              <p id={fileHintId} className={styles.meta}>
-                The file is checked before anything changes.
-              </p>
             </div>
           )}
 
@@ -226,9 +210,9 @@ export function SettingsPage({ download = downloadTextFile, now = systemNow }: S
           About Kongbu
         </h2>
         <p className={styles.body}>
-          Kongbu (<span lang="ko">공부</span>, “study”) is an unofficial review app for the EPS-TOPIK, based on the
-          Standard Korean Language Textbook. It is not made by or affiliated with HRD Korea, and its practice questions
-          are original, not real exam questions.
+          An unofficial review app for the EPS-TOPIK, based on the Standard Korean Language Textbook. Not affiliated with
+          HRD Korea. The practice questions are original, not real exam questions. AI practice sends the chosen chapter
+          and your messages to Google Gemini.
         </p>
       </section>
     </>
@@ -248,7 +232,7 @@ function StorageUse({ bytes }: { bytes: number }) {
       <span className={styles.num}>{formatBytes(STORAGE_BUDGET_BYTES)}</span> this browser allows.
     </>
   )
-  if (level === 'ok') return <p className={styles.storageUse}>{used}</p>
+  if (level === 'ok') return null
   return (
     <p className={styles.storageWarning} role={level === 'nearly-full' ? 'alert' : undefined}>
       <strong>{level === 'nearly-full' ? 'Storage is nearly full.' : 'Storage is filling up.'}</strong> {used} Download a

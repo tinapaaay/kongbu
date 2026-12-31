@@ -150,13 +150,11 @@ export function WordStudy({ title, exitTo, exitLabel, cards, now }: WordStudyPro
         {card ? (
           <>
             <HowItWorks
-              id="flashcards"
               title="How flashcards work"
               steps={[
-                { text: 'Look at the word and say its meaning to yourself.' },
-                { text: 'Hear the word whenever the Korean is showing.', keys: ['L'] },
-                { text: 'Show the meaning to check.', keys: ['Space'] },
-                { text: 'Choose Again if you missed it, or Got it if you knew it. Missed words come back before you finish.', keys: ['1', '2'] },
+                { text: 'Hear the word.', keys: ['L'] },
+                { text: 'Show the meaning.', keys: ['Space'] },
+                { text: 'Again or Got it. Missed words come back.', keys: ['1', '2'] },
               ]}
             />
             <div className={styles.topRow}>

@@ -73,18 +73,6 @@
   line-height: 1.5;
 }
 
-/* What sync covers, as two short groups. */
-.scope {
-  margin: 0;
-  display: grid;
-  gap: var(--spacing-sm);
-  line-height: 1.5;
-}
-
-.scope dd {
-  margin: 0;
-}
-
 .meta strong {
   color: var(--color-on-surface);
 }
@@ -167,12 +155,6 @@
 }
 
 /* DESIGN.md "Storage use": a quiet line, or a word-bank yellow warning from 70% full. */
-.storageUse {
-  color: var(--color-secondary);
-  font-size: 14px;
-  line-height: 1.5;
-}
-
 .storageWarning {
   background: var(--color-word-bank);
   border-radius: var(--rounded-sm);

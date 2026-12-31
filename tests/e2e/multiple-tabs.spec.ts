@@ -9,14 +9,14 @@ test('an old tab does not erase a quiz finished in another tab', async ({ contex
   // Tab A opens first, before any quiz exists, and is then left alone.
   await page.goto('/settings')
   await expectHeading(page, 'Settings')
-  await expect(page.getByText(/This browser has 0 quizzes/)).toBeVisible()
+  await expect(page.getByText(/0 quizzes ·/)).toBeVisible()
 
   // Tab B takes a whole exam.
   const tabB = await context.newPage()
   await takeQuickExam(tabB)
 
   // Tab A notices without a reload, because the browser tells it another tab saved.
-  await expect(page.getByText(/This browser has 1 quiz and 10 answers/)).toBeVisible()
+  await expect(page.getByText(/1 quiz · 10 answers/)).toBeVisible()
 
   // The learner then uses the old tab. Its save must keep tab B's quiz.
   await page.getByRole('link', { name: 'Learn' }).first().click()

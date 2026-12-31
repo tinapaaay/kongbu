@@ -86,7 +86,7 @@ test('Gemini quota errors preserve the unsent reply and stop without automatic r
     }
   })
   await page.goto('/learn/16/tutor')
-  await expect(page.getByText('Google may use free-tier conversations', { exact: false })).toBeVisible()
+  await expect(page.getByText('Google Gemini, which may use them to improve its products', { exact: false })).toBeVisible()
   await page.getByLabel('Practice mode').selectOption('roleplay')
   await page.getByRole('button', { name: 'Start AI practice' }).click()
   await page.getByLabel('Your reply in Korean').fill('저렴한 원룸을 찾고 있어요.')

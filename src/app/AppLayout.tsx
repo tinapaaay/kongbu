@@ -82,7 +82,7 @@ export function AppLayout() {
       <footer className={styles.footer}>
         <SyncIndicator />
         <p>
-          Unofficial study app, not affiliated with HRD Korea. Progress is saved in this browser, with optional account sync. AI practice sends the chosen chapter and conversation to Google Gemini. <Link to="/settings#about-heading">About Kongbu</Link>
+          Unofficial study app. <Link to="/settings#about-heading">About Kongbu</Link>
         </p>
       </footer>
 

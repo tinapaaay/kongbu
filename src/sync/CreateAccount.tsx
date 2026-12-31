@@ -26,9 +26,9 @@ export function CreateAccount({ busy, initialEmail, onCreate, onCancel }: {
       <label htmlFor={`${id}-password`} className={styles.label}>New password</label>
       <input id={`${id}-password`} className={styles.email} type="password" autoComplete="new-password" minLength={MIN_PASSWORD_LENGTH} required
         aria-describedby={`${id}-hint`} value={password} onChange={(event) => setPassword(event.target.value)} />
-      <p id={`${id}-hint`} className={styles.meta}>At least {MIN_PASSWORD_LENGTH} characters. Don’t reuse one from another site.</p>
+      <p id={`${id}-hint`} className={styles.meta}>At least {MIN_PASSWORD_LENGTH} characters.</p>
     </div>
-    <p className={styles.meta}>Your account stores your email address and the progress that syncs. You can delete it here at any time.</p>
+    <p className={styles.meta}>We store your email and synced progress. You can delete your account at any time.</p>
     <div className={styles.row}>
       <button type="submit" className={buttons.primary} disabled={busy}>{busy ? 'Creating…' : 'Create account'}</button>
       <button type="button" className={buttons.secondary} disabled={busy} onClick={onCancel}>I already have an account</button>

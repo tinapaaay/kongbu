@@ -98,13 +98,12 @@ function ListeningSession({ chapterNumber, titleKo, items }: { chapterNumber: nu
         {item ? (
           <>
             <HowItWorks
-              id="listening"
               title="How listening works"
               steps={[
-                { text: 'Press Play to hear the Korean. Play it as often as you like, at Slow or Normal speed.' },
-                { text: 'Choose your answer. You can change it until you submit.', keys: ['1–4'] },
-                { text: 'Submit it to see the result and the script.', keys: ['Enter'] },
-                { text: 'Go on to the next one.', keys: ['Enter'] },
+                { text: 'Play the Korean as often as you like.' },
+                { text: 'Choose an answer.', keys: ['1–4'] },
+                { text: 'Submit it.', keys: ['Enter'] },
+                { text: 'Go on.', keys: ['Enter'] },
               ]}
             />
             <p className={drill.meta}>
@@ -135,8 +134,7 @@ function ListeningSession({ chapterNumber, titleKo, items }: { chapterNumber: nu
                 <p className={styles.assist}>
                   <button type="button" className={`${buttons.textButton} ${styles.scriptButton}`} onClick={() => setScriptOpen(true)}>
                     Read the script instead
-                  </button>{' '}
-                  For when you can’t listen. Counted separately from listening.
+                  </button>
                 </p>
               )}
             </fieldset>

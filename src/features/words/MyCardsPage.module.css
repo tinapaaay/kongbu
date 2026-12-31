@@ -1,9 +1,4 @@
 /* DESIGN.md "My flashcards": white panels like Settings, a pale-blue confirm step, and a plain list of cards. */
-.intro {
-  max-width: 68ch;
-  margin-bottom: var(--spacing-lg);
-}
-
 .panel {
   display: grid;
   /* minmax(0, 1fr): the file picker may shrink, so it never widens a phone page. */

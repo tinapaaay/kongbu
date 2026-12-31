@@ -94,8 +94,8 @@ export function DashboardPage() {
             ) : (
               <p className={styles.meta}>
                 {hasQuizzes
-                  ? 'No open mistakes. Every concept you missed has since been answered correctly.'
-                  : 'Concepts you miss will appear here after your first practice exam.'}
+                  ? 'No open mistakes.'
+                  : 'Concepts you miss will appear here.'}
               </p>
             )}
             <SmartReviewRow data={data} today={today} />
@@ -227,7 +227,7 @@ function MockTestBox({ data }: { data: Parameters<typeof chapterProgress>[1] }) 
           ? 'You have an unfinished mock test. Its clock is still running.'
           : latest
             ? <>Last mock test <span className={styles.num}>{latest.correctCount}/{latest.totalCount}</span> ({percent({ correct: latest.correctCount, total: latest.totalCount })}%)</>
-            : `${MOCK_SIZE} questions from several chapters in ${MOCK_MINUTES} minutes, against the clock.`}
+            : `${MOCK_SIZE} questions · ${MOCK_MINUTES} minutes`}
       </p>
       <Link to={data.mockSession ? `/mock/${data.mockSession.id}` : '/mock'} className={`${buttons.secondary} ${styles.start}`}>
         {data.mockSession ? 'Resume mock test' : 'Start a mock test'}
@@ -327,7 +327,7 @@ function NextStepPanel({ step }: { step: NextStep }) {
         {/* A new learner may already be partway through the book, so Chapter 1 is only a suggestion. */}
         {step.kind === 'start-chapter' && step.newLearner && (
           <p className={styles.meta}>
-            Already further in the book? <Link to="/learn">Choose your chapter</Link>
+            <Link to="/learn">Choose your chapter</Link>
           </p>
         )}
         {step.kind === 'resume-quiz' && step.alsoUnfinished && (
@@ -368,7 +368,7 @@ function describeStep(step: NextStep) {
       return {
         label: step.progress.status === 'visited' ? 'Continue' : 'Start here',
         title: `${step.chapter.number} ${step.chapter.titleKo}`,
-        detail: `${step.chapter.titleEn} · Book ${step.chapter.textbookRef.volume}, p.${step.chapter.textbookRef.page}. Read the chapter, then take a 10-question practice exam.`,
+        detail: `${step.chapter.titleEn} · Book ${step.chapter.textbookRef.volume}, p.${step.chapter.textbookRef.page}`,
         action: `Open Chapter ${step.chapter.number}`,
         to: `/learn/${step.chapter.number}`,
       }

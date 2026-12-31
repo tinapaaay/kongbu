@@ -38,8 +38,8 @@ const backupWithProgress = createBackup(
 describe('Settings: backup', () => {
   it('explains that progress lives in this browser only', async () => {
     await renderSettings()
-    expect(screen.getByText(/saved on this device first/)).toBeInTheDocument()
-    expect(screen.getByText('Last backup: never')).toBeInTheDocument()
+    expect(screen.getByText(/Your progress is saved in this browser/)).toBeInTheDocument()
+    expect(screen.getByText(/Last backup: never/)).toBeInTheDocument()
   })
 
   it('says plainly when no backup was ever made, or how old the last one is', async () => {
@@ -88,7 +88,7 @@ describe('Settings: restore', () => {
     expect(await screen.findByRole('status')).toHaveTextContent('Progress restored: 1 quiz and 2 answers')
     expect(screen.getByText(/Progress restored/)).toHaveFocus()
     expect(savedData(storage).attempts).toHaveLength(2)
-    expect(screen.getByText(/This browser has/)).toHaveTextContent('1 quiz and 2 answers saved (3 records in all')
+    expect(screen.getByText(/^Last backup/).previousElementSibling).toHaveTextContent('1 quiz · 2 answers')
   })
 
   it('changes nothing when cancelled', async () => {
@@ -155,8 +155,8 @@ describe('Settings: keeping progress safe', () => {
     const agent = vi.spyOn(navigator, 'userAgent', 'get').mockReturnValue(IPHONE)
     try {
       await renderSettings()
-      expect(screen.getByText(/use Kongbu from your Home Screen/)).toBeInTheDocument()
-      expect(screen.getByText(/download a backup here first and restore it there/)).toBeInTheDocument()
+      expect(screen.getByText(/Add Kongbu to your Home Screen/)).toBeInTheDocument()
+      expect(screen.getByText(/Download a backup here first, then restore it there/)).toBeInTheDocument()
     } finally {
       agent.mockRestore()
     }
@@ -165,14 +165,14 @@ describe('Settings: keeping progress safe', () => {
   it('says nothing extra on other browsers that have not promised to keep the data', async () => {
     await renderSettings()
     expect(screen.queryByText(/Home Screen/)).not.toBeInTheDocument()
-    expect(screen.queryByText(/agreed to keep your progress/)).not.toBeInTheDocument()
+    expect(screen.getByText(/Safari may clear it/)).toBeInTheDocument()
   })
 
-  it('says so when the browser has agreed to keep the data', async () => {
+  it('leaves out the warning when the browser has agreed to keep the data', async () => {
     Object.defineProperty(navigator, 'storage', { value: { persisted: async () => true }, configurable: true })
     try {
       await renderSettings()
-      expect(await screen.findByText(/agreed to keep your progress/)).toBeInTheDocument()
+      await vi.waitFor(() => expect(screen.queryByText(/Safari may clear it/)).not.toBeInTheDocument())
     } finally {
       Reflect.deleteProperty(navigator, 'storage')
     }

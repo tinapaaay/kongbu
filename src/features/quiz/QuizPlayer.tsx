@@ -156,24 +156,19 @@ export function QuizPlayer({ initial }: { initial: ActiveSession }) {
         <h1 className={guided ? styles.studyTitle : styles.visuallyHidden}>{kind}</h1>
         {guided ? (
           <HowItWorks
-            id="tutor"
-            done={index !== initial.currentIndex}
             title="How Study with tutor works"
             steps={[
               { text: 'Choose an answer.', keys: ['1–4'] },
-              { text: 'Submit it to see the right answer and why. You can change it until then. The explanations are Kongbu’s own, not AI.' },
-              { text: 'Go on to the next question. Finish after the last one.' },
+              { text: 'Submit it to see the right answer and why.' },
             ]}
           />
         ) : (
           <HowItWorks
-            id="quiz"
-            done={index !== initial.currentIndex}
             title="How a quiz works"
             steps={[
               { text: 'Choose an answer.', keys: ['1–4'] },
-              { text: 'Move between questions with Next and Previous, or tap a question number.', keys: ['←', '→'] },
-              { text: 'Submit when you’re done. Answers and explanations appear after you submit.' },
+              { text: 'Move between questions.', keys: ['←', '→'] },
+              { text: 'Submit to see the answers.' },
             ]}
           />
         )}

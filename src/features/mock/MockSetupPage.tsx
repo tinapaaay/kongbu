@@ -88,7 +88,7 @@ export function MockSetupPage() {
       <PageHeader title="모의시험" lang="ko" gloss="Mock test" eyebrow="Practice" />
       <PracticeTabs current="mock" />
       <p className={styles.intro}>
-        {MOCK_SIZE} reading questions from the chapters you choose, in {MOCK_MINUTES} minutes.
+        {MOCK_SIZE} questions · {MOCK_MINUTES} minutes · no pause
       </p>
 
       <section className={styles.box} aria-labelledby="mock-start-heading">
@@ -142,12 +142,7 @@ export function MockSetupPage() {
                 ))}
               </fieldset>
             </details>
-            <ul className={styles.rules}>
-              <li>Questions are spread evenly across the chapters you choose and their topics.</li>
-              <li>No right or wrong is shown until you submit. Unanswered questions count as wrong.</li>
-              <li>There is no pause. The clock keeps running if you leave, and the test submits itself when time runs out.</li>
-              <li>Practice only, not an official EPS-TOPIK exam. It doesn't change chapter mastery, but missed questions appear in Mistakes.</li>
-            </ul>
+            <p className={styles.meta}>Practice only, not an official EPS-TOPIK exam.</p>
             <div className={styles.startBar}>
               {problem && (
                 <p role="alert" className={styles.problem}>

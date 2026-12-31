@@ -129,7 +129,7 @@ export function SyncSettings() {
             <label htmlFor={`${id}-new`} className={styles.label}>New password</label>
             <input id={`${id}-new`} ref={newPasswordRef} className={styles.email} type="password" autoComplete="new-password" minLength={MIN_PASSWORD_LENGTH} required
               aria-describedby={`${id}-new-hint`} value={newPassword} onChange={(event) => setNewPassword(event.target.value)} />
-            <p id={`${id}-new-hint`} className={styles.meta}>At least {MIN_PASSWORD_LENGTH} characters. Don’t reuse one from another site.</p>
+            <p id={`${id}-new-hint`} className={styles.meta}>At least {MIN_PASSWORD_LENGTH} characters.</p>
           </div>
           <div className={styles.field}>
             <label htmlFor={`${id}-repeat`} className={styles.label}>New password again</label>
@@ -141,10 +141,13 @@ export function SyncSettings() {
             <button type="button" className={buttons.secondary} disabled={busy} onClick={() => { closePassword(); setError('') }}>Cancel</button>
           </div>
         </form> : <>
-          <p className={styles.meta}>To sign in on another device, such as your iPhone, set a password here first. Then use it there with the same email.</p>
+          <p className={styles.meta}>Use a password to sign in on your other devices.</p>
           <button ref={openPasswordRef} type="button" className={buttons.secondary} disabled={busy} onClick={() => { setMessage(''); setError(''); setSettingPassword(true) }}>Set or change password</button>
         </>}
-        <p className={styles.meta}>This browser keeps your progress after sign-out. To clear it, sign out, then choose “Forget this device’s progress” in Settings.</p>
+        <details>
+          <summary className={styles.label}>What syncs</summary>
+          <p className={styles.meta}>Chapter quizzes, answers, visits, and your flashcards. Unfinished quizzes, mock results, flashcard and drill reviews, AI chats, and saved corrections stay on this device; a backup moves those.</p>
+        </details>
         <DeleteAccount busy={busy} onDelete={() => run(cloud.deleteAccount, 'Account deleted, with everything synced to it. Your progress is still on this device.')} />
       </> : sentTo ? <form onSubmit={verify} className={styles.form}>
         <p className={styles.meta}>Enter the code from the email sent to {sentTo}. Type it here, in the app you want to sync.</p>
@@ -159,21 +162,6 @@ export function SyncSettings() {
         </div>
       </form> : creating ? <CreateAccount busy={busy} initialEmail={email} onCreate={createAccount} onCancel={() => { setMessage(''); setError(''); setCreating(false) }} />
       : <form onSubmit={signIn} className={styles.form}>
-        <dl className={styles.scope}>
-          <div>
-            <dt className={styles.label}>Syncs</dt>
-            <dd>Completed chapter quizzes, answers, chapter visits, and the flashcards you imported</dd>
-          </div>
-          <div>
-            <dt className={styles.label}>Stays on this device</dt>
-            <dd>Unfinished quizzes, mock results, flashcard and drill reviews, AI chats, and saved corrections. Use a backup to move these.</dd>
-          </div>
-        </dl>
-        {cloud.google && <button type="button" className={buttons.secondary} disabled={busy} onClick={() => void run(cloud.signInWithGoogle)}>Continue with Google</button>}
-        {cloud.signUp ? <>
-          <p className={styles.body}><strong>First time here?</strong> Create an account with your email{cloud.google ? ', or continue with Google' : ''}.</p>
-          <button ref={openCreateRef} type="button" className={buttons.secondary} disabled={busy} onClick={() => { setMessage(''); setError(''); setCreating(true) }}>Create an account</button>
-        </> : <p className={styles.body}><strong>First time here?</strong> Enter your email, then choose “Email me a sign-in {cloud.emailCodes ? 'code' : 'link'}”. You can set a password after you sign in.</p>}
         <div className={styles.field}>
           <label htmlFor={`${id}-email`} className={styles.label}>Email address</label>
           <input id={`${id}-email`} ref={emailField} className={styles.email} type="email" autoComplete="username" required value={email} onChange={(event) => setEmail(event.target.value)} />
@@ -183,10 +171,10 @@ export function SyncSettings() {
           <input id={`${id}-password`} className={styles.email} type="password" autoComplete="current-password" required value={password} onChange={(event) => setPassword(event.target.value)} />
         </div>
         <button type="submit" className={buttons.primary} disabled={busy}>{busy ? 'Please wait…' : 'Sign in'}</button>
-        <p className={styles.meta}>
-          No password yet, or forgot it? Get a sign-in {cloud.emailCodes ? 'code' : 'link'} by email instead.
-          {!cloud.emailCodes && ' On an iPhone the link opens in Safari, not the Home Screen app, so use a computer for this step.'}
-        </p>
+        {cloud.google && <button type="button" className={buttons.secondary} disabled={busy} onClick={() => void run(cloud.signInWithGoogle)}>Continue with Google</button>}
+        {cloud.signUp && <button ref={openCreateRef} type="button" className={buttons.secondary} disabled={busy} onClick={() => { setMessage(''); setError(''); setCreating(true) }}>Create an account</button>}
+        {/* The link opens in the browser, not in an iPhone Home Screen app, which keeps its own storage. */}
+        <p className={styles.meta}>{cloud.signUp ? 'Forgot your password?' : 'First time, or forgot your password?'}{!cloud.emailCodes && ' Open the emailed link on a computer.'}</p>
         <button type="button" className={buttons.secondary} disabled={busy} onClick={sendEmail}>Email me a sign-in {cloud.emailCodes ? 'code' : 'link'}</button>
       </form>}
     {cloud.linkProblem && !cloud.email && !error && !message && <p role="alert" className={styles.error}>{cloud.linkProblem}</p>}
