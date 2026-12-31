@@ -98,7 +98,7 @@ describe('Smart Review', () => {
 
   it('is not offered to a new learner', async () => {
     renderApp('/')
-    await screen.findByRole('heading', { level: 1, name: '오늘의 공부' })
+    await screen.findByRole('heading', { level: 1, name: "오늘의 공부 Today's study" })
     expect(screen.queryByRole('link', { name: 'Start smart review' })).not.toBeInTheDocument()
   })
 })

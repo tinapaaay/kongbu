@@ -46,7 +46,7 @@ export function MyCardsPage({ now = () => new Date() }: { now?: () => Date }) {
 
   return (
     <>
-      <PageHeader title="My flashcards" eyebrow="Practice" />
+      <PageHeader title="내 단어 카드" lang="ko" gloss="My flashcards" eyebrow="Practice" />
       <p className={styles.intro}>
         Words of your own, studied on the same schedule as chapter words. They are saved in this browser and in your
         backups. If you sign in to sync, the cards are copied to your other devices, but each device keeps its own review
@@ -173,7 +173,7 @@ function ImportPanel({ now }: { now: () => Date }) {
           <p ref={confirmRef} tabIndex={-1} className={styles.strong}>
             Add {cardCount(state.cards.length)} from {state.fileName}?
           </p>
-          <p className={styles.meta}>
+          <p>
             {state.leftOut.length > 0
               ? `${state.leftOut.length} ${state.leftOut.length === 1 ? 'line' : 'lines'} can’t be added. To add everything, cancel, fix the file and choose it again.`
               : 'Every line in the file can be added.'}{' '}
@@ -190,7 +190,7 @@ function ImportPanel({ now }: { now: () => Date }) {
         </div>
       ) : (
         <>
-          <p className={styles.meta}>
+          <p>
             Make a spreadsheet with two columns and save it as CSV. The first line must be <code>korean,english</code>, then
             one word per line. Put a meaning that contains a comma in quotation marks.
           </p>

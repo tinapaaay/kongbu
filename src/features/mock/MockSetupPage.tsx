@@ -3,6 +3,7 @@ import { Link, useNavigate } from 'react-router'
 import buttons from '../../components/buttons.module.css'
 import { formatDate } from '../../components/formatDate'
 import { PageHeader } from '../../components/PageHeader'
+import { PracticeTabs } from '../../practice/PracticeTabs'
 import { chapters, forgetFailedChapters, loadChapterContent } from '../../content'
 import type { Chapter, ChapterId } from '../../content/schemas'
 import { useLearnerData } from '../../data/learnerDataContext'
@@ -84,7 +85,11 @@ export function MockSetupPage() {
 
   return (
     <>
-      <PageHeader title="Mock test" gloss={`${MOCK_SIZE} reading questions from the chapters you choose, in ${MOCK_MINUTES} minutes.`} />
+      <PageHeader title="모의시험" lang="ko" gloss="Mock test" eyebrow="Practice" />
+      <PracticeTabs current="mock" />
+      <p className={styles.intro}>
+        {MOCK_SIZE} reading questions from the chapters you choose, in {MOCK_MINUTES} minutes.
+      </p>
 
       <section className={styles.box} aria-labelledby="mock-start-heading">
         {pending ? (
@@ -130,7 +135,9 @@ export function MockSetupPage() {
                   <label key={chapter.id} className={styles.chapter}>
                     <input type="checkbox" checked={chosen.has(chapter.id)} onChange={() => toggle(chapter.id)} />
                     <span className={styles.num}>{chapter.number}</span>
-                    <span lang="ko">{chapter.titleKo}</span>
+                    <span>
+                      <span lang="ko">{chapter.titleKo}</span> <span className={styles.gloss}>{chapter.titleEn}</span>
+                    </span>
                   </label>
                 ))}
               </fieldset>

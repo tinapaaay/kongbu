@@ -23,6 +23,13 @@ describe('Chapter 11 page', () => {
     expect(screen.getByText('쓰레기를 어떻게 나눠서 버리는지 묻고 설명할 수 있다.')).toBeInTheDocument()
   })
 
+  it('links to every section and study tile from the jump bar', async () => {
+    await renderChapter()
+    const links = within(screen.getByRole('navigation', { name: 'Chapter sections' })).getAllByRole('link')
+    expect(links.map((l) => l.textContent).slice(-5)).toEqual(['Culture', 'Word practice', 'Form drills', 'Listening', 'Practice exam'])
+    for (const link of links) expect(document.getElementById(link.getAttribute('href')!.slice(1))).toBeInTheDocument()
+  })
+
   it('shows every lesson section, in book order', async () => {
     await renderChapter()
     const sectionHeadings = screen.getAllByRole('heading', { level: 2 }).map((h) => h.textContent)

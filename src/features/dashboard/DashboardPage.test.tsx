@@ -7,7 +7,7 @@ import { storageWith } from '../../test/seed'
 
 async function renderDashboard(storage = storageWith({})) {
   renderApp('/', { storage })
-  await screen.findByRole('heading', { level: 1, name: '오늘의 공부' })
+  await screen.findByRole('heading', { level: 1, name: "오늘의 공부 Today's study" })
 }
 
 function section(name: string) {
@@ -15,11 +15,12 @@ function section(name: string) {
 }
 
 describe('Dashboard for a new learner', () => {
-  it('points to Chapter 11 without inventing any progress', async () => {
+  it('suggests Chapter 1, or choosing another, without inventing any progress', async () => {
     await renderDashboard()
-    const next = section('11 집안일')
+    const next = section(`1 ${chapters[0].titleKo}`)
     expect(within(next).getByText('Start here')).toBeInTheDocument()
-    expect(within(next).getByRole('link', { name: 'Open Chapter 11' })).toHaveAttribute('href', '/learn/11')
+    expect(within(next).getByRole('link', { name: 'Open Chapter 1' })).toHaveAttribute('href', '/learn/1')
+    expect(within(next).getByRole('link', { name: 'Choose your chapter' })).toHaveAttribute('href', '/learn')
     expect(screen.queryByText(/Resume|Continue/)).not.toBeInTheDocument()
   })
 
@@ -37,7 +38,7 @@ describe('Dashboard for a new learner', () => {
     const week = section('This week')
     expect(week).toHaveTextContent('0 study days')
     expect(within(week).getAllByRole('listitem').slice(-4).map((li) => li.textContent)).toEqual(['0 quiz answers', '0 flashcards', '0 form drills', '0 AI replies'])
-    expect(screen.queryByRole('region', { name: 'Recently studied' })).not.toBeInTheDocument()
+    expect(screen.queryByRole('region', { name: 'Going well' })).not.toBeInTheDocument()
   })
 })
 
@@ -68,6 +69,7 @@ describe('Dashboard for a returning learner', () => {
       makeAttempt({ questionId: 'ch11-q004', conceptId: 'grammar.eul-geyo', isCorrect: false }),
       makeAttempt({ questionId: 'ch11-q005', conceptId: 'grammar.eul-geyo', isCorrect: false }),
       makeAttempt({ questionId: 'ch11-q006', conceptId: 'grammar.eul-geyo', isCorrect: true }),
+      makeAttempt({ questionId: 'ch11-q001', conceptId: 'grammar.s-irregular', isCorrect: true }),
     ]
     await renderDashboard(storageWith({ sessions: [makeSession({ correctCount: 6, totalCount: 10 })], attempts }))
 
@@ -76,6 +78,10 @@ describe('Dashboard for a returning learner', () => {
     expect(within(weak).getByText('2 open')).toBeInTheDocument()
     expect(within(weak).getByText('1/3')).toBeInTheDocument()
     expect(within(section('Chapter progress')).getByText('Practiced')).toBeInTheDocument()
-    expect(within(section('Recently studied')).getByText('-(으)ㄹ게요')).toBeInTheDocument()
+    // Each concept is listed once: what still needs work on the left, the rest under Going well.
+    const well = within(section('Going well')).getAllByRole('listitem')
+    expect(well).toHaveLength(1)
+    expect(well[0]).toHaveTextContent('1/1 in your last session')
+    expect(well[0]).not.toHaveTextContent('-(으)ㄹ게요')
   })
 })

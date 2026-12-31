@@ -11,6 +11,7 @@ import { weekActivity, weekTotals, type DayActivity } from '../../domain/progres
 import { chapterProgress, percent, type ChapterStatus } from '../../domain/progress/chapterProgress'
 import { conceptStats, weakConcepts } from '../../domain/progress/mistakes'
 import { currentChapter, nextStep, type NextStep } from '../../domain/progress/nextStep'
+import { reviewWaiting } from '../../domain/review/reviewWaiting'
 import { isSmartReview } from '../../domain/review/smartReviewId'
 import { drillHistory, dueCountsByChapter, wordHistory } from '../../domain/words/spacedReview'
 import { OWN_CARDS } from '../../domain/words/ownCards'
@@ -33,7 +34,7 @@ export function DashboardPage() {
   const counts = statusCounts(data, available)
   const week = weekActivity(data, today)
   const totals = weekTotals(week)
-  const recent = recentlyStudied(data)
+  const goingWell = conceptsGoingWell(data)
   const hasQuizzes = data.sessions.length > 0
 
   return (
@@ -187,13 +188,13 @@ export function DashboardPage() {
 
           <MockTestBox data={data} />
 
-          {recent.length > 0 && (
-            <section className={styles.box} aria-labelledby="recent-heading">
-              <h2 id="recent-heading" className={styles.boxTitle}>
-                Recently studied
+          {goingWell.length > 0 && (
+            <section className={styles.box} aria-labelledby="well-heading">
+              <h2 id="well-heading" className={styles.boxTitle}>
+                Going well
               </h2>
               <ul className={styles.recentList}>
-                {recent.map((r) => (
+                {goingWell.map((r) => (
                   <li key={r.conceptId}>
                     <span lang="ko">{getConcept(r.conceptId)?.label ?? r.conceptId}</span>{' '}
                     <span className={styles.meta}>
@@ -237,8 +238,7 @@ function MockTestBox({ data }: { data: Parameters<typeof chapterProgress>[1] }) 
 
 /** DESIGN.md "To review": the way into Smart review, one session across chapters. Shown only when there is something to review. */
 function SmartReviewRow({ data, today }: { data: Parameters<typeof chapterProgress>[1]; today: Date }) {
-  const weak = weakConcepts(data.attempts).length
-  const due = [wordHistory(data), drillHistory(data)].flatMap((h) => [...dueCountsByChapter(h, today).values()]).reduce((a, b) => a + b, 0)
+  const { concepts: weak, due } = reviewWaiting(data, today)
   if (weak + due === 0) return null
   return (
     <div className={styles.smart}>
@@ -324,6 +324,12 @@ function NextStepPanel({ step }: { step: NextStep }) {
           {title}
         </h2>
         <p className={styles.meta}>{detail}</p>
+        {/* A new learner may already be partway through the book, so Chapter 1 is only a suggestion. */}
+        {step.kind === 'start-chapter' && step.newLearner && (
+          <p className={styles.meta}>
+            Already further in the book? <Link to="/learn">Choose your chapter</Link>
+          </p>
+        )}
         {step.kind === 'resume-quiz' && step.alsoUnfinished && (
           <p className={styles.meta}>
             Also unfinished: {quizKindLabel(step.alsoUnfinished.session)}, Chapter {step.alsoUnfinished.chapter.number}.{' '}
@@ -410,11 +416,15 @@ function statusCounts(data: Parameters<typeof chapterProgress>[1], available: ty
   return counts
 }
 
-/** Concepts from the most recent exam, with how that exam went for each. */
-function recentlyStudied(data: Parameters<typeof chapterProgress>[1]) {
+/**
+ * Concepts from the most recent exam with nothing left to fix, and how that exam went for each.
+ * The missed ones are in To review, so each concept is listed once.
+ */
+function conceptsGoingWell(data: Parameters<typeof chapterProgress>[1]) {
   const latest = data.sessions.filter((s) => !isSmartReview(s)).sort((a, b) => b.submittedAt.localeCompare(a.submittedAt))[0]
   if (!latest) return []
-  return conceptStats(data.attempts.filter((a) => a.sessionId === latest.id))
+  const toReview = new Set(weakConcepts(data.attempts).map((s) => s.conceptId))
+  return conceptStats(data.attempts.filter((a) => a.sessionId === latest.id)).filter((s) => !toReview.has(s.conceptId))
 }
 
 /**

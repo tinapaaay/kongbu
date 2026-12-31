@@ -52,7 +52,9 @@ export function ResultsPage() {
   return (
     <>
       <PageHeader
-        title="Results"
+        title="결과"
+        lang="ko"
+        gloss="Results"
         eyebrow={`Chapter ${chapter?.number} · ${quizKindLabel(session)} · ${formatDate(session.submittedAt)}`}
       />
 

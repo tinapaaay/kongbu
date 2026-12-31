@@ -1,3 +1,7 @@
+.intro {
+  margin-bottom: var(--spacing-md);
+}
+
 .box {
   display: grid;
   gap: var(--spacing-md);
@@ -17,7 +21,7 @@
 /* Chapters in as many columns as fit; each row is a full touch target. */
 .chapters {
   display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(180px, 1fr));
+  grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
   gap: var(--spacing-xs) var(--spacing-md);
   width: 100%;
   margin: 0;
@@ -31,10 +35,19 @@
   align-items: center;
   gap: var(--spacing-sm);
   min-height: var(--spacing-touch-target);
+  padding: var(--spacing-xs) 0;
+  line-height: 1.4;
   cursor: pointer;
 }
 
+.gloss {
+  display: block;
+  color: var(--color-gloss);
+  font-size: 14px;
+}
+
 .chapter input {
+  flex: none;
   width: 20px;
   height: 20px;
   accent-color: var(--color-primary);
@@ -108,9 +121,9 @@
 .rules {
   display: grid;
   gap: var(--spacing-xs);
+  max-width: 68ch;
+  margin: 0;
   padding-left: var(--spacing-lg);
-  color: var(--color-secondary);
-  font-size: 14px;
   line-height: 1.5;
 }
 

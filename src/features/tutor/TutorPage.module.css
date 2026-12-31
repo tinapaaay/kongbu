@@ -8,7 +8,8 @@
 .setup textarea { min-height: 100px; resize: vertical; }
 /* DESIGN.md "AI tutor": the chosen scenario's situation, in a word-bank strip so it reads as the brief. */
 .situation { margin: 0; padding: var(--spacing-sm) var(--spacing-md); border-radius: var(--rounded-sm); background: var(--color-word-bank); line-height: 1.5; }
-.meta, .privacy { font-size: 14px; color: var(--color-secondary); line-height: 1.5; }
+.meta { font-size: 14px; color: var(--color-secondary); line-height: 1.5; }
+.passage { max-width: 68ch; line-height: 1.5; }
 .privacy { margin: var(--spacing-md) 0; }
 .summary { max-width: 68ch; padding: var(--spacing-lg); background: var(--color-word-bank); border-radius: var(--rounded-md); display: grid; gap: var(--spacing-md); }
 .summary h2 { font-size: 26px; }

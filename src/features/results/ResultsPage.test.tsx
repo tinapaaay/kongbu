@@ -42,7 +42,7 @@ async function openResults(quiz = submittedQuiz()) {
   renderApp(`/quiz/${quiz.session.id}/results`, {
     storage: storageWith({ sessions: [quiz.session], attempts: quiz.attempts }),
   })
-  await screen.findByRole('heading', { level: 1, name: 'Results' })
+  await screen.findByRole('heading', { level: 1, name: '결과 Results' })
   return quiz
 }
 

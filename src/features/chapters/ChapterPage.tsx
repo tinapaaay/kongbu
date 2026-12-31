@@ -41,15 +41,15 @@ export function ChapterPage() {
         lesson={lesson}
         status={progress.status}
         action={lesson && <>
-          {/* The practice exam is the chapter's main action, so it comes first. */}
+          {/* The practice exam is the chapter's main action, so it comes first and is the only filled one. */}
           <StartPracticeButton chapterId={chapter.id} progress={progress} variant="secondary" />
-          <StartPracticeButton chapterId={chapter.id} progress={progress} variant="secondary" mode="guided-study" />
-          <Link className={buttons.secondary} to={`/learn/${chapter.number}/tutor`}>AI grammar &amp; role-play</Link>
+          <StartPracticeButton chapterId={chapter.id} progress={progress} variant="onBlue" mode="guided-study" />
+          <Link className={buttons.onBlue} to={`/learn/${chapter.number}/tutor`}>AI grammar &amp; role-play</Link>
         </>}
       />
       {lesson ? (
         <>
-          <LessonContent lesson={lesson} />
+          <LessonContent lesson={lesson} hasDrills={drills.length > 0} hasListening={listening.length > 0} />
           {/* DESIGN.md "Practice area": quiet study tiles, then the practice exam as the main action. */}
           <div className={styles.studyRow}>
             <WordPracticeCard chapterNumber={chapter.number} lesson={lesson} />
