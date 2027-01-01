@@ -92,15 +92,17 @@ it('sends and reads own flashcards, added and removed, in their own table', asyn
   expect(result.skipped).toBe(0)
 })
 
-it('sends and reads flashcard and drill reviews, each in their own table', async () => {
+it('sends and reads flashcard, drill and listening answers, each in their own table', async () => {
   const reviewedAt = '2026-12-01T03:00:00.000Z'
   const word = { id: 'w1', cardId: 'ch11:개다', chapterId: 'ch11', result: 'got-it' as const, reviewedAt }
   const drill = { id: 'd1', drillId: 'ch11-d001', chapterId: 'ch11', conceptId: 'grammar.eul-geyo', chosen: '할게요', correct: true, reviewedAt, mode: 'typed' as const }
+  const heard = { id: 'l1', itemId: 'ch16-l001', chapterId: 'ch16', correct: false, by: 'script' as const, answeredAt: reviewedAt }
   const row = <T extends { id: string }>(payload: T) => [{ id: payload.id, payload, received_at: at }]
-  const client = fakeClient({ learner_word_reviews: row(word), learner_drill_reviews: row(drill) })
-  const result = await createSupabaseTransport(client).exchange('learner', { ...emptyLearnerData(), wordReviews: [word], drillReviews: [drill] })
+  const client = fakeClient({ learner_word_reviews: row(word), learner_drill_reviews: row(drill), learner_listening: row(heard) })
+  const result = await createSupabaseTransport(client).exchange('learner', { ...emptyLearnerData(), wordReviews: [word], drillReviews: [drill], listeningAnswers: [heard] })
   const serverReceivedAt = '2026-11-21T10:00:00.123456Z'
   expect(result.wordReviews).toEqual([{ ...word, serverReceivedAt }])
   expect(result.drillReviews).toEqual([{ ...drill, serverReceivedAt }])
+  expect(result.listeningAnswers).toEqual([{ ...heard, serverReceivedAt }])
   expect(result.skipped).toBe(0)
 })

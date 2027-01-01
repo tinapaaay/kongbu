@@ -68,8 +68,8 @@ Supabase's security check warns that signed-in users can run this function. That
 
 ## Data and security
 
-Six append-only tables (`learner_quizzes`, `learner_attempts`, `learner_visits`, `learner_cards`,
-`learner_word_reviews`, `learner_drill_reviews`) use a composite
+Seven append-only tables (`learner_quizzes`, `learner_attempts`, `learner_visits`, `learner_cards`,
+`learner_word_reviews`, `learner_drill_reviews`, `learner_listening`) use a composite
 `(user_id, id)` primary key. RLS grants authenticated learners SELECT and INSERT only for their
 own user ID. Anonymous reads and all client UPDATE/DELETE operations are forbidden. INSERT
 column grants prevent clients from forging `received_at`. Duplicate inserts use ON CONFLICT
@@ -91,6 +91,8 @@ later visits that day only update the device's own "last visited" time.
 
 Your own flashcards are stored as one row per card added and one per card removed, never edited.
 A removal names the exact card it removes, so devices reach the same list without comparing clocks.
+
+Listening answers are stored one row each, and the latest answer for an item decides its result on every device.
 
 Flashcard and drill answers are stored one row each. Every device folds answers older than about two months into a
 short summary per word or drill, so saved progress stays small, and the summary skips any answer it already counted.
