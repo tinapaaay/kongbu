@@ -37,7 +37,7 @@ describe('Dashboard for a new learner', () => {
     expect(within(section('Chapter progress')).getByRole('link', { name: 'See all 60 chapters' })).toHaveAttribute('href', '/learn')
     const week = section('This week')
     expect(week).toHaveTextContent('0 study days')
-    expect(within(week).getAllByRole('listitem').slice(-4).map((li) => li.textContent)).toEqual(['0 quiz answers', '0 flashcards', '0 form drills', '0 AI replies'])
+    expect(within(week).getAllByRole('listitem').slice(-5).map((li) => li.textContent)).toEqual(['0 quiz answers', '0 flashcards', '0 form drills', '0 listening answers', '0 AI replies'])
     expect(screen.queryByRole('region', { name: 'Going well' })).not.toBeInTheDocument()
   })
 })

@@ -10,15 +10,16 @@ export type BackupReminder = { kind: 'never' } | { kind: 'stale'; days: number }
 
 type ReminderData = Pick<
   LearnerData,
-  'attempts' | 'wordReviews' | 'drillReviews' | 'tutorSessions' | 'savedCorrections' | 'problemReports' | 'cardRecords' | 'lastBackupAt' | 'backupReminderSnoozedUntil'
+  'attempts' | 'wordReviews' | 'drillReviews' | 'listeningAnswers' | 'tutorSessions' | 'savedCorrections' | 'problemReports' | 'cardRecords' | 'lastBackupAt' | 'backupReminderSnoozedUntil'
 >
 
-/** True once there is study worth losing: a quiz answer, a flashcard or drill review, an AI reply you wrote, a correction you kept, a problem you reported, or a card you imported. */
+/** True once there is study worth losing: a quiz answer, a flashcard or drill review, a listening answer, an AI reply you wrote, a correction you kept, a problem you reported, or a card you imported. */
 export function hasProgressToKeep(data: ReminderData): boolean {
   return (
     data.attempts.length > 0 ||
     data.wordReviews.length > 0 ||
     data.drillReviews.length > 0 ||
+    data.listeningAnswers.length > 0 ||
     data.savedCorrections.length > 0 ||
     data.problemReports.length > 0 ||
     ownCards(data).length > 0 ||

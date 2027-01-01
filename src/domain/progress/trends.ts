@@ -70,13 +70,14 @@ function mondayOf(date: Date, moveWeeks = 0): Date {
 
 /** Different days with any study in each week, by the same rule as the Dashboard's "This week". */
 export function studyDaysByWeek(
-  data: Pick<LearnerData, 'attempts' | 'wordReviews' | 'drillReviews' | 'tutorSessions'>,
+  data: Pick<LearnerData, 'attempts' | 'wordReviews' | 'drillReviews' | 'listeningAnswers' | 'tutorSessions'>,
   now: Date,
 ): WeekPoint[] {
   const first = earliest([
     ...data.attempts.map((a) => a.answeredAt),
     ...data.wordReviews.map((r) => r.reviewedAt),
     ...data.drillReviews.map((r) => r.reviewedAt),
+    ...data.listeningAnswers.map((a) => a.answeredAt),
     ...data.tutorSessions.flatMap((s) => s.turns.flatMap((t) => (t.user !== null && t.at ? [t.at] : []))),
   ])
   return weeksSince(first, now).map((monday) => ({

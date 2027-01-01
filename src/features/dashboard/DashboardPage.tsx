@@ -107,7 +107,7 @@ export function DashboardPage() {
             <h2 id="week-heading" className={styles.boxTitle}>
               This week
             </h2>
-            {/* A day counts if you studied anything: a quiz, flashcards, form drills or an AI reply. */}
+            {/* A day counts if you studied anything: a quiz, flashcards, form drills, listening or an AI reply. */}
             <ol className={styles.week}>
               {week.map((day) => (
                 <li key={day.date} className={day.studied ? styles.dayActive : styles.day}>
@@ -133,6 +133,9 @@ export function DashboardPage() {
               </li>
               <li>
                 <span className={styles.num}>{totals.forms}</span> {plural(totals.forms, 'form drill')}
+              </li>
+              <li>
+                <span className={styles.num}>{totals.listening}</span> {plural(totals.listening, 'listening answer')}
               </li>
               <li>
                 <span className={styles.num}>{totals.aiReplies}</span> {plural(totals.aiReplies, 'AI reply', 'AI replies')}
@@ -404,6 +407,7 @@ function dayLabel(day: DayActivity) {
     day.questions && `${day.questions} ${plural(day.questions, 'quiz answer')}`,
     day.words && `${day.words} ${plural(day.words, 'flashcard')}`,
     day.forms && `${day.forms} ${plural(day.forms, 'form drill')}`,
+    day.listening && `${day.listening} ${plural(day.listening, 'listening answer')}`,
     day.aiReplies && `${day.aiReplies} ${plural(day.aiReplies, 'AI reply', 'AI replies')}`,
   ]
     .filter(Boolean)

@@ -50,6 +50,7 @@ export function mergeLearnerData(local: LearnerData, incoming: LearnerData): Lea
     tutorSessions: union(local.tutorSessions, incoming.tutorSessions),
     savedCorrections: union(local.savedCorrections, incoming.savedCorrections),
     problemReports: union(local.problemReports, incoming.problemReports),
+    listeningAnswers: union(local.listeningAnswers, incoming.listeningAnswers),
     cardRecords: union(local.cardRecords, incoming.cardRecords),
     visitRecords: union(local.visitRecords, incoming.visitRecords),
     sessions,

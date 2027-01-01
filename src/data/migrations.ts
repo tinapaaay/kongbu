@@ -4,7 +4,7 @@ import { cardRecordId } from '../domain/words/ownCards'
  * Saved data carries a schemaVersion. When the format changes, add a step here that upgrades version N to N + 1,
  * so old saved progress keeps working. When a change needs a new version, and the checklist: docs/ADR-004-saved-data-versions.md.
  */
-export const CURRENT_SCHEMA_VERSION = 16
+export const CURRENT_SCHEMA_VERSION = 17
 
 type Migration = (data: Record<string, unknown>) => Record<string, unknown>
 
@@ -132,6 +132,9 @@ const migrations: Record<number, Migration> = {
   // Version 15 → 16: problems reported in questions. The version goes up because an older app tab would drop the reports,
   // with the learner's notes, when it saves; the higher version makes that tab read-only instead.
   15: (data) => ({ ...data, problemReports: Array.isArray(data.problemReports) ? data.problemReports : [] }),
+  // Version 16 → 17: listening answers. The version goes up because an older app tab would drop them when it saves; the
+  // higher version makes that tab read-only instead.
+  16: (data) => ({ ...data, listeningAnswers: Array.isArray(data.listeningAnswers) ? data.listeningAnswers : [] }),
 }
 
 export type MigrationResult =

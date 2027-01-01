@@ -5,30 +5,27 @@ import { NotFoundPage } from '../../components/NotFoundPage'
 import { useDocumentTitle } from '../../components/useDocumentTitle'
 import { getChapterByNumber, type ListeningItem } from '../../content'
 import { useChapterContent } from '../../content/useChapterContent'
+import { useLearnerData } from '../../data/learnerDataContext'
 import { parseChapterNumber } from '../../domain/chapterNumber'
+import type { ListeningAnswer } from '../../domain/learnerData'
 import { shuffle } from '../../domain/random'
 import { AnswerChoices } from '../../practice/AnswerChoices'
 import { ReportProblem } from '../../practice/ReportProblem'
 import { HowItWorks } from '../../practice/HowItWorks'
 import drill from '../../practice/practiceScreen.module.css'
 import { stopSpeaking } from '../../practice/speech'
+import { defaultMakeId } from '../../domain/random'
 import { PlayButton } from './PlayButton'
 import { SpeedToggle } from './SpeedToggle'
 import { useListeningSpeed } from './useListeningSpeed'
 import styles from './ListeningPage.module.css'
 
-/** How an item was answered: by ear, with the script open, or without hearing or reading it. */
-type AnsweredBy = 'listening' | 'script' | 'neither'
-
-interface Result {
-  correct: boolean
-  by: AnsweredBy
-}
+type Result = Pick<ListeningAnswer, 'correct' | 'by'>
 
 /**
  * Listening practice: hear an original Korean script, then answer. The script and answer stay hidden until you
  * answer, unless you choose to read the script. Answers with the script, or without playing the sound, are counted
- * separately from listening. Nothing here is saved yet.
+ * separately from listening. Each answer is saved, but never counts toward mastery or Mistakes.
  */
 export function ListeningPage() {
   const chapterNumber = parseChapterNumber(useParams().chapterNumber)
@@ -42,6 +39,7 @@ export function ListeningPage() {
 }
 
 function ListeningSession({ chapterNumber, titleKo, items }: { chapterNumber: number; titleKo: string; items: ListeningItem[] }) {
+  const { recordListeningAnswer } = useLearnerData()
   const [index, setIndex] = useState(0)
   // Each item's choices in a shuffled order, fixed for this visit, so the answer's position teaches nothing.
   const [orders] = useState(() => new Map(items.map((i) => [i.id, shuffle(i.choices)])))
@@ -62,7 +60,9 @@ function ListeningSession({ chapterNumber, titleKo, items }: { chapterNumber: nu
   function submit(id: string) {
     if (!item || picked !== null) return
     setPicked(id)
-    setResults((r) => [...r, { correct: id === item.correctChoiceId, by: scriptOpen ? 'script' : heard ? 'listening' : 'neither' }])
+    const result: Result = { correct: id === item.correctChoiceId, by: scriptOpen ? 'script' : heard ? 'listening' : 'neither' }
+    setResults((r) => [...r, result])
+    void recordListeningAnswer({ id: defaultMakeId(), itemId: item.id, chapterId: item.chapterId, ...result, answeredAt: new Date().toISOString() })
   }
 
   function next() {
@@ -210,7 +210,6 @@ function ListeningDone({ results, exitTo, again }: { results: Result[]; exitTo: 
           These are counted separately, because the sound didn’t play before you answered.
         </p>
       )}
-      <p className={drill.meta}>Listening practice isn’t saved yet. It doesn’t change your chapter progress or exam results.</p>
       <div className={drill.controls}>
         <Link to={exitTo} className={buttons.secondary}>
           Back to chapter
