@@ -47,3 +47,9 @@ Checked on 29 December 2026 on Linux, with the parts of `npm run verify` run sep
 ## Questions added 31 December 2026
 
 2 more questions, `ch54-q027` to `ch54-q028`, two each for `culture.evacuation-signs`. It had only two questions, so a mistake on one could not be fixed by two other questions on the same concept. All are original, written by Claude from this chapter's lesson and marked `draft`; no Korean teacher has checked them.
+
+## Fact check, 1 January 2027
+
+Checked by Claude with web searches. The official pages could not be opened from here, so this rests on the search results' quotes, not on the full pages.
+
+Going down by the stairs, not using the elevator, staying low and covering the nose and mouth match the fire agency's and interior ministry's advice. In an apartment fire the agency now says to look first and then decide whether to leave; the note is about a workplace, so it stays.

@@ -30,10 +30,12 @@ describe('backup reminder', () => {
     expect(backupReminderText(r!)).toBe('Your last backup was 10 days ago. Download a new one.')
   })
 
-  it('counts flashcards, drills and AI replies as progress too', () => {
+  it('counts flashcards, drills, listening and AI replies as progress too', () => {
     const base = emptyLearnerData()
     const word = { ...base, wordReviews: [{ id: 'w', cardId: 'c', result: 'got-it', at: daysAgo(1) }] } as unknown as LearnerData
     expect(backupReminder(word, NOW)).toEqual({ kind: 'never' })
+    const heard = { ...base, listeningAnswers: [{ id: 'l', itemId: 'i', chapterId: 'ch16', correct: true, by: 'listening', answeredAt: daysAgo(1) }] } as LearnerData
+    expect(backupReminder(heard, NOW)).toEqual({ kind: 'never' })
   })
 
   it('"Remind me later" hides it on the Dashboard until the date passes, but never in Settings', () => {

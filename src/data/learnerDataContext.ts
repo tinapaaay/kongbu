@@ -3,7 +3,7 @@ import type { ProblemReport } from '../domain/problemReports'
 import type { OwnCard } from '../domain/words/ownCards'
 import type { TutorSession } from '../domain/tutor'
 import { createContext, useContext } from 'react'
-import type { ActiveSession, Attempt, CompletedSession, DrillReview, LearnerData, MockResult, MockSession, WordReview } from '../domain/learnerData'
+import type { ActiveSession, Attempt, CompletedSession, DrillReview, LearnerData, ListeningAnswer, MockResult, MockSession, WordReview } from '../domain/learnerData'
 import type { LoadProblem, SaveError } from './LearnerRepository'
 
 export interface LearnerDataContextValue {
@@ -23,6 +23,7 @@ export interface LearnerDataContextValue {
   submitMock(result: MockResult, attempts: Attempt[]): Promise<void>
   recordWordReview(review: WordReview): Promise<void>
   recordDrillReview(review: DrillReview): Promise<void>
+  recordListeningAnswer(answer: ListeningAnswer): Promise<void>
   saveTutorSession(session: TutorSession): Promise<void>
   /** Keeps one AI correction for practice. Saving it twice changes nothing. */
   saveCorrection(item: SavedCorrection): Promise<void>

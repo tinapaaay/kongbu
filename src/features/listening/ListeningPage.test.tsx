@@ -138,12 +138,10 @@ describe('Listening practice', () => {
     expect(screen.getByRole('button', { name: 'Stop' })).toBeInTheDocument()
   })
 
-  it('reports answers by listening, with the script, and without hearing it apart, and saves nothing', async () => {
+  it('reports answers by listening, with the script, and without hearing it apart, and saves each answer', async () => {
     const engine = installFakeSpeech()
     const user = userEvent.setup()
     const storage = await openListening()
-    const saved = () => storage.getItem('hangul-lab:learner-data')
-    const before = saved()
 
     for (let i = 0; i < ch16.length; i++) {
       // First: with the script open. Second: wrong, by ear. Third: never played. Fourth: the sound failed. The rest: right, by ear.
@@ -159,8 +157,15 @@ describe('Listening practice', () => {
     expect(done).toHaveTextContent(`By listening: ${ch16.length - 4} of ${ch16.length - 3} right.`)
     expect(done).toHaveTextContent('With the script: 1 of 1 right.')
     expect(done).toHaveTextContent('Without hearing it: 2 of 2 right.')
-    expect(done).toHaveTextContent('isn’t saved yet')
-    expect(saved()).toBe(before)
+    const saved = JSON.parse(storage.getItem('hangul-lab:learner-data')!)
+    expect(saved.listeningAnswers.map((a: { itemId: string }) => a.itemId)).toEqual(ch16.map((l) => l.id))
+    expect(saved.listeningAnswers.slice(0, 5).map((a: { by: string; correct: boolean }) => [a.by, a.correct])).toEqual([
+      ['script', true], ['listening', false], ['neither', true], ['neither', true], ['listening', true],
+    ])
+    expect(saved.attempts).toEqual([])
+
+    await user.click(screen.getByRole('link', { name: 'Back to chapter' }))
+    expect(await screen.findByText(`${ch16.length - 4} of ${ch16.length} right by ear`)).toBeInTheDocument()
   })
 
   it('plays at the chosen speed and remembers it on this device', async () => {

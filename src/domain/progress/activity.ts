@@ -11,6 +11,8 @@ export interface DayActivity {
   words: number
   /** Form-drill answers. */
   forms: number
+  /** Listening answers. */
+  listening: number
   /** Replies you sent to the AI tutor. The tutor's own opening line doesn't count. */
   aiReplies: number
   /** True if anything at all was studied that day. */
@@ -19,7 +21,7 @@ export interface DayActivity {
 
 const WEEKDAYS: DayActivity['weekday'][] = ['Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat', 'Sun']
 
-type Kind = 'questions' | 'words' | 'forms' | 'aiReplies'
+type Kind = 'questions' | 'words' | 'forms' | 'listening' | 'aiReplies'
 
 /**
  * Everything studied on each day of the current week, Monday to Sunday, in the learner's local time zone.
@@ -28,7 +30,7 @@ type Kind = 'questions' | 'words' | 'forms' | 'aiReplies'
  * (from saved-data version 9); older replies have no date and are not guessed from the session's start.
  */
 export function weekActivity(
-  data: Pick<LearnerData, 'attempts' | 'wordReviews' | 'drillReviews' | 'tutorSessions'>,
+  data: Pick<LearnerData, 'attempts' | 'wordReviews' | 'drillReviews' | 'listeningAnswers' | 'tutorSessions'>,
   now: Date,
 ): DayActivity[] {
   const monday = new Date(now.getFullYear(), now.getMonth(), now.getDate())
@@ -41,7 +43,7 @@ export function weekActivity(
     if (seen.has(`${kind}:${id}`)) return
     seen.add(`${kind}:${id}`)
     const key = localDateKey(new Date(at))
-    const day = counts.get(key) ?? { questions: 0, words: 0, forms: 0, aiReplies: 0 }
+    const day = counts.get(key) ?? { questions: 0, words: 0, forms: 0, listening: 0, aiReplies: 0 }
     day[kind]++
     counts.set(key, day)
   }
@@ -50,6 +52,7 @@ export function weekActivity(
   for (const a of data.attempts) add('questions', `${a.sessionId}/${a.questionId}`, a.answeredAt)
   for (const r of data.wordReviews) add('words', r.id, r.reviewedAt)
   for (const r of data.drillReviews) add('forms', r.id, r.reviewedAt)
+  for (const a of data.listeningAnswers) add('listening', a.id, a.answeredAt)
   for (const s of data.tutorSessions) {
     s.turns.forEach((turn, i) => {
       if (turn.user !== null && turn.at) add('aiReplies', `${s.id}/${i}`, turn.at)
@@ -58,8 +61,8 @@ export function weekActivity(
 
   return WEEKDAYS.map((weekday, i) => {
     const date = localDateKey(new Date(monday.getFullYear(), monday.getMonth(), monday.getDate() + i))
-    const day = counts.get(date) ?? { questions: 0, words: 0, forms: 0, aiReplies: 0 }
-    return { date, weekday, ...day, studied: day.questions + day.words + day.forms + day.aiReplies > 0 }
+    const day = counts.get(date) ?? { questions: 0, words: 0, forms: 0, listening: 0, aiReplies: 0 }
+    return { date, weekday, ...day, studied: day.questions + day.words + day.forms + day.listening + day.aiReplies > 0 }
   })
 }
 
@@ -70,6 +73,7 @@ export function weekTotals(week: DayActivity[]) {
     questions: sum('questions'),
     words: sum('words'),
     forms: sum('forms'),
+    listening: sum('listening'),
     aiReplies: sum('aiReplies'),
     studyDays: week.filter((d) => d.studied).length,
   }

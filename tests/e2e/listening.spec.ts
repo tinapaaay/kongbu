@@ -2,14 +2,13 @@ import AxeBuilder from '@axe-core/playwright'
 import { expect, test } from '@playwright/test'
 import { expectHeading, fakeKoreanVoice } from './helpers.ts'
 
-/** Listening practice: reached from the chapter page, accessible before and after answering, and it saves nothing. */
-test('listening opens from Chapter 16, passes WCAG 2.1 AA checks, and leaves saved data alone', async ({ page, browserName }) => {
+/** Listening practice: reached from the chapter page, accessible before and after answering. Each answer is saved. */
+test('listening opens from Chapter 16, passes WCAG 2.1 AA checks, and saves the answer', async ({ page, browserName }) => {
   await page.goto('/learn/16')
   await page.getByRole('link', { name: 'Start listening' }).click()
   await expectHeading(page, 'Listening')
   await expect(page.getByRole('button', { name: 'Play' })).toBeVisible()
   await expect(page.getByRole('group', { name: 'Speed' }).getByRole('button', { name: 'Normal' })).toHaveAttribute('aria-pressed', 'true')
-  const before = await page.evaluate(() => localStorage.getItem('hangul-lab:learner-data'))
 
   const check = async () => {
     if (browserName !== 'chromium') return
@@ -31,7 +30,9 @@ test('listening opens from Chapter 16, passes WCAG 2.1 AA checks, and leaves sav
   // No horizontal scrolling on a phone.
   const overflow = await page.evaluate(() => document.documentElement.scrollWidth - document.documentElement.clientWidth)
   expect(overflow).toBeLessThanOrEqual(0)
-  expect(await page.evaluate(() => localStorage.getItem('hangul-lab:learner-data'))).toBe(before)
+  const saved = await page.evaluate(() => JSON.parse(localStorage.getItem('hangul-lab:learner-data')!))
+  expect(saved.listeningAnswers).toMatchObject([{ chapterId: 'ch16', by: 'script' }])
+  expect(saved.attempts).toEqual([])
 })
 
 test('sound plays only on request, keeps the script hidden, and stops when you go back', async ({ page }) => {

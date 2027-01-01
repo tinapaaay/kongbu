@@ -47,3 +47,9 @@ Checked on 29 December 2026 on Linux, with the parts of `npm run verify` run sep
 ## Questions added 31 December 2026
 
 2 more questions, `ch58-q027` to `ch58-q028`, two each for `culture.standard-labor-contract`. It had only two questions, so a mistake on one could not be fixed by two other questions on the same concept. All are original, written by Claude from this chapter's lesson and marked `draft`; no Korean teacher has checked them.
+
+## Fact check, 1 January 2027
+
+Checked by Claude with web searches. The official pages could not be opened from here, so this rests on the search results' quotes, not on the full pages.
+
+The company must give the worker a copy of the contract without being asked, and a pay stub with each payment. The EPS contract form has a probation box. How housing and meal costs are shown was not confirmed.

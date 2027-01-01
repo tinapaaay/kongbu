@@ -274,7 +274,7 @@ describe('weekActivity', () => {
   const friday = new Date(2026, 10, 20, 15, 0)
   const at = (day: number, hour = 10) => new Date(2026, 10, day, hour).toISOString()
 
-  const none = { attempts: [], wordReviews: [], drillReviews: [], tutorSessions: [] }
+  const none = { attempts: [], wordReviews: [], drillReviews: [], listeningAnswers: [], tutorSessions: [] }
 
   it('returns Monday to Sunday of the current week', () => {
     const week = weekActivity(none, friday)
@@ -304,7 +304,13 @@ describe('weekActivity', () => {
     )
     expect(week[1]).toMatchObject({ questions: 0, words: 1, forms: 0, studied: true })
     expect(week[2]).toMatchObject({ questions: 0, words: 0, forms: 1, studied: true })
-    expect(weekTotals(week)).toEqual({ questions: 0, words: 1, forms: 1, aiReplies: 0, studyDays: 2 })
+    expect(weekTotals(week)).toEqual({ questions: 0, words: 1, forms: 1, listening: 0, aiReplies: 0, studyDays: 2 })
+  })
+
+  it('counts listening answers under their own label', () => {
+    const answer = { id: 'l1', itemId: 'ch11-l001', chapterId: 'ch11', correct: false, by: 'script' as const, answeredAt: at(18) }
+    const week = weekActivity({ ...none, listeningAnswers: [answer, answer] }, friday)
+    expect(weekTotals(week)).toEqual({ questions: 0, words: 0, forms: 0, listening: 1, aiReplies: 0, studyDays: 1 })
   })
 
   it('counts AI replies by their own saved time, never the opening and never an undated older reply', () => {
@@ -352,7 +358,7 @@ describe('weekActivity', () => {
   })
 
   it('shows an empty week for a new learner', () => {
-    expect(weekTotals(weekActivity(none, friday))).toEqual({ questions: 0, words: 0, forms: 0, aiReplies: 0, studyDays: 0 })
+    expect(weekTotals(weekActivity(none, friday))).toEqual({ questions: 0, words: 0, forms: 0, listening: 0, aiReplies: 0, studyDays: 0 })
   })
 
   it('treats Sunday as the end of the week', () => {
@@ -366,11 +372,12 @@ describe('learner data', () => {
   it('starts empty for a new learner, and the empty state is valid', () => {
     const empty = emptyLearnerData()
     expect(empty).toEqual({
-      schemaVersion: 16,
+      schemaVersion: 17,
       visitRecords: [],
       tutorSessions: [],
       savedCorrections: [],
       problemReports: [],
+      listeningAnswers: [],
       cardRecords: [],
       chapterVisits: {},
       activeSession: null,

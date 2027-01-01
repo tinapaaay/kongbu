@@ -87,6 +87,9 @@ export function LearnerDataProvider({ repository, now = systemNow, children }: L
         await run(() => repository.recordWordReview(review))
         void requestPersistentStorage()
       },
+      recordListeningAnswer: async (answer: Parameters<LearnerRepository['recordListeningAnswer']>[0]) => {
+        await run(() => repository.recordListeningAnswer(answer))
+      },
       recordDrillReview: async (review: Parameters<LearnerRepository['recordDrillReview']>[0]) => {
         await run(() => repository.recordDrillReview(review))
         void requestPersistentStorage()

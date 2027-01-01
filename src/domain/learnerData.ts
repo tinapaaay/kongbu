@@ -193,6 +193,18 @@ export const drillReviewSchema = z.object({
 })
 export type DrillReview = z.infer<typeof drillReviewSchema>
 
+/** One listening answer. Never edited after it is saved. */
+export const listeningAnswerSchema = z.object({
+  id: z.string().min(1),
+  itemId: z.string().min(1),
+  chapterId: chapterIdSchema,
+  correct: z.boolean(),
+  /** By ear, with the script open, or without hearing or reading it. Only answers by ear are a listening result. */
+  by: z.enum(['listening', 'script', 'neither']),
+  answeredAt: isoDateTime,
+})
+export type ListeningAnswer = z.infer<typeof listeningAnswerSchema>
+
 /**
  * Reviews older than about two months, folded into one record per word or drill (compaction).
  * Keyed by card id or drill id. Scheduling starts here and replays only the newer facts.
@@ -212,7 +224,7 @@ export const visitRecordSchema = z.object({
 export type VisitRecord = z.infer<typeof visitRecordSchema>
 
 export const learnerDataSchema = z.object({
-  schemaVersion: z.literal(16),
+  schemaVersion: z.literal(17),
   chapterVisits: z.record(z.string(), chapterVisitSchema),
   visitRecords: z.array(visitRecordSchema),
   /** The unfinished practice exam, if any. */
@@ -239,6 +251,8 @@ export const learnerDataSchema = z.object({
   savedCorrections: z.array(savedCorrectionSchema),
   /** Problems the learner reported in the content, oldest first. They stay on this device and in backups. */
   problemReports: z.array(problemReportSchema),
+  /** Listening answers, oldest first. They stay on this device and in backups, and never count toward mastery or mistakes. */
+  listeningAnswers: z.array(listeningAnswerSchema),
   /** Flashcards the learner imported or removed, as records that only grow; read them with ownCards(). Reviews are in wordReviews like any other word's. */
   cardRecords: z.array(cardRecordSchema),
   /** When a backup file was last downloaded. null means never. */
@@ -254,7 +268,7 @@ export type LearnerData = z.infer<typeof learnerDataSchema>
 /** A brand-new learner: no visits, no quizzes, no attempts, no flashcard or drill reviews. */
 export function emptyLearnerData(): LearnerData {
   return {
-    schemaVersion: 16,
+    schemaVersion: 17,
     visitRecords: [],
     chapterVisits: {},
     activeSession: null,
@@ -270,6 +284,7 @@ export function emptyLearnerData(): LearnerData {
     tutorSessions: [],
     savedCorrections: [],
     problemReports: [],
+    listeningAnswers: [],
     cardRecords: [],
     lastBackupAt: null,
   }

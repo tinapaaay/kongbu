@@ -2,7 +2,7 @@ import type { SavedCorrection } from '../domain/savedCorrections'
 import type { ProblemReport } from '../domain/problemReports'
 import type { OwnCard } from '../domain/words/ownCards'
 import type { TutorSession } from '../domain/tutor'
-import type { ActiveSession, Attempt, CompletedSession, DrillReview, LearnerData, MockResult, MockSession, WordReview } from '../domain/learnerData'
+import type { ActiveSession, Attempt, CompletedSession, DrillReview, LearnerData, ListeningAnswer, MockResult, MockSession, WordReview } from '../domain/learnerData'
 
 /**
  * Every way the app is allowed to read or change saved learner data.
@@ -45,6 +45,8 @@ export interface LearnerRepository {
   recordWordReview(review: WordReview): Promise<LearnerData>
   /** Saves one form-drill answer. Saving the same answer twice changes nothing. */
   recordDrillReview(review: DrillReview): Promise<LearnerData>
+  /** Saves one listening answer. Saving the same answer twice changes nothing. */
+  recordListeningAnswer(answer: ListeningAnswer): Promise<LearnerData>
   saveTutorSession(session: TutorSession): Promise<LearnerData>
   /** Keeps one AI correction for practice. Saving it again, from any tab, changes nothing, so an edit is never undone. */
   saveCorrection(item: SavedCorrection): Promise<LearnerData>

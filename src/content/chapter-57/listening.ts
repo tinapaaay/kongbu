@@ -67,8 +67,8 @@ export const chapter57Listening: ListeningItem[] = [
   l({
     id: 'ch57-l008', conceptId: 'culture.employment-permit-system',
     promptEn: 'Listen. Who should the woman call?',
-    script: [{ speaker: 'woman', ko: '계약서에 모르는 것이 있는데 누구한테 물어봐야 할까요?' }, { speaker: 'man', ko: '1350으로 전화해 보세요. 통역도 해 줘요.' }],
-    scriptEn: 'Woman: There’s something in my contract I don’t understand. Who should I ask? Man: Try calling 1350. They have interpreters, too.',
+    script: [{ speaker: 'woman', ko: '계약서에 모르는 것이 있는데 누구한테 물어봐야 할까요?' }, { speaker: 'man', ko: '1350으로 전화해 보세요. 영어로도 상담해 줘요.' }],
+    scriptEn: 'Woman: There’s something in my contract I don’t understand. Who should I ask? Man: Try calling 1350. They can help you in English, too.',
     choices: ['119', '112', '1350', '회사 친구'], correctChoiceId: 'c',
     explanation: '1350으로 전화해 보세요: the labor ministry’s helpline.',
   }),

@@ -234,6 +234,12 @@ export function createLocalStorageRepository(
       return write(compactReviews({ ...current, drillReviews: [...current.drillReviews, review] }, new Date(review.reviewedAt)))
     },
 
+    async recordListeningAnswer(answer) {
+      const current = latest()
+      if (current.listeningAnswers.some((a) => a.id === answer.id)) return current
+      return write({ ...current, listeningAnswers: [...current.listeningAnswers, answer] })
+    },
+
     async saveTutorSession(session) {
       const checked = tutorSessionSchema.parse(session)
       const current = latest()

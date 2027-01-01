@@ -46,3 +46,9 @@ Checked on 29 December 2026 on Linux, with the parts of `npm run verify` run sep
 ## Questions added 31 December 2026
 
 2 more questions, `ch59-q027` to `ch59-q028`, two each for `culture.residence-card`. It had only two questions, so a mistake on one could not be fixed by two other questions on the same concept. All are original, written by Claude from this chapter's lesson and marked `draft`; no Korean teacher has checked them.
+
+## Fact check, 1 January 2027
+
+Checked by Claude with web searches. The official pages could not be opened from here, so this rests on the search results' quotes, not on the full pages.
+
+Registration within 90 days, booking and reporting through HiKorea, and 1345 match the sources. Sources give 14 or 15 days to report a new address, so the note's choice to give no number is right.
