@@ -202,6 +202,11 @@ export const listeningAnswerSchema = z.object({
   /** By ear, with the script open, or without hearing or reading it. Only answers by ear are a listening result. */
   by: z.enum(['listening', 'script', 'neither']),
   answeredAt: isoDateTime,
+  /**
+   * When the learner's account received it. Missing means not sent yet. Optional, without a new saved-data version
+   * (docs/ADR-004): if an older app tab drops it, the answer is only sent again, and the server keeps the first copy.
+   */
+  serverReceivedAt: isoDateTime.optional(),
 })
 export type ListeningAnswer = z.infer<typeof listeningAnswerSchema>
 
@@ -251,7 +256,7 @@ export const learnerDataSchema = z.object({
   savedCorrections: z.array(savedCorrectionSchema),
   /** Problems the learner reported in the content, oldest first. They stay on this device and in backups. */
   problemReports: z.array(problemReportSchema),
-  /** Listening answers, oldest first. They stay on this device and in backups, and never count toward mastery or mistakes. */
+  /** Listening answers, oldest first. They never count toward mastery or mistakes. */
   listeningAnswers: z.array(listeningAnswerSchema),
   /** Flashcards the learner imported or removed, as records that only grow; read them with ownCards(). Reviews are in wordReviews like any other word's. */
   cardRecords: z.array(cardRecordSchema),

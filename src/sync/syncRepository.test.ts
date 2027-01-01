@@ -17,6 +17,7 @@ function server() {
       ...pending, activeSession: null,
       attempts: pending.attempts.map(stamp), sessions: pending.sessions.map(stamp), visitRecords: pending.visitRecords.map(stamp),
       cardRecords: pending.cardRecords.map(stamp), wordReviews: pending.wordReviews.map(stamp), drillReviews: pending.drillReviews.map(stamp),
+      listeningAnswers: pending.listeningAnswers.map(stamp),
     })
     users.set(user, remote)
     return remote
@@ -231,6 +232,24 @@ it('sends flashcard and drill reviews, and keeps unfinished practice and AI chat
   expect(data.drillReviews).toHaveLength(1)
   expect([data.wordReviews[0], data.drillReviews[0]].every((r) => r.serverReceivedAt)).toBe(true)
   expect(d.getStatus()).toMatchObject({ state: 'synced', pending: 0 })
+})
+
+it('copies listening answers both ways, sends each once, and sends restored ones to this account', async () => {
+  const cloud = server()
+  const [mac, phone] = [device(cloud), device(cloud)]
+  const answer = (id: string, itemId: string) => ({ id, itemId, chapterId: 'ch16', correct: true, by: 'listening' as const, answeredAt: '2027-01-01T09:00:00.000Z' })
+  const ids = async (d: typeof mac) => (await d.repository.load()).data.listeningAnswers.map((a) => a.id).sort()
+  mac.setUser('learner'); phone.setUser('learner')
+  await mac.repository.recordListeningAnswer(answer('l1', 'ch16-l001')); await mac.sync()
+  await phone.repository.recordListeningAnswer(answer('l2', 'ch16-l002')); await phone.sync(); await mac.sync()
+  expect([await ids(mac), await ids(phone)]).toEqual([['l1', 'l2'], ['l1', 'l2']])
+  expect(mac.getStatus()).toMatchObject({ state: 'synced', pending: 0 })
+  expect(cloud.exchange.mock.calls.at(-1)![1].listeningAnswers).toEqual([])
+
+  // A receipt inside a backup file proves nothing about this account, so the answer is sent.
+  await mac.repository.restoreBackup({ ...emptyLearnerData(), listeningAnswers: [{ ...answer('l3', 'ch16-l003'), serverReceivedAt: '2026-12-01T00:00:00.000Z' }] })
+  await mac.sync(); await phone.sync()
+  expect(await ids(phone)).toEqual(['l1', 'l2', 'l3'])
 })
 
 describe('own flashcards', () => {
