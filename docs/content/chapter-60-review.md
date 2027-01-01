@@ -47,3 +47,9 @@ Checked on 29 December 2026 on Linux, with the parts of `npm run verify` run sep
 ## Questions added 31 December 2026
 
 2 more questions, `ch60-q027` to `ch60-q028`, two each for `culture.insurance-for-workers`. It had only two questions, so a mistake on one could not be fixed by two other questions on the same concept. All are original, written by Claude from this chapter's lesson and marked `draft`; no Korean teacher has checked them.
+
+## Fact check, 1 January 2027
+
+Checked by Claude with web searches. The official pages could not be opened from here, so this rests on the search results' quotes, not on the full pages.
+
+The employer joins Departure Guarantee and Pay Guarantee Insurance, and the worker joins Return Cost and Personal Injury Insurance, as the note says. That the employer alone pays for industrial accident insurance was not confirmed by this search.

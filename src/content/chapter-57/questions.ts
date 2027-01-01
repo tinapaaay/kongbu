@@ -180,7 +180,7 @@ export const chapter57Questions: Question[] = [
   make({
     id: 'ch57-q026', conceptId: culture, format: 'reading', difficulty: 2,
     prompt: PROMPTS.readMatch,
-    context: { kind: 'passage', text: '고용허가제로 일하는 외국인도 한국인과 같은 노동법의 보호를 받습니다. 월급을 못 받거나 일하다가 다치면 도움을 받을 수 있습니다. 궁금한 것이 있으면 1350으로 전화하세요. 여러 나라 말로 상담할 수 있습니다.' },
+    context: { kind: 'passage', text: '고용허가제로 일하는 외국인도 한국인과 같은 노동법의 보호를 받습니다. 월급을 못 받거나 일하다가 다치면 도움을 받을 수 있습니다. 궁금한 것이 있으면 1350으로 전화하세요. 영어나 중국어로도 상담할 수 있습니다.' },
     choices: ['외국인은 노동법과 관계가 없습니다.', '다치면 도움을 받을 수 있습니다.', '1350은 한국어로만 상담합니다.', '월급을 못 받으면 고향에 가야 합니다.'], correctChoiceId: 'b',
     explanation: '일하다가 다치면 도움을 받을 수 있습니다: you can get help if you are hurt at work.',
   }),

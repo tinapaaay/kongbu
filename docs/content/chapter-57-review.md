@@ -46,3 +46,9 @@ Checked on 29 December 2026 on Linux, with the parts of `npm run verify` run sep
 ## Questions added 31 December 2026
 
 2 more questions, `ch57-q027` to `ch57-q028`, two each for `culture.employment-permit-system`. It had only two questions, so a mistake on one could not be fixed by two other questions on the same concept. All are original, written by Claude from this chapter's lesson and marked `draft`; no Korean teacher has checked them.
+
+## Fact check, 1 January 2027
+
+Checked by Claude with web searches. The official pages could not be opened from here, so this rests on the search results' quotes, not on the full pages.
+
+**Corrected:** the labor ministry's 1350 page lists English and Chinese, not many languages, so `ch57-q026`, `ch57-l008` and the culture note now say that. The note adds 1577-0071, which lists more languages. Three years, longer if hired again, matches current guides. Changes to the workplace rules were being discussed in 2026, and the note already says that they can change.

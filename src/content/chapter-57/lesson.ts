@@ -105,7 +105,7 @@ export const chapter57Lesson: Lesson = {
       'The EPS (고용허가제) began in 2004. It lets Korean companies that can’t find enough workers hire people from partner countries legally.',
       'The steps are the Korean test, a skills test and interview, a job contract, training before leaving, and training after arriving in Korea.',
       'The textbook says that workers can first work for three years, and longer if the employer hires them again. It also says that workers under the EPS have the same basic labor rights as Korean workers and must join several kinds of insurance.',
-      'Rules about time limits and changing workplaces can change. Always check with your local EPS center, or call 1350, the labor ministry’s helpline. Never pay a private person who promises you a job.',
+      'Rules about time limits and changing workplaces can change. Always check with your local EPS center, or call 1350, the labor ministry’s helpline (Korean, English, Chinese). For more languages, call the Foreign Workers Counseling Center, 1577-0071. Never pay a private person who promises you a job.',
     ],
     textbookRef: { volume: 2, page: 283 },
   },
