@@ -17,7 +17,8 @@ make({
     '찾으어 보다',
     '찾았어 보다'
   ],
-  explanation: 'Use the regular 아/어 form, including the verb’s vowel change or irregular stem. Then add 보다 to express trying the action.'
+  explanation: 'Use the regular 아/어 form, including the verb’s vowel change or irregular stem. Then add 보다 to express trying the action.',
+  typed: { also: ['찾아보다'] },
 }),
 make({
   id: 'ch19-d002',
@@ -32,7 +33,8 @@ make({
     '이벼 보다',
     '입었어 보다'
   ],
-  explanation: 'Use the regular 아/어 form, including the verb’s vowel change or irregular stem. Then add 보다 to express trying the action.'
+  explanation: 'Use the regular 아/어 form, including the verb’s vowel change or irregular stem. Then add 보다 to express trying the action.',
+  typed: { also: ['입어보다'] },
 }),
 make({
   id: 'ch19-d003',
@@ -47,7 +49,8 @@ make({
     '연습허 보다',
     '연습했어 보다'
   ],
-  explanation: 'Use the regular 아/어 form, including the verb’s vowel change or irregular stem. Then add 보다 to express trying the action.'
+  explanation: 'Use the regular 아/어 form, including the verb’s vowel change or irregular stem. Then add 보다 to express trying the action.',
+  typed: { also: ['연습하여 보다'] },
 }),
 make({
   id: 'ch19-d004',
@@ -62,7 +65,8 @@ make({
     '씨서 보다',
     '씻었어 보다'
   ],
-  explanation: 'Use the regular 아/어 form, including the verb’s vowel change or irregular stem. Then add 보다 to express trying the action.'
+  explanation: 'Use the regular 아/어 form, including the verb’s vowel change or irregular stem. Then add 보다 to express trying the action.',
+  typed: { also: ['씻어보다'] },
 }),
 make({
   id: 'ch19-d005',
@@ -77,7 +81,8 @@ make({
     '써러 보다',
     '썰었어 보다'
   ],
-  explanation: 'Use the regular 아/어 form, including the verb’s vowel change or irregular stem. Then add 보다 to express trying the action.'
+  explanation: 'Use the regular 아/어 form, including the verb’s vowel change or irregular stem. Then add 보다 to express trying the action.',
+  typed: { also: ['썰어보다'] },
 }),
 make({
   id: 'ch19-d006',
@@ -92,7 +97,8 @@ make({
     '굽아 보다',
     '구웠어 보다'
   ],
-  explanation: 'Use the regular 아/어 form, including the verb’s vowel change or irregular stem. Then add 보다 to express trying the action.'
+  explanation: 'Use the regular 아/어 form, including the verb’s vowel change or irregular stem. Then add 보다 to express trying the action.',
+  typed: { also: ['구워보다'] },
 }),
 make({
   id: 'ch19-d007',
@@ -107,7 +113,8 @@ make({
     '쓰아 보다',
     '썼어 보다'
   ],
-  explanation: 'Use the regular 아/어 form, including the verb’s vowel change or irregular stem. Then add 보다 to express trying the action.'
+  explanation: 'Use the regular 아/어 form, including the verb’s vowel change or irregular stem. Then add 보다 to express trying the action.',
+  typed: { also: ['써보다'] },
 }),
 make({
   id: 'ch19-d008',
@@ -122,7 +129,8 @@ make({
     '보까 보다',
     '볶았어 보다'
   ],
-  explanation: 'Use the regular 아/어 form, including the verb’s vowel change or irregular stem. Then add 보다 to express trying the action.'
+  explanation: 'Use the regular 아/어 form, including the verb’s vowel change or irregular stem. Then add 보다 to express trying the action.',
+  typed: { also: ['볶아보다'] },
 }),
 make({
   id: 'ch19-d009',
@@ -137,7 +145,8 @@ make({
     '찾으어서',
     '찾았어서'
   ],
-  explanation: 'Use the regular 아/어 form, including the verb’s vowel change or irregular stem. Then add 서. Tense goes on the final predicate in this sequence pattern.'
+  explanation: 'Use the regular 아/어 form, including the verb’s vowel change or irregular stem. Then add 서. Tense goes on the final predicate in this sequence pattern.',
+  typed: { also: [] },
 }),
 make({
   id: 'ch19-d010',
@@ -152,7 +161,8 @@ make({
     '이벼서',
     '입었어서'
   ],
-  explanation: 'Use the regular 아/어 form, including the verb’s vowel change or irregular stem. Then add 서. Tense goes on the final predicate in this sequence pattern.'
+  explanation: 'Use the regular 아/어 form, including the verb’s vowel change or irregular stem. Then add 서. Tense goes on the final predicate in this sequence pattern.',
+  typed: { also: [] },
 }),
 make({
   id: 'ch19-d011',
@@ -167,7 +177,8 @@ make({
     '연습허서',
     '연습했어서'
   ],
-  explanation: 'Use the regular 아/어 form, including the verb’s vowel change or irregular stem. Then add 서. Tense goes on the final predicate in this sequence pattern.'
+  explanation: 'Use the regular 아/어 form, including the verb’s vowel change or irregular stem. Then add 서. Tense goes on the final predicate in this sequence pattern.',
+  typed: { also: ['연습하여서'] },
 }),
 make({
   id: 'ch19-d012',
@@ -182,7 +193,8 @@ make({
     '씨서서',
     '씻었어서'
   ],
-  explanation: 'Use the regular 아/어 form, including the verb’s vowel change or irregular stem. Then add 서. Tense goes on the final predicate in this sequence pattern.'
+  explanation: 'Use the regular 아/어 form, including the verb’s vowel change or irregular stem. Then add 서. Tense goes on the final predicate in this sequence pattern.',
+  typed: { also: [] },
 }),
 make({
   id: 'ch19-d013',
@@ -197,7 +209,8 @@ make({
     '써러서',
     '썰었어서'
   ],
-  explanation: 'Use the regular 아/어 form, including the verb’s vowel change or irregular stem. Then add 서. Tense goes on the final predicate in this sequence pattern.'
+  explanation: 'Use the regular 아/어 form, including the verb’s vowel change or irregular stem. Then add 서. Tense goes on the final predicate in this sequence pattern.',
+  typed: { also: [] },
 }),
 make({
   id: 'ch19-d014',
@@ -212,7 +225,8 @@ make({
     '굽아서',
     '구웠어서'
   ],
-  explanation: 'Use the regular 아/어 form, including the verb’s vowel change or irregular stem. Then add 서. Tense goes on the final predicate in this sequence pattern.'
+  explanation: 'Use the regular 아/어 form, including the verb’s vowel change or irregular stem. Then add 서. Tense goes on the final predicate in this sequence pattern.',
+  typed: { also: [] },
 }),
 make({
   id: 'ch19-d015',
@@ -227,7 +241,8 @@ make({
     '쓰아서',
     '썼어서'
   ],
-  explanation: 'Use the regular 아/어 form, including the verb’s vowel change or irregular stem. Then add 서. Tense goes on the final predicate in this sequence pattern.'
+  explanation: 'Use the regular 아/어 form, including the verb’s vowel change or irregular stem. Then add 서. Tense goes on the final predicate in this sequence pattern.',
+  typed: { also: [] },
 }),
 make({
   id: 'ch19-d016',
@@ -242,6 +257,7 @@ make({
     '보까서',
     '볶았어서'
   ],
-  explanation: 'Use the regular 아/어 form, including the verb’s vowel change or irregular stem. Then add 서. Tense goes on the final predicate in this sequence pattern.'
+  explanation: 'Use the regular 아/어 form, including the verb’s vowel change or irregular stem. Then add 서. Tense goes on the final predicate in this sequence pattern.',
+  typed: { also: [] },
 })
 ]

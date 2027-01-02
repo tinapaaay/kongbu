@@ -61,6 +61,31 @@ describe('checking a typed form', () => {
   })
 })
 
+describe('typed forms in every chapter', () => {
+  const typeable = drills.filter((d) => d.typed)
+
+  it('accepts every listed form and none of the wrong ones', () => {
+    expect(new Set(typeable.map((d) => d.chapterId)).size).toBe(20)
+    for (const d of typeable) {
+      for (const form of rightForms(d)) expect(checkTyped(d, form).kind, `${d.id} ${form}`).toBe('right')
+      for (const form of d.wrong) expect(checkTyped(d, form).kind, `${d.id} ${form}`).not.toBe('right')
+    }
+  })
+
+  it('a question mark may be left out of a question, and never turns a statement into one', () => {
+    const question = typeable.find((d) => d.id === 'ch1-d003')!
+    for (const text of ['회사원입니까?', '회사원입니까', '회사원입니까 ?']) expect(checkTyped(question, text).kind).toBe('right')
+    expect(checkTyped(question, '회사원입니다').kind).toBe('wrong')
+    expect(checkTyped(typeable.find((d) => d.id === 'ch1-d001')!, '학생입니다?').kind).toBe('wrong')
+  })
+
+  it('accepts 주세요 written together only where the spelling rules allow it', () => {
+    const kind = (id: string, text: string) => checkTyped(typeable.find((d) => d.id === id)!, text).kind
+    expect(kind('ch10-d011', '넣어주세요')).toBe('right')
+    expect(kind('ch10-d014', '포장해주세요')).toBe('spacing')
+  })
+})
+
 describe('Chapter 11 typed forms', () => {
   const ch11 = drills.filter((d) => d.chapterId === 'ch11')
 

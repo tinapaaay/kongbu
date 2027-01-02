@@ -21,6 +21,7 @@ export const chapter13Drills: Drill[] = [
     meaning: "(I'm) going to eat",
     wrong: ['먹 거예요', '먹을 거에요', '먹을 꺼예요'],
     explanation: '먹다 ends in a consonant, so it takes -을 거예요. It is written 거예요: not 거에요, and not 꺼예요 even though it sounds like [꺼].',
+    typed: { also: ['먹을 것이에요'] },
   }),
   d({
     id: 'ch13-d002',
@@ -32,6 +33,7 @@ export const chapter13Drills: Drill[] = [
     meaning: "(I'm) going to go",
     wrong: ['가을 거예요', '갈 꺼예요', '가 거예요'],
     explanation: '가다 ends in a vowel, so ㄹ joins it.',
+    typed: { also: ['갈 것이에요'] },
   }),
   d({
     id: 'ch13-d003',
@@ -43,6 +45,7 @@ export const chapter13Drills: Drill[] = [
     meaning: "(I'm) going to make (it)",
     wrong: ['만들을 거예요', '만드을 거예요', '만드 거예요'],
     explanation: '만들다 already ends in ㄹ, so add only 거예요.',
+    typed: { also: ['만들 것이에요'] },
   }),
   d({
     id: 'ch13-d004',
@@ -54,6 +57,7 @@ export const chapter13Drills: Drill[] = [
     meaning: "(I'm) going to read",
     wrong: ['읽 거예요', '일글 거예요', '읽을 거에요'],
     explanation: '읽다 ends in a consonant, so it takes -을 거예요, and the spelling keeps 읽.',
+    typed: { also: ['읽을 것이에요'] },
   }),
   d({
     id: 'ch13-d005',
@@ -65,6 +69,7 @@ export const chapter13Drills: Drill[] = [
     meaning: "(I'm) going to rest",
     wrong: ['쉬을 거예요', '쉴을 거예요', '쉬 거예요'],
     explanation: '쉬다 ends in a vowel, so ㄹ joins it.',
+    typed: { also: ['쉴 것이에요'] },
   }),
   d({
     id: 'ch13-d006',
@@ -76,6 +81,7 @@ export const chapter13Drills: Drill[] = [
     meaning: "(I'm) going to walk",
     wrong: ['걷을 거예요', '걸 거예요', '걷 거예요'],
     explanation: '걷다 (to walk) changes ㄷ to ㄹ before a vowel.',
+    typed: { also: ['걸을 것이에요'] },
   }),
   d({
     id: 'ch13-d007',
@@ -87,6 +93,7 @@ export const chapter13Drills: Drill[] = [
     meaning: "(I'm) going to listen",
     wrong: ['듣을 거예요', '들 거예요', '듯을 거예요'],
     explanation: '듣다 changes ㄷ to ㄹ before a vowel, like 걷다.',
+    typed: { also: ['들을 것이에요'] },
   }),
   d({
     id: 'ch13-d008',
@@ -98,6 +105,7 @@ export const chapter13Drills: Drill[] = [
     meaning: "(I'm) going to hang out",
     wrong: ['놀을 거예요', '노을 거예요', '놀 꺼예요'],
     explanation: '놀다 already ends in ㄹ, so add only 거예요.',
+    typed: { also: ['놀 것이에요'] },
   }),
   d({
     id: 'ch13-d009',
@@ -109,6 +117,7 @@ export const chapter13Drills: Drill[] = [
     meaning: "(I'm) going to exercise",
     wrong: ['운동하을 거예요', '운동해 거예요', '운동할 거에요'],
     explanation: '-하다 words end in a vowel, so ㄹ joins 하.',
+    typed: { also: ['운동할 것이에요'] },
   }),
   d({
     id: 'ch13-d010',
@@ -120,6 +129,7 @@ export const chapter13Drills: Drill[] = [
     meaning: "(I'm) going to wash",
     wrong: ['씨을 거예요', '씻 거예요', '씻을 꺼예요'],
     explanation: '씻다 ends in a consonant and keeps its ㅅ.',
+    typed: { also: ['씻을 것이에요'] },
   }),
   // ---------- grammar.mot-cannot ----------
   d({
@@ -132,6 +142,7 @@ export const chapter13Drills: Drill[] = [
     meaning: "(I) can't go",
     wrong: ['가 못해요', '못 가어요', '못하 가요'],
     explanation: '못 goes right before the verb, with a space. The long form is 가지 못해요.',
+    typed: { also: [] },
   }),
   d({
     id: 'ch13-d012',
@@ -143,6 +154,7 @@ export const chapter13Drills: Drill[] = [
     meaning: "(I) can't eat",
     wrong: ['먹 못해요', '못 먹아요', '먹어 못요'],
     explanation: 'Put 못 before the verb.',
+    typed: { also: [] },
   }),
   d({
     id: 'ch13-d013',
@@ -187,6 +199,7 @@ export const chapter13Drills: Drill[] = [
     meaning: "(I) can't drink",
     wrong: ['마셔 못요', '못 마사요', '못 마시요'],
     explanation: '못 comes first, then the verb as usual.',
+    typed: { also: ['못 마시어요'] },
   }),
   d({
     id: 'ch13-d017',
@@ -198,6 +211,7 @@ export const chapter13Drills: Drill[] = [
     meaning: "(I) couldn't meet (them)",
     wrong: ['만나 못했어요', '못 만나었어요', '못 만났서요'],
     explanation: 'For the past, 못 stays in front and the verb takes the past.',
+    typed: { also: [] },
   }),
   d({
     id: 'ch13-d018',
@@ -209,6 +223,7 @@ export const chapter13Drills: Drill[] = [
     meaning: "(I) can't sleep",
     wrong: ['자 못해요', '자지 못하요', '못 자지 해요'],
     explanation: 'The long form adds -지 못하다 to the stem: 자지 못해요 means the same as 못 자요.',
+    typed: { also: ['자지 못하여요'] },
   }),
   d({
     id: 'ch13-d019',
@@ -220,6 +235,7 @@ export const chapter13Drills: Drill[] = [
     meaning: "(I) can't rest",
     wrong: ['쉬지 못하요', '쉬 못해요', '쉬지 안 못해요'],
     explanation: 'Stem + -지 못해요.',
+    typed: { also: ['쉬지 못하여요'] },
   }),
   d({
     id: 'ch13-d020',
@@ -231,5 +247,6 @@ export const chapter13Drills: Drill[] = [
     meaning: "(I) couldn't get up",
     wrong: ['일어나 못했어요', '일어났지 못했어요', '일어나지 못하었어요'],
     explanation: 'The past goes on 못하다, not on the first verb.',
+    typed: { also: ['일어나지 못하였어요'] },
   }),
 ]

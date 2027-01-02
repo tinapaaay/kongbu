@@ -57,3 +57,9 @@ Statuses are unchanged. See [what this read covered](teacher-review.md#ai-proofr
 8 draft drills for (으)로 (direction): 4 nouns ending in another consonant, 2 in ㄹ and 2 in a vowel. Each wrong form is the other form of the pair, a spacing mistake, or a spelling mistake. All are original, written by Claude and marked `draft`; no Korean teacher has checked them.
 
 **For the teacher.** 옥상으러 and similar forms copy -(으)러 (Chapter 25), which sounds close. Check that they read as fair mistakes.
+
+## Typed form drills (2 January 2027)
+
+17 of the 18 drills. The answer is the only right form. 3층으로 is always shown as choices, because it has a digit.
+
+Decided by AI from the standard spelling rules; not checked by a teacher.

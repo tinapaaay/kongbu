@@ -45,3 +45,9 @@ For the teacher: l002 (when the set phrases are said) and l006 (how to greet a t
 ## Questions added 31 December 2026
 
 2 more questions, `ch1-q025` to `ch1-q026`, two each for `culture.greetings`. It had only two questions, so a mistake on one could not be fixed by two other questions on the same concept. All are original, written by Claude from this chapter's lesson and marked `draft`; no Korean teacher has checked them.
+
+## Typed form drills (2 January 2027)
+
+All 16 drills. The answer is the only right form; the question mark of 입니까? may be left out.
+
+Decided by AI from the standard spelling rules; not checked by a teacher.

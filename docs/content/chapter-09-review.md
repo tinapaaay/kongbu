@@ -61,3 +61,9 @@ Existing IDs were checked first; none collide (`vocabulary.food-and-drink` is Ch
 ## Questions added 31 December 2026
 
 2 more questions, `ch9-q027` to `ch9-q028`, two each for `culture.korean-meals`. It had only two questions, so a mistake on one could not be fixed by two other questions on the same concept. All are original, written by Claude from this chapter's lesson and marked `draft`; no Korean teacher has checked them.
+
+## Typed form drills (2 January 2027)
+
+All 12 drills. Also right: an object particle on the food or on the count (커피를 두 잔 주세요, 커피 두 잔을 주세요). Digits (2잔) are not accepted. **Please check** the particle forms.
+
+Decided by AI from the standard spelling rules; not checked by a teacher.

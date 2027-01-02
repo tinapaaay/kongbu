@@ -137,7 +137,8 @@ make({
     '보아래요',
     '보으래요'
   ],
-  explanation: 'After a vowel-ending stem, add ㄹ래요: 보 → 볼래요.'
+  explanation: 'After a vowel-ending stem, add ㄹ래요: 보 → 볼래요.',
+  typed: { also: [] },
 }),
 make({
   id: 'ch20-d010',
@@ -152,7 +153,8 @@ make({
     '찾아래요',
     '찾으래요'
   ],
-  explanation: 'After a consonant other than ㄹ, add 을래요.'
+  explanation: 'After a consonant other than ㄹ, add 을래요.',
+  typed: { also: [] },
 }),
 make({
   id: 'ch20-d011',
@@ -167,7 +169,8 @@ make({
     '읽어래요',
     '읽으래요'
   ],
-  explanation: '읽 ends in a consonant other than ㄹ, so add 을래요.'
+  explanation: '읽 ends in a consonant other than ㄹ, so add 을래요.',
+  typed: { also: [] },
 }),
 make({
   id: 'ch20-d012',
@@ -182,7 +185,8 @@ make({
     '만드을래요',
     '만들아래요'
   ],
-  explanation: 'Keep the ㄹ in 만들 and add 래요, without another 을.'
+  explanation: 'Keep the ㄹ in 만들 and add 래요, without another 을.',
+  typed: { also: [] },
 }),
 make({
   id: 'ch20-d013',
@@ -197,7 +201,8 @@ make({
     '듣래요',
     '듣으래요'
   ],
-  explanation: '듣다 is ㄷ-irregular: change 듣 to 들 before 을래요.'
+  explanation: '듣다 is ㄷ-irregular: change 듣 to 들 before 을래요.',
+  typed: { also: [] },
 }),
 make({
   id: 'ch20-d014',
@@ -212,7 +217,8 @@ make({
     '써래요',
     '쓰아래요'
   ],
-  explanation: '쓰 ends in a vowel. Add ㄹ래요, without using the 아/어 form.'
+  explanation: '쓰 ends in a vowel. Add ㄹ래요, without using the 아/어 form.',
+  typed: { also: [] },
 }),
 make({
   id: 'ch20-d015',
@@ -227,7 +233,8 @@ make({
     '보내아래요',
     '보내으래요'
   ],
-  explanation: '보내 ends in a vowel, so add ㄹ래요.'
+  explanation: '보내 ends in a vowel, so add ㄹ래요.',
+  typed: { also: [] },
 }),
 make({
   id: 'ch20-d016',
@@ -242,6 +249,7 @@ make({
     '저장해래요',
     '저장하아래요'
   ],
-  explanation: '저장하 ends in a vowel, so add ㄹ래요.'
+  explanation: '저장하 ends in a vowel, so add ㄹ래요.',
+  typed: { also: [] },
 })
 ]

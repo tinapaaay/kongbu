@@ -95,3 +95,9 @@ No validation rule was weakened. Empty-chapter checks already choose an unfilled
 ## Questions added 31 December 2026
 
 2 more questions, `ch18-q027` to `ch18-q028`, two each for `culture.leisure-in-korea`. It had only two questions, so a mistake on one could not be fixed by two other questions on the same concept. All are original, written by Claude from this chapter's lesson and marked `draft`; no Korean teacher has checked them.
+
+## Typed form drills (2 January 2027)
+
+All 20 drills. The answer is the only right form; the question mark of -(으)ㄹ까요? may be left out.
+
+Decided by AI from the standard spelling rules; not checked by a teacher.

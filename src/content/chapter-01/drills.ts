@@ -14,6 +14,7 @@ export const chapter1Drills: Drill[] = [
     meaning: '(I) am a student',
     wrong: ['학생임니다', '학생 입니다', '학생습니다'],
     explanation: 'To tell, put 입니다 right after the noun, with no space. It sounds like [임니다] but is written with ㅂ.',
+    typed: { also: [] },
   }),
   d({
     id: 'ch1-d002', reviewStatus: 'draft', conceptId: 'grammar.imnida',
@@ -21,6 +22,7 @@ export const chapter1Drills: Drill[] = [
     meaning: '(I) am a doctor',
     wrong: ['의사임니다', '의사 입니다', '의사습니다'],
     explanation: 'To tell, put 입니다 right after the noun, with no space. It sounds like [임니다] but is written with ㅂ.',
+    typed: { also: [] },
   }),
   d({
     id: 'ch1-d003', reviewStatus: 'draft', conceptId: 'grammar.imnida',
@@ -28,6 +30,7 @@ export const chapter1Drills: Drill[] = [
     meaning: 'are (you) a company employee?',
     wrong: ['회사원임니까?', '회사원 입니까?', '회사원입니가?'],
     explanation: 'To ask, put 입니까? right after the noun, with no space. It sounds like [임니까] but is written with ㅂ.',
+    typed: { also: [] },
   }),
   d({
     id: 'ch1-d004', reviewStatus: 'draft', conceptId: 'grammar.imnida',
@@ -35,6 +38,7 @@ export const chapter1Drills: Drill[] = [
     meaning: 'are (you) a nurse?',
     wrong: ['간호사임니까?', '간호사 입니까?', '간호사입니가?'],
     explanation: 'To ask, put 입니까? right after the noun, with no space. It sounds like [임니까] but is written with ㅂ.',
+    typed: { also: [] },
   }),
   d({
     id: 'ch1-d005', reviewStatus: 'draft', conceptId: 'grammar.imnida',
@@ -42,6 +46,7 @@ export const chapter1Drills: Drill[] = [
     meaning: '(I) am a farmer',
     wrong: ['농부임니다', '농부 입니다', '농부습니다'],
     explanation: 'To tell, put 입니다 right after the noun, with no space. It sounds like [임니다] but is written with ㅂ.',
+    typed: { also: [] },
   }),
   d({
     id: 'ch1-d006', reviewStatus: 'draft', conceptId: 'grammar.imnida',
@@ -49,6 +54,7 @@ export const chapter1Drills: Drill[] = [
     meaning: 'are (you) a police officer?',
     wrong: ['경찰관임니까?', '경찰관 입니까?', '경찰관입니가?'],
     explanation: 'To ask, put 입니까? right after the noun, with no space. It sounds like [임니까] but is written with ㅂ.',
+    typed: { also: [] },
   }),
   d({
     id: 'ch1-d007', reviewStatus: 'draft', conceptId: 'grammar.imnida',
@@ -56,6 +62,7 @@ export const chapter1Drills: Drill[] = [
     meaning: '(I) am from Vietnam',
     wrong: ['베트남 사람임니다', '베트남 사람 입니다', '베트남 사람습니다'],
     explanation: 'To tell, put 입니다 right after the noun, with no space. It sounds like [임니다] but is written with ㅂ.',
+    typed: { also: [] },
   }),
   d({
     id: 'ch1-d008', reviewStatus: 'draft', conceptId: 'grammar.imnida',
@@ -63,6 +70,7 @@ export const chapter1Drills: Drill[] = [
     meaning: 'are (you) Korean?',
     wrong: ['한국 사람임니까?', '한국 사람 입니까?', '한국 사람입니가?'],
     explanation: 'To ask, put 입니까? right after the noun, with no space. It sounds like [임니까] but is written with ㅂ.',
+    typed: { also: [] },
   }),
   d({
     id: 'ch1-d009', reviewStatus: 'draft', conceptId: 'grammar.eun-neun',
@@ -70,6 +78,7 @@ export const chapter1Drills: Drill[] = [
     meaning: 'name (as the topic)',
     wrong: ['이름는', '이름 은', '이르믄'],
     explanation: '이름 ends in ㅁ, so it takes 은. Write the noun as it is spelled, even though the sound moves over.',
+    typed: { also: [] },
   }),
   d({
     id: 'ch1-d010', reviewStatus: 'draft', conceptId: 'grammar.eun-neun',
@@ -77,6 +86,7 @@ export const chapter1Drills: Drill[] = [
     meaning: 'I (as the topic)',
     wrong: ['저은', '저 는', '제는'],
     explanation: '저 ends in a vowel, so it takes 는. No space before it.',
+    typed: { also: [] },
   }),
   d({
     id: 'ch1-d011', reviewStatus: 'draft', conceptId: 'grammar.eun-neun',
@@ -84,6 +94,7 @@ export const chapter1Drills: Drill[] = [
     meaning: 'the teacher (as the topic)',
     wrong: ['선생님는', '선생님 은', '선생니믄'],
     explanation: '선생님 ends in ㅁ, so it takes 은. Write the noun as it is spelled, even though the sound moves over.',
+    typed: { also: [] },
   }),
   d({
     id: 'ch1-d012', reviewStatus: 'draft', conceptId: 'grammar.eun-neun',
@@ -91,6 +102,7 @@ export const chapter1Drills: Drill[] = [
     meaning: 'the doctor (as the topic)',
     wrong: ['의사은', '의사 는', '의사으는'],
     explanation: '의사 ends in a vowel, so it takes 는. No space before it.',
+    typed: { also: [] },
   }),
   d({
     id: 'ch1-d013', reviewStatus: 'draft', conceptId: 'grammar.eun-neun',
@@ -98,6 +110,7 @@ export const chapter1Drills: Drill[] = [
     meaning: 'Korea (as the topic)',
     wrong: ['한국는', '한국 은', '한구근'],
     explanation: '한국 ends in ㄱ, so it takes 은. Write the noun as it is spelled, even though the sound moves over.',
+    typed: { also: [] },
   }),
   d({
     id: 'ch1-d014', reviewStatus: 'draft', conceptId: 'grammar.eun-neun',
@@ -105,6 +118,7 @@ export const chapter1Drills: Drill[] = [
     meaning: 'the cook (as the topic)',
     wrong: ['요리사은', '요리사 는', '요리사으는'],
     explanation: '요리사 ends in a vowel, so it takes 는. No space before it.',
+    typed: { also: [] },
   }),
   d({
     id: 'ch1-d015', reviewStatus: 'draft', conceptId: 'grammar.eun-neun',
@@ -112,6 +126,7 @@ export const chapter1Drills: Drill[] = [
     meaning: 'the student (as the topic)',
     wrong: ['학생는', '학생 은', '학생으는'],
     explanation: '학생 ends in ㅇ, so it takes 은. No space before it.',
+    typed: { also: [] },
   }),
   d({
     id: 'ch1-d016', reviewStatus: 'draft', conceptId: 'grammar.eun-neun',
@@ -119,5 +134,6 @@ export const chapter1Drills: Drill[] = [
     meaning: 'Minsu (as the topic)',
     wrong: ['민수 씨은', '민수 씨 는', '민수 씨으는'],
     explanation: '민수 씨 ends in a vowel, so it takes 는. No space before it.',
+    typed: { also: [] },
   }),
 ]

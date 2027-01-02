@@ -18,6 +18,7 @@ export const chapter8Drills: Drill[] = [
     meaning: '(a respected person) reads',
     wrong: ['읽세요', '읽어세요', '읽으어요'],
     explanation: 'The stem ends in a consonant, so it takes 으세요.',
+    typed: { also: [] },
   }),
   d({
     id: 'ch8-d002', conceptId: 'grammar.eusi-honorific',
@@ -25,6 +26,7 @@ export const chapter8Drills: Drill[] = [
     meaning: '(a respected person) watches',
     wrong: ['보으세요', '봐세요', '보셔세요'],
     explanation: 'A vowel stem takes 세요 directly. Don’t build on 봐요.',
+    typed: { also: [] },
   }),
   d({
     id: 'ch8-d003', conceptId: 'grammar.eusi-honorific',
@@ -32,6 +34,7 @@ export const chapter8Drills: Drill[] = [
     meaning: '(a respected person) goes',
     wrong: ['가으세요', '갑세요', '가셔세요'],
     explanation: '가 ends in a vowel, so no 으: just add 세요.',
+    typed: { also: [] },
   }),
   d({
     id: 'ch8-d004', conceptId: 'grammar.eusi-honorific',
@@ -39,6 +42,7 @@ export const chapter8Drills: Drill[] = [
     meaning: '(a respected person) lives',
     wrong: ['살으세요', '살세요', '사으세요'],
     explanation: 'A stem ending in ㄹ drops the ㄹ, then takes 세요 like a vowel stem.',
+    typed: { also: [] },
   }),
   d({
     id: 'ch8-d005', conceptId: 'grammar.eusi-honorific',
@@ -46,6 +50,7 @@ export const chapter8Drills: Drill[] = [
     meaning: '(a respected person’s hair) is long',
     wrong: ['길으세요', '길세요', '기으세요'],
     explanation: '길 ends in ㄹ, so the ㄹ drops before 세요: 머리가 기세요.',
+    typed: { also: [] },
   }),
   d({
     id: 'ch8-d006', conceptId: 'grammar.eusi-honorific',
@@ -53,6 +58,7 @@ export const chapter8Drills: Drill[] = [
     meaning: '(a respected person) is tall',
     wrong: ['크으세요', '커세요', '크시어요'],
     explanation: '크 ends in a vowel, so it takes 세요 with no 으: 키가 크세요.',
+    typed: { also: [] },
   }),
   d({
     id: 'ch8-d007', conceptId: 'grammar.eusi-honorific',
@@ -60,6 +66,7 @@ export const chapter8Drills: Drill[] = [
     meaning: '(a respected person) works',
     wrong: ['일해세요', '일하으세요', '일하셔세요'],
     explanation: '하다 verbs take 세요 on 하: 일하세요. Don’t start from 일해요.',
+    typed: { also: [] },
   }),
   d({
     id: 'ch8-d008', conceptId: 'grammar.eusi-honorific',
@@ -95,6 +102,7 @@ export const chapter8Drills: Drill[] = [
     meaning: '(a respected person) reads (formal)',
     wrong: ['읽십니다', '읽으습니다', '읽어십니다'],
     explanation: 'The formal respectful ending is 으십니다 after a consonant.',
+    typed: { also: [] },
   }),
 
   // ---------- grammar.go-and ----------
@@ -104,6 +112,7 @@ export const chapter8Drills: Drill[] = [
     meaning: 'is tall, and …',
     wrong: ['커고', '크어고', '큰고'],
     explanation: '-고 goes straight on the stem. Don’t build on 커요.',
+    typed: { also: [] },
   }),
   d({
     id: 'ch8-d014', conceptId: 'grammar.go-and',
@@ -111,6 +120,7 @@ export const chapter8Drills: Drill[] = [
     meaning: 'is long, and …',
     wrong: ['기고', '길어고', '길으고'],
     explanation: 'The ㄹ only drops before ㄴ, ㅂ or ㅅ. Before 고 it stays.',
+    typed: { also: [] },
   }),
   d({
     id: 'ch8-d015', conceptId: 'grammar.go-and',
@@ -118,6 +128,7 @@ export const chapter8Drills: Drill[] = [
     meaning: 'eat, and then …',
     wrong: ['먹어고', '먹으고', '먹구'],
     explanation: 'Just the stem + 고. 먹구 is how it sometimes sounds, but write 먹고.',
+    typed: { also: [] },
   }),
   d({
     id: 'ch8-d016', conceptId: 'grammar.go-and',
@@ -125,6 +136,7 @@ export const chapter8Drills: Drill[] = [
     meaning: 'is kind, and …',
     wrong: ['친절해고', '친절고', '친절하구'],
     explanation: '하다 words keep 하 before 고. Don’t start from 친절해요.',
+    typed: { also: [] },
   }),
   d({
     id: 'ch8-d017', conceptId: 'grammar.go-and',
@@ -132,6 +144,7 @@ export const chapter8Drills: Drill[] = [
     meaning: 'is cute, and …',
     wrong: ['귀여워고', '귀여우고', '귀엽어고'],
     explanation: '고 starts with a consonant, so the ㅂ stays: no change to 워.',
+    typed: { also: [] },
   }),
   d({
     id: 'ch8-d018', conceptId: 'grammar.go-and',
@@ -139,6 +152,7 @@ export const chapter8Drills: Drill[] = [
     meaning: 'is interesting, and …',
     wrong: ['재미있어고', '재미있으고', '재미이고'],
     explanation: 'Keep the whole stem 재미있 and add 고.',
+    typed: { also: [] },
   }),
   d({
     id: 'ch8-d019', conceptId: 'grammar.go-and',
@@ -146,6 +160,7 @@ export const chapter8Drills: Drill[] = [
     meaning: 'wipe, and then …',
     wrong: ['닦아고', '닥고', '닦으고'],
     explanation: 'The stem keeps its ㄲ in writing, then adds 고, even though it sounds like 닥꼬.',
+    typed: { also: [] },
   }),
   d({
     id: 'ch8-d020', conceptId: 'grammar.go-and',
@@ -153,5 +168,6 @@ export const chapter8Drills: Drill[] = [
     meaning: 'is a student, and …',
     wrong: ['학생고', '학생이에고', '학생이어고'],
     explanation: 'A noun ending in a consonant keeps 이 before 고.',
+    typed: { also: [] },
   }),
 ]

@@ -42,3 +42,9 @@ This review does not certify originality against every published textbook or exa
 Chapter 13 also has original form drills in `src/content/chapter-13/drills.ts`, all marked `ai-reviewed`: 10 for -(으)ㄹ 거예요 and 10 for 못. Each gives a dictionary form and an ending and asks for the right form. The wrong forms are mistakes learners really make: 거에요 and 꺼예요 for 거예요, a missing or extra 을 (먹 거예요, 쉬을 거예요), ㄷ irregulars (걷을, 듣을), 못 in the wrong place (못 공부해요), and the long form -지 못하다 with the past on the wrong verb (일어났지 못했어요). Forms that are also correct are never used as wrong answers.
 
 **Point worth a teacher's check.** 못 가요 is written with a space; the drills never offer 못가요, since the spacing rule is easy to argue about in casual writing.
+
+## Typed form drills (2 January 2027)
+
+17 of the 20 drills. Also right: 것이에요 for 거예요, and the 하여요 forms after -지 못하다. 공부를 못 해요, 운동을 못 해요 and 청소를 못 해요 are always shown as choices, because writers differ on the space in 못 해요 and the particle can be left out.
+
+Decided by AI from the standard spelling rules; not checked by a teacher.

@@ -21,6 +21,7 @@ export const chapter15Drills: Drill[] = [
     meaning: 'is wearing (clothes)',
     wrong: ['입어 있어요', '입고 있다요', '입은 있어요'],
     explanation: 'Clothing verbs show what someone has on with -고 있어요.',
+    typed: { also: [] },
   }),
   d({
     id: 'ch15-d002',
@@ -32,6 +33,7 @@ export const chapter15Drills: Drill[] = [
     meaning: 'is wearing (shoes)',
     wrong: ['신어 있어요', '신고 있요', '신는 있어요'],
     explanation: 'Stem + -고 있어요. Clothing verbs never use -어 있어요.',
+    typed: { also: [] },
   }),
   d({
     id: 'ch15-d003',
@@ -43,6 +45,7 @@ export const chapter15Drills: Drill[] = [
     meaning: 'is wearing (a hat or glasses)',
     wrong: ['써 있어요', '써고 있어요', '쓰고 이써요'],
     explanation: '-고 attaches straight to the stem, so the ㅡ stays.',
+    typed: { also: [] },
   }),
   d({
     id: 'ch15-d004',
@@ -54,6 +57,7 @@ export const chapter15Drills: Drill[] = [
     meaning: 'is holding (it)',
     wrong: ['드고 있어요', '들어 있어요', '들고 이써요'],
     explanation: '들다 keeps its ㄹ before -고. 들어 있어요 means something is inside.',
+    typed: { also: [] },
   }),
   d({
     id: 'ch15-d005',
@@ -65,6 +69,7 @@ export const chapter15Drills: Drill[] = [
     meaning: 'has (it) off',
     wrong: ['버고 있어요', '벗어 있어요', '벗고 있서요'],
     explanation: '벗다 keeps its ㅅ before -고.',
+    typed: { also: [] },
   }),
   d({
     id: 'ch15-d006',
@@ -76,6 +81,7 @@ export const chapter15Drills: Drill[] = [
     meaning: 'is wearing (a hat or glasses), said with respect',
     wrong: ['쓰고 있으세요', '써 계세요', '쓰고 게세요'],
     explanation: 'For someone you respect, -고 있다 becomes -고 계시다.',
+    typed: { also: ['쓰고 계셔요'] },
   }),
   d({
     id: 'ch15-d007',
@@ -87,6 +93,7 @@ export const chapter15Drills: Drill[] = [
     meaning: 'is wearing (clothes), said with respect',
     wrong: ['입으고 계세요', '입고 있으세요', '입어 계세요'],
     explanation: 'Honorific state. 있으세요 means \'to have\', not \'to be wearing\'.',
+    typed: { also: ['입고 계셔요'] },
   }),
   d({
     id: 'ch15-d008',
@@ -98,6 +105,7 @@ export const chapter15Drills: Drill[] = [
     meaning: 'was wearing (shoes), said with respect',
     wrong: ['신고 계셌어요', '신고 있으셨어요', '신어 계셨어요'],
     explanation: 'The past of 계시다 is 계셨어요.',
+    typed: { also: ['신고 계시었어요'] },
   }),
   // ---------- grammar.eun-adjective ----------
   d({
@@ -110,6 +118,7 @@ export const chapter15Drills: Drill[] = [
     meaning: 'a small bag',
     wrong: ['작는 가방', '자근 가방', '작ㄴ 가방'],
     explanation: '작다 ends in a consonant, so it takes -은.',
+    typed: { also: [] },
   }),
   d({
     id: 'ch15-d010',
@@ -121,6 +130,7 @@ export const chapter15Drills: Drill[] = [
     meaning: 'a big bag',
     wrong: ['크은 가방', '크는 가방', '컨 가방'],
     explanation: '크다 ends in a vowel, so ㄴ joins it.',
+    typed: { also: [] },
   }),
   d({
     id: 'ch15-d011',
@@ -132,6 +142,7 @@ export const chapter15Drills: Drill[] = [
     meaning: 'a pretty skirt',
     wrong: ['예쁘은 치마', '예쁘는 치마', '예뻔 치마'],
     explanation: '예쁘다 ends in a vowel.',
+    typed: { also: [] },
   }),
   d({
     id: 'ch15-d012',
@@ -143,6 +154,7 @@ export const chapter15Drills: Drill[] = [
     meaning: 'long pants',
     wrong: ['길은 바지', '길는 바지', '기른 바지'],
     explanation: '길다 ends in ㄹ. The ㄹ drops and ㄴ is added.',
+    typed: { also: [] },
   }),
   d({
     id: 'ch15-d013',
@@ -154,6 +166,7 @@ export const chapter15Drills: Drill[] = [
     meaning: 'cold weather',
     wrong: ['춥은 날씨', '춥는 날씨', '추은 날씨'],
     explanation: '춥다 is an ㅂ word: ㅂ becomes 우, then ㄴ.',
+    typed: { also: [] },
   }),
   d({
     id: 'ch15-d014',
@@ -165,6 +178,7 @@ export const chapter15Drills: Drill[] = [
     meaning: 'delicious bread',
     wrong: ['맛있은 빵', '맛있 빵', '마싯는 빵'],
     explanation: 'Words ending in 있다 or 없다 take -는.',
+    typed: { also: [] },
   }),
   d({
     id: 'ch15-d015',
@@ -176,6 +190,7 @@ export const chapter15Drills: Drill[] = [
     meaning: 'a boring movie',
     wrong: ['재미없은 영화', '재미없 영화', '재미업는 영화'],
     explanation: 'Words ending in 없다 take -는.',
+    typed: { also: [] },
   }),
   d({
     id: 'ch15-d016',
@@ -187,6 +202,7 @@ export const chapter15Drills: Drill[] = [
     meaning: 'warm clothes',
     wrong: ['따뜻하는 옷', '따뜻은 옷', '따뜻핸 옷'],
     explanation: '-하다 adjectives become -한.',
+    typed: { also: [] },
   }),
   d({
     id: 'ch15-d017',
@@ -198,6 +214,7 @@ export const chapter15Drills: Drill[] = [
     meaning: 'a dark color',
     wrong: ['어둡은 색', '어둔 색', '어둡는 색'],
     explanation: '어둡다 is an ㅂ word: ㅂ becomes 우, then ㄴ.',
+    typed: { also: [] },
   }),
   d({
     id: 'ch15-d018',
@@ -209,5 +226,6 @@ export const chapter15Drills: Drill[] = [
     meaning: 'a bright color',
     wrong: ['밝는 색', '발근 색', '밝 색'],
     explanation: '밝다 ends in a consonant (ㄺ), so it takes -은.',
+    typed: { also: [] },
   }),
 ]

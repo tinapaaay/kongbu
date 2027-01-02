@@ -21,6 +21,7 @@ export const chapter17Drills: Drill[] = [
     meaning: 'when (I) eat',
     wrong: ['먹 때', '먹는 때', '머글 때'],
     explanation: '먹다 ends in a consonant, so it takes -을 때.',
+    typed: { also: [] },
   }),
   d({
     id: 'ch17-d002',
@@ -32,6 +33,7 @@ export const chapter17Drills: Drill[] = [
     meaning: 'when (I) sleep',
     wrong: ['자을 때', '자는 때', '잘을 때'],
     explanation: '자다 ends in a vowel, so ㄹ joins it.',
+    typed: { also: [] },
   }),
   d({
     id: 'ch17-d003',
@@ -43,6 +45,7 @@ export const chapter17Drills: Drill[] = [
     meaning: 'when (I) make (it)',
     wrong: ['만들을 때', '만드는 때', '만드을 때'],
     explanation: '만들다 already ends in ㄹ.',
+    typed: { also: [] },
   }),
   d({
     id: 'ch17-d004',
@@ -54,6 +57,7 @@ export const chapter17Drills: Drill[] = [
     meaning: "when it's hot",
     wrong: ['덥을 때', '더운 때', '덥 때'],
     explanation: '덥다 is an ㅂ word: ㅂ becomes 우, then ㄹ.',
+    typed: { also: [] },
   }),
   d({
     id: 'ch17-d005',
@@ -65,6 +69,7 @@ export const chapter17Drills: Drill[] = [
     meaning: "when it's cold",
     wrong: ['춥을 때', '추운 때', '춥는 때'],
     explanation: '춥다 is an ㅂ word.',
+    typed: { also: [] },
   }),
   d({
     id: 'ch17-d006',
@@ -76,6 +81,7 @@ export const chapter17Drills: Drill[] = [
     meaning: 'when (I) listen',
     wrong: ['듣을 때', '들 때', '듣는 때'],
     explanation: '듣다 changes ㄷ to ㄹ before a vowel.',
+    typed: { also: [] },
   }),
   d({
     id: 'ch17-d007',
@@ -87,6 +93,7 @@ export const chapter17Drills: Drill[] = [
     meaning: "when (I'm) busy",
     wrong: ['바뻘 때', '바쁘을 때', '바쁜 때'],
     explanation: '바쁘다 ends in a vowel, so ㄹ joins it.',
+    typed: { also: [] },
   }),
   d({
     id: 'ch17-d008',
@@ -98,6 +105,7 @@ export const chapter17Drills: Drill[] = [
     meaning: 'when (I) have (it); when there is',
     wrong: ['있 때', '있는 때', '이쓸 때'],
     explanation: '있다 ends in a consonant: 있을 때 (시간이 있을 때).',
+    typed: { also: [] },
   }),
   d({
     id: 'ch17-d009',
@@ -109,6 +117,7 @@ export const chapter17Drills: Drill[] = [
     meaning: 'when (I) travel',
     wrong: ['여행하을 때', '여행해 때', '여행하는 때'],
     explanation: '-하다 words end in a vowel.',
+    typed: { also: [] },
   }),
   d({
     id: 'ch17-d010',
@@ -120,6 +129,7 @@ export const chapter17Drills: Drill[] = [
     meaning: 'when (I) came',
     wrong: ['올 때', '오았을 때', '왔은 때'],
     explanation: 'For something already finished, use the past. 올 때 would mean \'on the way here\'.',
+    typed: { also: [] },
   }),
   // ---------- grammar.euryeogo-hada ----------
   d({

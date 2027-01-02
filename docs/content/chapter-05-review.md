@@ -78,3 +78,9 @@ Statuses are unchanged. See [what this read covered](teacher-review.md#ai-proofr
 ## Questions added 31 December 2026
 
 6 more questions, `ch5-q027` to `ch5-q032`, two each for `vocabulary.sino-korean-numbers`, `vocabulary.birthday-words`, `culture.solar-lunar-calendar`. Each had only two questions, so a mistake on one could not be fixed by two other questions on the same concept. All are original, written by Claude from this chapter's lesson and marked `draft`; no Korean teacher has checked them.
+
+## Typed form drills (2 January 2027)
+
+All 10 drills. Also right: 보았어요, 마시었어요, 일하였어요, 공부하였어요 (not shortened).
+
+Decided by AI from the standard spelling rules; not checked by a teacher.

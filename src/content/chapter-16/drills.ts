@@ -110,6 +110,7 @@ export const chapter16Drills: Drill[] = [
     meaning: "(it's) cheap, but…",
     wrong: ['싸치만', '싸만', '싸지마'],
     explanation: 'Add -지만 straight to the stem.',
+    typed: { also: [] },
   }),
   d({
     id: 'ch16-d010',
@@ -121,6 +122,7 @@ export const chapter16Drills: Drill[] = [
     meaning: "(it's) good, but…",
     wrong: ['좋치만', '조치만', '좋만'],
     explanation: 'It sounds like [조치만], but the spelling keeps 좋.',
+    typed: { also: [] },
   }),
   d({
     id: 'ch16-d011',
@@ -132,6 +134,7 @@ export const chapter16Drills: Drill[] = [
     meaning: "(it's) expensive, but…",
     wrong: ['비싸치만', '비쌌만', '비싸지면'],
     explanation: 'Stem + -지만.',
+    typed: { also: [] },
   }),
   d({
     id: 'ch16-d012',
@@ -143,6 +146,7 @@ export const chapter16Drills: Drill[] = [
     meaning: "(it's) small, but…",
     wrong: ['좁어지만', '조지만', '좁치만'],
     explanation: '-지만 attaches to the stem without any change.',
+    typed: { also: [] },
   }),
   d({
     id: 'ch16-d013',
@@ -154,6 +158,7 @@ export const chapter16Drills: Drill[] = [
     meaning: "(it's) far, but…",
     wrong: ['머지만', '멀으지만', '멀어지만'],
     explanation: '멀다 keeps its ㄹ before -지만.',
+    typed: { also: [] },
   }),
   d({
     id: 'ch16-d014',
@@ -165,6 +170,7 @@ export const chapter16Drills: Drill[] = [
     meaning: "(I'm) tired, but…",
     wrong: ['피곤해지만', '피곤지만', '피곤하치만'],
     explanation: '-하다 words keep 하.',
+    typed: { also: [] },
   }),
   d({
     id: 'ch16-d015',
@@ -176,6 +182,7 @@ export const chapter16Drills: Drill[] = [
     meaning: '(I) ate, but…',
     wrong: ['먹었만', '먹엇지만', '먹지만었어요'],
     explanation: 'For the past, the past stem 먹었 takes -지만.',
+    typed: { also: [] },
   }),
   d({
     id: 'ch16-d016',
@@ -187,6 +194,7 @@ export const chapter16Drills: Drill[] = [
     meaning: '(it) came, but…',
     wrong: ['오았지만', '왔만', '와지만'],
     explanation: 'The past of 오다 is 왔, then -지만.',
+    typed: { also: [] },
   }),
   d({
     id: 'ch16-d017',
@@ -198,6 +206,7 @@ export const chapter16Drills: Drill[] = [
     meaning: "(it's) the weekend, but…",
     wrong: ['주말지만', '주말이만', '주말이지마'],
     explanation: '주말 is a noun ending in a consonant, so it takes 이지만.',
+    typed: { also: [] },
   }),
   d({
     id: 'ch16-d018',
@@ -209,5 +218,6 @@ export const chapter16Drills: Drill[] = [
     meaning: "(it's) a vacation, but…",
     wrong: ['휴가만', '휴가지마', '휴갔지만'],
     explanation: '휴가 ends in a vowel, so 이 can drop: 휴가지만 (휴가이지만 is also correct).',
+    typed: { also: ['휴가이지만'] },
   }),
 ]

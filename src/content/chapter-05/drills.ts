@@ -16,6 +16,7 @@ export const chapter5Drills: Drill[] = [
     meaning: 'slept',
     wrong: ['자았어요', '자었어요', '잣어요'],
     explanation: 'The last vowel is ㅏ, so it takes 았, and ㅏ + 았 merge into one syllable. The final consonant is a double ㅆ.',
+    typed: { also: [] },
   }),
   d({
     id: 'ch5-d002', conceptId: 'grammar.at-eot-past',
@@ -23,6 +24,7 @@ export const chapter5Drills: Drill[] = [
     meaning: 'went',
     wrong: ['가았어요', '가었어요', '갓어요'],
     explanation: 'ㅏ takes 았, and the two ㅏ sounds merge. Write the double ㅆ, even though a single ㅅ sounds the same.',
+    typed: { also: [] },
   }),
   d({
     id: 'ch5-d003', conceptId: 'grammar.at-eot-past',
@@ -30,6 +32,7 @@ export const chapter5Drills: Drill[] = [
     meaning: 'came',
     wrong: ['오았어요', '오었어요', '왓어요'],
     explanation: 'ㅗ takes 았, and ㅗ + 았 merge into ㅘ with a double ㅆ underneath.',
+    typed: { also: [] },
   }),
   d({
     id: 'ch5-d004', conceptId: 'grammar.at-eot-past',
@@ -37,6 +40,7 @@ export const chapter5Drills: Drill[] = [
     meaning: 'watched, saw',
     wrong: ['보었어요', '봐요', '봣어요'],
     explanation: 'ㅗ takes 았, not 었, and ㅗ + 았 merge into ㅘ. Without ㅆ the form is present, not past.',
+    typed: { also: ['보았어요'] },
   }),
   d({
     id: 'ch5-d005', conceptId: 'grammar.at-eot-past',
@@ -44,6 +48,7 @@ export const chapter5Drills: Drill[] = [
     meaning: 'ate',
     wrong: ['먹았어요', '먹어요', '머겄어요'],
     explanation: 'The vowel is ㅓ, so it takes 었. The stem ends in ㄱ, so nothing merges; keep ㄱ under 머 even though it sounds like 거.',
+    typed: { also: [] },
   }),
   d({
     id: 'ch5-d006', conceptId: 'grammar.at-eot-past',
@@ -51,6 +56,7 @@ export const chapter5Drills: Drill[] = [
     meaning: 'read (in the past)',
     wrong: ['읽았어요', '읽어요', '일겄어요'],
     explanation: 'The vowel is ㅣ, so it takes 었, and the stem keeps both final consonants (ㄺ) in writing.',
+    typed: { also: [] },
   }),
   d({
     id: 'ch5-d007', conceptId: 'grammar.at-eot-past',
@@ -58,6 +64,7 @@ export const chapter5Drills: Drill[] = [
     meaning: 'drank',
     wrong: ['마시았어요', '마셔요', '마싰어요'],
     explanation: 'ㅣ takes 었, and ㅣ + 었 merge into ㅕ, with ㅆ under it. The form without ㅆ is present.',
+    typed: { also: ['마시었어요'] },
   }),
   d({
     id: 'ch5-d008', conceptId: 'grammar.at-eot-past',
@@ -65,6 +72,7 @@ export const chapter5Drills: Drill[] = [
     meaning: 'took a break',
     wrong: ['쉬았어요', '쉬어요', '쉈어요'],
     explanation: 'ㅟ is not ㅏ or ㅗ, so it takes 었, and these vowels stay in two syllables.',
+    typed: { also: [] },
   }),
   d({
     id: 'ch5-d009', conceptId: 'grammar.at-eot-past',
@@ -72,6 +80,7 @@ export const chapter5Drills: Drill[] = [
     meaning: 'worked',
     wrong: ['일하았어요', '일하었어요', '일해요'],
     explanation: 'Every 하다 verb swaps 하다 for 했어요 in the past. 하 doesn’t follow the ㅏ rule.',
+    typed: { also: ['일하였어요'] },
   }),
   d({
     id: 'ch5-d010', conceptId: 'grammar.at-eot-past',
@@ -79,5 +88,6 @@ export const chapter5Drills: Drill[] = [
     meaning: 'studied',
     wrong: ['공부하았어요', '공부해었어요', '공부해요'],
     explanation: 'A 하다 verb keeps the noun and swaps 하다 for 했어요. Don’t add a second vowel after 해.',
+    typed: { also: ['공부하였어요'] },
   }),
 ]

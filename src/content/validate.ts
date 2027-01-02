@@ -154,7 +154,7 @@ export function validateContent({ chapters, concepts, questions, lessons, drills
       for (const form of right) {
         // Typed answers are compared exactly after tidying, so the forms themselves must already be tidy.
         if (form !== form.normalize('NFC').trim().replace(/\s+/g, ' ')) errors.push(`${where} typed form "${form}" has extra spaces or isn't NFC`)
-        if (!/^[가-힣 ]+$/.test(form)) errors.push(`${where} typed form "${form}" must be Hangul syllables and spaces only`)
+        if (!/^[가-힣 ]+\??$/.test(form)) errors.push(`${where} typed form "${form}" must be Hangul syllables and spaces only`)
         if (drill.wrong.includes(form)) errors.push(`${where} accepts "${form}" but also lists it as wrong`)
       }
     }

@@ -7,7 +7,7 @@ import type { Drill } from '../../content/schemas'
  * What is tidied before comparing, because it never changes the Korean:
  * - Unicode NFC, so Hangul stored as separate letters (as some Mac apps paste it) matches the same syllables.
  * - Spaces at the start and end, and runs of spaces inside, which become one space.
- * - One full stop at the end.
+ * - One full stop at the end, and for a question (입니까?) the question mark, which may be left out.
  * Everything else counts, including a missing space between words: 띄어쓰기 is part of writing the form.
  */
 export type TypedResult =
@@ -32,8 +32,10 @@ export function rightForms(drill: Pick<Drill, 'answer' | 'typed'>): string[] {
 }
 
 export function checkTyped(drill: Pick<Drill, 'answer' | 'typed'>, typed: string): TypedResult {
-  const text = tidyTyped(typed)
-  const right = rightForms(drill)
+  const isQuestion = drill.answer.endsWith('?')
+  const tidy = (s: string) => (isQuestion ? tidyTyped(s).replace(/\?$/, '').trim() : tidyTyped(s))
+  const text = tidy(typed)
+  const right = rightForms(drill).map(tidy)
   if (right.includes(text)) return { kind: 'right' }
   const squash = (s: string) => s.replace(/ /g, '')
   if (text !== '' && right.some((form) => squash(form) === squash(text))) return { kind: 'spacing' }

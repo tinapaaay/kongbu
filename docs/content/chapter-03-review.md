@@ -68,3 +68,9 @@ For the teacher: l007 asks for a fact about Busan from the culture note, so it t
 ## Questions added 31 December 2026
 
 2 more questions, `ch3-q027` to `ch3-q028`, two each for `culture.korean-cities`. It had only two questions, so a mistake on one could not be fixed by two other questions on the same concept. All are original, written by Claude from this chapter's lesson and marked `draft`; no Korean teacher has checked them.
+
+## Typed form drills (2 January 2027)
+
+All 10 drills. The answer is the only right form.
+
+Decided by AI from the standard spelling rules; not checked by a teacher.
