@@ -21,6 +21,7 @@ export const chapter14Drills: Drill[] = [
     meaning: 'please sit down',
     wrong: ['앉세요', '앉아세요', '안즈세요'],
     explanation: '앉다 ends in a consonant, so it takes -으세요.',
+    typed: { also: [] },
   }),
   d({
     id: 'ch14-d002',
@@ -32,6 +33,7 @@ export const chapter14Drills: Drill[] = [
     meaning: 'please come',
     wrong: ['오으세요', '와세요', '올세요'],
     explanation: '오다 ends in a vowel, so it takes -세요.',
+    typed: { also: [] },
   }),
   d({
     id: 'ch14-d003',
@@ -43,6 +45,7 @@ export const chapter14Drills: Drill[] = [
     meaning: 'please open (it)',
     wrong: ['열으세요', '열세요', '여으세요'],
     explanation: '열다 ends in ㄹ. The ㄹ drops before -세요 and no 으 is added.',
+    typed: { also: [] },
   }),
   d({
     id: 'ch14-d004',
@@ -54,6 +57,7 @@ export const chapter14Drills: Drill[] = [
     meaning: 'please close (it)',
     wrong: ['닫세요', '다드세요', '닫아세요'],
     explanation: '닫다 (to close) is regular and ends in a consonant.',
+    typed: { also: [] },
   }),
   d({
     id: 'ch14-d005',
@@ -65,6 +69,7 @@ export const chapter14Drills: Drill[] = [
     meaning: 'please walk',
     wrong: ['걷으세요', '걸세요', '걷세요'],
     explanation: '걷다 changes ㄷ to ㄹ before 으.',
+    typed: { also: [] },
   }),
   d({
     id: 'ch14-d006',
@@ -76,6 +81,7 @@ export const chapter14Drills: Drill[] = [
     meaning: 'please listen',
     wrong: ['듣으세요', '들세요', '드세요'],
     explanation: '듣다 changes ㄷ to ㄹ. 드세요 is the polite form of 먹다, a different word.',
+    typed: { also: [] },
   }),
   d({
     id: 'ch14-d007',
@@ -87,6 +93,7 @@ export const chapter14Drills: Drill[] = [
     meaning: 'please wait',
     wrong: ['기다리으세요', '기다려세요', '기다릴세요'],
     explanation: '기다리다 ends in a vowel, so it takes -세요.',
+    typed: { also: [] },
   }),
   d({
     id: 'ch14-d008',
@@ -98,6 +105,7 @@ export const chapter14Drills: Drill[] = [
     meaning: 'please cross',
     wrong: ['건너가으세요', '건너갈세요', '건너가서요'],
     explanation: '건너가다 ends in a vowel.',
+    typed: { also: [] },
   }),
   d({
     id: 'ch14-d009',
@@ -109,6 +117,7 @@ export const chapter14Drills: Drill[] = [
     meaning: 'please read',
     wrong: ['읽세요', '일그세요', '읽어세요'],
     explanation: '읽다 ends in a consonant, so it takes -으세요, and the spelling keeps 읽.',
+    typed: { also: [] },
   }),
   d({
     id: 'ch14-d010',
@@ -120,6 +129,7 @@ export const chapter14Drills: Drill[] = [
     meaning: 'please make (it)',
     wrong: ['만들으세요', '만들세요', '만드으세요'],
     explanation: '만들다 ends in ㄹ, which drops before -세요.',
+    typed: { also: [] },
   }),
   // ---------- (으)로 (direction): draft, pending teacher review ----------
   d({
@@ -128,6 +138,7 @@ export const chapter14Drills: Drill[] = [
     meaning: 'this way',
     wrong: ['이쪽로', '이쪽 으로', '이쪼그로'],
     explanation: '이쪽 ends in ㄱ, so it takes 으로. Write the noun as it is spelled, even though the sound moves over.',
+    typed: { also: [] },
   }),
   d({
     id: 'ch14-d012', reviewStatus: 'draft', conceptId: 'grammar.euro-direction',
@@ -135,6 +146,7 @@ export const chapter14Drills: Drill[] = [
     meaning: 'down, toward the bottom',
     wrong: ['아래으로', '아래 로', '아래러'],
     explanation: '아래 ends in a vowel, so it takes 로. No space before it.',
+    typed: { also: [] },
   }),
   d({
     id: 'ch14-d013', reviewStatus: 'draft', conceptId: 'grammar.euro-direction',
@@ -142,6 +154,7 @@ export const chapter14Drills: Drill[] = [
     meaning: 'to the restroom',
     wrong: ['화장실으로', '화장실 로', '화장시로'],
     explanation: '화장실 ends in ㄹ, so it takes 로, with no extra 으. No space before it.',
+    typed: { also: [] },
   }),
   d({
     id: 'ch14-d014', reviewStatus: 'draft', conceptId: 'grammar.euro-direction',
@@ -149,6 +162,7 @@ export const chapter14Drills: Drill[] = [
     meaning: 'to the rooftop',
     wrong: ['옥상로', '옥상 으로', '옥상으러'],
     explanation: '옥상 ends in ㅇ, so it takes 으로. No space before it.',
+    typed: { also: [] },
   }),
   d({
     id: 'ch14-d015', reviewStatus: 'draft', conceptId: 'grammar.euro-direction',
@@ -156,6 +170,7 @@ export const chapter14Drills: Drill[] = [
     meaning: 'toward the back',
     wrong: ['뒤으로', '뒤 로', '뒤러'],
     explanation: '뒤 ends in a vowel, so it takes 로. No space before it.',
+    typed: { also: [] },
   }),
   d({
     id: 'ch14-d016', reviewStatus: 'draft', conceptId: 'grammar.euro-direction',
@@ -170,6 +185,7 @@ export const chapter14Drills: Drill[] = [
     meaning: 'to the office',
     wrong: ['사무실으로', '사무실 로', '사무시로'],
     explanation: '사무실 ends in ㄹ, so it takes 로, with no extra 으. No space before it.',
+    typed: { also: [] },
   }),
   d({
     id: 'ch14-d018', reviewStatus: 'draft', conceptId: 'grammar.euro-direction',
@@ -177,5 +193,6 @@ export const chapter14Drills: Drill[] = [
     meaning: 'outside, toward the outside',
     wrong: ['밖로', '밖 으로', '바끄로'],
     explanation: '밖 ends in ㄲ, so it takes 으로. Write the noun as it is spelled, even though the sound moves over.',
+    typed: { also: [] },
   }),
 ]

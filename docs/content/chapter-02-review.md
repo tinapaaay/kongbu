@@ -118,3 +118,9 @@ For the teacher: l007 uses 원 플러스 원, which is not in the word list; the
 ## Questions added 31 December 2026
 
 4 more questions, `ch2-q027` to `ch2-q030`, two each for `grammar.ieyo-yeyo`, `culture.shopping-savings-korea`. Each had only two questions, so a mistake on one could not be fixed by two other questions on the same concept. All are original, written by Claude from this chapter's lesson and marked `draft`; no Korean teacher has checked them.
+
+## Typed form drills (2 January 2027)
+
+All 16 drills, with only the form in the prompt's own ending. **Please check:** 시계이에요 (not shortened) and 연필이 아녜요 (a shorter form) are marked wrong.
+
+Decided by AI from the standard spelling rules; not checked by a teacher.

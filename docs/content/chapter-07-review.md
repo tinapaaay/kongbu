@@ -69,3 +69,9 @@ Statuses are unchanged. See [what this read covered](teacher-review.md#ai-proofr
 ## Questions added 31 December 2026
 
 6 more questions, `ch7-q027` to `ch7-q032`, two each for `vocabulary.describing-words`, `vocabulary.degree-words`, `culture.korean-seasons`. Each had only two questions, so a mistake on one could not be fixed by two other questions on the same concept. All are original, written by Claude from this chapter's lesson and marked `draft`; no Korean teacher has checked them.
+
+## Typed form drills (2 January 2027)
+
+All 18 drills. Also right: 청소를 안 해요 and 공부를 안 해요, and the 하여요 forms of 하다 verbs. 안 청소해요 stays wrong, as in the lesson.
+
+Decided by AI from the standard spelling rules; not checked by a teacher.

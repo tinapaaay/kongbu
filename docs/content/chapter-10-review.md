@@ -68,3 +68,9 @@ Statuses are unchanged. See [what this read covered](teacher-review.md#ai-proofr
 ## Questions added 31 December 2026
 
 4 more questions, `ch10-q027` to `ch10-q030`, two each for `vocabulary.fruit-and-shop-words`, `culture.unmanned-stores`. Each had only two questions, so a mistake on one could not be fixed by two other questions on the same concept. All are original, written by Claude from this chapter's lesson and marked `draft`; no Korean teacher has checked them.
+
+## Typed form drills (2 January 2027)
+
+All 20 drills. Also right: 보아 주세요, 바꾸어 주세요 and the 하여 주세요 forms. 주세요 may be written together after a short verb (넣어주세요), which the spelling rules allow; 포장해주세요 is marked as a spacing mistake. **Please check** that line.
+
+Decided by AI from the standard spelling rules; not checked by a teacher.

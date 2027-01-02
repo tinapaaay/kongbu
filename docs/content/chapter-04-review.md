@@ -74,3 +74,9 @@ For the teacher: l006 repeats 없어요 in two short sentences because 도 and �
 ## Questions added 31 December 2026
 
 2 more questions, `ch4-q027` to `ch4-q028`, two each for `culture.floor-sitting`. It had only two questions, so a mistake on one could not be fixed by two other questions on the same concept. All are original, written by Claude from this chapter's lesson and marked `draft`; no Korean teacher has checked them.
+
+## Typed form drills (2 January 2027)
+
+All 18 drills. Also right: 마시어요, 보아요, 일하여요, 공부하여요 (not shortened).
+
+Decided by AI from the standard spelling rules; not checked by a teacher.

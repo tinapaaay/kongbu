@@ -51,3 +51,9 @@ Statuses are unchanged. See [what this read covered](teacher-review.md#ai-proofr
 ## Questions added 31 December 2026
 
 2 more questions, `ch16-q027` to `ch16-q028`, two each for `culture.housing-in-korea`. It had only two questions, so a mistake on one could not be fixed by two other questions on the same concept. All are original, written by Claude from this chapter's lesson and marked `draft`; no Korean teacher has checked them.
+
+## Typed form drills (2 January 2027)
+
+10 of the 18 drills (-지만). Also right: 휴가이지만. The -고 싶다 drills are always shown as choices, because the prompt doesn't say how polite the ending should be.
+
+Decided by AI from the standard spelling rules; not checked by a teacher.

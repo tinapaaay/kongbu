@@ -16,6 +16,7 @@ export const chapter3Drills: Drill[] = [
     meaning: 'I have an umbrella / there is an umbrella',
     wrong: ['우산가 있어요', '우산이있어요', '우산에 있어요'],
     explanation: 'The noun ends in a consonant, so it takes 이. Leave a space before 있어요. 우산에 있어요 is about where something is (에 marks a place).',
+    typed: { also: [] },
   }),
   d({
     id: 'ch3-d002', conceptId: 'grammar.i-ga-itda-eopda',
@@ -23,6 +24,7 @@ export const chapter3Drills: Drill[] = [
     meaning: 'there is no washer',
     wrong: ['세탁기이 없어요', '세탁기가없어요', '세탁기가 아니에요'],
     explanation: 'The noun ends in a vowel, so it takes 가. Leave a space before 없어요. 세탁기가 아니에요 says what something is not, not that it is missing.',
+    typed: { also: [] },
   }),
   d({
     id: 'ch3-d003', conceptId: 'grammar.i-ga-itda-eopda',
@@ -30,6 +32,7 @@ export const chapter3Drills: Drill[] = [
     meaning: 'there is an air conditioner',
     wrong: ['에어컨가 있어요', '에어컨이있어요', '에어컨에 있어요'],
     explanation: 'The noun ends in a consonant, so it takes 이. Leave a space before 있어요. 에어컨에 있어요 is about where something is (에 marks a place).',
+    typed: { also: [] },
   }),
   d({
     id: 'ch3-d004', conceptId: 'grammar.i-ga-itda-eopda',
@@ -37,6 +40,7 @@ export const chapter3Drills: Drill[] = [
     meaning: 'there is no sofa',
     wrong: ['소파이 없어요', '소파가없어요', '소파가 아니에요'],
     explanation: 'The noun ends in a vowel, so it takes 가. Leave a space before 없어요. 소파가 아니에요 says what something is not, not that it is missing.',
+    typed: { also: [] },
   }),
   d({
     id: 'ch3-d005', conceptId: 'grammar.i-ga-itda-eopda',
@@ -44,6 +48,7 @@ export const chapter3Drills: Drill[] = [
     meaning: 'there is a table',
     wrong: ['식탁가 있어요', '식탁이있어요', '식탁에 있어요'],
     explanation: 'The noun ends in a consonant, so it takes 이. Leave a space before 있어요. 식탁에 있어요 is about where something is (에 marks a place).',
+    typed: { also: [] },
   }),
   d({
     id: 'ch3-d006', conceptId: 'grammar.i-ga-itda-eopda',
@@ -51,6 +56,7 @@ export const chapter3Drills: Drill[] = [
     meaning: 'there is a refrigerator',
     wrong: ['냉장고이 있어요', '냉장고가있어요', '냉장고에 있어요'],
     explanation: 'The noun ends in a vowel, so it takes 가. Leave a space before 있어요. 냉장고에 있어요 is about where something is (에 marks a place).',
+    typed: { also: [] },
   }),
   d({
     id: 'ch3-d007', conceptId: 'grammar.i-ga-itda-eopda',
@@ -58,6 +64,7 @@ export const chapter3Drills: Drill[] = [
     meaning: 'I don’t have a wallet',
     wrong: ['지갑가 없어요', '지갑이없어요', '지갑이 아니에요'],
     explanation: 'The noun ends in a consonant, so it takes 이. Leave a space before 없어요. 지갑이 아니에요 says what something is not, not that it is missing.',
+    typed: { also: [] },
   }),
   d({
     id: 'ch3-d008', conceptId: 'grammar.i-ga-itda-eopda',
@@ -65,6 +72,7 @@ export const chapter3Drills: Drill[] = [
     meaning: 'there is a microwave',
     wrong: ['전자레인지이 있어요', '전자레인지가있어요', '전자레인지에 있어요'],
     explanation: 'The noun ends in a vowel, so it takes 가. Leave a space before 있어요. 전자레인지에 있어요 is about where something is (에 marks a place).',
+    typed: { also: [] },
   }),
   d({
     id: 'ch3-d009', conceptId: 'grammar.i-ga-itda-eopda',
@@ -72,6 +80,7 @@ export const chapter3Drills: Drill[] = [
     meaning: 'there is no mirror',
     wrong: ['거울가 없어요', '거울이없어요', '거울이 아니에요'],
     explanation: 'The noun ends in a consonant, so it takes 이. Leave a space before 없어요. 거울이 아니에요 says what something is not, not that it is missing.',
+    typed: { also: [] },
   }),
   d({
     id: 'ch3-d010', conceptId: 'grammar.i-ga-itda-eopda',
@@ -79,5 +88,6 @@ export const chapter3Drills: Drill[] = [
     meaning: 'there is no toilet paper',
     wrong: ['휴지이 없어요', '휴지가없어요', '휴지가 아니에요'],
     explanation: 'The noun ends in a vowel, so it takes 가. Leave a space before 없어요. 휴지가 아니에요 says what something is not, not that it is missing.',
+    typed: { also: [] },
   }),
 ]

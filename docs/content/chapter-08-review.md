@@ -71,3 +71,9 @@ Statuses are unchanged. See [what this read covered](teacher-review.md#ai-proofr
 ## Questions added 31 December 2026
 
 6 more questions, `ch8-q027` to `ch8-q032`, two each for `vocabulary.honorific-nouns`, `vocabulary.home-and-food-words`, `culture.honorifics-banmal`. Each had only two questions, so a mistake on one could not be fixed by two other questions on the same concept. All are original, written by Claude from this chapter's lesson and marked `draft`; no Korean teacher has checked them.
+
+## Typed form drills (2 January 2027)
+
+16 of the 20 drills. 주무세요, 드세요, 계세요 and 말씀하세요 are always shown as choices, because a typed 잡수세요 or 말하세요 could also be right.
+
+Decided by AI from the standard spelling rules; not checked by a teacher.
