@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState } from 'react'
+import { useEffect, useRef, useState, type ReactNode } from 'react'
 import { Link, useLocation, useParams } from 'react-router'
 import buttons from '../../components/buttons.module.css'
 import { NotFoundPage } from '../../components/NotFoundPage'
@@ -20,7 +20,7 @@ import { SpeedToggle } from './SpeedToggle'
 import { useListeningSpeed } from './useListeningSpeed'
 import styles from './ListeningPage.module.css'
 
-type Result = Pick<ListeningAnswer, 'correct' | 'by'>
+type Result = Pick<ListeningAnswer, 'itemId' | 'correct' | 'by'>
 
 /**
  * Listening practice: hear an original Korean script, then answer. The script and answer stay hidden until you
@@ -35,10 +35,40 @@ export function ListeningPage() {
   const visit = useLocation().key
   useDocumentTitle(chapter ? `${chapter.number} ${chapter.titleKo} · Listening` : 'Listening')
   if (!chapter || listening.length === 0) return <NotFoundPage />
-  return <ListeningSession key={`${chapter.id}:${visit}`} chapterNumber={chapter.number} titleKo={chapter.titleKo} items={listening} />
+  return (
+    <ListeningSession
+      key={`${chapter.id}:${visit}`}
+      title={
+        <>
+          <span className={drill.num}>{chapter.number}</span> <span lang="ko">{chapter.titleKo}</span>
+          <span className={drill.barSub}> · Listening</span>
+        </>
+      }
+      items={listening}
+      exitTo={`/learn/${chapter.number}#listening`}
+      exitLabel="Back to chapter"
+      again={`/learn/${chapter.number}/listening`}
+    />
+  )
 }
 
-function ListeningSession({ chapterNumber, titleKo, items }: { chapterNumber: number; titleKo: string; items: ListeningItem[] }) {
+interface SessionProps {
+  /** Shown in the top bar. */
+  title: ReactNode
+  items: ListeningItem[]
+  exitTo: string
+  exitLabel: string
+  /** The address that starts a fresh session. */
+  again: string
+}
+
+/** One session, which can be followed by a round of just the items missed in it. */
+export function ListeningSession({ items, ...rest }: SessionProps) {
+  const [round, setRound] = useState({ number: 1, items })
+  return <ListeningRound key={round.number} {...rest} items={round.items} onRepeat={(missed) => setRound({ number: round.number + 1, items: missed })} />
+}
+
+function ListeningRound({ title, items, exitTo, exitLabel, again, onRepeat }: SessionProps & { onRepeat: (missed: ListeningItem[]) => void }) {
   const { recordListeningAnswer } = useLearnerData()
   const [index, setIndex] = useState(0)
   // Each item's choices in a shuffled order, fixed for this visit, so the answer's position teaches nothing.
@@ -55,14 +85,13 @@ function ListeningSession({ chapterNumber, titleKo, items }: { chapterNumber: nu
 
   const item = items[index]
   const choices = item ? orders.get(item.id)! : []
-  const exitTo = `/learn/${chapterNumber}#listening`
 
   function submit(id: string) {
     if (!item || picked !== null) return
     setPicked(id)
-    const result: Result = { correct: id === item.correctChoiceId, by: scriptOpen ? 'script' : heard ? 'listening' : 'neither' }
+    const result: Result = { itemId: item.id, correct: id === item.correctChoiceId, by: scriptOpen ? 'script' : heard ? 'listening' : 'neither' }
     setResults((r) => [...r, result])
-    void recordListeningAnswer({ id: defaultMakeId(), itemId: item.id, chapterId: item.chapterId, ...result, answeredAt: new Date().toISOString() })
+    void recordListeningAnswer({ id: defaultMakeId(), chapterId: item.chapterId, ...result, answeredAt: new Date().toISOString() })
   }
 
   function next() {
@@ -88,8 +117,7 @@ function ListeningSession({ chapterNumber, titleKo, items }: { chapterNumber: nu
           <span aria-hidden="true">✕</span> Exit
         </Link>
         <p className={drill.barTitle}>
-          <span className={drill.num}>{chapterNumber}</span> <span lang="ko">{titleKo}</span>
-          <span className={drill.barSub}> · Listening</span>
+          {title}
         </p>
         {item && (
           <HowItWorks
@@ -175,7 +203,7 @@ function ListeningSession({ chapterNumber, titleKo, items }: { chapterNumber: nu
             {answered && <ReportProblem key={`report-${item.id}`} item={item} />}
           </>
         ) : (
-          <ListeningDone results={results} exitTo={exitTo} again={`/learn/${chapterNumber}/listening`} />
+          <ListeningDone results={results} items={items} exitTo={exitTo} exitLabel={exitLabel} again={again} onRepeat={onRepeat} />
         )}
       </main>
     </>
@@ -183,7 +211,8 @@ function ListeningSession({ chapterNumber, titleKo, items }: { chapterNumber: nu
 }
 
 /** The end of a session: answers by ear, with the script, and without playing the sound are reported apart, never added together. */
-function ListeningDone({ results, exitTo, again }: { results: Result[]; exitTo: string; again: string }) {
+function ListeningDone({ results, items, exitTo, exitLabel, again, onRepeat }: Omit<SessionProps, 'title'> & { results: Result[]; onRepeat: (missed: ListeningItem[]) => void }) {
+  const missed = items.filter((item) => results.some((r) => r.itemId === item.id && !r.correct))
   const heard = results.filter((r) => r.by === 'listening')
   const read = results.filter((r) => r.by === 'script')
   const neither = results.filter((r) => r.by === 'neither')
@@ -212,11 +241,17 @@ function ListeningDone({ results, exitTo, again }: { results: Result[]; exitTo: 
       )}
       <div className={drill.controls}>
         <Link to={exitTo} className={buttons.secondary}>
-          Back to chapter
+          {exitLabel}
         </Link>
-        <Link to={again} className={buttons.primary}>
-          Listen again
-        </Link>
+        {missed.length > 0 ? (
+          <button type="button" className={buttons.primary} onClick={() => onRepeat(missed)}>
+            Repeat {missed.length} missed
+          </button>
+        ) : (
+          <Link to={again} className={buttons.primary}>
+            Listen again
+          </Link>
+        )}
       </div>
     </section>
   )

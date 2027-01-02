@@ -1,4 +1,4 @@
-/* DESIGN.md "Tabs": pills that switch between sibling pages (Book 1 / Book 2, Mistakes / Mock test). They are links. */
+/* DESIGN.md "Tabs": pills that switch between sibling pages (Book 1 / Book 2, Mistakes / Listening / Mock test). They are links. */
 .tabs {
   display: flex;
   flex-wrap: wrap;

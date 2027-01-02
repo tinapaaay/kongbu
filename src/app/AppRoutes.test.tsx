@@ -61,6 +61,7 @@ describe('navigation', () => {
 
   it.each([
     ['/practice/mistakes', '틀린 문제 Mistakes', 'Mistakes'],
+    ['/practice/listening', '듣기 Listening', 'Listening'],
     ['/mock', '모의시험 Mock test', 'Mock test'],
   ])('keeps Practice active at %s and links its other pages', async (path, title, tab) => {
     renderApp(path)
@@ -68,7 +69,7 @@ describe('navigation', () => {
     expect(within(desktopNav()).getByRole('link', { name: 'Practice' })).toHaveAttribute('aria-current', 'page')
     expect(within(desktopNav()).getByRole('link', { name: 'Dashboard' })).not.toHaveAttribute('aria-current')
     const tabs = within(screen.getByRole('navigation', { name: 'Practice' }))
-    expect(tabs.getAllByRole('link').map((l) => l.getAttribute('href'))).toEqual(['/practice/mistakes', '/mock'])
+    expect(tabs.getAllByRole('link').map((l) => l.getAttribute('href'))).toEqual(['/practice/mistakes', '/practice/listening', '/mock'])
     expect(tabs.getByRole('link', { name: tab })).toHaveAttribute('aria-current', 'page')
   })
 

@@ -168,6 +168,30 @@ describe('Listening practice', () => {
     expect(await screen.findByText(`${ch16.length - 4} of ${ch16.length} right by ear`)).toBeInTheDocument()
   })
 
+  it('repeats only the items missed in the session, then offers no repeat once they are right', async () => {
+    installFakeSpeech()
+    const user = userEvent.setup()
+    await openListening()
+    const missed: string[] = []
+    for (let i = 0; i < ch16.length; i++) {
+      if (i < 2) missed.push(current().id)
+      await user.click(screen.getByRole('button', { name: 'Play' }))
+      await user.click(choice(i < 2 ? wrongOf() : answerOf()))
+      await user.click(screen.getByRole('button', { name: 'Submit answer' }))
+      await user.click(screen.getByRole('button', { name: /^(Next|See results)$/ }))
+    }
+    await user.click(screen.getByRole('button', { name: 'Repeat 2 missed' }))
+    for (const id of missed) {
+      expect(current().id).toBe(id)
+      await user.click(screen.getByRole('button', { name: 'Play' }))
+      await user.click(choice(answerOf()))
+      await user.click(screen.getByRole('button', { name: 'Submit answer' }))
+      await user.click(screen.getByRole('button', { name: /^(Next|See results)$/ }))
+    }
+    expect(screen.getByRole('region', { name: 'Listening done' })).toHaveTextContent('By listening: 2 of 2 right.')
+    expect(screen.queryByRole('button', { name: /^Repeat/ })).not.toBeInTheDocument()
+  })
+
   it('plays at the chosen speed and remembers it on this device', async () => {
     const engine = installFakeSpeech()
     const rates: number[] = []

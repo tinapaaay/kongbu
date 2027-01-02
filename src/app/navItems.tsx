@@ -48,7 +48,7 @@ export const navItems: NavItem[] = [
     ),
   },
   {
-    // Mistakes, Smart review and Mock test. Mistakes opens first: PracticeTabs links the rest.
+    // Mistakes, Smart review, Listening and Mock test. Mistakes opens first: PracticeTabs links the rest.
     to: '/practice/mistakes',
     section: ['/practice', '/mock'],
     label: 'Practice',
