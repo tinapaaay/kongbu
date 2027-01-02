@@ -6,6 +6,7 @@ import { SmartReviewRoute } from './SmartReviewRoute'
 import { CorrectionsRoute } from './CorrectionsRoute'
 import { DrillsRoute } from './DrillsRoute'
 import { ListeningRoute } from './ListeningRoute'
+import { MixedListeningRoute, MixedListeningSetupRoute } from './MixedListeningRoute'
 import { MistakesRoute } from './MistakesRoute'
 import { MockResultsRoute, MockRoute, MockSetupRoute } from './MockRoutes'
 import { MyCardsRoute, MyCardsStudyRoute } from './MyCardsRoute'
@@ -38,6 +39,7 @@ export function AppRoutes() {
         <Route path="learn/:chapterNumber/tutor" element={<TutorRoute />} />
         <Route path="practice" element={<Navigate to="/practice/mistakes" replace />} />
         <Route path="practice/mistakes" element={<MistakesRoute />} />
+        <Route path="practice/listening" element={<MixedListeningSetupRoute />} />
         <Route path="practice/corrections" element={<CorrectionsRoute />} />
         <Route path="practice/cards" element={<MyCardsRoute />} />
         <Route path="quiz/:sessionId/results" element={<ResultsPage />} />
@@ -56,6 +58,9 @@ export function AppRoutes() {
       </Route>
       <Route path="practice/review" element={<QuizLayout />}>
         <Route index element={<SmartReviewRoute />} />
+      </Route>
+      <Route path="practice/listening/session" element={<QuizLayout />}>
+        <Route index element={<MixedListeningRoute />} />
       </Route>
       <Route path="practice/cards/study" element={<QuizLayout />}>
         <Route index element={<MyCardsStudyRoute />} />

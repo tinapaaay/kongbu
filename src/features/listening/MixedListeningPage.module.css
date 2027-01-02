@@ -1,0 +1,16 @@
+.start {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--spacing-md);
+  padding: var(--spacing-lg);
+  border-radius: var(--rounded-md);
+  background: var(--color-primary-subtle);
+}
+
+.title {
+  font-size: 20px;
+  line-height: 1.4;
+  font-weight: 700;
+}

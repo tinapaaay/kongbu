@@ -3,6 +3,7 @@ import tabs from '../components/tabs.module.css'
 
 const PAGES = [
   { id: 'mistakes', to: '/practice/mistakes', label: 'Mistakes' },
+  { id: 'listening', to: '/practice/listening', label: 'Listening' },
   { id: 'mock', to: '/mock', label: 'Mock test' },
 ] as const
 
